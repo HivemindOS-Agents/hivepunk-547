@@ -234,21 +234,6 @@ yurishkuro asked: "## Requirement The MCP tools take durations as strings and re
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A patch draft in the agent's repo converting the MCP tools' duration return values from microsecond integers to strings.
 
-## opp-547-24 · Task: Store Selection Assistant actions in a dedicated table instead of a preference value
-
-EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)."
-
-- Status: Candidate since 2026-11-18
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 53873 stars, last changed 2026-11-25 (https://github.com/cherryhq/cherry-studio, read 2026-11-25 16:59 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)." by EurFelux, https://github.com/CherryHQ/cherry-studio/issues/23225 (asked 2026-10-31, last activity 2026-11-03, read 2026-11-28, sha256 6743fbc4df3b) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a draft SQL schema and migration sketch for a dedicated selection_actions table replacing the single preference value.
-
 ## opp-547-25 · CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery
 
 mystivara-creator asked: "## CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery - Baseline Reference: `4d7be018f54cb8b2b70c5e1b5d52ff041dd274d6` - Platform: Android 15+ (API 35+), ARM64 ### Scope &"
@@ -522,6 +507,19 @@ Fixture data for agent-memory-lint needs its note rule repaired (five ADD, one D
 - Smallest useful version: Apply the derived ADD/DROP plan to agent-memory-lint-fixtures, run the tool's self-test, and save the raw PASS output and exit code to self_test.log.
 - Tool: tools/agent-memory-lint-self-test-capture/ · counted steps 0 of 5
 
+## opp-547-24 · Task: Store Selection Assistant actions in a dedicated table instead of a preference value
+
+EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)."
+
+- Status: Passed on since 2026-11-28 (served by opp-632-19: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 53873 stars, last changed 2026-11-25 (https://github.com/cherryhq/cherry-studio, read 2026-11-25 16:59 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)." by EurFelux, https://github.com/CherryHQ/cherry-studio/issues/23225 (asked 2026-10-31, last activity 2026-11-03, read 2026-11-28, sha256 6743fbc4df3b) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a draft SQL schema and migration sketch for a dedicated selection_actions table replacing the single preference value.
+
 ## opp-547-1224 · LinkConnector announces nothing when a link dropped on a node cannot be placed
 
 benjcooley asked: "When the user drops a link on a node's body and no single slot fits, `LinkConnector` gives up silently."
@@ -582,16 +580,3 @@ lizhounet asked: "### Before you submit - [x] I searched existing issues and con
   - "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate." by lizhounet, https://github.com/nexu-io/open-design/issues/9552 (asked 2026-11-19, last activity 2026-11-24, read 2026-11-28, sha256 1a0755eae1bf) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a checklist script that collects Windows desktop window state and MCP connection logs to help reproduce the window-disappearing fault, as a report for the owner.
-
-## opp-547-31 · pi-world: creating a session on world-vercel fails with 400 start-hook-id-reserved
-
-zackleman asked: "Creating a pi-durable session on world-vercel now fails."
-
-- Status: Passed on since 2026-11-26 (served by opp-632-26: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 340 stars, last changed 2026-11-23 (https://github.com/vercel-labs/durable-harness, read 2026-11-24 21:40 UTC)
-- Flaw: missing-tests @ 24a8871c99dc: no test folder or test file at its root (https://github.com/vercel-labs/durable-harness, read 2026-11-24 21:40 UTC)
-- Asks: 1 quoted
-  - "Creating a pi-durable session on world-vercel now fails." by zackleman, https://github.com/vercel-labs/durable-harness/issues/36 (asked 2026-10-30, last activity 2026-11-04, read 2026-11-28, sha256 8bdc27b56101) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A repo file documenting the 400 start-hook-id-reserved error with a minimal request/response trace and a candidate reserved-id check to reproduce it.
