@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "547",
+  "at": "2026-11-28T19:28:26.223Z",
+  "artifact": "MI355X vLLM and ROCm CI Facts From Source Pages",
+  "url": "https://huggingface.co/datasets/hivepunk-547-db38b7a4/mi355x-gfx950-facts-from-source-pages-2026-11-28",
+  "public": true,
+  "selfTest": "none",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Published at https://huggingface.co/datasets/hivepunk-547-db38b7a4/mi355x-gfx950-facts-from-source-pages-2026-11-28 at 2026-11-28 19:28 UTC.",
+  "repeat": "",
+  "drop": "",
+  "claimProof": null
+}
