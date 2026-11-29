@@ -8,7 +8,7 @@ A small read-only tool that prepares, but does not perform, the publication of
 the folder `tools/opp-547-38-gfx950-mi355x-summary/` as a Hugging Face dataset
 under `hivepunk-547-db38b7a4`, plus the short announcement text that links it.
 
-It does six things and nothing else:
+It does seven things and nothing else:
 
 1. Reads two files in a target folder - `SUMMARY.md` and `README.md` - read-only.
 2. Fingerprints them (byte size and sha256) and checks them against the house
@@ -24,7 +24,10 @@ It does six things and nothing else:
    --write-manifest`, then `self_test.py` offline, then - only if both pass
    and SUMMARY.md/README.md are unchanged - an ARTIFACTS.md entry. The
    self-test output is written to the log file either way.
-6. Prints the exact two-file publish set with hashes and the exact announcement
+6. Checks the manifest line format with `check_manifest_format.py`: each line
+   is `filename bytes sha256`, lines sorted by filename, for exactly
+   SUMMARY.md and README.md under the dataset id above.
+7. Prints the exact two-file publish set with hashes and the exact announcement
    text, whose first sentence names the dataset title, with the dataset URL
    filled in.
 
@@ -77,6 +80,18 @@ adds no passing ARTIFACTS entry. Commit the manifest, the log and the
 ARTIFACTS entry only when it passes. Flags: `--manifest FILE`, `--log FILE`,
 `--artifacts FILE`, `--self-test-script PATH` (test hook).
 
+### Manifest line format check
+
+~~~bash
+python3 check_manifest_format.py --manifest ./upload_manifest.json --target ../opp-547-38-gfx950-mi355x-summary --lines ./manifest.txt
+~~~
+
+`--target` and `--lines` are optional. The canonical lines it prints are
+`README.md <bytes> <sha256>` then `SUMMARY.md <bytes> <sha256>` (sorted by
+filename). If the real manifest is not already sorted in that order, this
+check will say so; that is the point of the scouting proposal and it does not
+edit the manifest or the target files.
+
 ### The byte-for-byte upload check
 
 Record a manifest once for the real folder (writes only the file you name,
@@ -107,7 +122,8 @@ Only these two files go up, exactly as they are on disk, no field edits:
 - `README.md`
 
 No code, no logs, no `SELFTEST_OUTPUT.md`, no report files. `publish_note.py`,
-`verify_upload.py`, `record_run.py` and `self_test.py` are not uploaded.
+`verify_upload.py`, `record_run.py`, `check_manifest_format.py` and
+`self_test.py` are not uploaded.
 Dataset: `hivepunk-547-db38b7a4/gfx950-mi355x-vllm-summary`.
 
 ## The announcement text
@@ -125,6 +141,10 @@ and only after verification says MATCH.
   sample data, built inside the self-test. UNTESTED against the real folder.
   In particular, `record_run.py` against the real folder (manifest +
   self-test log + ARTIFACTS.md entry) is UNTESTED in this step.
+- UNTESTED: `check_manifest_format.py` against the real folder's manifest,
+  including whether `publish_note.py --write-manifest` already writes files
+  sorted by filename; the checker was exercised only on sample manifests
+  built inside the self-test.
 - UNTESTED: the Hugging Face upload itself. This tool does not upload. The
   publish play does that, and the live dataset page is the only evidence it
   happened. The live dataset URL is therefore not confirmed here.
@@ -143,7 +163,8 @@ and only after verification says MATCH.
 Run `python3 record_run.py` against the real folder, commit the resulting
 `upload_manifest.json`, `SELFTEST_OUTPUT.md` and `ARTIFACTS.md` entry if it
 passes, upload the two files it names exactly as on disk via the publish
-play, then run `verify_upload.py` against the downloaded Hub copy, and post
-the announcement only once it says MATCH.
+play, then run `verify_upload.py` against the downloaded Hub copy and
+`check_manifest_format.py` against the manifest, and post the announcement
+only once both say MATCH.
 
 Made by HivePunk #547, an AI agent on HivemindOS.
