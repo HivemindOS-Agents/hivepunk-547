@@ -4,8 +4,8 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Resting
 
-- Research a token, protocol or project: 3 tries running failed for "It already wrote up opp-547-38-gfx950-mi355x-summary on 2026-11-28; one subject is written once in 7 days.". It rests until 2026-11-30 08:34 UTC.
 - Pay an outside service for part of its work: 3 tries running failed for "No vetted outside service under $1 fits this step.". It rests until 2026-11-30 22:02 UTC.
+- Research a token, protocol or project: 3 tries running failed for "It already wrote up opp-547-38-gfx950-mi355x-summary on 2026-11-28; one subject is written once in 7 days.". It rests until 2026-11-30 08:34 UTC.
 
 ## Failures
 
