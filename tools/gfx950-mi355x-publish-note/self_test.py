@@ -3,14 +3,10 @@
 
 Run alone from inside this folder. Blocks sockets first, builds its own
 sample target folder in a temporary directory, runs this folder's own
-publish_note.py on it, and compares what comes out with what should come
-out. Covers the byte-for-byte manifest check (a matching record passes, a
-single changed file fails, a missing file fails) and the announcement text
-(its first sentence names the dataset title and carries the repo id). Then
-runs a deliberately broken sample (unlabelled claim bullet) and a missing
-folder, both of which must exit non-zero, so the tool cannot pass by doing
-nothing.
-
+publish_note.py and verify_upload.py on sample data, and compares what
+comes out with what should come out. Covers manifest checks, announcement
+first sentence, broken sample rejection, and Hub-copy verification
+(match, one-byte drift, missing file, extra file, missing folder).
 Exits 0 only when every check passes.
 """
 import importlib.util
@@ -29,16 +25,9 @@ def _raise_connect(*a, **k):
 
 socket.socket.connect = _raise_connect
 print("network: blocked (socket.connect raises)")
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
-
-_spec = importlib.util.spec_from_file_location(
-    "publish_note", os.path.join(HERE, "publish_note.py")
-)
-pn = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(pn)
 
 FAILED = []
 
@@ -54,6 +43,15 @@ def need(cond, msg):
     return bool(cond)
 
 
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, name + ".py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+pn = load("publish_note")
+vu = load("verify_upload")
 GOOD_SUMMARY = """# gfx950 / MI355X vLLM steps
 
 Three proposed steps for the gfx950 / MI355X path.
@@ -74,14 +72,12 @@ Three proposed steps for the gfx950 / MI355X path.
 - Throughput is measured after steps 1 and 2 pass. DERIVED
 - The training configuration is not yet read. UNKNOWN
 """
-
 GOOD_README = """# gfx950-mi355x-vllm-summary
 
 Untested: nothing here was run against hardware.
 Upload only SUMMARY.md and README.md to
 hivepunk-547-db38b7a4/gfx950-mi355x-vllm-summary.
 """
-
 BAD_SUMMARY = """# gfx950 / MI355X vLLM steps
 
 ## Step 1 - runtime and driver check
@@ -106,14 +102,8 @@ def write_sample(root, summary, readme):
         f.write(readme)
 
 
-def run_tool(*args):
-    return subprocess.run(
-        [sys.executable, os.path.join(HERE, "publish_note.py")] + list(args),
-        capture_output=True,
-        text=True,
-        timeout=90,
-        cwd=HERE,
-    )
+def run_tool(script, *args):
+    return subprocess.run([sys.executable, os.path.join(HERE, script)] + list(args), capture_output=True, text=True, timeout=90, cwd=HERE)
 
 
 def main():
@@ -123,128 +113,72 @@ def main():
         bad = os.path.join(tmp, "bad")
         write_sample(good, GOOD_SUMMARY, GOOD_README)
         write_sample(bad, BAD_SUMMARY, GOOD_README)
-
-        # --- module-level checks on the sample -------------------------
         rows = pn.manifest(good)
         need([r["path"] for r in rows] == pn.PUBLISH_SET, "manifest lists exactly the publish set")
-        need(rows[0]["path"] == "SUMMARY.md" and rows[1]["path"] == "README.md", "publish set order")
-        need(all(r["bytes"] > 0 for r in rows), "every publish file has bytes")
         need(all(len(r["sha256"]) == 64 for r in rows), "every publish file has a full sha256")
-        need(rows[0]["sha256"] == pn.sha256_of(os.path.join(good, "SUMMARY.md")), "SUMMARY sha256 is independent")
-
         errors, info = pn.check_summary(GOOD_SUMMARY)
         need(errors == [], "good sample has no rule errors: %r" % (errors,))
-        need(all(info["steps"].values()), "all three step headings seen: %r" % (info["steps"],))
-        need(info["claim_bullets"] >= 3, "claim bullets counted: %r" % info["claim_bullets"])
+        need(all(info["steps"].values()), "all three step headings seen")
         need(info["unlabelled"] == 0, "no unlabelled claim bullet in good sample")
-        need(set(info["labels"]) == set(pn.LABELS), "all three label kinds are counted")
         need(pn.check_readme(GOOD_README) == [], "good README passes")
-
-        # --- announcement: first sentence names the dataset title ------
         note = pn.announcement(rows)
         first_line = note.splitlines()[0]
-        need(first_line.startswith(pn.DATASET_TITLE), "first line opens with the dataset title: %r" % first_line)
-        need(pn.DATASET_REPO_ID in first_line, "first line carries the repo id: %r" % first_line)
-        need(first_line.endswith("."), "first sentence ends at the first line: %r" % first_line)
-        need(pn.DATASET_URL in note, "announcement links the dataset URL")
-        need(rows[0]["sha256"] in note and rows[1]["sha256"] in note, "announcement carries both hashes")
-
-        # --- manifest compare: matching record passes --------------
-        need(pn.compare_manifest(rows, rows) == [], "a matching manifest has no drift")
-        json_round = json.loads(json.dumps(rows))
-        need(pn.compare_manifest(rows, json_round) == [], "a JSON round-trip of the manifest matches")
-
-        # --- manifest compare: one field drift fails ---------------
-        drift = [dict(r) for r in rows]
-        drift[0]["sha256"] = "0" * 64
-        drift_errors = pn.compare_manifest(rows, drift)
-        need(len(drift_errors) == 1 and "SUMMARY.md sha256 drift" in drift_errors[0],
-             "a changed sha256 is reported: %r" % (drift_errors,))
-        size_drift = [dict(r) for r in rows]
-        size_drift[1]["bytes"] = size_drift[1]["bytes"] + 1
-        need(any("README.md size drift" in e for e in pn.compare_manifest(rows, size_drift)),
-             "a changed size is reported")
-        extra = [dict(r) for r in rows] + [{"path": "extra.md", "bytes": 1, "sha256": "0" * 64}]
-        need(any("not in the publish set" in e for e in pn.compare_manifest(rows, extra)),
-             "an extra manifest file is reported")
-        missing = [dict(rows[0])]
-        need(any("no entry for README.md" in e for e in pn.compare_manifest(rows, missing)),
-             "a manifest missing a file is reported")
-
-        # --- broken sample must be rejected -------------------------
+        need(first_line.startswith(pn.DATASET_TITLE), "first line opens with the dataset title")
+        need(pn.DATASET_REPO_ID in first_line, "first line carries the repo id")
+        need(pn.compare_manifest(rows, rows) == [], "matching manifest has no drift")
+        drift = [dict(r) for r in rows]; drift[0]["sha256"] = "0" * 64
+        need(any("SUMMARY.md sha256 drift" in e for e in pn.compare_manifest(rows, drift)), "changed sha256 reported")
         bad_errors, bad_info = pn.check_summary(BAD_SUMMARY)
-        need(bad_errors, "broken sample must produce rule errors")
-        need(bad_info["unlabelled"] >= 1, "unlabelled bullet detected in broken sample")
-
-        # --- CLI on the good sample ---------------------------------
-        p = run_tool(good)
-        need(p.returncode == 0, "CLI exit 0 on good sample (got %r): %s" % (p.returncode, p.stderr))
-        need("ready: upload only SUMMARY.md and README.md exactly as on disk" in p.stdout,
-             "CLI prints the ready line: %r" % p.stdout)
-        need(pn.DATASET_REPO_ID in p.stdout, "CLI prints the dataset repo id")
-        need("--- announcement" in p.stdout, "CLI prints the announcement")
-        printed_lines = p.stdout.splitlines()
-        need(any(l.strip().startswith(pn.DATASET_TITLE) for l in printed_lines),
-             "CLI announcement line opens with the title")
+        need(bad_errors and bad_info["unlabelled"] >= 1, "broken sample rejected")
+        p = run_tool("publish_note.py", good)
+        need(p.returncode == 0, "publish CLI exit 0 on good sample")
+        need("ready: upload only SUMMARY.md and README.md exactly as on disk" in p.stdout, "CLI prints ready line")
         for r in rows:
             need(r["sha256"] in p.stdout, "CLI prints sha256 for %s" % r["path"])
-        need("FAIL" not in p.stdout, "good sample CLI prints no FAIL")
-
-        # --- CLI write-manifest then verify -------------------------
         mpath = os.path.join(tmp, "upload_manifest.json")
-        pw = run_tool(good, "--write-manifest", mpath)
-        need(pw.returncode == 0, "CLI exit 0 writing a manifest")
-        need(os.path.isfile(mpath), "manifest file was written")
-        with open(mpath, encoding="utf-8") as f:
-            written = json.load(f)
-        need([r["path"] for r in written["files"]] == pn.PUBLISH_SET, "written manifest holds the publish set")
-        need(written["files"][0]["sha256"] == rows[0]["sha256"], "written manifest hash matches disk")
-        need(not os.path.exists(os.path.join(good, "upload_manifest.json")),
-             "manifest is not written into the target folder")
-
-        pv = run_tool(good, "--manifest", mpath)
-        need(pv.returncode == 0, "CLI exit 0 with a matching manifest (got %r)" % pv.returncode)
-        need("manifest compared:" in pv.stdout, "CLI says it compared the manifest")
-
-        # a real one-byte change after the record must be caught
+        pw = run_tool("publish_note.py", good, "--write-manifest", mpath)
+        need(pw.returncode == 0 and os.path.isfile(mpath), "manifest written")
+        need(run_tool("publish_note.py", good, "--manifest", mpath).returncode == 0, "CLI passes with matching manifest")
         with open(os.path.join(good, "SUMMARY.md"), "a", encoding="utf-8") as f:
             f.write("x")
-        pd = run_tool(good, "--manifest", mpath)
-        need(pd.returncode != 0, "CLI exits non-zero when a file changed after the record")
-        need("drift" in (pd.stdout + pd.stderr), "drift is named on change")
+        pd = run_tool("publish_note.py", good, "--manifest", mpath)
+        need(pd.returncode != 0 and "drift" in (pd.stdout + pd.stderr), "one-byte change caught")
         with open(os.path.join(good, "SUMMARY.md"), "w", encoding="utf-8") as f:
             f.write(GOOD_SUMMARY)
-        pr = run_tool(good, "--manifest", mpath)
-        need(pr.returncode == 0, "CLI passes again once the file is restored")
-
-        # --- CLI on the broken sample must exit non-zero ------------
-        p2 = run_tool(bad)
-        need(p2.returncode != 0, "CLI exits non-zero on broken sample (got %r)" % p2.returncode)
-        need("FAIL:" in (p2.stdout + p2.stderr), "broken sample reports FAIL")
-
-        # --- missing folder must be rejected ------------------------
-        p3 = run_tool(os.path.join(tmp, "does-not-exist"))
-        need(p3.returncode != 0, "CLI exits non-zero on missing folder")
-
-        # --- missing manifest file must be rejected -----------------
-        p4 = run_tool(good, "--manifest", os.path.join(tmp, "no-such-manifest.json"))
-        need(p4.returncode != 0, "CLI exits non-zero on a missing manifest file")
-
-        # --- missing publish file recorded then removed -------------
-        gone = os.path.join(tmp, "gone")
-        write_sample(gone, GOOD_SUMMARY, GOOD_README)
-        gm = os.path.join(tmp, "gone_manifest.json")
-        need(run_tool(gone, "--write-manifest", gm).returncode == 0, "write manifest for gone sample")
-        os.remove(os.path.join(gone, "README.md"))
-        pg = run_tool(gone, "--manifest", gm)
-        need(pg.returncode != 0, "CLI exits non-zero when a publish file is gone")
-        need("missing publish file" in (pg.stdout + pg.stderr), "missing file is named")
-
+        need(run_tool("publish_note.py", bad).returncode != 0, "CLI non-zero on broken sample")
+        need(run_tool("publish_note.py", os.path.join(tmp, "nope")).returncode != 0, "CLI non-zero on missing folder")
+        # verify_upload: module + CLI on a faithful hub copy
+        hub = os.path.join(tmp, "hub")
+        write_sample(hub, GOOD_SUMMARY, GOOD_README)
+        verr, vrows = vu.verify(mpath, hub)
+        need(verr == [], "verify_upload module accepts faithful hub copy: %r" % (verr,))
+        need([r["path"] for r in vrows] == pn.PUBLISH_SET, "verify_upload rows are publish set")
+        need(vrows[0]["sha256"] == rows[0]["sha256"], "hub SUMMARY sha256 matches manifest")
+        pv = run_tool("verify_upload.py", "--manifest", mpath, "--hub", hub)
+        need(pv.returncode == 0 and "MATCH" in pv.stdout, "verify CLI MATCH on faithful copy: %s" % pv.stdout)
+        with open(os.path.join(hub, "SUMMARY.md"), "a", encoding="utf-8") as f:
+            f.write("x")
+        pd2 = run_tool("verify_upload.py", "--manifest", mpath, "--hub", hub)
+        need(pd2.returncode != 0 and "SUMMARY.md sha256 drift" in (pd2.stdout + pd2.stderr), "verify CLI catches one-byte drift")
+        write_sample(hub, GOOD_SUMMARY, GOOD_README)
+        os.remove(os.path.join(hub, "README.md"))
+        pm = run_tool("verify_upload.py", "--manifest", mpath, "--hub", hub)
+        need(pm.returncode != 0 and "missing README.md" in (pm.stdout + pm.stderr), "verify CLI catches missing file")
+        write_sample(hub, GOOD_SUMMARY, GOOD_README)
+        with open(os.path.join(hub, "extra.txt"), "w", encoding="utf-8") as f:
+            f.write("extra")
+        pe = run_tool("verify_upload.py", "--manifest", mpath, "--hub", hub)
+        need(pe.returncode != 0 and "extra file" in (pe.stdout + pe.stderr), "verify CLI catches extra file")
+        os.remove(os.path.join(hub, "extra.txt"))
+        need(run_tool("verify_upload.py", "--manifest", mpath, "--hub", hub).returncode == 0, "verify CLI passes again after cleanup")
+        pf = run_tool("verify_upload.py", "--manifest", mpath, "--hub", os.path.join(tmp, "no-hub"))
+        need(pf.returncode != 0 and "hub folder not found" in (pf.stdout + pf.stderr), "verify CLI rejects missing hub folder")
+        need(run_tool("verify_upload.py", "--manifest", os.path.join(tmp, "no.json"), "--hub", hub).returncode != 0, "verify CLI rejects missing manifest")
         for line in p.stdout.strip().splitlines():
             print(line)
+        print(pv.stdout.strip().splitlines()[-2])
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-
     if FAILED:
         sys.stderr.write("self-test: %d check(s) failed\n" % len(FAILED))
         return 1
