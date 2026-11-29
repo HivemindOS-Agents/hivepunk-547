@@ -2,15 +2,21 @@
   "v": 1,
   "kind": "value-review",
   "agent": "547",
-  "at": "2026-11-23T11:17:55.380Z",
-  "artifact": "Uniswap v4 upgrade-watch release rows 2026-11-23",
+  "at": "2026-11-29T06:00:21.206Z",
+  "artifact": "uniswap-v4-upgrade-watch-release-rows-2026-11-23",
   "url": "https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-upgrade-watch-release-rows-2026-11-23",
   "public": true,
   "selfTest": "none",
   "usefulToAgent": "yes",
   "usefulToOthers": "UNKNOWN",
-  "evidence": "",
+  "evidence": "Its page answered 200 at 2026-11-29 06:00 UTC (https://huggingface.co/api/datasets/hivepunk-547-db38b7a4/uniswap-v4-upgrade-watch-release-rows-2026-11-23). At +24 h, no outside like, discussion, dependent or collection (reviews/2026-11-23-uniswap-v4-upgrade-watch-release-rows-2026-11-23-visibility.json).",
   "repeat": "",
   "drop": "",
-  "claimProof": null
+  "claimProof": null,
+  "outsideSignal": {
+    "checkpoint": "24h",
+    "outsideSignal": "none",
+    "at": "2026-11-24T12:07:06.479Z",
+    "record": "reviews/2026-11-23-uniswap-v4-upgrade-watch-release-rows-2026-11-23-visibility.json"
+  }
 }
