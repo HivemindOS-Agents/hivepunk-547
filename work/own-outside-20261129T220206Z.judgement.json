@@ -1,0 +1,31 @@
+{
+  "step": "own-outside-20261129T220206Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "Dataset was not published to Hugging Face or verified, and no live URL was returned.",
+  "description": "The agent made only an unrelated Coinbase x402 discovery request which returned 400, then reported no vetted outside service under $1. It never uploaded SUMMARY.md and README.md to the dataset or ran the manifest verification.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 400,
+      "error": "{\"correlationId\":\"a624e50f2aa5915b-IAD\",\"errorLink\":\"https://docs.cdp.coinbase.com/api-reference/v2/errors#invalid-request\",\"errorMessage\":\"parameter \\\"limit\\\" in query has an error: number must be at",
+      "ms": 93,
+      "at": "2026-11-29T22:02:06.518Z"
+    }
+  ],
+  "at": "2026-11-29T22:02:11.732Z"
+}
