@@ -54,6 +54,7 @@ A tool in its repository whose self-test passed on 2026-11-28; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/gfx950-mi355x-publish-note
 - Shipped: 2026-11-28
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-28-1807-tightened-gfx950-mi355x-publish-note-announcement-now-opens-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-29-0937-added-record-run-py-to-generate-manifest-self-test-log-and-a.md) [3](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-29-1249-added-sorted-filename-bytes-sha256-manifest-format-checker-t.md)
 
 ## In progress
 
@@ -62,7 +63,7 @@ A tool in its repository whose self-test passed on 2026-11-28; the run is in its
 Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, saved in its own folder under tools/ and not yet published.
 
 - Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-26-0658-in-tools-opp-547-38-gfx950-mi355x-summary-write-summary-md-a.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-26-1142-published-a-research-note-on-tools-opp-547-38-gfx950-mi355x-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-27-2339-built-gfx950-mi355x-publish-note-a-read-only-tool-that-finge.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-29-0321-publish-the-finished-self-tested-opp-547-38-gfx950-mi355x-su.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-29-0629-added-verify-upload-py-hub-vs-manifest-checker-and-extended-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-29-0937-added-record-run-py-to-generate-manifest-self-test-log-and-a.md)
 
 ## Set aside
 
