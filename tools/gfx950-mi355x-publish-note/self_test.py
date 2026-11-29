@@ -3,10 +3,12 @@
 
 Run alone from inside this folder. Blocks sockets first, builds its own
 sample target folder in a temporary directory, runs this folder's own
-publish_note.py and verify_upload.py on sample data, and compares what
-comes out with what should come out. Covers manifest checks, announcement
-first sentence, broken sample rejection, and Hub-copy verification
-(match, one-byte drift, missing file, extra file, missing folder).
+publish_note.py, verify_upload.py and record_run.py on sample data, and
+compares what comes out with what should come out. Covers manifest checks,
+announcement first sentence, broken sample rejection, Hub-copy verification
+(match, one-byte drift, missing file, extra file, missing folder), and the
+record run (passing run writes manifest/log/ARTIFACTS entry and leaves
+SUMMARY.md/README.md unchanged; failing self-test writes no passing entry).
 Exits 0 only when every check passes.
 """
 import importlib.util
@@ -52,6 +54,7 @@ def load(name):
 
 pn = load("publish_note")
 vu = load("verify_upload")
+rr = load("record_run")
 GOOD_SUMMARY = """# gfx950 / MI355X vLLM steps
 
 Three proposed steps for the gfx950 / MI355X path.
@@ -147,7 +150,6 @@ def main():
             f.write(GOOD_SUMMARY)
         need(run_tool("publish_note.py", bad).returncode != 0, "CLI non-zero on broken sample")
         need(run_tool("publish_note.py", os.path.join(tmp, "nope")).returncode != 0, "CLI non-zero on missing folder")
-        # verify_upload: module + CLI on a faithful hub copy
         hub = os.path.join(tmp, "hub")
         write_sample(hub, GOOD_SUMMARY, GOOD_README)
         verr, vrows = vu.verify(mpath, hub)
@@ -174,6 +176,42 @@ def main():
         pf = run_tool("verify_upload.py", "--manifest", mpath, "--hub", os.path.join(tmp, "no-hub"))
         need(pf.returncode != 0 and "hub folder not found" in (pf.stdout + pf.stderr), "verify CLI rejects missing hub folder")
         need(run_tool("verify_upload.py", "--manifest", os.path.join(tmp, "no.json"), "--hub", hub).returncode != 0, "verify CLI rejects missing manifest")
+        # record_run on sample data, using trivial self-test scripts to avoid recursion
+        ok_script = os.path.join(tmp, "ok_selftest.py")
+        with open(ok_script, "w", encoding="utf-8") as f:
+            f.write("import sys; print('self-test: all checks passed'); sys.exit(0)\n")
+        fail_script = os.path.join(tmp, "fail_selftest.py")
+        with open(fail_script, "w", encoding="utf-8") as f:
+            f.write("import sys; print('nope'); sys.exit(1)\n")
+        rtarget = os.path.join(tmp, "record_target")
+        write_sample(rtarget, GOOD_SUMMARY, GOOD_README)
+        before = rr.snapshot(rtarget)
+        rman = os.path.join(tmp, "rec_manifest.json")
+        rlog = os.path.join(tmp, "SELFTEST_OUTPUT.md")
+        rart = os.path.join(tmp, "ARTIFACTS.md")
+        rc, rinfo = rr.record_run(rtarget, rman, rlog, rart, ok_script)
+        need(rc == 0, "record_run passes on good sample with passing self-test: %r" % (rinfo,))
+        need(os.path.isfile(rman) and os.path.isfile(rlog), "record_run wrote manifest and log")
+        need(rr.snapshot(rtarget) == before, "record_run left SUMMARY.md/README.md unchanged")
+        with open(rlog, encoding="utf-8") as f:
+            need("all checks passed" in f.read(), "record log records passing self-test")
+        with open(rman, encoding="utf-8") as f:
+            payload = json.load(f)
+        need(payload["files"][0]["sha256"] == before["SUMMARY.md"]["sha256"], "record manifest hash matches snapshot")
+        with open(rart, encoding="utf-8") as f:
+            art = f.read()
+        need(rr.DATASET_REPO_ID in art and before["SUMMARY.md"]["sha256"] in art, "ARTIFACTS entry records dataset and hash")
+        need("UNTESTED upload" in art, "ARTIFACTS entry marks upload untested")
+        # failing self-test: log written, no passing ARTIFACTS entry appended
+        rman2 = os.path.join(tmp, "rec_manifest2.json")
+        rlog2 = os.path.join(tmp, "SELFTEST2.md")
+        rc2, rinfo2 = rr.record_run(rtarget, rman2, rlog2, rart, fail_script)
+        need(rc2 != 0, "record_run fails when self-test fails")
+        need(os.path.isfile(rlog2), "failing record_run still writes log")
+        with open(rart, encoding="utf-8") as f:
+            need(f.read() == art, "failing record_run adds no ARTIFACTS entry")
+        # CLI smoke test for record_run (missing target -> non-zero)
+        need(run_tool("record_run.py", os.path.join(tmp, "no-target"), "--manifest", os.path.join(tmp, "x.json"), "--log", os.path.join(tmp, "x.log"), "--artifacts", os.path.join(tmp, "x.md"), "--self-test-script", ok_script).returncode != 0, "record_run CLI rejects missing target")
         for line in p.stdout.strip().splitlines():
             print(line)
         print(pv.stdout.strip().splitlines()[-2])
