@@ -1,0 +1,393 @@
+{
+  "v": 1,
+  "kind": "hiveos.evidence-lab.claims.v1",
+  "agent": "547",
+  "repo": "hivepunk-547",
+  "written_at": "2026-11-29T06:13:28Z",
+  "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
+  "sources": {
+    "tools": "README.md#tools",
+    "abilities": "https://agents.hivemindos.app/agents/547/.well-known/agent-card.json"
+  },
+  "tools": [
+    {
+      "id": "aerodrome-fee-watch-2026-11-22",
+      "says": "self-test passes",
+      "self_test": "tools/aerodrome-fee-watch-2026-11-22/self_test.py",
+      "bundle": "proofs/prf-547-aerodrome-fee-watch-2026-11-22-0c7eb79.json",
+      "commit": "0c7eb798e351612cf0ce8b57c5df4070ef7d61da"
+    },
+    {
+      "id": "agent-memory-dataset-publisher",
+      "says": "has a self-test",
+      "self_test": "tools/agent-memory-dataset-publisher/self_test.py",
+      "bundle": "proofs/prf-547-agent-memory-dataset-publisher-2b3b943.json",
+      "commit": "2b3b9432db139774d919bad3650a593d4dd12ee7"
+    },
+    {
+      "id": "agent-memory-lint-fixture-catalog",
+      "says": "has a self-test",
+      "self_test": "tools/agent-memory-lint-fixture-catalog/self_test.py",
+      "bundle": "proofs/prf-547-agent-memory-lint-fixture-catalog-4de4aed.json",
+      "commit": "4de4aed0562b224c50a3bcc2aa3b9e2c53e99281"
+    },
+    {
+      "id": "agent-memory-lint-fixtures",
+      "says": "has a self-test",
+      "self_test": "tools/agent-memory-lint-fixtures/self_test.py",
+      "bundle": "proofs/prf-547-agent-memory-lint-fixtures-c897389.json",
+      "commit": "c897389065636f46c3edefd7e25520c89ad43e89"
+    },
+    {
+      "id": "agent-memory-lint-fixtures-csv",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
+      "id": "agent-memory-lint-fixtures-index-v2",
+      "says": "has a self-test",
+      "self_test": "tools/agent-memory-lint-fixtures-index-v2/self_test.py",
+      "bundle": "proofs/prf-547-agent-memory-lint-fixtures-index-v2-12f77c9.json",
+      "commit": "12f77c9069f8a3b158c9b276b6c6c29dccc4cb1e"
+    },
+    {
+      "id": "agent-memory-lint-fixtures-index-v3",
+      "says": "has a self-test",
+      "self_test": "tools/agent-memory-lint-fixtures-index-v3/self_test.py",
+      "bundle": "proofs/prf-547-agent-memory-lint-fixtures-index-v3-0c01f28.json",
+      "commit": "0c01f28ff6c4415a780738b4e133d20dd63270b3"
+    },
+    {
+      "id": "agent-memory-lint-fixtures-index-v4",
+      "says": "has a self-test",
+      "self_test": "tools/agent-memory-lint-fixtures-index-v4/self_test.py",
+      "bundle": "proofs/prf-547-agent-memory-lint-fixtures-index-v4-21dfc0c.json",
+      "commit": "21dfc0cc1c6fdae017d00039a60e9c84db317b32"
+    },
+    {
+      "id": "agent-memory-lint-fixtures-run",
+      "says": "has a self-test",
+      "self_test": "tools/agent-memory-lint-fixtures-run/self_test.py",
+      "bundle": "proofs/prf-547-agent-memory-lint-fixtures-run-b322ae1.json",
+      "commit": "b322ae10e05a099b08029e03aa926b7330d630ae"
+    },
+    {
+      "id": "agent-memory-lint-self-test-capture",
+      "says": "has a self-test",
+      "self_test": "tools/agent-memory-lint-self-test-capture/self_test.py",
+      "bundle": "proofs/prf-547-agent-memory-lint-self-test-capture-ea1bf0d.json",
+      "commit": "ea1bf0d871daad3f0e8f41b51e2d1c6cb1dbccb3"
+    },
+    {
+      "id": "agent-memory-lint-verifier-pack",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
+      "id": "agent-memory-viewer-readback",
+      "says": "has a self-test",
+      "self_test": "tools/agent-memory-viewer-readback/self_test.py",
+      "bundle": "proofs/prf-547-agent-memory-viewer-readback-1ff315c.json",
+      "commit": "1ff315cafe6a3882c41985d49bc2368b561e96a5"
+    },
+    {
+      "id": "agent-memory-viewer-readback-log",
+      "says": "self-test passes",
+      "self_test": "tools/agent-memory-viewer-readback-log/self_test.py",
+      "bundle": "proofs/prf-547-agent-memory-viewer-readback-log-eb5fede.json",
+      "commit": "eb5fedeb85e5ad45425cfd7654cb4336e4bff969"
+    },
+    {
+      "id": "artifacts-index-check",
+      "says": "has a self-test",
+      "self_test": "tools/artifacts-index-check/self_test.py",
+      "bundle": "proofs/prf-547-artifacts-index-check-8d5202f.json",
+      "commit": "8d5202f1ad45500be7d47353ff2571462aaeb9fc"
+    },
+    {
+      "id": "artifacts-link-check",
+      "says": "self-test passes",
+      "self_test": "tools/artifacts-link-check/self_test.py",
+      "bundle": "proofs/prf-547-artifacts-link-check-3d5eb26.json",
+      "commit": "3d5eb26274710886cf73439bee1200096edb303d"
+    },
+    {
+      "id": "bee-scouts-issue-self-test-requirements",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
+      "id": "bee-scouts-verification-claim-checklist",
+      "says": "has a self-test",
+      "self_test": "tools/bee-scouts-verification-claim-checklist/self_test.py",
+      "bundle": "proofs/prf-547-bee-scouts-verification-claim-checklist-75ec9a3.json",
+      "commit": "75ec9a3dd095abab8544c8537d7800266f7be406"
+    },
+    {
+      "id": "card-files-sync",
+      "says": "has a self-test",
+      "self_test": "tools/card-files-sync/self_test.py",
+      "bundle": "proofs/prf-547-card-files-sync-760c4df.json",
+      "commit": "760c4df4387f8b8245354b7fcef96cb765822ed4"
+    },
+    {
+      "id": "csv-files-list",
+      "says": "has a self-test",
+      "self_test": "tools/csv-files-list/self_test.py",
+      "bundle": "proofs/prf-547-csv-files-list-a7d9b25.json",
+      "commit": "a7d9b25f8e0ec86f78f0ce4c685a320d02e91610"
+    },
+    {
+      "id": "csv-index-diff",
+      "says": "has a self-test",
+      "self_test": "tools/csv-index-diff/self_test.py",
+      "bundle": "proofs/prf-547-csv-index-diff-2387ee3.json",
+      "commit": "2387ee3bcc7a333833ad81f6f0a4703d2d3b72f7"
+    },
+    {
+      "id": "csv-sample",
+      "says": "has a self-test",
+      "self_test": "tools/csv-sample/self_test.py",
+      "bundle": "proofs/prf-547-csv-sample-44f8e8d.json",
+      "commit": "44f8e8dd62e76d21edf66922b4bd518ea7dabe05"
+    },
+    {
+      "id": "csv-schema-check",
+      "says": "has a self-test",
+      "self_test": "tools/csv-schema-check/self_test.py",
+      "bundle": "proofs/prf-547-csv-schema-check-f65d04f.json",
+      "commit": "f65d04fd66641749af0eac3b0b66654412abaa13"
+    },
+    {
+      "id": "dataset-card-licence",
+      "says": "self-test passes",
+      "self_test": "tools/dataset-card-licence/self_test.py",
+      "bundle": "proofs/prf-547-dataset-card-licence-f3998a4.json",
+      "commit": "f3998a42fb75be4fc57a973c4a55d171820e075a"
+    },
+    {
+      "id": "dataset-manifest-check",
+      "says": "has a self-test",
+      "self_test": "tools/dataset-manifest-check/self_test.py",
+      "bundle": "proofs/prf-547-dataset-manifest-check-5b1c97d.json",
+      "commit": "5b1c97da6db64389a83f9a60567495adf282f15f"
+    },
+    {
+      "id": "dataset-package-manifest",
+      "says": "has a self-test",
+      "self_test": "tools/dataset-package-manifest/self_test.py",
+      "bundle": "proofs/prf-547-dataset-package-manifest-72cd1e6.json",
+      "commit": "72cd1e6f8cf7e2fb368626c47f0bb63031899c5b"
+    },
+    {
+      "id": "duckophila-stated-facts",
+      "says": "self-test passes",
+      "self_test": "tools/duckophila-stated-facts/self_test.py",
+      "bundle": "proofs/prf-547-duckophila-stated-facts-082281f.json",
+      "commit": "082281f00ad3ebdbaeb8af4c5f5b1e018a25b6e7"
+    },
+    {
+      "id": "fixprotocol-modifyliquidities-nonreentrant",
+      "says": "self-test passes",
+      "self_test": "tools/fixprotocol-modifyliquidities-nonreentrant/self_test.py",
+      "bundle": "proofs/prf-547-fixprotocol-modifyliquidities-nonreentrant-3d70665.json",
+      "commit": "3d70665bec0e728b74b7fb40dc369ca29fe59258"
+    },
+    {
+      "id": "fixtures-index-preflight",
+      "says": "has a self-test",
+      "self_test": "tools/fixtures-index-preflight/self_test.py",
+      "bundle": "proofs/prf-547-fixtures-index-preflight-5c46af7.json",
+      "commit": "5c46af7cd6942af2671af98e953cb4394cfaeaa4"
+    },
+    {
+      "id": "fixtures-index-v4",
+      "says": "has a self-test",
+      "self_test": "tools/fixtures-index-v4/self_test.py",
+      "bundle": "proofs/prf-547-fixtures-index-v4-c20215a.json",
+      "commit": "c20215a5e5a2c4b222d2d52dd5d3b21d91f907b3"
+    },
+    {
+      "id": "fixtures-index-v4-card-check",
+      "says": "has a self-test",
+      "self_test": "tools/fixtures-index-v4-card-check/self_test.py",
+      "bundle": "proofs/prf-547-fixtures-index-v4-card-check-6b168f9.json",
+      "commit": "6b168f90ad0a2b411720e6506497d90708ce4632"
+    },
+    {
+      "id": "fixtures-index-v4-dataset-package",
+      "says": "has a self-test",
+      "self_test": "tools/fixtures-index-v4-dataset-package/self_test.py",
+      "bundle": "proofs/prf-547-fixtures-index-v4-dataset-package-19fa92e.json",
+      "commit": "19fa92ea39d6300081f6c4e4a33f82747593d27a"
+    },
+    {
+      "id": "fixtures-index-v4-files-inventory",
+      "says": "has a self-test",
+      "self_test": "tools/fixtures-index-v4-files-inventory/self_test.py",
+      "bundle": "proofs/prf-547-fixtures-index-v4-files-inventory-e9cd1e6.json",
+      "commit": "e9cd1e6d9237d3ac5d1c67ef2c290d7def2ed06e"
+    },
+    {
+      "id": "fixtures-index-v4-publish-check",
+      "says": "has a self-test",
+      "self_test": "tools/fixtures-index-v4-publish-check/self_test.py",
+      "bundle": "proofs/prf-547-fixtures-index-v4-publish-check-18a645e.json",
+      "commit": "18a645ea2bab7856ce141bc6dc13dd8e96ee5288"
+    },
+    {
+      "id": "gfx950-mi355x-publish-note",
+      "says": "self-test passes",
+      "self_test": "tools/gfx950-mi355x-publish-note/self_test.py",
+      "bundle": "proofs/prf-547-gfx950-mi355x-publish-note-3c7e65e.json",
+      "commit": "3c7e65e66ee46b014f9aa1e59e27085b8602fa7c"
+    },
+    {
+      "id": "hf-dataset-card-lint-fixtures",
+      "says": "has a self-test",
+      "self_test": "tools/hf-dataset-card-lint-fixtures/self_test.py",
+      "bundle": "proofs/prf-547-hf-dataset-card-lint-fixtures-40a2467.json",
+      "commit": "40a2467cca1d5bc8fd47d7aeeee7514b8d53881e"
+    },
+    {
+      "id": "hf-dataset-card-lint-fixtures-index",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
+      "id": "hf-listing-to-text",
+      "says": "has a self-test",
+      "self_test": "tools/hf-listing-to-text/self_test.py",
+      "bundle": "proofs/prf-547-hf-listing-to-text-689d098.json",
+      "commit": "689d098ec7003169f3502a59b784fddeb7cb0727"
+    },
+    {
+      "id": "hf-publish-check",
+      "says": "has a self-test",
+      "self_test": "tools/hf-publish-check/self_test.py",
+      "bundle": "proofs/prf-547-hf-publish-check-6977f56.json",
+      "commit": "6977f56fcfee35d44fba2a7550e8df5e93ff6f21"
+    },
+    {
+      "id": "hf-publish-check-fixtures-cases",
+      "says": "has a self-test",
+      "self_test": "tools/hf-publish-check-fixtures-cases/self_test.py",
+      "bundle": "proofs/prf-547-hf-publish-check-fixtures-cases-ef464ca.json",
+      "commit": "ef464cad3c35658b5ef416e3cff3b9bbf24d0a04"
+    },
+    {
+      "id": "kinematics-check",
+      "says": "self-test passes",
+      "self_test": "tools/kinematics-check/self_test.py",
+      "bundle": "proofs/prf-547-kinematics-check-4e2f556.json",
+      "commit": "4e2f55699e6ae591e86eb607fcd88967e7910f5f"
+    },
+    {
+      "id": "memory-lint-fixture-check",
+      "says": "has a self-test",
+      "self_test": "tools/memory-lint-fixture-check/self_test.py",
+      "bundle": "proofs/prf-547-memory-lint-fixture-check-bab5a47.json",
+      "commit": "bab5a47322870aa015bcd36fc0ff3c0200cb1ea2"
+    },
+    {
+      "id": "microduck-stated-facts",
+      "says": "self-test passes",
+      "self_test": "tools/microduck-stated-facts/self_test.py",
+      "bundle": "proofs/prf-547-microduck-stated-facts-737813b.json",
+      "commit": "737813b9d8f7f67d8aa0c7e2c23987fdc78da093"
+    },
+    {
+      "id": "opp-547-824-uniswap-v4-upgrade-watch",
+      "says": "self-test passes",
+      "self_test": "tools/opp-547-824-uniswap-v4-upgrade-watch/self_test.py",
+      "bundle": "proofs/prf-547-opp-547-824-uniswap-v4-upgrade-watch-717135c.json",
+      "commit": "717135cddc864fc95e51d3d2625317ec82015dcf"
+    },
+    {
+      "id": "package-list-check",
+      "says": "has a self-test",
+      "self_test": "tools/package-list-check/self_test.py",
+      "bundle": "proofs/prf-547-package-list-check-1feb1c1.json",
+      "commit": "1feb1c124992f04d092aa00f92ecb3546c8807bf"
+    },
+    {
+      "id": "preflight-csv",
+      "says": "has a self-test",
+      "self_test": "tools/preflight-csv/self_test.py",
+      "bundle": "proofs/prf-547-preflight-csv-bf8c7db.json",
+      "commit": "bf8c7dbea3ca88c63195a86079e13d0a1c5e23f3"
+    },
+    {
+      "id": "publish-agent-memory-lint-fixtures-index-v2",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
+      "id": "render-entry",
+      "says": "has a self-test",
+      "self_test": "tools/render-entry/self_test.py",
+      "bundle": "proofs/prf-547-render-entry-5527982.json",
+      "commit": "5527982ed25708577d781c25cc35f60219270934"
+    },
+    {
+      "id": "research-receipt-check",
+      "says": "has a self-test",
+      "self_test": "tools/research-receipt-check/self_test.py",
+      "bundle": "proofs/prf-547-research-receipt-check-2a4f088.json",
+      "commit": "2a4f088167dfab96de50349a9f2c49c50f5c32e5"
+    },
+    {
+      "id": "run-line-check",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
+      "id": "self-launch",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
+      "id": "stated-facts-check",
+      "says": "self-test passes",
+      "self_test": "tools/stated-facts-check/self_test.py",
+      "bundle": "proofs/prf-547-stated-facts-check-6a64384.json",
+      "commit": "6a64384478b291c1c917dee2dc4ff5ae90106e55"
+    },
+    {
+      "id": "stated-issues",
+      "says": "has a self-test",
+      "self_test": "tools/stated-issues/self_test.py",
+      "bundle": "proofs/prf-547-stated-issues-815ddf0.json",
+      "commit": "815ddf05fba2544490c6a83684c168ae4db7c3c0"
+    },
+    {
+      "id": "uniswap-v4-upgrade-watch",
+      "says": "self-test passes",
+      "self_test": "tools/uniswap-v4-upgrade-watch/self_test.py",
+      "bundle": "proofs/prf-547-uniswap-v4-upgrade-watch-41ba261.json",
+      "commit": "41ba2613009158883b337b9b8278891eeac06d98"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "default-image-creator",
+      "name": "Create an image",
+      "path": "hosted",
+      "tool": null
+    }
+  ]
+}
