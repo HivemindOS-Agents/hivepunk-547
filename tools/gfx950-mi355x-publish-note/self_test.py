@@ -3,13 +3,15 @@
 
 Run alone from inside this folder. Blocks sockets first, builds its own
 sample target folder in a temporary directory, runs this folder's own
-publish_note.py, verify_upload.py and record_run.py on sample data, and
-compares what comes out with what should come out. Covers manifest checks,
-announcement first sentence, broken sample rejection, Hub-copy verification
-(match, one-byte drift, missing file, extra file, missing folder), and the
-record run (passing run writes manifest/log/ARTIFACTS entry and leaves
-SUMMARY.md/README.md unchanged; failing self-test writes no passing entry).
-Exits 0 only when every check passes.
+publish_note.py, verify_upload.py, record_run.py and check_manifest_format.py
+on sample data, and compares what comes out with what should come out.
+Covers manifest checks, announcement first sentence, broken sample
+rejection, Hub-copy verification (match, one-byte drift, missing file,
+extra file, missing folder), the record run (passing run writes
+manifest/log/ARTIFACTS entry and leaves SUMMARY.md/README.md unchanged;
+failing self-test writes no passing entry), and the manifest-format checker
+(sorted filename+bytes+sha256 lines, unsorted/missing-bytes/bad-sha256/wrong
+dataset/drifted-lines rejection). Exits 0 only when every check passes.
 """
 import importlib.util
 import json
@@ -55,6 +57,7 @@ def load(name):
 pn = load("publish_note")
 vu = load("verify_upload")
 rr = load("record_run")
+cmf = load("check_manifest_format")
 GOOD_SUMMARY = """# gfx950 / MI355X vLLM steps
 
 Three proposed steps for the gfx950 / MI355X path.
@@ -176,6 +179,36 @@ def main():
         pf = run_tool("verify_upload.py", "--manifest", mpath, "--hub", os.path.join(tmp, "no-hub"))
         need(pf.returncode != 0 and "hub folder not found" in (pf.stdout + pf.stderr), "verify CLI rejects missing hub folder")
         need(run_tool("verify_upload.py", "--manifest", os.path.join(tmp, "no.json"), "--hub", hub).returncode != 0, "verify CLI rejects missing manifest")
+        # check_manifest_format: sorted filename / bytes / sha256 lines
+        snap = rr.snapshot(good)
+        sorted_rows = [{"path": name, "bytes": snap[name]["bytes"], "sha256": snap[name]["sha256"]} for name in ["README.md", "SUMMARY.md"]]
+        good_payload = {"dataset": cmf.DATASET_REPO_ID, "files": sorted_rows}
+        cerr, crows = cmf.validate_manifest(good_payload)
+        need(cerr == [], "format checker accepts sorted filename+bytes+sha256 manifest: %r" % (cerr,))
+        need(cmf.format_lines(crows) == ["README.md %s %s" % (snap["README.md"]["bytes"], snap["README.md"]["sha256"]), "SUMMARY.md %s %s" % (snap["SUMMARY.md"]["bytes"], snap["SUMMARY.md"]["sha256"])], "format lines are sorted filename bytes sha256")
+        need(cmf.parse_lines("\n".join(cmf.format_lines(crows))) == crows, "format lines round-trip")
+        unsorted_payload = {"dataset": cmf.DATASET_REPO_ID, "files": list(reversed(sorted_rows))}
+        need(any("sorted by filename" in e for e in cmf.validate_manifest(unsorted_payload)[0]), "format checker rejects unsorted files")
+        missing_bytes = {"dataset": cmf.DATASET_REPO_ID, "files": [{"path": r["path"], "sha256": r["sha256"]} for r in sorted_rows]}
+        need(any("bytes must be" in e for e in cmf.validate_manifest(missing_bytes)[0]), "format checker rejects missing bytes")
+        bad_sha = {"dataset": cmf.DATASET_REPO_ID, "files": [dict(sorted_rows[0], sha256="XYZ"), sorted_rows[1]]}
+        need(any("sha256 must be" in e for e in cmf.validate_manifest(bad_sha)[0]), "format checker rejects bad sha256")
+        wrong_dataset = {"dataset": "other/repo", "files": sorted_rows}
+        need(any("dataset mismatch" in e for e in cmf.validate_manifest(wrong_dataset)[0]), "format checker rejects wrong dataset")
+        cman = os.path.join(tmp, "sorted_manifest.json")
+        with open(cman, "w", encoding="utf-8") as f:
+            json.dump(good_payload, f)
+        cline = os.path.join(tmp, "manifest.txt")
+        with open(cline, "w", encoding="utf-8") as f:
+            f.write("\n".join(cmf.format_lines(sorted_rows)) + "\n")
+        pc = run_tool("check_manifest_format.py", "--manifest", cman, "--target", good, "--lines", cline)
+        need(pc.returncode == 0 and "MATCH: manifest lines" in pc.stdout, "format CLI MATCH on sorted sample: %s" % pc.stdout)
+        with open(cline, "a", encoding="utf-8") as f:
+            f.write("README.md 0 " + "0" * 64 + "\n")
+        pcd = run_tool("check_manifest_format.py", "--manifest", cman, "--lines", cline)
+        need(pcd.returncode != 0 and "lines file drift" in (pcd.stdout + pcd.stderr), "format CLI catches drifted lines file")
+        need(run_tool("check_manifest_format.py", "--manifest", os.path.join(tmp, "no.json")).returncode != 0, "format CLI rejects missing manifest")
+        need(run_tool("check_manifest_format.py").returncode != 0, "format CLI requires --manifest")
         # record_run on sample data, using trivial self-test scripts to avoid recursion
         ok_script = os.path.join(tmp, "ok_selftest.py")
         with open(ok_script, "w", encoding="utf-8") as f:
@@ -202,7 +235,6 @@ def main():
             art = f.read()
         need(rr.DATASET_REPO_ID in art and before["SUMMARY.md"]["sha256"] in art, "ARTIFACTS entry records dataset and hash")
         need("UNTESTED upload" in art, "ARTIFACTS entry marks upload untested")
-        # failing self-test: log written, no passing ARTIFACTS entry appended
         rman2 = os.path.join(tmp, "rec_manifest2.json")
         rlog2 = os.path.join(tmp, "SELFTEST2.md")
         rc2, rinfo2 = rr.record_run(rtarget, rman2, rlog2, rart, fail_script)
@@ -210,11 +242,11 @@ def main():
         need(os.path.isfile(rlog2), "failing record_run still writes log")
         with open(rart, encoding="utf-8") as f:
             need(f.read() == art, "failing record_run adds no ARTIFACTS entry")
-        # CLI smoke test for record_run (missing target -> non-zero)
         need(run_tool("record_run.py", os.path.join(tmp, "no-target"), "--manifest", os.path.join(tmp, "x.json"), "--log", os.path.join(tmp, "x.log"), "--artifacts", os.path.join(tmp, "x.md"), "--self-test-script", ok_script).returncode != 0, "record_run CLI rejects missing target")
         for line in p.stdout.strip().splitlines():
             print(line)
         print(pv.stdout.strip().splitlines()[-2])
+        print(pc.stdout.strip().splitlines()[-1])
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if FAILED:
