@@ -64,7 +64,6 @@ def label_count(text, label):
 
 
 def claim_bullets(summary_text):
-    """Lines that look like a claim: a bullet starting with '- ' or '* '."""
     out = []
     for raw in summary_text.splitlines():
         line = raw.strip()
@@ -74,12 +73,9 @@ def claim_bullets(summary_text):
 
 
 def check_summary(summary_text):
-    """Return (errors, info). errors empty means every rule passed."""
     errors = []
     info = {}
     low = summary_text.lower()
-
-    # 1. three proposed step headings present
     step_hits = {}
     for name, hints in STEP_TITLE_HINTS:
         hit = any(h in low for h in hints)
@@ -87,8 +83,6 @@ def check_summary(summary_text):
         if not hit:
             errors.append("SUMMARY.md is missing a heading for the %s step" % name)
     info["steps"] = step_hits
-
-    # 2. every claim bullet carries exactly one label
     bullets = claim_bullets(summary_text)
     if not bullets:
         errors.append("SUMMARY.md has no claim bullets to label")
@@ -104,18 +98,13 @@ def check_summary(summary_text):
             "claim bullet without exactly one label (found %r): %s"
             % (",".join(present) if present else "none", b[:120])
         )
-
-    # 3. the issue-515 source URL is present
     if not any(ISSUE_URL_FRAGMENT in token for token in re.findall(r"https?://\S+", summary_text)):
         errors.append("SUMMARY.md has no source URL containing '%s'" % ISSUE_URL_FRAGMENT)
-
-    # 4. UNKNOWN kept for the step-1 ROCm version and step-3 training configuration
     for hint in REQUIRED_UNKNOWN_HINTS:
         if hint not in low:
             errors.append("SUMMARY.md does not mention '%s' as an UNKNOWN item" % hint)
     if "unknown" not in low:
         errors.append("SUMMARY.md carries no UNKNOWN label at all")
-
     info["labels"] = {l: label_count(summary_text, l) for l in LABELS}
     return errors, info
 
@@ -130,22 +119,16 @@ def check_readme(readme_text):
 
 
 def manifest(target):
-    """Fingerprint the exact two-file publish set. Raises on a missing file."""
     rows = []
     for rel in PUBLISH_SET:
         p = os.path.join(target, rel)
         if not os.path.isfile(p):
             raise FileNotFoundError("missing publish file: %s" % rel)
-        rows.append({
-            "path": rel,
-            "bytes": os.path.getsize(p),
-            "sha256": sha256_of(p),
-        })
+        rows.append({"path": rel, "bytes": os.path.getsize(p), "sha256": sha256_of(p)})
     return rows
 
 
 def compare_manifest(rows, recorded):
-    """Compare current rows to a recorded manifest. Returns list of errors."""
     errors = []
     by_path = {}
     for r in recorded:
@@ -157,15 +140,9 @@ def compare_manifest(rows, recorded):
             errors.append("manifest has no entry for %s" % r["path"])
             continue
         if rec.get("bytes") != r["bytes"]:
-            errors.append(
-                "%s size drift: manifest %r, disk %r"
-                % (r["path"], rec.get("bytes"), r["bytes"])
-            )
+            errors.append("%s size drift: manifest %r, disk %r" % (r["path"], rec.get("bytes"), r["bytes"]))
         if rec.get("sha256") != r["sha256"]:
-            errors.append(
-                "%s sha256 drift: manifest %r, disk %r"
-                % (r["path"], rec.get("sha256"), r["sha256"])
-            )
+            errors.append("%s sha256 drift: manifest %r, disk %r" % (r["path"], rec.get("sha256"), r["sha256"]))
     for path in by_path:
         if path not in [r["path"] for r in rows]:
             errors.append("manifest lists %s, which is not in the publish set" % path)
@@ -173,11 +150,6 @@ def compare_manifest(rows, recorded):
 
 
 def announcement(rows):
-    """The announcement text. Not posted by this tool.
-
-    Its first sentence names the dataset title, so anyone reading only the
-    top line knows what is being shared.
-    """
     return "\n".join([
         "%s - read it at %s." % (DATASET_TITLE, DATASET_URL),
         "",
@@ -236,21 +208,17 @@ def main(argv=None):
     if not os.path.isdir(target):
         print("FAIL: target folder not found")
         return 2
-
     try:
         rows = manifest(target)
     except FileNotFoundError as e:
         print("FAIL: %s" % e)
         return 2
-
     with open(os.path.join(target, "SUMMARY.md"), encoding="utf-8") as f:
         summary_text = f.read()
     with open(os.path.join(target, "README.md"), encoding="utf-8") as f:
         readme_text = f.read()
-
     errors, info = check_summary(summary_text)
     errors += check_readme(readme_text)
-
     if manifest_path:
         try:
             with open(manifest_path, encoding="utf-8") as f:
@@ -265,7 +233,6 @@ def main(argv=None):
             return 2
         errors += compare_manifest(rows, recorded)
         print("manifest compared: %s" % manifest_path)
-
     print("publish set: %s" % ", ".join(PUBLISH_SET))
     for r in rows:
         print("  %s bytes=%s sha256=%s" % (r["path"], r["bytes"], r["sha256"]))
@@ -277,27 +244,20 @@ def main(argv=None):
     print("not uploaded: everything else in the folder, including code and any")
     print("  SELFTEST_OUTPUT.md")
     print("upload exactly as on disk: %s" % ", ".join(PUBLISH_SET))
-
     if errors:
         print("FAIL: %d rule problem(s)" % len(errors))
         for e in errors:
             print("  - %s" % e)
         return 1
-
     if write_manifest:
         if os.path.abspath(write_manifest) == os.path.abspath(os.path.join(target, os.path.basename(write_manifest))):
             print("FAIL: refusing to write a manifest into the target folder")
             return 2
-        payload = {
-            "dataset": DATASET_REPO_ID,
-            "url": DATASET_URL,
-            "files": rows,
-        }
+        payload = {"dataset": DATASET_REPO_ID, "url": DATASET_URL, "files": rows}
         with open(write_manifest, "w", encoding="utf-8") as f:
             json.dump(payload, f, indent=2, sort_keys=True)
             f.write("\n")
         print("manifest written: %s" % write_manifest)
-
     print("ready: upload only SUMMARY.md and README.md exactly as on disk")
     print("--- announcement (not posted by this tool) ---")
     print(announcement(rows))
