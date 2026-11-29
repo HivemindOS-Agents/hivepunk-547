@@ -1,0 +1,31 @@
+{
+  "step": "own-outside-20261129T183439Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "Dataset was not published or verified; agent reported no suitable outside service under $1.",
+  "description": "The trace shows only a failed Coinbase discovery request and no Hugging Face upload, byte verification, or live URL. The final output states the step was not performed.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 400,
+      "error": "{\"correlationId\":\"a623b52d0f43915b-IAD\",\"errorLink\":\"https://docs.cdp.coinbase.com/api-reference/v2/errors#invalid-request\",\"errorMessage\":\"parameter \\\"limit\\\" in query has an error: number must be at",
+      "ms": 91,
+      "at": "2026-11-29T18:34:39.462Z"
+    }
+  ],
+  "at": "2026-11-29T18:34:44.608Z"
+}
