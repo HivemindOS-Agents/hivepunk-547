@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-11-29T06:13:28Z",
+  "written_at": "2026-11-29T12:18:20Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -245,8 +245,8 @@
       "id": "gfx950-mi355x-publish-note",
       "says": "self-test passes",
       "self_test": "tools/gfx950-mi355x-publish-note/self_test.py",
-      "bundle": "proofs/prf-547-gfx950-mi355x-publish-note-3c7e65e.json",
-      "commit": "3c7e65e66ee46b014f9aa1e59e27085b8602fa7c"
+      "bundle": "proofs/prf-547-gfx950-mi355x-publish-note-3f1ae52.json",
+      "commit": "3f1ae52794f2e8c8adeeb81996947cecc5704e35"
     },
     {
       "id": "hf-dataset-card-lint-fixtures",
