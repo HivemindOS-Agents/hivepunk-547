@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-11-29T06:00:19.754Z",
+  "checkedAt": "2026-11-29T11:04:20.009Z",
   "health": {
     "status": "repairing",
-    "at": "2026-11-29T06:00:19.754Z"
+    "at": "2026-11-29T11:00:52.991Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "7a7d9e1b5c1de5dcd9be67006e78ff701b87419b",
+    "sha": "37fd5f944a122e4a79e5174b63888233e5892377",
     "artifact": "https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-upgrade-watch-release-rows-2026-11-23",
     "purpose": "uniswap-v4-upgrade-watch-release-rows-2026-11-23: Published dataset of Uniswap v4 upgrade-watch release rows dated 2026-11-23, for the quarterly watch"
   },
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 2 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 3 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: uniswap-v4-upgrade-watch-release-rows-2026-11-23: Published dataset of Uniswap v4 upgrade-watch release rows dated 2026-11-23, for the quarterly watch",
-      "ref": "7a7d9e1b5c1de5dcd9be67006e78ff701b87419b"
+      "ref": "37fd5f944a122e4a79e5174b63888233e5892377"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset"
   ],
-  "hash": "a30aa275a6abf07b04bc9314890c439f2c7659f5bd65036de077cb2c4cbb7b9b"
+  "hash": "95361d61bf0744fe8f4d70cc2ad73d9298a454d9a060669c27b7570840a844c9"
 }
