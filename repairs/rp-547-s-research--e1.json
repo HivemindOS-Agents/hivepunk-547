@@ -1,0 +1,51 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-s-research",
+  "episode": 1,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:research-20774:9edd7884-dd64-454b-8073-29a7d3cf2ae5:541:1794899982532:68400dca-5b94-44b4-84a0-e0e71ad0e83c",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "it linked a page it did not read",
+    "hash": "it linked a page it did not read",
+    "laterCauses": [],
+    "hashes": [
+      "it linked a page it did not read"
+    ]
+  },
+  "openedAt": "2026-11-17T07:21:19.461Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "host-step-record",
+    "link": null
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "step: a research step ended done (research-20774:9edd7884-dd64-454b-8073-29a7d3cf2ae5:545:1794922345494:68400dca-5b94-44b4-84a0-e0e71ad0e83c)",
+    "at": "2026-11-17T13:33:52.981Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-24T13:33:52.981Z",
+  "backfilled": true
+}
