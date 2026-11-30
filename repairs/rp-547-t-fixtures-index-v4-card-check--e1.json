@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-fixtures-index-v4-card-check",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "fixtures-index-v4-card-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43995265262",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: unexpected AttributeError: 'str' object has no attribute 'append'",
+    "hash": "fail: unexpected attributeerror: str object has no attribute append",
+    "laterCauses": [
+      "FAIL: inline tags card failed: [\"unparseable frontmatter line: '[fixtures, inventory]'\", 'frontmatter tags is empty']"
+    ],
+    "hashes": [
+      "fail: unexpected attributeerror: str object has no attribute append",
+      "fail: inline tags card failed: unparseable frontmatter line: fixtures, inventory, frontmatter tags is empty"
+    ]
+  },
+  "openedAt": "2026-11-17T01:24:05.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "4bfdbea3f38f",
+      "55326342b3f1"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44003186303"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44003186303)",
+    "at": "2026-11-17T02:28:15.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-24T02:28:15.000Z",
+  "backfilled": true
+}
