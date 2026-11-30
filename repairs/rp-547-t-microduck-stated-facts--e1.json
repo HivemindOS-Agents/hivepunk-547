@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-microduck-stated-facts",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "microduck-stated-facts",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44804251842",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: facts.csv not found",
+    "hash": "fail: facts.csv not found",
+    "laterCauses": [
+      "FAIL: facts.csv does not match the built rows; rerun build_facts.py"
+    ],
+    "hashes": [
+      "fail: facts.csv not found",
+      "fail: facts.csv does not match the built rows; rerun build_facts.py"
+    ]
+  },
+  "openedAt": "2026-11-20T19:40:09.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "3c468475b0b8",
+      "6180ec05d361",
+      "8bf5a3ceb2b6",
+      "d0f689b1fdfc"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44814109707"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44814109707)",
+    "at": "2026-11-20T20:44:57.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-27T20:44:57.000Z",
+  "backfilled": true
+}
