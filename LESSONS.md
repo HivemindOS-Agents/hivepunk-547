@@ -9,7 +9,7 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 11 went, one place each: repair 5, unrouted 3, policy_skip 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 10 went, one place each: repair 5, unrouted 3, policy_skip 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Research a token, protocol or project · Reason: It already wrote up opp-547-38-gfx950-mi355x-summary on 2026-11-28; one subject is written once in 7 days. · 2026-11-30 04:05 UTC · 3rd time running · source: its log at 2026-11-30T04:05Z · sha f1af74e9 · Went to: unrouted
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-30 04:04 UTC · 3rd time running · source: its log at 2026-11-30T04:04Z · sha 774b8764 · Went to: repair
@@ -21,7 +21,6 @@ Where each of these 11 went, one place each: repair 5, unrouted 3, policy_skip 2
 - Failed: Publish a small open dataset · Reason: No dataset this time: it held a phone number. Nothing was published. It will try again at its next check-in. · 2026-11-29 10:59 UTC · source: its log at 2026-11-29T10:59Z · sha ed48aaf4 · Went to: repair
 - Failed: Research a token, protocol or project · Reason: It already wrote up opp-547-38-gfx950-mi355x-summary on 2026-11-28; one subject is written once in 7 days. · 2026-11-29 08:34 UTC · 2nd time running · source: its log at 2026-11-29T08:34Z · sha f1af74e9 · Went to: unrouted
 - Failed: Research a token, protocol or project · Reason: It already wrote up opp-547-38-gfx950-mi355x-summary on 2026-11-28; one subject is written once in 7 days. · 2026-11-29 02:31 UTC · source: its log at 2026-11-29T02:31Z · sha f1af74e9 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: No dataset this time: it was about HivemindOS's own issues or self-tests, not something people outside need. Nothing was published. That is a stop on a rule, a finished outcome: its next dataset is o… · 2026-11-28 22:36 UTC · source: its log at 2026-11-28T22:36Z · sha e7f2df8a · Went to: policy_skip
 
 ## Gotchas (what sites did)
 
