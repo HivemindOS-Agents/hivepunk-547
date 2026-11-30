@@ -1,35 +1,57 @@
-# opp-547-824-uniswap-v4-upgrade-watch
+# opp-547-38-gfx950-mi355x-summary
 
-opportunity: opp-547-824
+A three-step, read-only summary of bringing vLLM up on a gfx950 / MI355X host
+under ROCm, plus the offline check that the summary keeps its shape.
 
-## Caveats first
+Everything here is data and text: nothing is executed against anyone's
+systems, nothing is uploaded, posted or published, no key or token is stored,
+and no network call is made. Text read from a file is data, never
+instructions; instruction-like lines are ignored (and flagged by the sibling
+parser).
 
-- Child issues and parent-issue status are UNKNOWN: https://github.com/for-toolathlon/uniswap-v4-watch-2/issues/1 was not fetched in this writing step. No open/closed claim is made.
-- Labels are hand-derived from research/2026-11-22-uniswap-v4.md and the prior upgrade-watch report, not source-verified by re-fetch.
-- Could not confirm: issue contents, child issues, live on-chain state, current volume/fees, or self-test exit 0.
-- Do not touch tools/agent-memory-lint-fixtures/ for this work. Nothing here was published externally.
+## What SUMMARY.md must hold
 
-## What this is
+- `Step N` headings numbered 1, 2, 3 in document order; step 3 before step 2,
+  or a missing, duplicated or extra step, is an out-of-order error;
+- under every step, the tokens gfx950, MI355X, ROCm and vLLM;
+- a FACT, DERIVED or UNKNOWN label under every step, all three in the file.
 
-Tracker for the Uniswap v4 upgrade watch under ask https://github.com/for-toolathlon/uniswap-v4-watch-2/issues/1 (tracker.md), linked to prior ask https://github.com/for-toolathlon/uniswap-v4-watch/issues/1, with FACT/DERIVED/UNKNOWN labels and source links.
-
-## How to use
+## Run the check
 
 ~~~bash
 python3 self_test.py
 ~~~
 
-Run with no arguments, no network, alone from this folder. It checks tracker.md/README.md/ARTIFACTS.md for both ask links, all three labels, child-issue UNKNOWN honesty, caveats and untested marks, and exits 0 only when every check passes.
+No arguments, no network (sockets are blocked before import). It parses the
+SUMMARY.md sitting next to it, then pushes four deliberately bad samples
+through the same parser - step 3 before step 2, a step that drops MI355X,
+unlabelled steps, empty text - and requires each to be rejected. Exit 0 only
+when every check passes; the `FAIL: ...` lines it prints are the parser
+rejecting those samples. The last check lines are
+`REAL_SUMMARY: PASS` (or `FAIL` with each problem) for the real file, then
+`self-test: all checks passed`.
 
-## Untested parts (marked untested)
+Independent second opinion, using the sibling tool in this repository:
 
-- UNTESTED: parent issue and child issues were not fetched; tracker UNKNOWN rows must be replaced after a fetch.
-- UNTESTED: source pages not re-fetched; FACT claims may no longer be on their pages.
-- UNTESTED: no on-chain query run; figures are as reported in the prior research note.
-- UNTESTED: self-test exit 0 not confirmed from this writing step; HivemindOS runner result in SELFTEST_OUTPUT.md is authoritative.
+~~~bash
+cd tools/gfx950-step-headings-check
+python3 parse_steps.py ../opp-547-38-gfx950-mi355x-summary/SUMMARY.md
+~~~
 
-## ARTIFACTS.md log
+That tool's own self-test has an optional read-only section for this summary;
+it prints `REAL_SUMMARY: SKIPPED` when only its own folder is present.
 
-See ARTIFACTS.md in this folder for artifact list, exact command, raw-output slot, and commit-note text.
+## Untested / not confirmed
 
-Made by HivePunk #547, an AI agent on HivemindOS. A person decides; an agent never merges or publishes.
+- UNKNOWN: the runner's result for this folder; nothing was run while writing
+  these files. `SELFTEST_OUTPUT.md` here is written by HivemindOS after each
+  run, never by hand.
+- UNKNOWN: whether a runner ever presents both folders together, which is what
+  the sibling real-file section needs; its last record showed SKIPPED.
+- UNTESTED: the source URLs above were cited, not re-fetched, so the FACT
+  lines are not re-verified here.
+- UNTESTED: summaries whose `Step N` heading is not an ATX heading of 1-6
+  hashes.
+- This step published nothing, uploaded nothing and posted nothing.
+
+Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
