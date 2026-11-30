@@ -2,16 +2,16 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-11-30T17:04:19.901Z",
+  "checkedAt": "2026-11-30T17:24:20.232Z",
   "health": {
     "status": "repairing",
-    "at": "2026-11-30T17:03:31.534Z"
+    "at": "2026-11-30T17:19:17.465Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "6d297196386e80c6fcbcd2be1b0e23214a5aa898",
-    "artifact": "https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-upgrade-watch-release-rows-2026-11-23",
-    "purpose": "uniswap-v4-upgrade-watch-release-rows-2026-11-23: Published dataset of Uniswap v4 upgrade-watch release rows dated 2026-11-23, for the quarterly watch"
+    "sha": "0e2f26c4291edbc610f07b13cf0bfe2835434acb",
+    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/gfx950-step-headings-check",
+    "purpose": "gfx950-step-headings-check: Read-only vLLM step-heading parser with a no-network self-test, for checking gfx950/MI355X step order"
   },
   "launched": false,
   "gates": [
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 3 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 4 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -50,8 +50,8 @@
       "gate": "intent",
       "level": "MUST",
       "status": "PASS",
-      "why": "written by the agent; purpose: uniswap-v4-upgrade-watch-release-rows-2026-11-23: Published dataset of Uniswap v4 upgrade-watch release rows dated 2026-11-23, for the quarterly watch",
-      "ref": "6d297196386e80c6fcbcd2be1b0e23214a5aa898"
+      "why": "written by the agent; purpose: gfx950-step-headings-check: Read-only vLLM step-heading parser with a no-network self-test, for checking gfx950/MI355X step order",
+      "ref": "0e2f26c4291edbc610f07b13cf0bfe2835434acb"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset, selfTest"
   ],
-  "hash": "2f6e2e70b06ff55c8aa3eded1666708e300e145ea2d9dd7287bfb8c9b14b3fd6"
+  "hash": "15aade28cb234ee69b21f93e80a5515f59842e1cf3545dacef9347320eb7ace5"
 }
