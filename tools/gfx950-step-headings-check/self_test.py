@@ -3,10 +3,18 @@
 
 Run alone from inside this folder: it blocks sockets first, imports this
 folder's own parse_steps.py, and drives it over samples written to a
-temporary directory, comparing what comes out with what should. It never
-reads the real summary folder, never writes to it, and reaches nothing
-outside this folder plus a temporary directory. Exit 0 only when every check
-passes.
+temporary directory, comparing what comes out with what should. It reaches
+nothing outside this folder plus a temporary directory, writes to nothing
+but that temporary directory, and exits 0 only when every check passes.
+
+Optional real-file section: if ../opp-547-38-gfx950-mi355x-summary/SUMMARY.md
+exists it is read read-only and checked with the same parser, printing one
+line - REAL_SUMMARY: PASS, REAL_SUMMARY: FAIL or REAL_SUMMARY: SKIPPED -
+followed by the parser's own lines for every missing step, token or label.
+That section never changes this script's exit code, so the self-test still
+passes when only this folder is present (the runner's case: the file is
+absent and the line is REAL_SUMMARY: SKIPPED). It writes nothing to the
+summary folder or to any other tool folder, and it uses no network.
 """
 import hashlib
 import importlib.util
@@ -27,6 +35,10 @@ print("network: blocked (socket.connect raises)")
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+
+# Optional real-file target: read-only, resolved from this script's folder.
+REAL_SUMMARY = os.path.join(
+    os.path.dirname(HERE), "opp-547-38-gfx950-mi355x-summary", "SUMMARY.md")
 
 FAILED = []
 
@@ -103,6 +115,53 @@ def write(tmp, name, text):
     return p
 
 
+def sha256_file(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def real_summary_section():
+    """Optional read-only check of the real summary. Never sets the exit code.
+
+    Prints one of:
+      REAL_SUMMARY: SKIPPED   the file is absent (the runner's case)
+      REAL_SUMMARY: PASS
+      REAL_SUMMARY: FAIL      followed by the parser's own lines naming every
+                              missing step, token or label
+    Nothing here is added to FAILED and no exception is allowed to escape, so
+    the self-test's exit code is always main()'s. Only open() is used: no
+    network, no writes, nothing touched outside the named file.
+    """
+    if not os.path.isfile(REAL_SUMMARY):
+        print("REAL_SUMMARY: SKIPPED (not found: %s)" % REAL_SUMMARY)
+        return
+    try:
+        before = sha256_file(REAL_SUMMARY)
+        steps, errors = ps.check_file(REAL_SUMMARY)
+        after = sha256_file(REAL_SUMMARY)
+    except Exception as exc:  # informational only; exit code stays main()'s
+        print("REAL_SUMMARY: FAIL")
+        print("  %s: %s" % (type(exc).__name__, exc))
+        return
+    if errors:
+        print("REAL_SUMMARY: FAIL")
+    else:
+        print("REAL_SUMMARY: PASS")
+    for e in errors:
+        print("  %s" % e)
+    for s in steps:
+        if s.get("missing"):
+            print("  Step %d missing token(s): %s"
+                  % (s["number"], ", ".join(s["missing"])))
+        if not s.get("labels"):
+            print("  Step %d missing label: FACT/DERIVED/UNKNOWN"
+                  % s["number"])
+    if before == after:
+        print("  read-only: sha256 unchanged %s" % before)
+    else:
+        print("  read-only: WARNING sha256 changed %s -> %s" % (before, after))
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="gfx950-steps-")
     try:
@@ -162,12 +221,10 @@ def main():
         need(ps.main(["--help"]) == 0, "--help exits 0")
 
         readme = os.path.join(HERE, "README.md")
-        before = (hashlib.sha256(open(readme, "rb").read()).hexdigest()
-                  if os.path.isfile(readme) else None)
+        before = (sha256_file(readme) if os.path.isfile(readme) else None)
         ps.main([good_path])
         ps.check_file(good_path)
-        after = (hashlib.sha256(open(readme, "rb").read()).hexdigest()
-                 if os.path.isfile(readme) else None)
+        after = (sha256_file(readme) if os.path.isfile(readme) else None)
         need(before == after, "tool wrote nothing (README hash unchanged)")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -179,5 +236,12 @@ def main():
     return 0
 
 
+def _run():
+    """Run the checks, then the optional real-file section, exit main()'s code."""
+    code = main()
+    real_summary_section()
+    return code
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_run())
