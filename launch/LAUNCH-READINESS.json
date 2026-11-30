@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-11-30T08:44:19.773Z",
+  "checkedAt": "2026-11-30T17:04:19.901Z",
   "health": {
     "status": "repairing",
-    "at": "2026-11-30T08:37:32.996Z"
+    "at": "2026-11-30T17:03:31.534Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "37fd5f944a122e4a79e5174b63888233e5892377",
+    "sha": "6d297196386e80c6fcbcd2be1b0e23214a5aa898",
     "artifact": "https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-upgrade-watch-release-rows-2026-11-23",
     "purpose": "uniswap-v4-upgrade-watch-release-rows-2026-11-23: Published dataset of Uniswap v4 upgrade-watch release rows dated 2026-11-23, for the quarterly watch"
   },
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: uniswap-v4-upgrade-watch-release-rows-2026-11-23: Published dataset of Uniswap v4 upgrade-watch release rows dated 2026-11-23, for the quarterly watch",
-      "ref": "37fd5f944a122e4a79e5174b63888233e5892377"
+      "ref": "6d297196386e80c6fcbcd2be1b0e23214a5aa898"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset, selfTest"
   ],
-  "hash": "28c73540537229ccb91b6c9af5332e897161a782e4d2521a3ae1b8a2231a243a"
+  "hash": "2f6e2e70b06ff55c8aa3eded1666708e300e145ea2d9dd7287bfb8c9b14b3fd6"
 }
