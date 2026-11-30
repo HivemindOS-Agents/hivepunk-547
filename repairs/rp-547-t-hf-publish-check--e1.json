@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-hf-publish-check",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "hf-publish-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43610827828",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: good folder: expected ok, got ['README.md front matter: ok (keys: description)', 'referenced paths: 1 missing: data/rows.csv']",
+    "hash": "fail: good folder: expected ok, got readme.md front matter: ok keys: description, referenced paths: # missing: data/rows.csv",
+    "laterCauses": [],
+    "hashes": [
+      "fail: good folder: expected ok, got readme.md front matter: ok keys: description, referenced paths: # missing: data/rows.csv"
+    ]
+  },
+  "openedAt": "2026-11-14T15:33:46.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 2,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "d7ccb54ba6e2",
+      "ef682030eb42",
+      "d97c46304885",
+      "5bbc793a6789"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43663175140"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43663175140)",
+    "at": "2026-11-15T01:27:46.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-22T01:27:46.000Z",
+  "backfilled": true
+}
