@@ -1,0 +1,50 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-f-agent-memory-lint-fixtures",
+  "episode": 1,
+  "repairKind": "frozen",
+  "artifact": "agent-memory-lint-fixtures",
+  "source": {
+    "type": "frozen",
+    "ref": null,
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "Its frozen target is not clean yet.",
+    "hash": "its frozen target is not clean yet.",
+    "laterCauses": [],
+    "hashes": [
+      "its frozen target is not clean yet."
+    ]
+  },
+  "openedAt": "2026-11-12T09:43:10.132Z",
+  "states": [
+    "OPEN",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 0,
+    "sameCause": 0,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "publication-readback",
+    "link": null
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "publication: the frozen gate read its public page back clean",
+    "at": "2026-11-12T09:58:53.547Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-19T09:58:53.547Z",
+  "backfilled": true
+}
