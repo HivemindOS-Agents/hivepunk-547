@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 4 fixed-verified, 0 outcome-verified, 8 outcome-unverified, 1 administrative. Rechecks: 3 held, 1 recurred.
+So far: 4 fixed-verified, 0 outcome-verified, 9 outcome-unverified, 1 administrative. Rechecks: 3 held, 1 recurred.
 
-## Latest 13
+## Latest 14
 
+- 2026-11-30 17:36 UTC · [rp-547-t-gfx950-step-headings-check e3](rp-547-t-gfx950-step-headings-check--e3.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
 - 2026-11-30 14:24 UTC · [rp-547-t-gfx950-step-headings-check e2](rp-547-t-gfx950-step-headings-check--e2.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
 - 2026-11-30 08:06 UTC · [rp-547-t-gfx950-step-headings-check e1](rp-547-t-gfx950-step-headings-check--e1.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
 - 2026-11-28 10:36 UTC · [rp-547-s-publish-dataset e6](rp-547-s-publish-dataset--e6.json) · outcome-unverified · Your agent could not finish writing the dataset: the thinking call failed.
