@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-agent-memory-lint-fixtures-index-v4",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "agent-memory-lint-fixtures-index-v4",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43555349824",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: no fixture folder in the index exists on disk",
+    "hash": "fail: no fixture folder in the index exists on disk",
+    "laterCauses": [
+      "FAIL: this folder fixtures: expected 0 issues, got [\"fixture 'fixtures/clean' declared but no directory at [redacted]"
+    ],
+    "hashes": [
+      "fail: no fixture folder in the index exists on disk",
+      "fail: this folder fixtures: expected # issues, got fixture fixtures/clean declared but no directory at [redacted]"
+    ]
+  },
+  "openedAt": "2026-11-14T04:11:15.000Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 5,
+    "sameCause": 4,
+    "recurrences": 2
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "4e7abc24730d",
+      "6bd9b88c9322",
+      "f2402972148f",
+      "f79c3f5d661d",
+      "e1d5c8d3f21c",
+      "21dfc0cc1c6f"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43602608188"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43602608188)",
+    "at": "2026-11-14T14:00:54.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-21T14:00:54.000Z",
+  "backfilled": true
+}
