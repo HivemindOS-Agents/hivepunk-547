@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-fixtures-index-preflight",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "fixtures-index-preflight",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43814750801",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: __pycache__ not excluded",
+    "hash": "fail: __pycache__ not excluded",
+    "laterCauses": [],
+    "hashes": [
+      "fail: __pycache__ not excluded"
+    ]
+  },
+  "openedAt": "2026-11-16T06:08:52.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "9f5d03a97956",
+      "e9ea9f006428"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43818422930"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43818422930)",
+    "at": "2026-11-16T06:41:04.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-23T06:41:04.000Z",
+  "backfilled": true
+}
