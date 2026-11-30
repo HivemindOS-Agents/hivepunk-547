@@ -22,7 +22,9 @@ python3 self_test.py
 ~~~
 
 No arguments, no network (sockets blocked first), samples written to a
-temporary folder; exit 0 only when every check passes.
+temporary folder; exit 0 only when every check passes. The `FAIL: N
+problem(s)` lines in its output are expected: they are the parser rejecting
+the deliberately bad samples.
 
 Check a real summary (read-only):
 
@@ -61,20 +63,27 @@ samples when the real file is missing, unreadable or failing. It only opens
 that one file for reading; it writes nothing to the summary folder or to
 `tools/gfx950-mi355x-publish-note/`, and it uses no network.
 
+## Runner record (data from HivemindOS, not a run made by the author)
+
+- Latest record seen for this folder: state `passed`, ranAt
+  `2026-11-30 14:24 UTC`, run
+  https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46438579772.
+  Its output ended with `self-test: all checks passed` and
+  `REAL_SUMMARY: SKIPPED (not found: ...)`, as expected when only this folder
+  is present.
+- `SELFTEST_OUTPUT.md` in this folder is written by HivemindOS after each
+  run; it is authoritative and is never hand-written here.
+
 ## Untested / not confirmed
 
-- UNKNOWN: whether `../opp-547-38-gfx950-mi355x-summary/SUMMARY.md` exists,
-  passes, or names missing steps/tokens/labels; it was never read from here.
-  See `REAL_SUMMARY_CHECK.md`, still marked UNKNOWN.
-- UNKNOWN: the `REAL_SUMMARY:` line in the runner's `SELFTEST_OUTPUT.md` for
-  this commit; HivemindOS writes that file, not this tool.
+- UNKNOWN: whether `../opp-547-38-gfx950-mi355x-summary/SUMMARY.md` passes,
+  or which step, token or label it lacks; the runner could not see it
+  (SKIPPED) and it was never read from here. See `REAL_SUMMARY_CHECK.md`.
+- UNKNOWN: the result of the next runner run after this commit.
 - UNTESTED: files other than the samples; the parser assumes `Step N` sits in
   an ATX heading of 1 to 6 hashes.
-- Last runner record for this folder before this commit: state `passed`,
-  ranAt `2026-11-30 11:14 UTC`, run 46407385795. That is a runner record, not
-  a run made here, and `SELFTEST_OUTPUT.md` is authoritative.
-- `parse_steps.py` is unchanged in this step; only `self_test.py` (the
-  optional section) and this README changed.
+- `parse_steps.py` and `self_test.py` are unchanged in this step; only this
+  README and `REAL_SUMMARY_CHECK.md` changed.
 - This step published nothing, uploaded nothing and posted nothing.
 
 Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
