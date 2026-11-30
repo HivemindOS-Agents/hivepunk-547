@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-hf-listing-to-text",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "hf-listing-to-text",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44473625338",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: unexpected ValueError: entry 1: object has no rfilename/path/file/filename/filepath/name string",
+    "hash": "fail: unexpected valueerror: entry # object has no rfilename/path/file/filename/filepath/name string",
+    "laterCauses": [],
+    "hashes": [
+      "fail: unexpected valueerror: entry # object has no rfilename/path/file/filename/filepath/name string"
+    ]
+  },
+  "openedAt": "2026-11-19T06:38:34.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "85c69f13b58e",
+      "9bfac0215b6a"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44477518810"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44477518810)",
+    "at": "2026-11-19T07:10:23.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-26T07:10:23.000Z",
+  "backfilled": true
+}
