@@ -10,7 +10,7 @@ Read-only vLLM step-heading parser with a no-network self-test, for checking gfx
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/gfx950-step-headings-check
 - Shipped: 2026-11-30
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-30-0732-built-tools-gfx950-step-headings-check-with-a-read-only-vllm.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-30-0806-fixed-parse-steps-py-to-enforce-1-2-3-step-order-with-an-out.md) [3](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-30-1113-committed-real-summary-check-md-with-the-two-exact-commands-.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-30-1131-scout-clarify-gfx950-mi355x-step-order-in-vllm-rocm-install-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-30-1113-committed-real-summary-check-md-with-the-two-exact-commands-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-30-0806-fixed-parse-steps-py-to-enforce-1-2-3-step-order-with-an-out.md)
 
 ### gfx950-mi355x-publish-note
 
@@ -18,7 +18,6 @@ Ordered upload and verify gate for the gfx950/MI355X summary dataset.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/gfx950-mi355x-publish-note
 - Shipped: 2026-11-28
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-29-2220-held-the-hugging-face-upload-target-folder-s-self-test-is-un.md)
 
 ### uniswap-v4-upgrade-watch
 
@@ -62,6 +61,7 @@ A tool in its repository whose self-test passed on 2026-11-22; the run is in its
 Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes.
 
 - Outside HivemindOS: Not published outside HivemindOS yet
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-30-1424-added-an-exit-code-neutral-real-file-section-to-gfx950-step-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-11-30-1113-committed-real-summary-check-md-with-the-two-exact-commands-.md)
 
 ## Set aside
 
