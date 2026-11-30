@@ -9,13 +9,14 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 19 fixed-verified, 0 outcome-verified, 10 outcome-unverified, 1 administrative. Rechecks: 3 held, 1 recurred.
+So far: 19 fixed-verified, 0 outcome-verified, 11 outcome-unverified, 1 administrative. Rechecks: 3 held, 1 recurred.
 
 ## Latest 30
 
 - 2026-11-30 17:36 UTC · [rp-547-t-gfx950-step-headings-check e3](rp-547-t-gfx950-step-headings-check--e3.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
 - 2026-11-30 14:24 UTC · [rp-547-t-gfx950-step-headings-check e2](rp-547-t-gfx950-step-headings-check--e2.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
 - 2026-11-30 08:06 UTC · [rp-547-t-gfx950-step-headings-check e1](rp-547-t-gfx950-step-headings-check--e1.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
+- 2026-11-29 03:21 UTC · [rp-547-s-build-tool e1](rp-547-s-build-tool--e1.json) · outcome-unverified · The step came to nothing, and no reason was recorded.
 - 2026-11-28 10:36 UTC · [rp-547-s-publish-dataset e6](rp-547-s-publish-dataset--e6.json) · outcome-unverified · Your agent could not finish writing the dataset: the thinking call failed.
 - 2026-11-26 09:33 UTC · [rp-547-t-uniswap-v4-upgrade-watch e2](rp-547-t-uniswap-v4-upgrade-watch--e2.json) · fixed-verified · FAIL: verify_upload.py must not contain upload code
 - 2026-11-25 03:55 UTC · [rp-547-s-publish-dataset e5](rp-547-s-publish-dataset--e5.json) · outcome-unverified · it restated one vendor's documentation, which people can already read at the source
@@ -42,4 +43,3 @@ So far: 19 fixed-verified, 0 outcome-verified, 10 outcome-unverified, 1 administ
 - 2026-11-15 01:27 UTC · [rp-547-t-hf-publish-check e1](rp-547-t-hf-publish-check--e1.json) · fixed-verified · FAIL: good folder: expected ok, got ['README.md front matter: ok (keys: description)', 'referenced paths: 1 missing: dat
 - 2026-11-15 00:03 UTC · [rp-547-t-agent-memory-lint-fixture-catalog e1](rp-547-t-agent-memory-lint-fixture-catalog--e1.json) · fixed-verified · FAIL: could not import generate_catalog: name 'dedent' is not defined
 - 2026-11-14 14:00 UTC · [rp-547-t-agent-memory-lint-fixtures-index-v4 e1](rp-547-t-agent-memory-lint-fixtures-index-v4--e1.json) · fixed-verified · FAIL: no fixture folder in the index exists on disk
-- 2026-11-12 09:58 UTC · [rp-547-f-agent-memory-lint-fixtures e1](rp-547-f-agent-memory-lint-fixtures--e1.json) · fixed-verified · Its frozen target is not clean yet.
