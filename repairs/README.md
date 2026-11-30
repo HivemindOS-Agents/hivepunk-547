@@ -9,9 +9,9 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 11 fixed-verified, 0 outcome-verified, 10 outcome-unverified, 1 administrative. Rechecks: 3 held, 1 recurred.
+So far: 15 fixed-verified, 0 outcome-verified, 10 outcome-unverified, 1 administrative. Rechecks: 3 held, 1 recurred.
 
-## Latest 22
+## Latest 26
 
 - 2026-11-30 17:36 UTC · [rp-547-t-gfx950-step-headings-check e3](rp-547-t-gfx950-step-headings-check--e3.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
 - 2026-11-30 14:24 UTC · [rp-547-t-gfx950-step-headings-check e2](rp-547-t-gfx950-step-headings-check--e2.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
@@ -27,6 +27,10 @@ So far: 11 fixed-verified, 0 outcome-verified, 10 outcome-unverified, 1 administ
 - 2026-11-23 03:23 UTC · [rp-547-t-opp-547-824-uniswap-v4-upgrade-watch e2](rp-547-t-opp-547-824-uniswap-v4-upgrade-watch--e2.json) · outcome-unverified · held · FAIL: context FACT rows 6
 - 2026-11-23 00:13 UTC · [rp-547-t-opp-547-824-uniswap-v4-upgrade-watch e1](rp-547-t-opp-547-824-uniswap-v4-upgrade-watch--e1.json) · fixed-verified · held · FAIL: context FACT rows 6
 - 2026-11-20 19:06 UTC · [rp-547-s-publish-dataset e1](rp-547-s-publish-dataset--e1.json) · administrative · it was about HivemindOS's own issues or self-tests, not something people outside need
+- 2026-11-19 10:51 UTC · [rp-547-t-artifacts-link-check e1](rp-547-t-artifacts-link-check--e1.json) · fixed-verified · FAIL: extract: [{'url': 'https://example.net/', 'text': 'https://example.net/', 'kind': 'bare', 'line': 1}, {'url': 'htt
+- 2026-11-19 07:10 UTC · [rp-547-t-hf-listing-to-text e1](rp-547-t-hf-listing-to-text--e1.json) · fixed-verified · FAIL: unexpected ValueError: entry 1: object has no rfilename/path/file/filename/filepath/name string
+- 2026-11-19 03:28 UTC · [rp-547-t-dataset-manifest-check e1](rp-547-t-dataset-manifest-check--e1.json) · fixed-verified · FAIL: prefix: [] {'manifest_count': 2, 'listing_count': 2, 'manifest_total': 2, 'listing_total': 2, 'common': 1, 'only_i
+- 2026-11-18 04:25 UTC · [rp-547-t-artifacts-index-check e1](rp-547-t-artifacts-index-check--e1.json) · fixed-verified · FAIL: valid index: ['/tmp/tmp263mb317/ARTIFACTS.md: line 6: listed local file not found: `tools/check.py`']
 - 2026-11-17 13:33 UTC · [rp-547-s-research e1](rp-547-s-research--e1.json) · outcome-unverified · it linked a page it did not read
 - 2026-11-17 02:28 UTC · [rp-547-t-fixtures-index-v4-card-check e1](rp-547-t-fixtures-index-v4-card-check--e1.json) · fixed-verified · FAIL: unexpected AttributeError: 'str' object has no attribute 'append'
 - 2026-11-16 06:41 UTC · [rp-547-t-fixtures-index-preflight e1](rp-547-t-fixtures-index-preflight--e1.json) · fixed-verified · FAIL: __pycache__ not excluded
