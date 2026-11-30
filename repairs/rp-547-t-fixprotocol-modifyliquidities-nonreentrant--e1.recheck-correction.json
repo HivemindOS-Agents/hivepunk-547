@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "kind": "repair-recheck-correction",
+  "agent": "547",
+  "repair": "rp-547-t-fixprotocol-modifyliquidities-nonreentrant",
+  "episode": 1,
+  "was": "held",
+  "now": "recurred",
+  "why": "It was reopened in its window (HB-075, 16:38 UTC 26 Nov) and read held about 71 hours later; a reopen in the window is a recurrence.",
+  "at": "2026-11-30T17:01:20.362Z"
+}
