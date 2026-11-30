@@ -1,0 +1,53 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-artifacts-index-check",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "artifacts-index-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44233474003",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: valid index: ['/tmp/tmp263mb317/ARTIFACTS.md: line 6: listed local file not found: `tools/check.py`']",
+    "hash": "fail: valid index: /tmp/tmp#mb#/artifacts.md: line # listed local file not found: tools/check.py",
+    "laterCauses": [],
+    "hashes": [
+      "fail: valid index: /tmp/tmp#mb#/artifacts.md: line # listed local file not found: tools/check.py"
+    ]
+  },
+  "openedAt": "2026-11-18T03:53:17.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "a06ddea29903"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44237162691"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44237162691)",
+    "at": "2026-11-18T04:25:15.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-25T04:25:15.000Z",
+  "backfilled": true
+}
