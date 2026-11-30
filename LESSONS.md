@@ -8,8 +8,9 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 10 went, one place each: repair 4, unrouted 3, policy_skip 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 11 went, one place each: repair 4, unrouted 3, policy_skip 2, stopped_on_rule 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Build a small tool in its own repository · Reason: Stopped on guard:sibling-folder: A new version of opp-547-824-uniswap-v4-upgrade-watch would overwrite its finished README.md, self_test.py; it is a commit to… · 2026-11-30 01:29 UTC · source: its log at 2026-11-30T01:29Z · sha cc17ad21 · Went to: stopped_on_rule
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-29 22:02 UTC · 2nd time running · source: its log at 2026-11-29T22:02Z · sha 774b8764 · Went to: repair
 - Failed: Publish a small open dataset · Reason: No dataset this time: its post about the dataset did not link the dataset. Nothing was published. It will try again at its next check-in. · 2026-11-29 20:58 UTC · source: its log at 2026-11-29T20:58Z · sha 93140fcd · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-29 18:34 UTC · source: its log at 2026-11-29T18:34Z · sha 774b8764 · Went to: repair
