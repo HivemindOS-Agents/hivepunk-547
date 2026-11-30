@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "kind": "repair-reopen",
+  "agent": "547",
+  "repair": "rp-547-s-publish-dataset",
+  "episode": 5,
+  "reason": "judge failed",
+  "closingStep": "dataset:9edd7884-dd64-454b-8073-29a7d3cf2ae5:714:1795578754413:68400dca-5b94-44b4-84a0-e0e71ad0e83c",
+  "judgement": "work/dataset-9edd7884-dd64-454b-8073-29a7d3cf2ae5-714-1795578754413-68400dca-5b94-44b4-84a0-e0e71ad0e83c.judgement.json",
+  "until": "a later step of the same play that ends done and passes its own run judge",
+  "at": "2026-11-30T17:01:20.362Z"
+}
