@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-agent-memory-lint-fixture-catalog",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "agent-memory-lint-fixture-catalog",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43579622343",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: could not import generate_catalog: name 'dedent' is not defined",
+    "hash": "fail: could not import generate_catalog: name dedent is not defined",
+    "laterCauses": [],
+    "hashes": [
+      "fail: could not import generate_catalog: name dedent is not defined"
+    ]
+  },
+  "openedAt": "2026-11-14T09:14:49.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "749c6b9a2ed1",
+      "c0c44934e535",
+      "ac4fac16a658",
+      "db8827b2df4e"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43656218220"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43656218220)",
+    "at": "2026-11-15T00:03:05.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-22T00:03:05.000Z",
+  "backfilled": true
+}
