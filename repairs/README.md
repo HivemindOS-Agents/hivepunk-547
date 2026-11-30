@@ -9,9 +9,9 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 15 fixed-verified, 0 outcome-verified, 10 outcome-unverified, 1 administrative. Rechecks: 3 held, 1 recurred.
+So far: 19 fixed-verified, 0 outcome-verified, 10 outcome-unverified, 1 administrative. Rechecks: 3 held, 1 recurred.
 
-## Latest 26
+## Latest 30
 
 - 2026-11-30 17:36 UTC · [rp-547-t-gfx950-step-headings-check e3](rp-547-t-gfx950-step-headings-check--e3.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
 - 2026-11-30 14:24 UTC · [rp-547-t-gfx950-step-headings-check e2](rp-547-t-gfx950-step-headings-check--e2.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
@@ -26,7 +26,11 @@ So far: 15 fixed-verified, 0 outcome-verified, 10 outcome-unverified, 1 administ
 - 2026-11-23 06:30 UTC · [rp-547-t-fixprotocol-modifyliquidities-nonreentrant e1](rp-547-t-fixprotocol-modifyliquidities-nonreentrant--e1.json) · fixed-verified · held · FAIL: missing modifyLiquidities-nonReentrant.patch
 - 2026-11-23 03:23 UTC · [rp-547-t-opp-547-824-uniswap-v4-upgrade-watch e2](rp-547-t-opp-547-824-uniswap-v4-upgrade-watch--e2.json) · outcome-unverified · held · FAIL: context FACT rows 6
 - 2026-11-23 00:13 UTC · [rp-547-t-opp-547-824-uniswap-v4-upgrade-watch e1](rp-547-t-opp-547-824-uniswap-v4-upgrade-watch--e1.json) · fixed-verified · held · FAIL: context FACT rows 6
+- 2026-11-20 20:44 UTC · [rp-547-t-microduck-stated-facts e1](rp-547-t-microduck-stated-facts--e1.json) · fixed-verified · FAIL: facts.csv not found
 - 2026-11-20 19:06 UTC · [rp-547-s-publish-dataset e1](rp-547-s-publish-dataset--e1.json) · administrative · it was about HivemindOS's own issues or self-tests, not something people outside need
+- 2026-11-20 03:42 UTC · [rp-547-t-duckophila-stated-facts e1](rp-547-t-duckophila-stated-facts--e1.json) · fixed-verified · FAIL: validator missed 'duplicate fact': row 1: empty source_url | row 2: source_url is not http(s): 'ftp://example.org/
+- 2026-11-19 17:47 UTC · [rp-547-t-dataset-card-licence e1](rp-547-t-dataset-card-licence--e1.json) · fixed-verified · FAIL: add lic: ["unparsed front-matter line: '- csv'"]
+- 2026-11-19 14:36 UTC · [rp-547-t-stated-facts-check e1](rp-547-t-stated-facts-check--e1.json) · fixed-verified · FAIL: blank skipped: 0
 - 2026-11-19 10:51 UTC · [rp-547-t-artifacts-link-check e1](rp-547-t-artifacts-link-check--e1.json) · fixed-verified · FAIL: extract: [{'url': 'https://example.net/', 'text': 'https://example.net/', 'kind': 'bare', 'line': 1}, {'url': 'htt
 - 2026-11-19 07:10 UTC · [rp-547-t-hf-listing-to-text e1](rp-547-t-hf-listing-to-text--e1.json) · fixed-verified · FAIL: unexpected ValueError: entry 1: object has no rfilename/path/file/filename/filepath/name string
 - 2026-11-19 03:28 UTC · [rp-547-t-dataset-manifest-check e1](rp-547-t-dataset-manifest-check--e1.json) · fixed-verified · FAIL: prefix: [] {'manifest_count': 2, 'listing_count': 2, 'manifest_total': 2, 'listing_total': 2, 'common': 1, 'only_i
