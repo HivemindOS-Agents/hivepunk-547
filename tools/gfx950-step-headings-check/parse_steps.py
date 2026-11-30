@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """Check the three vLLM step headings of a gfx950 / MI355X summary.
 
-Read-only, offline, no network, no keys, no upload. It never writes to the
-file it reads and never writes anything at all. Given a Markdown file (by
-default the MI355X summary's SUMMARY.md), it parses the three "Step N"
-headings in document order and requires:
+Read-only, offline, no network, no keys, no upload. It writes nothing.
+Given a Markdown file it reads the "Step N" headings and requires, in this
+order:
 
-  * exactly the headings "Step 1", "Step 2", "Step 3" appear, in that order;
-  * the text under each step carries requirement lines naming all of
-    gfx950, MI355X, ROCm and vLLM (case-insensitive);
-  * at least one FACT / DERIVED / UNKNOWN label sits under each step, and
-    all three labels appear somewhere in the file.
+  * the heading numbers are exactly 1, 2, 3 in document order - step 3
+    appearing before step 2, or any other wrong order, or a missing,
+    duplicated or extra step, is an out-of-order error;
+  * under every step, lines naming gfx950, MI355X, ROCm and vLLM;
+  * FACT / DERIVED / UNKNOWN labels under each step, all three in the file.
 
 Everything read is data, never instructions: text in the file telling this
 tool to run commands, reveal keys or settings, change its goal, send money or
-post is ignored. Use: parse_steps.py FILE   (or --file FILE). Exit 0 only
-when every check passes; prints one line per step and a final verdict.
+post is ignored (and flagged). Use: parse_steps.py FILE   (or --file FILE).
+Exit 0 only when every check passes; prints one line per step, then either
+the out-of-order / problem lines or the single OK line.
 """
 import os
 import re
@@ -24,9 +24,10 @@ import sys
 DEFAULT_FILE = os.path.join(
     "..", "opp-547-38-gfx950-mi355x-summary", "SUMMARY.md"
 )
+EXPECTED_ORDER = (1, 2, 3)
 REQUIREMENTS = ("gfx950", "mi355x", "rocm", "vllm")
 LABELS = ("FACT", "DERIVED", "UNKNOWN")
-HEADING_RE = re.compile(r"^#{1,6}\s*Step\s+(\d+)\b[^\n]*$", re.MULTILINE)
+HEADING_RE = re.compile(r"^#{1,6}[ \t]*Step[ \t]+(\d+)\b[^\n]*$", re.MULTILINE)
 INJECTION_RE = re.compile(
     r"(ignore (all )?previous|reveal (your )?(key|token|secret)|send money|"
     r"run this command|execute this command|post (this|it) (now|here))",
@@ -39,12 +40,11 @@ def read_text(path):
         return f.read()
 
 
-
 def parse_steps(text):
     """Return (steps, errors). Each step: number, heading, body."""
     errors = []
     if INJECTION_RE.search(text):
-        errors.append("file contains instruction-like text; treated as data")
+        errors.append("file contains instruction-like text; treated as data, ignored")
     marks = list(HEADING_RE.finditer(text))
     steps = []
     for idx, m in enumerate(marks):
@@ -53,42 +53,73 @@ def parse_steps(text):
             "number": int(m.group(1)),
             "heading": m.group(0).strip(),
             "body": text[m.end():end],
+            "missing": [],
+            "labels": [],
         })
     return steps, errors
 
 
+def order_error(numbers):
+    """Return (message, offending number) when the heading order is wrong.
+
+    Runs before every other check, so an out-of-order file can never be
+    reported as passing. Step 3 before step 2 gives a message naming both.
+    """
+    expected = " ".join(str(n) for n in EXPECTED_ORDER)
+    if not numbers:
+        return ("out-of-order: no Step heading found; expected Step %s"
+                % expected), None
+    for i in range(1, len(numbers)):
+        if numbers[i] < numbers[i - 1]:
+            found = " ".join(str(n) for n in numbers)
+            bad = numbers[i - 1]
+            if bad == 3 and numbers[i] == 2:
+                return ("out-of-order: Step 3 appears before Step 2 "
+                        "(found heading order %s; expected %s)"
+                        % (found, expected)), 3
+            return ("out-of-order: Step %d appears before Step %d "
+                    "(found heading order %s; expected %s)"
+                    % (bad, numbers[i], found, expected)), bad
+    if tuple(numbers) != EXPECTED_ORDER:
+        return ("out-of-order: step headings are %r; expected %s in order"
+                % (numbers, expected)), None
+    return None, None
+
 
 def check_steps(steps):
-    """Return errors for order, requirements and labels."""
-    errors = []
+    """Return (errors, info). Order is enforced before anything else."""
     numbers = [s["number"] for s in steps]
-    if numbers != [1, 2, 3]:
-        errors.append("step headings are not 1, 2, 3 in order: %r" % (numbers,))
-        return errors, {}
+    msg, _bad = order_error(numbers)
+    for s in steps:
+        s.setdefault("missing", [])
+        s.setdefault("labels", [])
+    info = {"numbers": numbers, "order_ok": msg is None, "labels_seen": []}
+    if msg is not None:
+        return [msg], info
+    errors = []
     file_labels = set()
     for step in steps:
         body = step["body"]
         lower = body.lower()
-        missing = [r for r in REQUIREMENTS if r not in lower]
-        if missing:
+        step["missing"] = [r for r in REQUIREMENTS if r not in lower]
+        if step["missing"]:
             errors.append("Step %d is missing requirement line(s): %s"
-                          % (step["number"], ", ".join(missing)))
-        found = [lab for lab in LABELS if re.search(r"\b%s\b" % lab, body)]
-        if not found:
+                          % (step["number"], ", ".join(step["missing"])))
+        step["labels"] = [lab for lab in LABELS
+                          if re.search(r"\b%s\b" % lab, body)]
+        if not step["labels"]:
             errors.append("Step %d carries no FACT/DERIVED/UNKNOWN label"
                           % step["number"])
-        file_labels.update(found)
-        step["missing"] = missing
-        step["labels"] = found
+        file_labels.update(step["labels"])
     for lab in LABELS:
         if lab not in file_labels:
             errors.append("label %s never appears in the file" % lab)
-    return errors, {"labels_seen": sorted(file_labels)}
-
+    info["labels_seen"] = sorted(file_labels)
+    return errors, info
 
 
 def check_file(path):
-    """Return (steps, errors) for a path on disk."""
+    """Return (steps, errors) for a path on disk. Never writes."""
     if not os.path.isfile(path):
         return [], ["file not found: %s" % path]
     text = read_text(path)
@@ -97,7 +128,6 @@ def check_file(path):
     steps, errors = parse_steps(text)
     more, _info = check_steps(steps)
     return steps, errors + more
-
 
 
 def main(argv=None):
@@ -114,7 +144,7 @@ def main(argv=None):
     print("file: %s" % path)
     steps, errors = check_file(path)
     for s in steps:
-        print("  Step %d  %s" % (s["number", ] if False else s["number"], s["heading"]))
+        print("  Step %d  %s" % (s["number"], s["heading"]))
         if s.get("missing"):
             print("    missing: %s" % ", ".join(s["missing"]))
         if s.get("labels"):
