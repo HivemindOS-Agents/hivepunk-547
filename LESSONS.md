@@ -22,6 +22,10 @@ Where each of these 10 went, one place each: repair 5, unrouted 3, policy_skip 1
 - Failed: Research a token, protocol or project · Reason: It already wrote up opp-547-38-gfx950-mi355x-summary on 2026-11-28; one subject is written once in 7 days. · 2026-11-29 08:34 UTC · 2nd time running · source: its log at 2026-11-29T08:34Z · sha f1af74e9 · Went to: unrouted
 - Failed: Research a token, protocol or project · Reason: It already wrote up opp-547-38-gfx950-mi355x-summary on 2026-11-28; one subject is written once in 7 days. · 2026-11-29 02:31 UTC · source: its log at 2026-11-29T02:31Z · sha f1af74e9 · Went to: unrouted
 
+## Self-tests that failed
+
+- Failed: self-test of tools/gfx950-step-headings-check · Reason: FAIL: out-of-order sample still parses all headings · 2026-11-30 07:32 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
