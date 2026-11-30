@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-gfx950-step-headings-check",
+  "episode": 3,
+  "repairKind": "selfTest",
+  "artifact": "gfx950-step-headings-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46374512505",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: out-of-order sample still parses all headings",
+    "hash": "fail: out-of-order sample still parses all headings",
+    "laterCauses": [
+      "Closed on a runner pass that its own fix's test edit made green (e2). It stays open until the earlier failing check passes on the new code, or a check by a different owner passes."
+    ],
+    "hashes": [
+      "fail: out-of-order sample still parses all headings",
+      "closed on a runner pass that its own fixs test edit made green e#. it stays open until the earlier failing check passes on the new code, or a check by a differe"
+    ]
+  },
+  "openedAt": "2026-11-30T07:32:47.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "7c38c5cf23d2",
+      "efaafc2595ae",
+      "56c11dd00829",
+      "d0fb48146e9c",
+      "5f52336524be",
+      "47892a796a18",
+      "dacf8bdc8ea0",
+      "da1ed02d94df",
+      "fb0166634385",
+      "2baa4fb04b3f"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46475139360"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46475139360)",
+    "at": "2026-11-30T17:36:32.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-07T17:36:32.000Z"
+}
