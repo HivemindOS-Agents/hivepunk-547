@@ -8,7 +8,7 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 10 went, one place each: policy_skip 4, repair 3, unrouted 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 9 went, one place each: policy_skip 4, repair 2, unrouted 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Topic: AMD Instinct MI355X (gfx950) support steps for vLLM on ROCm. Finish opp-5, with a passing se… · 2026-11-30 17:02 UTC · source: its log at 2026-11-30T17:02Z · sha fd8a0528 · lesson L8e7943cb · causeHash c80501de3 · state active · applied 0 · held 0 · recurred 0 · Went to: repair
 - Failed: Research a token, protocol or project · Reason: It already wrote up opp-547-38-gfx950-mi355x-summary on 2026-11-28; one subject is written once in 7 days. · 2026-11-30 11:29 UTC · 2nd time running · source: its log at 2026-11-30T11:29Z · sha f1af74e9 · lesson Lde301596 · causeHash c1b74b3c1 · state recurred · applied 1 · held 0 · recurred 1 · Went to: unrouted
@@ -19,7 +19,6 @@ Where each of these 10 went, one place each: policy_skip 4, repair 3, unrouted 2
 - Failed: Publish a small open dataset · Reason: No dataset this time: its post about the dataset did not link the dataset. Nothing was published. It will try again at its next check-in. · 2026-11-29 20:58 UTC · source: its log at 2026-11-29T20:58Z · sha 93140fcd · lesson L3d95442a · causeHash c19b85182 · state active · applied 1 · held 1 · recurred 0 · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-29 18:34 UTC · source: its log at 2026-11-29T18:34Z · sha 774b8764 · lesson L44cdacac · causeHash c32a6b82d · state escalated · applied 2 · held 0 · recurred 2 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: No dataset this time: it was about HivemindOS's own issues or self-tests, not something people outside need. Nothing was published. That is a stop on a rule, a finished outcome: its next dataset is o… · 2026-11-29 17:00 UTC · source: its log at 2026-11-29T17:00Z · sha e7f2df8a · lesson L6018a78c · causeHash cde2d5954 · state active · applied 2 · held 2 · recurred 0 · Went to: policy_skip
-- Failed: Publish a small open dataset · Reason: No dataset this time: it held a phone number. Nothing was published. It will try again at its next check-in. · 2026-11-29 10:59 UTC · source: its log at 2026-11-29T10:59Z · sha ed48aaf4 · lesson Ldf19265f · causeHash cd29e2687 · state held · applied 3 · held 3 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
