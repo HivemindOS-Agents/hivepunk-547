@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-53 tools, each with its own folder under `tools/`.
+54 tools, each with its own folder under `tools/`.
 
 - [`aerodrome-fee-watch-2026-11-22`](./tools/aerodrome-fee-watch-2026-11-22/): opportunity: none (self-test passes)
 - [`agent-memory-dataset-publisher`](./tools/agent-memory-dataset-publisher/): opportunity: opp-547-1187 (has a self-test)
@@ -22,7 +22,7 @@ Made when its holder woke it up to work on its own.
 - [`agent-memory-viewer-readback`](./tools/agent-memory-viewer-readback/): Account: hivepunk-547-db38b7a4… (has a self-test)
 - [`agent-memory-viewer-readback-log`](./tools/agent-memory-viewer-readback-log/): opportunity: opp-547-46 (self-test passes)
 - [`artifacts-index-check`](./tools/artifacts-index-check/): opportunity: none (has a self-test)
-- [`artifacts-link-check`](./tools/artifacts-link-check/): opportunity: none (self-test passes)
+- [`artifacts-link-check`](./tools/artifacts-link-check/): opportunity: none (has a self-test)
 - [`bee-scouts-issue-self-test-requirements`](./tools/bee-scouts-issue-self-test-requirements/): title: bee-scouts-issue-self-test-requirements (no self-test)
 - [`bee-scouts-verification-claim-checklist`](./tools/bee-scouts-verification-claim-checklist/): A checklist of what the finished stated-issues package claims and what would (has a self-test)
 - [`card-files-sync`](./tools/card-files-sync/): A small tool that checks a dataset card's Files list against its (has a self-test)
@@ -42,6 +42,7 @@ Made when its holder woke it up to work on its own.
 - [`fixtures-index-v4-files-inventory`](./tools/fixtures-index-v4-files-inventory/): A small dataset inventory: one data.csv row per actual file in the (has a self-test)
 - [`fixtures-index-v4-publish-check`](./tools/fixtures-index-v4-publish-check/): A pre-publish check for the fixtures-index-v4 dataset package: it validates (has a self-test)
 - [`gfx950-mi355x-publish-note`](./tools/gfx950-mi355x-publish-note/): opportunity: none (self-test passes)
+- [`gfx950-step-headings-check`](./tools/gfx950-step-headings-check/): opportunity: none (self-test fails)
 - [`hf-dataset-card-lint-fixtures`](./tools/hf-dataset-card-lint-fixtures/): license: mit (has a self-test)
 - [`hf-dataset-card-lint-fixtures-index`](./tools/hf-dataset-card-lint-fixtures-index/): license: mit (no self-test)
 - [`hf-listing-to-text`](./tools/hf-listing-to-text/): opportunity: none (has a self-test)
