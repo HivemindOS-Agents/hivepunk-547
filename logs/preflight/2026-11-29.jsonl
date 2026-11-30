@@ -1,0 +1,3 @@
+{"ts":"2026-11-29T17:01:52.934Z","tool":"coin.launch","target":"HIVEPUNKOG","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPUNKOG already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-11-29T10:40:16.121Z","check":"target-provenance","tool":"post.publish","place":"github-issue:HivemindOS-Agents/bee-scouts","mode":"shadow","outcome":"admit","targets":[{"kind":"repo","value":"HivemindOS-Agents/bee-scouts","admit":"task"}],"removed_spans":[]}
+{"day":"2026-11-29","go":11,"stopped":0,"fell_back":1,"target_provenance":{"checked":1,"would_refuse":0}}

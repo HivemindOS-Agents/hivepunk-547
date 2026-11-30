@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2026-11-29T00:10:32.541Z",
+  "at": "2026-11-30T00:09:39.875Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -58,9 +58,19 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "pay-outside",
-      "detail": "Its repair of pay-outside has 2 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of pay-outside has 3 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-11-29T00:10:32.541Z"
+    },
+    {
+      "id": "wd-547-D2-undelivered:publish-dataset",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "publish-dataset",
+      "detail": "Its repair of publish-dataset has 2 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-11-30T00:09:39.875Z"
     },
     {
       "id": "wd-547-D13-https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-upgrade-watch",
@@ -88,30 +98,6 @@
       "firstSeen": "2026-11-17T14:35:31.642Z"
     },
     {
-      "id": "wd-547-D22-tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md",
-      "detail": "A step said it built tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md; it is not in the commit.",
-      "evidence": [
-        "step 2026-11-27T04:55Z"
-      ],
-      "firstSeen": "2026-11-27T00:12:48.100Z"
-    },
-    {
-      "id": "wd-547-D22-tools/opp-547-38-gfx950-mi355x-summary/SELFTEST_OUTPUT.md",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/opp-547-38-gfx950-mi355x-summary/SELFTEST_OUTPUT.md",
-      "detail": "A step said it built tools/opp-547-38-gfx950-mi355x-summary/SELFTEST_OUTPUT.md; it is not in the commit.",
-      "evidence": [
-        "step 2026-11-27T17:25Z"
-      ],
-      "firstSeen": "2026-11-28T00:10:09.234Z"
-    },
-    {
       "id": "wd-547-D22-tools/opp-547-38-gfx950-mi355x-summary/self_test.py",
       "check": "D22",
       "name": "claimed_file_not_committed",
@@ -129,37 +115,31 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "6 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: confirm the runner's SELFTEST_OUTPUT\".",
+      "detail": "10 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: get a passing self-test recorded for tools/opp-547-38-gfx950-mi355x-summary, then run the gate …",
       "evidence": [
-        "step 2026-11-28T21:17Z",
-        "step 2026-11-28T18:07Z",
-        "step 2026-11-28T12:03Z",
-        "step 2026-11-28T05:57Z"
+        "step 2026-11-29T22:20Z",
+        "step 2026-11-29T19:08Z",
+        "step 2026-11-29T15:58Z",
+        "step 2026-11-29T12:49Z"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-547-D2-undelivered:publish-dataset",
-      "check": "D2",
-      "subject": "publish-dataset",
-      "firstSeen": "2026-11-28T00:10:09.234Z"
-    },
-    {
-      "id": "wd-547-D15-reviews/2026-11-25-uniswap-v4-core-release-facts-from-issue-pages-2026-11-25.json",
-      "check": "D15",
-      "subject": "reviews/2026-11-25-uniswap-v4-core-release-facts-from-issue-pages-2026-11-25.json",
-      "firstSeen": "2026-11-26T00:08:53.208Z"
-    },
-    {
-      "id": "wd-547-D22-tools/opp-547-38-gfx950-mi355x-summary/summary_lint.py",
+      "id": "wd-547-D22-tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md",
       "check": "D22",
-      "subject": "tools/opp-547-38-gfx950-mi355x-summary/summary_lint.py",
+      "subject": "tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md",
       "firstSeen": "2026-11-27T00:12:48.100Z"
+    },
+    {
+      "id": "wd-547-D22-tools/opp-547-38-gfx950-mi355x-summary/SELFTEST_OUTPUT.md",
+      "check": "D22",
+      "subject": "tools/opp-547-38-gfx950-mi355x-summary/SELFTEST_OUTPUT.md",
+      "firstSeen": "2026-11-28T00:10:09.234Z"
     }
   ],
-  "said": "8 found",
+  "said": "7 found",
   "requests": 22,
-  "elapsedMs": 2720
+  "elapsedMs": 2785
 }
