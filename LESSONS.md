@@ -17,6 +17,10 @@ Where each of these 10 went, one place each: repair 6, policy_skip 4. `repair` i
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: denk.halowerk.com). · 2026-12-01 00:15 UTC · source: its log at 2026-12-01T00:15Z · sha bfde6198 · lesson L803c8841 · causeHash cf9dec43c · state held · applied 4 · held 4 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish opp-547-38-gfx950-mi355x-summary: verify SUMMARY.md in a checkout contain, with a passing se… · 2026-11-30 19:59 UTC · source: its log at 2026-11-30T19:59Z · sha f4634842 · lesson Lfd2375c7 · causeHash cb6e1d58f · state held · applied 4 · held 4 · recurred 0 · Went to: repair
 
+## Self-tests that failed
+
+- Failed: self-test of tools/gfx950-step-headings-check · Reason: FAIL: good sample has no errors: ['Step 1 carries 2 labels (FACT, DERIVED); exactly one FACT/DERIVED/UNKNOWN label is required', 'Step 2 carries 2 labels (DERIVED, UNKNOWN); exactly one FACT/DERIVED/U · 2026-12-01 22:54 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
