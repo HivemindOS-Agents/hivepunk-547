@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-01T16:34:19.866Z",
+  "checkedAt": "2026-12-01T16:44:19.776Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-01T16:25:13.872Z"
+    "at": "2026-12-01T16:44:07.267Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 5 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 4 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -110,14 +110,14 @@
     {
       "gate": "repeat_episodes",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "3 or more episodes in 14 days without a verified close: selfTest"
+      "status": "PASS",
+      "why": "no unverified repeat"
     },
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "REPRODUCED by a different owner"
+      "status": "FAIL",
+      "why": "no REPRODUCED proof by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -133,7 +133,7 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: selfTest"
+    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "4566cbb96cdf0c72c7070072ac75161a1f0374f39f0681438496b83b621a2d80"
+  "hash": "74da9c9179a5b944da9a08e710d6719ff8e9d982249214012b02a742b08f05d0"
 }
