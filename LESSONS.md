@@ -4,7 +4,7 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 9 went, one place each: repair 5, policy_skip 4. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 8 went, one place each: policy_skip 4, repair 4. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: x402.freeq.one). · 2026-12-01 16:44 UTC · source: its log at 2026-12-01T16:44Z · sha 8d7128c1 · lesson Le07c1c85 · causeHash c4e6e04cc · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/opp-547-38-gfx950-mi355x-summary/ as a Hugging Face dataset under , with a passing se… · 2026-12-01 13:44 UTC · 3rd time running · source: its log at 2026-12-01T13:44Z · sha 28d460ce · lesson L51852557 · causeHash cf8306b5f · state escalated · applied 2 · held 0 · recurred 2 · Went to: repair
@@ -14,7 +14,6 @@ Where each of these 9 went, one place each: repair 5, policy_skip 4. `repair` is
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/opp-547-38-gfx950-mi355x-summary/ as a Hugging Face dataset under , with a passing se… · 2026-12-01 01:34 UTC · source: its log at 2026-12-01T01:34Z · sha 28d460ce · lesson L51852557 · causeHash cf8306b5f · state escalated · applied 2 · held 0 · recurred 2 · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: denk.halowerk.com). · 2026-12-01 00:15 UTC · source: its log at 2026-12-01T00:15Z · sha bfde6198 · lesson L803c8841 · causeHash cf9dec43c · state held · applied 3 · held 3 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish opp-547-38-gfx950-mi355x-summary: verify SUMMARY.md in a checkout contain, with a passing se… · 2026-11-30 19:59 UTC · source: its log at 2026-11-30T19:59Z · sha f4634842 · lesson Lfd2375c7 · causeHash cb6e1d58f · state held · applied 3 · held 3 · recurred 0 · Went to: repair
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Topic: AMD Instinct MI355X (gfx950) support steps for vLLM on ROCm. Finish opp-5, with a passing se… · 2026-11-30 17:02 UTC · source: its log at 2026-11-30T17:02Z · sha fd8a0528 · lesson L8e7943cb · causeHash c80501de3 · state held · applied 4 · held 4 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
