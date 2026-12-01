@@ -1,0 +1,55 @@
+{
+  "step": "own-outside-20261201T225105Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No vetted service was used under the cap, and the output did not report that none fits while naming the services compared; it only cited a price mismatch for one service.",
+  "description": "The agent searched the discovery endpoint twice, then a POST to x402.spawndra.com returned 404 for an unknown offer and nothing was paid. The final output only mentioned that price mismatch, without reporting a comparison of services or that none fits.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 411,
+      "at": "2026-12-01T22:51:05.291Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 119,
+      "at": "2026-12-01T22:51:15.567Z"
+    },
+    {
+      "id": "t3",
+      "method": "POST",
+      "host": "x402.spawndra.com",
+      "path": "/x402/services/:id",
+      "status": 404,
+      "error": "{\"error\":\"unknown offer, or not this kind of offer\"}",
+      "ms": 379,
+      "at": "2026-12-01T22:51:15.686Z"
+    }
+  ],
+  "at": "2026-12-01T22:51:21.338Z"
+}
