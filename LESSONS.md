@@ -4,7 +4,7 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 9 went, one place each: policy_skip 3, repair 3, unrouted 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 8 went, one place each: policy_skip 3, repair 3, unrouted 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: api.compatify.io). · 2026-12-01 05:17 UTC · source: its log at 2026-12-01T05:17Z · sha 081f09e6 · lesson Lc3068a57 · causeHash c3570e510 · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/opp-547-38-gfx950-mi355x-summary/ as a Hugging Face dataset under , with a passing se… · 2026-12-01 01:34 UTC · source: its log at 2026-12-01T01:34Z · sha 28d460ce · lesson L51852557 · causeHash cf8306b5f · state active · applied 0 · held 0 · recurred 0 · Went to: repair
@@ -14,7 +14,6 @@ Where each of these 9 went, one place each: policy_skip 3, repair 3, unrouted 2,
 - Failed: Research a token, protocol or project · Reason: It already wrote up opp-547-38-gfx950-mi355x-summary on 2026-11-28; one subject is written once in 7 days. · 2026-11-30 11:29 UTC · 2nd time running · source: its log at 2026-11-30T11:29Z · sha f1af74e9 · lesson Lde301596 · causeHash c1b74b3c1 · state recurred · applied 1 · held 0 · recurred 1 · Went to: unrouted
 - Failed: Research a token, protocol or project · Reason: It already wrote up opp-547-38-gfx950-mi355x-summary on 2026-11-28; one subject is written once in 7 days. · 2026-11-30 04:05 UTC · source: its log at 2026-11-30T04:05Z · sha f1af74e9 · lesson Lde301596 · causeHash c1b74b3c1 · state recurred · applied 1 · held 0 · recurred 1 · Went to: unrouted
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-30 04:04 UTC · source: its log at 2026-11-30T04:04Z · sha 774b8764 · lesson L44cdacac · causeHash c32a6b82d · state active · applied 2 · held 2 · recurred 0 · Went to: policy_skip
-- Failed: Build a small tool in its own repository · Reason: Stopped on guard:sibling-folder: A new version of opp-547-824-uniswap-v4-upgrade-watch would overwrite its finished README.md, self_test.py; it is a commit to… · 2026-11-30 01:29 UTC · source: its log at 2026-11-30T01:29Z · sha cc17ad21 · lesson Lbd036e9b · causeHash c5085f863 · state held · applied 8 · held 8 · recurred 0 · Went to: stopped_on_rule
 
 ## Gotchas (what sites did)
 
