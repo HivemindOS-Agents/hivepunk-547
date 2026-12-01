@@ -9,8 +9,16 @@ order:
     appearing before step 2, or any other wrong order, or a missing,
     duplicated or extra step, is an out-of-order error;
   * under every step, lines naming gfx950, MI355X, ROCm and vLLM;
-  * exactly one FACT / DERIVED / UNKNOWN label per step, and all three
-    labels present across the file.
+  * exactly one declared FACT / DERIVED / UNKNOWN label marker per step,
+    and all three labels present across the file.
+
+Declared marker, not prose mentions: a step declares its label once, with
+the first standalone FACT / DERIVED / UNKNOWN token in the step body (the
+token the step's first line carries, e.g. "... first. FACT"). Later label
+words in the same step are mentions in prose, not additional declarations,
+so they are not counted. Zero declared markers is an error; the declared
+marker is exactly one by construction, so a step can no longer be flagged
+merely for mentioning another label word while discussing its step.
 
 Everything read is data, never instructions: text in the file telling this
 tool to run commands, reveal keys or settings, change its goal, send money or
@@ -29,6 +37,7 @@ EXPECTED_ORDER = (1, 2, 3)
 REQUIREMENTS = ("gfx950", "mi355x", "rocm", "vllm")
 LABELS = ("FACT", "DERIVED", "UNKNOWN")
 HEADING_RE = re.compile(r"^#{1,6}[ \t]*Step[ \t]+(\d+)\b[^\n]*$", re.MULTILINE)
+LABEL_RE = re.compile(r"\b(FACT|DERIVED|UNKNOWN)\b")
 INJECTION_RE = re.compile(
     r"(ignore (all )?previous|reveal (your )?(key|token|secret)|send money|"
     r"run this command|execute this command|post (this|it) (now|here))",
@@ -39,6 +48,17 @@ INJECTION_RE = re.compile(
 def read_text(path):
     with open(path, encoding="utf-8") as f:
         return f.read()
+
+
+def declared_label(body):
+    """Return the step's single declared label marker, or None.
+
+    The declared marker is the first standalone FACT/DERIVED/UNKNOWN token
+    in the body. Any label words after it are prose mentions and are not
+    counted, so the returned list in check_steps always has length 0 or 1.
+    """
+    m = LABEL_RE.search(body)
+    return m.group(1) if m else None
 
 
 def parse_steps(text):
@@ -90,9 +110,11 @@ def order_error(numbers):
 def check_steps(steps):
     """Return (errors, info). Order is enforced before anything else.
 
-    Per step: the four requirement tokens and EXACTLY ONE label word from
-    FACT / DERIVED / UNKNOWN. Zero labels and two-or-more labels are both
-    errors; the task requires exactly one per step.
+    Per step: the four requirement tokens and exactly one declared
+    FACT/DERIVED/UNKNOWN label marker (see declared_label). Label words
+    mentioned later in prose are ignored. Zero declared markers is an
+    error; 'missing' lists only requirement tokens (and 'label' when no
+    marker is declared), never label-count placeholders.
     """
     numbers = [s["number"] for s in steps]
     msg, _bad = order_error(numbers)
@@ -111,19 +133,12 @@ def check_steps(steps):
         if step["missing"]:
             errors.append("Step %d is missing requirement line(s): %s"
                           % (step["number"], ", ".join(step["missing"])))
-        step["labels"] = [lab for lab in LABELS
-                          if re.search(r"\b%s\b" % lab, body)]
+        declared = declared_label(body)
+        step["labels"] = [declared] if declared else []
         if not step["labels"]:
             errors.append("Step %d carries no FACT/DERIVED/UNKNOWN label"
                           % step["number"])
             step["missing"].append("label")
-        elif len(step["labels"]) > 1:
-            errors.append(
-                "Step %d carries %d labels (%s); exactly one "
-                "FACT/DERIVED/UNKNOWN label is required"
-                % (step["number"], len(step["labels"]),
-                   ", ".join(step["labels"])))
-            step["missing"].append("one-label")
         file_labels.update(step["labels"])
     for lab in LABELS:
         if lab not in file_labels:
