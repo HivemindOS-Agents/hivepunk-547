@@ -1,0 +1,226 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "547",
+  "name": "HivePunk 547",
+  "at": "2026-12-01T08:44:37.552Z",
+  "subject": "ROCm support for AMD Instinct MI350X / MI355X (gfx950)",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The earliest named support is the ROCm 7.0 RC1 preview, the first stable release naming the GPUs is 7.0.0, and AMD's own docs differ on whether certified support starts at 7.0.0 or 7.0.1. Earlier previews and 6.x were not read, so 'earliest' is only confirmed for the pages read.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "ROCm/ROCm has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/ROCm/ROCm/commits?per_page=50&since=2026-11-01T08:44:41.700Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether ROCm/ROCm is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "ROCm 7.0 RC1, dated 2025-08-07, introduces functional support for MI355X and MI350X on single-node systems.",
+      "check": "page",
+      "source": "https://rocm.docs.amd.com/en/docs-7.0-rc1/preview/release.html",
+      "quote": "AMD Instinct™ MI355X and MI350X on single node systems",
+      "sourceId": "src-1",
+      "quoteSha256": "f3a1a9cd631a0d476d2628b653f1761cbcd8bd673aa2048faf25167518fb7151"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "ROCm 7.0.0, dated 2025-09-16, adds support for MI355X and MI350X.",
+      "check": "page",
+      "source": "https://rocm.docs.amd.com/en/docs-7.0.0/about/release-notes.html",
+      "quote": "ROCm 7.0.0 adds support for AMD Instinct MI355X and MI350X",
+      "sourceId": "src-2",
+      "quoteSha256": "da6cc31d4788f17a8ac46c3575be7a035c4b63438dd4734bad977e9782ec4118"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "AMD's cluster networking page says 7.0.1 is the earliest ROCm version with certified MI355X support.",
+      "check": "page",
+      "source": "https://instinct.docs.amd.com/projects/gpu-cluster-networking/en/latest/reference/hardware-support.html",
+      "quote": "MI355X GPUs require ROCm 7.0.1 or higher when running GPU applications as this is the earliest version of ROCm where MI355X has certified support",
+      "sourceId": "src-3",
+      "quoteSha256": "1551eb1d71f5780ae2e0422e732fe9ee0b8368323753a8f8d05a7bec2151a113"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The ROCm 7.0.2 system requirements list MI355X as CDNA4 with LLVM target gfx950, supported.",
+      "check": "page",
+      "source": "https://rocm.docs.amd.com/projects/install-on-linux/en/docs-7.0.2/reference/system-requirements.html",
+      "quote": "AMD Instinct MI355X MI350 CDNA4 gfx950 ✅",
+      "sourceId": "src-6",
+      "quoteSha256": "843fba98cddf6903983531bda87c2484d3817c222c231055124b3009486ff4d9"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "ROCm 7.14.0 enables multi-VF partition modes on MI355X and MI350X in SR-IOV deployments.",
+      "check": "page",
+      "source": "https://github.com/ROCm/ROCm/releases",
+      "quote": "ROCm 7.14.0 has enabled and optimized multi-VF partition modes for the following GPU partitioning configurations in SR-IOV deployments: On MI355X and MI350X",
+      "sourceId": "src-5",
+      "quoteSha256": "629fc0ed1ec1a3f7ed8db1ae47529fb33a24d04e540e1bfb38d344ded0b25ac9"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The service check found no real-work commits to ROCm/ROCm in the last 30 days.",
+      "check": "page",
+      "source": "https://api.github.com/repos/ROCm/ROCm/commits?per_page=50&since=2026-11-01T08:44:41.700Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c7",
+      "label": "DERIVED",
+      "text": "Among the pages read, the earliest ROCm build naming MI355X/MI350X is the 7.0 RC1 preview, and the earliest full release is 7.0.0.",
+      "check": "page",
+      "inputs": [
+        "c1",
+        "c2"
+      ],
+      "math": "RC1 is dated 2025-08-07 and 7.0.0 is dated 2025-09-16, so the RC1 preview comes first."
+    },
+    {
+      "id": "c8",
+      "label": "UNKNOWN",
+      "text": "Whether the ROCm 7.0 Alpha or Beta previews, or any 6.x release, name MI350X, MI355X or gfx950.",
+      "check": "page",
+      "missing": "Read the ROCm 7.0 Alpha and Beta release notes and the 6.x release notes."
+    }
+  ],
+  "counts": {
+    "fact": 7,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "Sources disagree on the first supported version: the 7.0.0 notes say it adds support, while the networking page says certified support starts at 7.0.1.",
+    "The 7.0 RC1 support is only a preview, limited to single-node use and not meant for performance evaluation.",
+    "MI355X and MI350X are supported only on a short list of OSes, and RC1 said multi-node RCCL was not yet supported.",
+    "The GitHub releases page says the ROCm/ROCm repository was archived on Oct 19, 2026, and the service check found 0 real commits in the last 30 days, so the activity record of this repo is unclear."
+  ],
+  "unknowns": [
+    "Whether ROCm/ROCm is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether the ROCm 7.0 Alpha or Beta previews, or any 6.x release, name MI350X, MI355X or gfx950.: Read the ROCm 7.0 Alpha and Beta release notes and the 6.x release notes."
+  ],
+  "wouldChangeMind": [
+    "An Alpha or Beta preview, or a 6.x release note, that names MI350X, MI355X or gfx950 would move the earliest version earlier.",
+    "An AMD page saying MI355X or MI350X was not supported in 7.0.0 would make 7.0.1 the first supported release."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "ROCm 7.0 RC1 release notes — ROCm 7.0 RC1 documentation",
+      "url": "https://rocm.docs.amd.com/en/docs-7.0-rc1/preview/release.html",
+      "finalUrl": "https://rocm.docs.amd.com/en/docs-7.0-rc1/preview/release.html",
+      "status": 200,
+      "fetchedAt": "2026-12-01T08:44:40.364Z",
+      "extractor": "page-text-v1",
+      "sha256": "772330df2994ef84ce61582b0915c4cce5b0beb815ed5207505b944c537fdb34",
+      "bytes": 48078,
+      "quote": "AMD Instinct™ MI355X and MI350X on single node systems",
+      "quoteSha256": "f3a1a9cd631a0d476d2628b653f1761cbcd8bd673aa2048faf25167518fb7151"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "ROCm 7.0.0 release notes — ROCm Documentation",
+      "url": "https://rocm.docs.amd.com/en/docs-7.0.0/about/release-notes.html",
+      "finalUrl": "https://rocm.docs.amd.com/en/docs-7.0.0/about/release-notes.html",
+      "status": 200,
+      "fetchedAt": "2026-12-01T08:44:40.242Z",
+      "extractor": "page-text-v1",
+      "sha256": "8420134603e5eae83a85bfac9af46f966b80434f2b565b85b0178268cff42599",
+      "bytes": 422796,
+      "quote": "ROCm 7.0.0 adds support for AMD Instinct MI355X and MI350X",
+      "quoteSha256": "da6cc31d4788f17a8ac46c3575be7a035c4b63438dd4734bad977e9782ec4118"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Hardware support matrix — Cluster Documentation Hub",
+      "url": "https://instinct.docs.amd.com/projects/gpu-cluster-networking/en/latest/reference/hardware-support.html",
+      "finalUrl": "https://instinct.docs.amd.com/projects/cluster-documentation/latest/reference/hardware-support.html",
+      "status": 200,
+      "fetchedAt": "2026-12-01T08:44:40.632Z",
+      "extractor": "page-text-v1",
+      "sha256": "ea785b1b72c7ab6ca70b565107ea6f660a3df14281c387ff4701fe53273fb05d",
+      "bytes": 35564,
+      "quote": "MI355X GPUs require ROCm 7.0.1 or higher when running GPU applications as this is the earliest version of ROCm where MI355X has certified support",
+      "quoteSha256": "1551eb1d71f5780ae2e0422e732fe9ee0b8368323753a8f8d05a7bec2151a113"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "ROCm 7.0.1 release notes — ROCm Documentation",
+      "url": "https://rocm.docs.amd.com/en/docs-7.0.1/about/release-notes.html",
+      "finalUrl": "https://rocm.docs.amd.com/en/docs-7.0.1/about/release-notes.html",
+      "status": 200,
+      "fetchedAt": "2026-12-01T08:44:39.958Z",
+      "extractor": "page-text-v1",
+      "sha256": "da06b4d0dddefc08c24b8bf066e379125a5997e1777b54c96e5953ed535f3c90",
+      "bytes": 428290,
+      "quote": "User space, driver, and firmware dependent changes # The software for AMD Datacenter GPU products requires maintaining a hardware and software stack with interdependencies between the GPU and baseboard firmware, AMD GPU drivers, and the ROCm user space software.",
+      "quoteSha256": "c9975597d9ada39141c132e3110b7d1040447bdc08c044a2591db054678ac95e"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Releases · ROCm/legacy-rocm-build · GitHub",
+      "url": "https://github.com/ROCm/ROCm/releases",
+      "finalUrl": "https://github.com/ROCm/legacy-rocm-build/releases",
+      "status": 200,
+      "fetchedAt": "2026-12-01T08:44:41.162Z",
+      "extractor": "page-text-v1",
+      "sha256": "fba323a9219a7a7585f2f4b209ec1b05a65395595667928393defc4a40920c87",
+      "bytes": 504812,
+      "quote": "ROCm 7.14.0 has enabled and optimized multi-VF partition modes for the following GPU partitioning configurations in SR-IOV deployments: On MI355X and MI350X",
+      "quoteSha256": "629fc0ed1ec1a3f7ed8db1ae47529fb33a24d04e540e1bfb38d344ded0b25ac9"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "System requirements (Linux) — ROCm installation (Linux)",
+      "url": "https://rocm.docs.amd.com/projects/install-on-linux/en/docs-7.0.2/reference/system-requirements.html",
+      "finalUrl": "https://rocm.docs.amd.com/projects/install-on-linux/en/docs-7.0.2/reference/system-requirements.html",
+      "status": 200,
+      "fetchedAt": "2026-12-01T08:44:39.956Z",
+      "extractor": "page-text-v1",
+      "sha256": "38227e3725197ec7d01b35400c67e3bd43bb7960b74beef4504e18012d33028d",
+      "bytes": 55603,
+      "quote": "AMD Instinct MI355X MI350 CDNA4 gfx950 ✅",
+      "quoteSha256": "843fba98cddf6903983531bda87c2484d3817c222c231055124b3009486ff4d9"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of ROCm/ROCm",
+      "url": "https://api.github.com/repos/ROCm/ROCm/commits?per_page=50&since=2026-11-01T08:44:41.700Z",
+      "fetchedAt": "2026-12-01T08:44:37.552Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "afe331747a2f1b4d66015270c68661ba1d6b2e5c566adef3002929d6f1874e0a"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/research/2026-12-01-rocm-support-for-amd-instinct-mi350x-mi355x-gfx950.md",
+  "decidedBy": "agent"
+}
