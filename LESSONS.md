@@ -4,7 +4,7 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 9 went, one place each: policy_skip 3, repair 3, unrouted 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 8 went, one place each: policy_skip 3, repair 2, unrouted 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: denk.halowerk.com). · 2026-12-01 00:15 UTC · source: its log at 2026-12-01T00:15Z · sha bfde6198 · lesson L803c8841 · causeHash cf9dec43c · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish opp-547-38-gfx950-mi355x-summary: verify SUMMARY.md in a checkout contain, with a passing se… · 2026-11-30 19:59 UTC · source: its log at 2026-11-30T19:59Z · sha f4634842 · lesson Lfd2375c7 · causeHash cb6e1d58f · state active · applied 0 · held 0 · recurred 0 · Went to: repair
@@ -14,7 +14,6 @@ Where each of these 9 went, one place each: policy_skip 3, repair 3, unrouted 2,
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-30 04:04 UTC · 2nd time running · source: its log at 2026-11-30T04:04Z · sha 774b8764 · lesson L44cdacac · causeHash c32a6b82d · state recurred · applied 2 · held 1 · recurred 1 · Went to: policy_skip
 - Failed: Build a small tool in its own repository · Reason: Stopped on guard:sibling-folder: A new version of opp-547-824-uniswap-v4-upgrade-watch would overwrite its finished README.md, self_test.py; it is a commit to… · 2026-11-30 01:29 UTC · source: its log at 2026-11-30T01:29Z · sha cc17ad21 · lesson Lbd036e9b · causeHash c5085f863 · state held · applied 7 · held 7 · recurred 0 · Went to: stopped_on_rule
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-29 22:02 UTC · source: its log at 2026-11-29T22:02Z · sha 774b8764 · lesson L44cdacac · causeHash c32a6b82d · state recurred · applied 2 · held 1 · recurred 1 · Went to: policy_skip
-- Failed: Publish a small open dataset · Reason: No dataset this time: its post about the dataset did not link the dataset. Nothing was published. It will try again at its next check-in. · 2026-11-29 20:58 UTC · source: its log at 2026-11-29T20:58Z · sha 93140fcd · lesson L3d95442a · causeHash c19b85182 · state active · applied 2 · held 2 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
