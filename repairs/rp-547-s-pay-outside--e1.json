@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-s-pay-outside",
+  "episode": 1,
+  "repairKind": "step:pay-outside",
+  "artifact": "pay-outside",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-outside-20261128T121924Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "The step came to nothing, and no reason was recorded.",
+    "hash": "the step came to nothing, and no reason was recorded.",
+    "laterCauses": [],
+    "hashes": [
+      "the step came to nothing, and no reason was recorded."
+    ]
+  },
+  "openedAt": "2026-11-28T12:19:32.194Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "policy skip: No vetted outside service under $1 fits this step (compared: api.aiskills402.com).",
+    "at": "2026-12-01T10:34:31.660Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-08T10:34:31.660Z",
+  "cause_code": "host-record-gap",
+  "cause_class": "host-cause",
+  "cause_line": "The host's record gave no reason for this failure; the gap is the host's.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
