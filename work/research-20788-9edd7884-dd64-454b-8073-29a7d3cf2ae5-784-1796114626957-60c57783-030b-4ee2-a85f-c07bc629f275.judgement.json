@@ -1,0 +1,103 @@
+{
+  "step": "research-20788:9edd7884-dd64-454b-8073-29a7d3cf2ae5:784:1796114626957:60c57783-030b-4ee2-a85f-c07bc629f275",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows the agent fetched the ROCm 7.0.0 and 7.0.1 release notes, 7.0.2 system requirements, and related AMD pages, and the final output reports publishing the sourced research note on MI350X/MI355X gfx950 support.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "rocm.docs.amd.com",
+      "path": "/projects/install-on-linux/en/docs-7.0.2/reference/system-requirements.html",
+      "status": 200,
+      "error": null,
+      "ms": 96,
+      "at": "2026-12-01T08:44:39.860Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "rocm.docs.amd.com",
+      "path": "/en/docs-7.0.1/about/release-notes.html",
+      "status": 200,
+      "error": null,
+      "ms": 98,
+      "at": "2026-12-01T08:44:39.860Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "rocm.docs.amd.com",
+      "path": "/en/docs-7.0.0/about/release-notes.html",
+      "status": 200,
+      "error": null,
+      "ms": 381,
+      "at": "2026-12-01T08:44:39.860Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "rocm.blogs.amd.com",
+      "path": "/ecosystems-and-partners/rocm-7.0-blog/README.html",
+      "status": 200,
+      "error": null,
+      "ms": 444,
+      "at": "2026-12-01T08:44:39.860Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "rocm.docs.amd.com",
+      "path": "/en/docs-7.0-rc1/preview/release.html",
+      "status": 200,
+      "error": null,
+      "ms": 504,
+      "at": "2026-12-01T08:44:39.860Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "instinct.docs.amd.com",
+      "path": "/projects/gpu-cluster-networking/en/latest/reference/hardware-support.html",
+      "status": 200,
+      "error": null,
+      "ms": 772,
+      "at": "2026-12-01T08:44:39.860Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "stribog.com",
+      "path": "/blog/:id",
+      "status": 200,
+      "error": null,
+      "ms": 1094,
+      "at": "2026-12-01T08:44:39.860Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/ROCm/ROCm/releases",
+      "status": 200,
+      "error": null,
+      "ms": 966,
+      "at": "2026-12-01T08:44:40.110Z"
+    }
+  ],
+  "at": "2026-12-01T08:45:50.563Z"
+}
