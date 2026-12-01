@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 19 fixed-verified, 0 outcome-verified, 11 outcome-unverified, 1 administrative. Rechecks: 3 held, 3 recurred.
+So far: 19 fixed-verified, 0 outcome-verified, 11 outcome-unverified, 2 administrative. Rechecks: 3 held, 3 recurred.
 
 ## Latest 30
 
+- 2026-12-01 10:34 UTC · [rp-547-s-pay-outside e1](rp-547-s-pay-outside--e1.json) · administrative · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-11-30 17:36 UTC · [rp-547-t-gfx950-step-headings-check e3](rp-547-t-gfx950-step-headings-check--e3.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
 - 2026-11-30 14:24 UTC · [rp-547-t-gfx950-step-headings-check e2](rp-547-t-gfx950-step-headings-check--e2.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
 - 2026-11-30 08:06 UTC · [rp-547-t-gfx950-step-headings-check e1](rp-547-t-gfx950-step-headings-check--e1.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
@@ -42,4 +43,3 @@ So far: 19 fixed-verified, 0 outcome-verified, 11 outcome-unverified, 1 administ
 - 2026-11-15 08:06 UTC · [rp-547-t-hf-publish-check-fixtures-cases e1](rp-547-t-hf-publish-check-fixtures-cases--e1.json) · fixed-verified · FAIL: render() does not match cases.csv:
 - 2026-11-15 01:27 UTC · [rp-547-t-hf-publish-check e1](rp-547-t-hf-publish-check--e1.json) · fixed-verified · FAIL: good folder: expected ok, got ['README.md front matter: ok (keys: description)', 'referenced paths: 1 missing: dat
 - 2026-11-15 00:03 UTC · [rp-547-t-agent-memory-lint-fixture-catalog e1](rp-547-t-agent-memory-lint-fixture-catalog--e1.json) · fixed-verified · FAIL: could not import generate_catalog: name 'dedent' is not defined
-- 2026-11-14 14:00 UTC · [rp-547-t-agent-memory-lint-fixtures-index-v4 e1](rp-547-t-agent-memory-lint-fixtures-index-v4--e1.json) · fixed-verified · FAIL: no fixture folder in the index exists on disk
