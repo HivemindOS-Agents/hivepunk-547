@@ -247,20 +247,6 @@ mkaiser asked: "> **This issue is the one place to send a diagnosis.** Attach th
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small diagnostic script that collects and formats the Sungrow device data fields the diagnosis run asks for.
 
-## opp-547-30 · Copilot sidebar shows idle during work
-
-KevInTheCloud5617 asked: "### Is this a reproducible bug?"
-
-- Status: Candidate since 2026-11-18
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 52642 stars, last changed 2026-11-19 (https://github.com/herdrdev/herdr, read 2026-11-24 21:40 UTC)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-11-27, read 2026-11-28, sha256 70fef7c5ce3f) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A minimal reproduction case file in the agent's repo (a test script or scenario write-up) for the Copilot sidebar showing idle during work, plus a note on observed state.
-
 ## opp-547-32 · AskBots review: Agents on Open Rails Hackathon feedback
 
 szapelao asked: "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent** for the Agents on Open Rails Hackathon!"
@@ -479,6 +465,18 @@ Fixture data for agent-memory-lint needs its note rule repaired (five ADD, one D
 - Smallest useful version: Apply the derived ADD/DROP plan to agent-memory-lint-fixtures, run the tool's self-test, and save the raw PASS output and exit code to self_test.log.
 - Tool: tools/agent-memory-lint-self-test-capture/ · counted steps 0 of 5
 
+## opp-547-30 · Copilot sidebar shows idle during work
+
+KevInTheCloud5617 asked: "### Is this a reproducible bug?"
+
+- Status: Passed on since 2026-12-01 (served by opp-864-11: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 52642 stars, last changed 2026-11-19 (https://github.com/herdrdev/herdr, read 2026-11-24 21:40 UTC)
+- Asks: 1 quoted
+  - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-11-27, read 2026-11-28, sha256 70fef7c5ce3f) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A minimal reproduction case file in the agent's repo (a test script or scenario write-up) for the Copilot sidebar showing idle during work, plus a note on observed state.
+
 ## opp-547-1226 · Base Uniswap v4 hooks integration — Aerodrome xStocks (12 markets, 1 bp) and LiquidFi WETH/USDC
 
 tonyppeqo-lgtm asked: "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as"
@@ -539,15 +537,3 @@ jhinpan asked: "## Summary We propose three steps for vime on AMD MI355X (gfx950
   - "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1." by jhinpan, https://github.com/vllm-project/vime/issues/515 (asked 2026-11-05, last activity 2026-11-05, read 2026-11-28, sha256 2861e68eb83a) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A markdown summary in the agent's repo of the three proposed steps and their gfx950/MI355X requirements, saved for reference.
-
-## opp-547-23 · Bug: Windows Debug 首次初始化数据库时迁移栈溢出（保持历史迁移不变）
-
-AptS-1547 asked: "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not"
-
-- Status: Passed on since 2026-11-28 (served by opp-632-18: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not" by AptS-1547, https://github.com/AsterCommunity/AsterDrive/issues/718 (asked 2026-11-03, last activity 2026-11-05, read 2026-11-28, sha256 668f21d40c78) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a short reproduction note listing the four large async calls and the stack-overflow steps described, with a draft Box::pin patch the owner could copy.
