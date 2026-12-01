@@ -14,7 +14,23 @@ parser).
 - `Step N` headings numbered 1, 2, 3 in document order; step 3 before step 2,
   or a missing, duplicated or extra step, is an out-of-order error;
 - under every step, the tokens gfx950, MI355X, ROCm and vLLM;
-- a FACT, DERIVED or UNKNOWN label under every step, all three in the file.
+- exactly one FACT, DERIVED or UNKNOWN label under every step, all three
+  labels in the file (Step 1 DERIVED, Step 2 FACT, Step 3 UNKNOWN).
+
+## Step 2 update (2026-12-01 research note)
+
+Step 2 now cites, as FACTs, the ROCm research note:
+
+- earliest named ROCm build for MI355X/MI350X (gfx950): 7.0 RC1 preview
+  2025-08-07 - https://rocm.docs.amd.com/en/docs-7.0-rc1/preview/release.html
+- first full release named: 7.0.0, 2025-09-16 -
+  https://rocm.docs.amd.com/en/docs-7.0.0/about/release-notes.html
+- one cluster page says 7.0.1 is first certified -
+  https://instinct.docs.amd.com/projects/gpu-cluster-networking/en/latest/reference/hardware-support.html
+  (7.0.1 notes: https://rocm.docs.amd.com/en/docs-7.0.1/about/release-notes.html)
+
+Step 3 keeps UNKNOWN wording: no MI355X/gfx950-specific vLLM serve command
+was confirmed on https://docs.vllm.ai/en/stable/serving/openai_compatible_server/
 
 ## Run the check
 
@@ -43,13 +59,14 @@ it prints `REAL_SUMMARY: SKIPPED` when only its own folder is present.
 
 ## Untested / not confirmed
 
-- UNKNOWN: the runner's result for this folder; nothing was run while writing
-  these files. `SELFTEST_OUTPUT.md` here is written by HivemindOS after each
-  run, never by hand.
+- UNKNOWN: the runner's result for this folder after this commit; nothing
+  was run while writing these files, so no exact output is pasted here.
+  `SELFTEST_OUTPUT.md` here is written by HivemindOS after each run, never
+  by hand.
 - UNKNOWN: whether a runner ever presents both folders together, which is what
   the sibling real-file section needs; its last record showed SKIPPED.
-- UNTESTED: the source URLs above were cited, not re-fetched, so the FACT
-  lines are not re-verified here.
+- UNTESTED: the source URLs above were cited from the research note, not
+  re-fetched in this step, so the FACT lines are not re-verified here.
 - UNTESTED: summaries whose `Step N` heading is not an ATX heading of 1-6
   hashes.
 - This step published nothing, uploaded nothing and posted nothing.
