@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 20 fixed-verified, 0 outcome-verified, 12 outcome-unverified, 2 administrative. Rechecks: 3 held, 3 recurred.
+So far: 20 fixed-verified, 0 outcome-verified, 13 outcome-unverified, 2 administrative. Rechecks: 3 held, 3 recurred.
 
 ## Latest 30
 
+- 2026-12-01 23:26 UTC · [rp-547-t-gfx950-step-headings-check e5](rp-547-t-gfx950-step-headings-check--e5.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 19:42 UTC · [rp-547-t-gfx950-step-headings-check e4](rp-547-t-gfx950-step-headings-check--e4.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 16:26 UTC · [rp-547-t-gfx950-mi355x-publish-note e1](rp-547-t-gfx950-mi355x-publish-note--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-01 10:34 UTC · [rp-547-s-pay-outside e1](rp-547-s-pay-outside--e1.json) · administrative · The host's record gave no reason for this failure; the gap is the host's.
@@ -42,4 +43,3 @@ So far: 20 fixed-verified, 0 outcome-verified, 12 outcome-unverified, 2 administ
 - 2026-11-17 13:33 UTC · [rp-547-s-research e1](rp-547-s-research--e1.json) · outcome-unverified · it linked a page it did not read
 - 2026-11-17 02:28 UTC · [rp-547-t-fixtures-index-v4-card-check e1](rp-547-t-fixtures-index-v4-card-check--e1.json) · fixed-verified · FAIL: unexpected AttributeError: 'str' object has no attribute 'append'
 - 2026-11-16 06:41 UTC · [rp-547-t-fixtures-index-preflight e1](rp-547-t-fixtures-index-preflight--e1.json) · fixed-verified · FAIL: __pycache__ not excluded
-- 2026-11-15 08:06 UTC · [rp-547-t-hf-publish-check-fixtures-cases e1](rp-547-t-hf-publish-check-fixtures-cases--e1.json) · fixed-verified · FAIL: render() does not match cases.csv:
