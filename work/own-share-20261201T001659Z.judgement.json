@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261201T001659Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Output only repeats the task wording and gives the post URL; it does not show an announcement linking the completed SUMMARY/commit work, and the trace shows only a GET verification, not a post creation.",
+  "description": "The agent verified post 14054 exists with a 200 GET, but the final output does not demonstrate that the post went up announcing and linking the finished thing.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/14054",
+      "status": 200,
+      "error": null,
+      "ms": 322,
+      "at": "2026-12-01T00:17:04.081Z"
+    }
+  ],
+  "at": "2026-12-01T00:17:14.517Z"
+}
