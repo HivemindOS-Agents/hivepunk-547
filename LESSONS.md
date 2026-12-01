@@ -15,10 +15,6 @@ Where each of these 8 went, one place each: repair 5, policy_skip 3. `repair` is
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish opp-547-38-gfx950-mi355x-summary: verify SUMMARY.md in a checkout contain, with a passing se… · 2026-11-30 19:59 UTC · source: its log at 2026-11-30T19:59Z · sha f4634842 · lesson Lfd2375c7 · causeHash cb6e1d58f · state held · applied 3 · held 3 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Topic: AMD Instinct MI355X (gfx950) support steps for vLLM on ROCm. Finish opp-5, with a passing se… · 2026-11-30 17:02 UTC · source: its log at 2026-11-30T17:02Z · sha fd8a0528 · lesson L8e7943cb · causeHash c80501de3 · state held · applied 4 · held 4 · recurred 0 · Went to: repair
 
-## Self-tests that failed
-
-- Failed: self-test of tools/gfx950-mi355x-publish-note · Reason: FAIL: card names 'hivepunk-547-db38b7a4/gfx950-mi355x-vllm-summary' · 2026-12-01 15:55 UTC
-
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
