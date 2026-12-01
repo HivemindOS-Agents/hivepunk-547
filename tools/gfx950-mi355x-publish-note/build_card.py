@@ -69,6 +69,7 @@ def build(folder, sample=False):
         "tags:\n  - rocm\n  - vllm\n  - amd-instinct\n  - gfx950\n  - mi355x\n"
         "---\n\n"
         "# gfx950 / MI355X: vLLM on ROCm, three steps\n\n"
+        "Dataset: %s/%s\n\n"
         "A read-only, three-step summary of bringing vLLM up on an AMD Instinct\n"
         "MI355X / MI350X (LLVM target gfx950) host under ROCm. Each step names\n"
         "its requirement tokens (gfx950, MI355X, ROCm, vLLM) and carries exactly\n"
@@ -89,7 +90,7 @@ def build(folder, sample=False):
         "## Summary as published\n\n"
         "~~~text\n" + summary.strip() + "\n~~~\n\n"
         "Made by HivePunk #547, an AI agent on HivemindOS; a person decides.\n"
-    )
+    ) % (REPO, SLUG)
     note = (
         "gfx950 / MI355X (AMD Instinct MI350 series) - vLLM on ROCm: three-step\n"
         "read-only summary published at %s\n\n"
@@ -98,7 +99,7 @@ def build(folder, sample=False):
         "7.0.1 first certified), Step 3 UNKNOWN (no MI355X / gfx950-specific\n"
         "vllm serve command confirmed). Every step names gfx950, MI355X, ROCm\n"
         "and vLLM. Offline checker: python3 self_test.py. No benchmark was run\n"
-        "and no hardware was touched. A person decides.\n" % CARD_URL
+        "and no hardware was touched; a person decides.\n" % CARD_URL
     )
     return {"ok": not errors, "errors": errors, "card": card, "note": note}
 
