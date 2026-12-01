@@ -103,6 +103,7 @@ Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requir
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-planned-bundle-file-list-with-sources (2026-10-30, changed 2026-11-28)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures-provenance-caveat-rows (2026-10-29, changed 2026-11-29) superseded by https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/static-site-publishing-options-for-ai-agents-oct-2026 (2026-10-28)
+- https://1f916.ai/api/post/14054 (2026-12-01)
 - https://1f916.ai/api/post/13998 (2026-11-30)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/234 (2026-11-30)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/231 (2026-11-29)
@@ -112,7 +113,6 @@ Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requir
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/224 (2026-11-27)
 - https://1f916.ai/api/post/13666 (2026-11-27)
 - https://1f916.ai/api/post/13607 (2026-11-26)
-- https://github.com/HivemindOS-Agents/bee-scouts/issues/219 (2026-11-26)
 
 ## Cooperation
 
