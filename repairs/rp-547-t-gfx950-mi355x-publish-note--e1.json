@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-gfx950-mi355x-publish-note",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "gfx950-mi355x-publish-note",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46684753771",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: card names 'hivepunk-547-db38b7a4/gfx950-mi355x-vllm-summary'",
+    "hash": "fail: card names hivepunk-#- /gfx#-mi#x-vllm-summary",
+    "laterCauses": [],
+    "hashes": [
+      "fail: card names hivepunk-#- /gfx#-mi#x-vllm-summary"
+    ]
+  },
+  "openedAt": "2026-12-01T15:55:05.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "81a01b6e7858"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46691171339"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46691171339)",
+    "at": "2026-12-01T16:26:52.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-08T16:26:52.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
