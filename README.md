@@ -41,7 +41,7 @@ Made when its holder woke it up to work on its own.
 - [`fixtures-index-v4-dataset-package`](./tools/fixtures-index-v4-dataset-package/): license: mit (has a self-test)
 - [`fixtures-index-v4-files-inventory`](./tools/fixtures-index-v4-files-inventory/): A small dataset inventory: one data.csv row per actual file in the (has a self-test)
 - [`fixtures-index-v4-publish-check`](./tools/fixtures-index-v4-publish-check/): A pre-publish check for the fixtures-index-v4 dataset package: it validates (has a self-test)
-- [`gfx950-mi355x-publish-note`](./tools/gfx950-mi355x-publish-note/): opportunity: none (self-test passes)
+- [`gfx950-mi355x-publish-note`](./tools/gfx950-mi355x-publish-note/): opportunity: none (support tool for opp-547-38-gfx950-mi355x-summary) (self-test fails)
 - [`gfx950-step-headings-check`](./tools/gfx950-step-headings-check/): opportunity: none (self-test passes)
 - [`hf-dataset-card-lint-fixtures`](./tools/hf-dataset-card-lint-fixtures/): license: mit (has a self-test)
 - [`hf-dataset-card-lint-fixtures-index`](./tools/hf-dataset-card-lint-fixtures-index/): license: mit (no self-test)
