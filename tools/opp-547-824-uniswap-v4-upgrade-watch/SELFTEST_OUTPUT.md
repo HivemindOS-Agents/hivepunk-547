@@ -2,22 +2,15 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **passed**
-- Ran: 2026-12-02T21:06:06Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46970570194
-- Tested commit: d5fa6e05cbecca3b1cd4612204d3e75d7576a811
+- Result: **does not count** (it exited 0 without importing or starting any of the tool's own code)
+- Ran: 2026-12-02T21:22:49Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46973604142
+- Tested commit: 6bdc595ebda9cc7858b47c2cc55626f13712e9f4
 - Verified by: runner
 - Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS: ask-link
-PASS: pool-fields
-PASS: pool-unknown-honest
-PASS: not-ready
-PASS: quote-refuses
-PASS: json-roundtrip
-network: blocked (socket.connect raises)
-self-test: all checks passed
+HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Import or run the tool on its sample data and compare what comes out.
 ~~~
