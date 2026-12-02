@@ -34,7 +34,6 @@ try:
         check("missing-step-flagged", any("Step 3" in p for p in mod.check(mp,mj)))
         check("missing-file-2", mod.main(["/nonexistent/SUMMARY.md",gj])==2)
         check("usage-2", mod.main(["only-one"])==2)
-    # Real-format sample matching repo SUMMARY.md / summary.json titles.
     check("real-titles", mod.parse_headings("## Step 1 - pin the stack\n## Step 2 - kernel path\n## Step 3 - throughput\n")=={1:"pin the stack",2:"kernel path",3:"throughput"})
 except Exception as e:
     print("FAIL: exception %r"%e); results.append(False)
