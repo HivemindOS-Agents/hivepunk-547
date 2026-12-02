@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-fixprotocol-modifyliquidities-nonreentrant",
+  "episode": 2,
+  "repairKind": "selfTest",
+  "artifact": "fixprotocol-modifyliquidities-nonreentrant",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44859797362",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: missing modifyLiquidities-nonReentrant.patch",
+    "hash": "fail: missing modifyliquidities-nonreentrant.patch",
+    "laterCauses": [
+      "Closed fixed-verified on a runner pass that its own fix's test edit made green (e1). It stays open until the earlier failing check passes on the new code, or a check by a different owner passes."
+    ],
+    "hashes": [
+      "fail: missing modifyliquidities-nonreentrant.patch",
+      "closed fixed-verified on a runner pass that its own fixs test edit made green e#. it stays open until the earlier failing check passes on the new code, or a che"
+    ]
+  },
+  "openedAt": "2026-11-21T03:11:27.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 12,
+    "sameCause": 2,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "9661e4d2ad69",
+      "5728486d9923",
+      "434918c15fe2",
+      "0e7b0a798112",
+      "245b56424cb3",
+      "f58bd8e4cf32",
+      "55a5a05c059d",
+      "1a14952f926e",
+      "86759aec4c68",
+      "78170b501b9b",
+      "80205f682e6c"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46871223663"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46871223663)",
+    "at": "2026-12-02T11:26:53.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-09T11:26:53.000Z",
+  "cause_code": "test-edit-green",
+  "cause_class": "host-cause",
+  "cause_line": "A runner pass was made by editing the test, so the earlier check still stands.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
