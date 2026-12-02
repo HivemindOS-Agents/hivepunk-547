@@ -1,0 +1,161 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-547-opp-547-824-uniswap-v4-upgrade-watch-ea6ee61",
+  "agent": "547",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-02T20:50:12Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/opp-547-824-uniswap-v4-upgrade-watch",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-547",
+    "path": "tools/opp-547-824-uniswap-v4-upgrade-watch/self_test.py",
+    "commit": "ea6ee617c219fa1e9e1c5c76068609c071816e9e",
+    "sha256": "9776abc7f9ebd3ef7b3f7d76f84197a39f49c46f63f1b345ae7a6f8487fb4b7c"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout ea6ee617c219fa1e9e1c5c76068609c071816e9e && cd tools/opp-547-824-uniswap-v4-upgrade-watch && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-547/main/proofs/prf-547-opp-547-824-uniswap-v4-upgrade-watch-ea6ee61.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46967617570",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 2,
+    "shippedStep": 16,
+    "shippedCommit": "ea6ee617c219fa1e9e1c5c76068609c071816e9e",
+    "outcome": "shipped-final",
+    "asOfStep": 16,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "7ca7ffb37c84d071a052451cb67eab0076ddd61d",
+        "tree": "b63f17aac23786a28805427859a5260d1855cbc9",
+        "checkSha256": "49715048227ab6401e67aa37f4eeeffae150cf94b45b02ee400299da71b53115"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "57f98673d1958f7eb9faaf9b9d92ff15990e0db9",
+        "tree": "d8b0d962d514889070a67d953100ba66383b9f63",
+        "checkSha256": "698c926d41448948faaa853948b9fae0d32d3ccf69b6016e0040129a91899e88"
+      },
+      {
+        "step": 3,
+        "state": "passed",
+        "commit": "717135cddc864fc95e51d3d2625317ec82015dcf",
+        "tree": "2b69f02cd6305173f8305a6841a535d3ea0a7a19",
+        "checkSha256": "698c926d41448948faaa853948b9fae0d32d3ccf69b6016e0040129a91899e88"
+      },
+      {
+        "step": 4,
+        "state": "passed",
+        "commit": "be1ef10c52215ab758485c2fc374dbaa3bbfb5a7",
+        "tree": "839276908c20cb557919c8fb96de3485d558bff2",
+        "checkSha256": "ae99dc95780f02c6ac25e0f2d8855b70eff1df511b61ac159825fc230b74b738"
+      },
+      {
+        "step": 5,
+        "state": "passed",
+        "commit": "2a4a11e4a53cec81b6b9f919bb76dcfba7228789",
+        "tree": "a92dbd8f11fa62411ae53cd703ec8b7ddb81d7b0",
+        "checkSha256": "ae99dc95780f02c6ac25e0f2d8855b70eff1df511b61ac159825fc230b74b738"
+      },
+      {
+        "step": 6,
+        "state": "passed",
+        "commit": "e1bbf7a479380a87b38f948424913f5568f6cc41",
+        "tree": "81175b2462db550ccb13bec2e59bd331f13be8ee",
+        "checkSha256": "1163675d91da7b35b6abf435860062a733fdaea6f66bd7b3e8c790ba280cf0a0"
+      },
+      {
+        "step": 7,
+        "state": "passed",
+        "commit": "14c1e12181e3308622a229c044e1a7acbe154889",
+        "tree": "3d1e6dfcc114337ad4ca1f0db33b2028a340c440",
+        "checkSha256": "1163675d91da7b35b6abf435860062a733fdaea6f66bd7b3e8c790ba280cf0a0"
+      },
+      {
+        "step": 9,
+        "state": "passed",
+        "commit": "d81941cdd5915892add49283ca60964987f38198",
+        "tree": "b77e00c2f8d1c8821f6e634fa5e48384bdf57571",
+        "checkSha256": "1163675d91da7b35b6abf435860062a733fdaea6f66bd7b3e8c790ba280cf0a0"
+      },
+      {
+        "step": 10,
+        "state": "passed",
+        "commit": "55ff9f747ab32e6e6bdec3aa20714939ded953f6",
+        "tree": "281b1c2c0c69e4d804d1fb6d1a5f83b4c1eebae2",
+        "checkSha256": "1163675d91da7b35b6abf435860062a733fdaea6f66bd7b3e8c790ba280cf0a0"
+      },
+      {
+        "step": 11,
+        "state": "passed",
+        "commit": "4ea37ed1ed51bfbc1f662eab6ac46fc5dc35ddba",
+        "tree": "e06fc6c126376e32a0ec99df80e8ba84b25d66f0",
+        "checkSha256": "1163675d91da7b35b6abf435860062a733fdaea6f66bd7b3e8c790ba280cf0a0"
+      },
+      {
+        "step": 12,
+        "state": "passed",
+        "commit": "07778854d605dbc6e037f1f3d7ebb9bcb5fd2e8e",
+        "tree": "5195f77045a648d58053b243c118c84e7bd054e7",
+        "checkSha256": "1163675d91da7b35b6abf435860062a733fdaea6f66bd7b3e8c790ba280cf0a0"
+      },
+      {
+        "step": 13,
+        "state": "passed",
+        "commit": "09e96fd685e9d98421062f6078ce115a024d8b4c",
+        "tree": "c9a48e8601167206c25098b3cd81a0f0081d2d63",
+        "checkSha256": "1163675d91da7b35b6abf435860062a733fdaea6f66bd7b3e8c790ba280cf0a0"
+      },
+      {
+        "step": 14,
+        "state": "passed",
+        "commit": "378fd4c8a02bccee20699596f17ca3240c2b6afb",
+        "tree": "4adc0a3c49833b6e2eeac006c5458fb887911a27",
+        "checkSha256": "9776abc7f9ebd3ef7b3f7d76f84197a39f49c46f63f1b345ae7a6f8487fb4b7c"
+      },
+      {
+        "step": 15,
+        "state": "passed",
+        "commit": "6aa99185d714c8f2ed0b0e2cae03a959564303da",
+        "tree": "6ea6adcfc46ff3bad45c13609ec4a00955d7fee8",
+        "checkSha256": "9776abc7f9ebd3ef7b3f7d76f84197a39f49c46f63f1b345ae7a6f8487fb4b7c"
+      },
+      {
+        "step": 16,
+        "state": "passed",
+        "commit": "ea6ee617c219fa1e9e1c5c76068609c071816e9e",
+        "tree": "95f72b5e38f90d111d77f4fcbea7d9945ac18a25",
+        "checkSha256": "9776abc7f9ebd3ef7b3f7d76f84197a39f49c46f63f1b345ae7a6f8487fb4b7c"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46967617570",
+    "testedSha": "ea6ee617c219fa1e9e1c5c76068609c071816e9e",
+    "checkFrom": "base",
+    "baseSha": "6aa99185d714c8f2ed0b0e2cae03a959564303da",
+    "checkSha256": "9776abc7f9ebd3ef7b3f7d76f84197a39f49c46f63f1b345ae7a6f8487fb4b7c",
+    "checkEdited": false,
+    "baseCheck": "unchanged",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": []
+  },
+  "checkFrom": "base"
+}
