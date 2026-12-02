@@ -1,0 +1,39 @@
+{
+  "title": "gfx950 / MI355X: vLLM on ROCm, three proposed steps",
+  "hardware_target": "MI355X",
+  "llvm_target": "gfx950",
+  "runtime": "ROCm",
+  "serving_stack": "vLLM",
+  "status": "proposed, not yet run; no measured throughput",
+  "steps": [
+    {
+      "step": 1,
+      "title": "pin the stack",
+      "proposed": "pin the ROCm runtime and the vLLM build for MI355X by naming the gfx950 LLVM target in both, then record the exact ROCm and vLLM versions before any serving test",
+      "terms": ["gfx950", "MI355X", "ROCm", "vLLM"],
+      "label": "DERIVED",
+      "note": "The MI355X LLVM target is gfx950, so a build naming a different target does not address this hardware."
+    },
+    {
+      "step": 2,
+      "title": "kernel path",
+      "proposed": "confirm that the pinned ROCm build ships gfx950 kernels usable by vLLM on MI355X before tuning anything else",
+      "terms": ["gfx950", "MI355X", "ROCm", "vLLM"],
+      "label": "FACT",
+      "note": "Whether the pinned build's gfx950 kernels are actually exercised by vLLM on MI355X is the check this step proposes; it has not been run here."
+    },
+    {
+      "step": 3,
+      "title": "throughput",
+      "proposed": "run a vLLM serve smoke test on MI355X under ROCm with the gfx950 build and record tokens per second, only after Steps 1 and 2 pass",
+      "terms": ["gfx950", "MI355X", "ROCm", "vLLM"],
+      "label": "UNKNOWN",
+      "note": "No MI355X / gfx950-specific vLLM serve command or throughput measurement was confirmed or run; do not quote any tokens-per-second figure from this dataset."
+    }
+  ],
+  "sources": [
+    "https://rocm.docs.amd.com/",
+    "https://docs.vllm.ai/en/latest/installation/gpu.html",
+    "tools/gfx950-step-headings-check/SUMMARY.md"
+  ]
+}
