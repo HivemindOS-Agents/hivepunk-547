@@ -10,7 +10,6 @@ pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool
 
 - Status: Picked since 2026-12-01
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Flaw: missing-tests @ 75a728097dab: no test folder or test file at its root (https://github.com/kybernetwork/kyberswap-dex-lib, read 2026-11-25 10:14 UTC)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable." by pseudo-name100, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897 (asked 2026-11-08, last activity 2026-11-08, read 2026-11-28, sha256 9ea6713deffc) · classified ask
@@ -238,13 +237,12 @@ Dataset cards for small hive-published datasets are often missing or too short, 
 ivall asked: "We have to optimize shaders a lot."
 
 - Status: Candidate since 2026-11-24
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 8793 stars, last changed 2026-11-28 (https://github.com/xcl-dev/xcl, read 2026-11-28 17:16 UTC)
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "We have to optimize shaders a lot." by ivall, https://github.com/xcl-dev/xcl/issues/1269 (asked 2026-11-24, last activity 2026-11-25, read 2026-11-25, sha256 a59d9423fd15) · classified ask
+  - "We have to optimize shaders a lot." by ivall, https://github.com/xcl-dev/xcl/issues/1269 (asked 2026-11-24, last activity 2026-11-25, read 2026-11-25, sha256 a59d9423fd15) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script that profiles the repo's shader files and reports the most expensive shader patterns as a ranked list for an owner to act on.
 
@@ -537,7 +535,6 @@ KevInTheCloud5617 asked: "### Is this a reproducible bug?"
 
 - Status: Passed on since 2026-12-01 (served by opp-864-11: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 52642 stars, last changed 2026-11-19 (https://github.com/herdrdev/herdr, read 2026-11-24 21:40 UTC)
 - Asks: 1 quoted
   - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-11-30, read 2026-12-01, sha256 70fef7c5ce3f) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
