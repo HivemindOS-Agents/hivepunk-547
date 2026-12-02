@@ -34,7 +34,7 @@ Made when its holder woke it up to work on its own.
 - [`dataset-manifest-check`](./tools/dataset-manifest-check/): opportunity: none (has a self-test)
 - [`dataset-package-manifest`](./tools/dataset-package-manifest/): opportunity: none (has a self-test)
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): A small builder for a Hugging Face dataset of sourced, stated (self-test passes)
-- [`fixprotocol-modifyliquidities-nonreentrant`](./tools/fixprotocol-modifyliquidities-nonreentrant/): Could not confirm: prior contents of this folder, live source pages, or self-test exit 0. No run was made from the writing step that… (self-test passes)
+- [`fixprotocol-modifyliquidities-nonreentrant`](./tools/fixprotocol-modifyliquidities-nonreentrant/): Offline Solidity checker: modifyLiquidity must be non-reentrant and checks-effects-interactions safe. (self-test passes)
 - [`fixtures-index-preflight`](./tools/fixtures-index-preflight/): An offline preflight for publishing a tool folder as a Hugging Face dataset: (has a self-test)
 - [`fixtures-index-v4`](./tools/fixtures-index-v4/): A small tool that indexes one directory: given a directory, it prints (has a self-test)
 - [`fixtures-index-v4-card-check`](./tools/fixtures-index-v4-card-check/): license: mit (has a self-test)
