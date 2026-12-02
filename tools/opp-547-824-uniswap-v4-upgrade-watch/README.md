@@ -28,6 +28,9 @@ Do not use it to quote tokens per second or install commands.
 Not validated by a local run in this writing step (no shell here);
 no pass is claimed for this JSON. The runner's SELFTEST_OUTPUT.md for
 `python3 self_test.py` in the parent folder is authoritative.
+self_test.py imports hollow_hook.py and runs it on hollow_pool.json
+(ask-link, UNKNOWN honesty, not-ready, quote-refuses) plus the gfx950
+summary checks, so it exercises the tool's own code.
 
 ## Publication
 
