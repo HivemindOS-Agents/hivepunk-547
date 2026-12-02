@@ -54,17 +54,6 @@ def read_text(path):
 
 
 def declared_labels(body, heading=""):
-    """Return every label the step declares, in order, one per match.
-
-    The declaration is the step heading line plus the step's first
-    non-blank body line. Every standalone FACT/DERIVED/UNKNOWN token in
-    those two lines is collected (including a label after a colon or
-    dash, or at the end after a period), so a declaration naming two
-    labels returns both and check_steps can reject the two-label case
-    rather than lose it to a first-match-only search. Later lines are
-    prose: a label word there is a mention and is not returned. The
-    result has length 0 (no declaration) or 1 normally.
-    """
     labels = [m.group(1) for m in LABEL_RE.finditer(heading or "")]
     for line in body.splitlines():
         if not line.strip():
@@ -75,13 +64,11 @@ def declared_labels(body, heading=""):
 
 
 def declared_label(body, heading=""):
-    """Back-compat: the step's first declared label, or None."""
     labels = declared_labels(body, heading)
     return labels[0] if labels else None
 
 
 def parse_steps(text):
-    """Return (steps, errors). Each step: number, heading, body."""
     errors = []
     if INJECTION_RE.search(text):
         errors.append("file contains instruction-like text; treated as data, ignored")
@@ -100,11 +87,6 @@ def parse_steps(text):
 
 
 def order_error(numbers):
-    """Return (message, offending number) when the heading order is wrong.
-
-    Runs before every other check, so an out-of-order file can never be
-    reported as passing. Step 3 before step 2 gives a message naming both.
-    """
     expected = " ".join(str(n) for n in EXPECTED_ORDER)
     if not numbers:
         return ("out-of-order: no Step heading found; expected Step %s"
@@ -127,16 +109,6 @@ def order_error(numbers):
 
 
 def check_steps(steps):
-    """Return (errors, info). Order is enforced before anything else.
-
-    Per step: the four requirement tokens and exactly one declared
-    FACT/DERIVED/UNKNOWN label marker (see declared_labels, which scans
-    the heading line and the first non-blank body line). Label words
-    mentioned later in prose are ignored. Zero declared markers is an
-    error, and more than one declared marker in the declaration is an
-    error too. 'missing' lists only requirement tokens (and 'label'
-    when no marker is declared), never label-count placeholders.
-    """
     numbers = [s["number"] for s in steps]
     msg, _bad = order_error(numbers)
     for s in steps:
@@ -174,7 +146,6 @@ def check_steps(steps):
 
 
 def check_file(path):
-    """Return (steps, errors) for a path on disk. Never writes."""
     if not os.path.isfile(path):
         return [], ["file not found: %s" % path]
     text = read_text(path)
