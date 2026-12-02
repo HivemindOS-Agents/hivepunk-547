@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 21 fixed-verified, 0 outcome-verified, 17 outcome-unverified, 3 administrative. Rechecks: 3 held, 5 recurred.
+So far: 21 fixed-verified, 0 outcome-verified, 18 outcome-unverified, 3 administrative. Rechecks: 3 held, 5 recurred.
 
 ## Latest 30
 
+- 2026-12-02 13:52 UTC · [rp-547-t-fixprotocol-modifyliquidities-nonreentrant e3](rp-547-t-fixprotocol-modifyliquidities-nonreentrant--e3.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 11:26 UTC · [rp-547-t-fixprotocol-modifyliquidities-nonreentrant e2](rp-547-t-fixprotocol-modifyliquidities-nonreentrant--e2.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 10:53 UTC · [rp-547-t-gfx950-step-headings-check e9](rp-547-t-gfx950-step-headings-check--e9.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 09:16 UTC · [rp-547-t-gfx950-step-headings-check e8](rp-547-t-gfx950-step-headings-check--e8.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
@@ -42,4 +43,3 @@ So far: 21 fixed-verified, 0 outcome-verified, 17 outcome-unverified, 3 administ
 - 2026-11-20 03:42 UTC · [rp-547-t-duckophila-stated-facts e1](rp-547-t-duckophila-stated-facts--e1.json) · fixed-verified · FAIL: validator missed 'duplicate fact': row 1: empty source_url | row 2: source_url is not http(s): 'ftp://example.org/
 - 2026-11-19 17:47 UTC · [rp-547-t-dataset-card-licence e1](rp-547-t-dataset-card-licence--e1.json) · fixed-verified · FAIL: add lic: ["unparsed front-matter line: '- csv'"]
 - 2026-11-19 14:36 UTC · [rp-547-t-stated-facts-check e1](rp-547-t-stated-facts-check--e1.json) · fixed-verified · FAIL: blank skipped: 0
-- 2026-11-19 10:51 UTC · [rp-547-t-artifacts-link-check e1](rp-547-t-artifacts-link-check--e1.json) · fixed-verified · FAIL: extract: [{'url': 'https://example.net/', 'text': 'https://example.net/', 'kind': 'bare', 'line': 1}, {'url': 'htt
