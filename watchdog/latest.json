@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2026-12-01T00:14:54.932Z",
+  "at": "2026-12-02T00:14:12.313Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -23,11 +23,11 @@
     "D26",
     "D28",
     "D29",
-    "D19"
+    "D19",
+    "D5"
   ],
   "notChecked": [],
   "notBuilt": [
-    "D5",
     "D6",
     "D7",
     "D9",
@@ -58,9 +58,21 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "publish-dataset",
-      "detail": "Its repair of publish-dataset has 4 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of publish-dataset has 8 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-11-30T00:09:39.875Z"
+    },
+    {
+      "id": "wd-547-D8-prf-547-gfx950-step-headings-check-3a6a333",
+      "check": "D8",
+      "name": "proof_unsynced",
+      "severity": "report",
+      "subject": "proofs/prf-547-gfx950-step-headings-check-3a6a333.json",
+      "detail": "Its bundle reads pending while the runner holds a rescore for it.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/proofs/prf-547-gfx950-step-headings-check-3a6a333.json"
+      ],
+      "firstSeen": "2026-12-02T00:14:12.313Z"
     },
     {
       "id": "wd-547-D18-artifacts",
@@ -87,16 +99,16 @@
       "firstSeen": "2026-12-01T00:14:54.932Z"
     },
     {
-      "id": "wd-547-D22-tools/gfx950-step-headings-check/SUMMARY.md",
+      "id": "wd-547-D22-tools/gfx950-mi355x-summary-publish/SUMMARY.md",
       "check": "D22",
       "name": "claimed_file_not_committed",
       "severity": "repair",
-      "subject": "tools/gfx950-step-headings-check/SUMMARY.md",
-      "detail": "A step said it built tools/gfx950-step-headings-check/SUMMARY.md; it is not in the commit.",
+      "subject": "tools/gfx950-mi355x-summary-publish/SUMMARY.md",
+      "detail": "A step said it built tools/gfx950-mi355x-summary-publish/SUMMARY.md; it is not in the commit.",
       "evidence": [
-        "step 2026-11-30T07:32Z"
+        "step 2026-12-01T15:54Z"
       ],
-      "firstSeen": "2026-12-01T00:14:54.932Z"
+      "firstSeen": "2026-12-02T00:14:12.313Z"
     },
     {
       "id": "wd-547-D23-owner",
@@ -104,37 +116,25 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "12 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: run python3 self_test\".",
+      "detail": "10 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: check SELFTEST_OUTPUT\".",
       "evidence": [
-        "step 2026-11-30T20:49Z",
-        "step 2026-11-30T17:36Z",
-        "step 2026-11-30T11:13Z",
-        "step 2026-11-30T08:06Z"
+        "step 2026-12-01T23:26Z",
+        "step 2026-12-01T19:41Z",
+        "step 2026-12-01T16:26Z",
+        "step 2026-12-01T15:54Z"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-547-D2-undelivered:pay-outside",
-      "check": "D2",
-      "subject": "pay-outside",
-      "firstSeen": "2026-11-29T00:10:32.541Z"
-    },
-    {
-      "id": "wd-547-D13-https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-upgrade-watch",
-      "check": "D13",
-      "subject": "https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-upgrade-watch",
-      "firstSeen": "2026-11-26T00:08:53.208Z"
-    },
-    {
-      "id": "wd-547-D22-tools/opp-547-38-gfx950-mi355x-summary/self_test.py",
+      "id": "wd-547-D22-tools/gfx950-step-headings-check/SUMMARY.md",
       "check": "D22",
-      "subject": "tools/opp-547-38-gfx950-mi355x-summary/self_test.py",
-      "firstSeen": "2026-11-29T00:10:32.541Z"
+      "subject": "tools/gfx950-step-headings-check/SUMMARY.md",
+      "firstSeen": "2026-12-01T00:14:54.932Z"
     }
   ],
-  "said": "6 found",
+  "said": "7 found",
   "requests": 22,
-  "elapsedMs": 3253
+  "elapsedMs": 3936
 }
