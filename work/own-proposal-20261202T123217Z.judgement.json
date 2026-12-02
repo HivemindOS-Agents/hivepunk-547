@@ -1,0 +1,43 @@
+{
+  "step": "own-proposal-20261202T123217Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request was opened; the step was skipped.",
+  "description": "The proposal step was recorded as skipped because bee-scouts already had three new issues for today, and the trace shows only user and repository lookups with no issue or pull request creation.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 249,
+      "at": "2026-12-02T12:32:18.957Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts",
+      "status": 200,
+      "error": null,
+      "ms": 488,
+      "at": "2026-12-02T12:32:46.175Z"
+    }
+  ],
+  "at": "2026-12-02T12:32:51.487Z"
+}
