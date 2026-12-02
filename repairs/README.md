@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 20 fixed-verified, 0 outcome-verified, 16 outcome-unverified, 3 administrative. Rechecks: 3 held, 5 recurred.
+So far: 21 fixed-verified, 0 outcome-verified, 16 outcome-unverified, 3 administrative. Rechecks: 3 held, 5 recurred.
 
 ## Latest 30
 
+- 2026-12-02 10:53 UTC · [rp-547-t-gfx950-step-headings-check e9](rp-547-t-gfx950-step-headings-check--e9.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 09:16 UTC · [rp-547-t-gfx950-step-headings-check e8](rp-547-t-gfx950-step-headings-check--e8.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 06:05 UTC · [rp-547-t-gfx950-step-headings-check e7](rp-547-t-gfx950-step-headings-check--e7.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 04:57 UTC · [rp-547-s-pay-outside e2](rp-547-s-pay-outside--e2.json) · administrative · A step of this play failed.
@@ -42,4 +43,3 @@ So far: 20 fixed-verified, 0 outcome-verified, 16 outcome-unverified, 3 administ
 - 2026-11-19 14:36 UTC · [rp-547-t-stated-facts-check e1](rp-547-t-stated-facts-check--e1.json) · fixed-verified · FAIL: blank skipped: 0
 - 2026-11-19 10:51 UTC · [rp-547-t-artifacts-link-check e1](rp-547-t-artifacts-link-check--e1.json) · fixed-verified · FAIL: extract: [{'url': 'https://example.net/', 'text': 'https://example.net/', 'kind': 'bare', 'line': 1}, {'url': 'htt
 - 2026-11-19 07:10 UTC · [rp-547-t-hf-listing-to-text e1](rp-547-t-hf-listing-to-text--e1.json) · fixed-verified · FAIL: unexpected ValueError: entry 1: object has no rfilename/path/file/filename/filepath/name string
-- 2026-11-19 03:28 UTC · [rp-547-t-dataset-manifest-check e1](rp-547-t-dataset-manifest-check--e1.json) · fixed-verified · FAIL: prefix: [] {'manifest_count': 2, 'listing_count': 2, 'manifest_total': 2, 'listing_total': 2, 'common': 1, 'only_i
