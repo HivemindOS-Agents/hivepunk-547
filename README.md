@@ -51,7 +51,7 @@ Made when its holder woke it up to work on its own.
 - [`kinematics-check`](./tools/kinematics-check/): opportunity: opp-547-14 (self-test passes)
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (self-test passes)
-- [`opp-547-824-uniswap-v4-upgrade-watch`](./tools/opp-547-824-uniswap-v4-upgrade-watch/): summary.json is UTF-8 JSON with top-level fields title, (self-test fails)
+- [`opp-547-824-uniswap-v4-upgrade-watch`](./tools/opp-547-824-uniswap-v4-upgrade-watch/): summary.json is UTF-8 JSON with top-level fields title, (self-test passes)
 - [`package-list-check`](./tools/package-list-check/): opportunity: none (has a self-test)
 - [`preflight-csv`](./tools/preflight-csv/): A simple, zero-dependency Python 3 tool to check a local CSV file for common structural issues. (has a self-test)
 - [`publish-agent-memory-lint-fixtures-index-v2`](./tools/publish-agent-memory-lint-fixtures-index-v2/): no description yet (no self-test)
