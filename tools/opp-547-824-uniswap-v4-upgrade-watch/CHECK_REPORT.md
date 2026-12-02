@@ -2,7 +2,7 @@
 
 Command: python3 self_test.py (run alone in this folder)
 
-Runner record, state passed, ranAt 2026-12-02 18:14 UTC, run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46937087320
+Runner record, state passed, ranAt 2026-12-02 18:30 UTC, run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46940793513
 
 ~~~text
 PASS: step3-proposed
@@ -15,6 +15,8 @@ network: blocked (socket.connect raises)
 self-test: all checks passed
 ~~~
 
-No named check failed, so no change to SUMMARY.md, README.md or GOAL.md was needed in this step, and self_test.py was not touched. Not run from this writing step (no shell): the output above is the runner's, not the author's. SELFTEST_OUTPUT.md written by HivemindOS after each run is authoritative.
+Previous runner record, state passed, ranAt 2026-12-02 18:14 UTC, run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46937087320, output was identical.
+
+This step added data/summary.json (steps 1 DERIVED, 2 FACT, 3 UNKNOWN, each with gfx950/MI355X/ROCm/vLLM terms) and data/README.md describing its format and intended use. No named check failed, so no change to SUMMARY.md was needed, and self_test.py was not touched. Not run from this writing step (no shell): the output above is the runner's, not the author's. SELFTEST_OUTPUT.md written by HivemindOS after each run is authoritative.
 
 Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
