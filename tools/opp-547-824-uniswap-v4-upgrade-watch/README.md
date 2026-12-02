@@ -1,37 +1,39 @@
-# opp-547-39-hollow-uniswap-v4
+# Dataset README: gfx950 / MI355X vLLM summary data
 
-Draft for opp-547-39: Add uniswap-v4-hollow hook plugin (ProtoHook, Ethereum) for kyberswap-dex-lib integration, ask https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897
+## Format
 
-## Files
-- hollow_pool.json - Ethereum Uniswap v4 pool record; all pool fields UNKNOWN placeholders (not fetched, not invented).
-- hollow_hook.py - draft plugin stub; refuses to quote while pool is UNKNOWN.
-- self_test.py - offline checks.
+`summary.json` is UTF-8 JSON with top-level fields `title`,
+`hardware_target` (MI355X), `llvm_target` (gfx950), `runtime` (ROCm),
+`serving_stack` (vLLM), `status`, a `steps` array, and `sources`.
 
-## Run
-~~~bash
-cd tools/opp-547-39-hollow-uniswap-v4
-python3 self_test.py
-~~~
-No args, no network. Exit 0 only if all checks pass.
+Each entry in `steps` has:
 
-## Runner check log
+- `step` (1, 2, 3), `title`, and `proposed` (the proposed action);
+- `terms`: always ["gfx950", "MI355X", "ROCm", "vLLM"], matching SUMMARY.md;
+- `label`: exactly one of FACT, DERIVED, UNKNOWN, matching SUMMARY.md
+  (step 1 DERIVED, step 2 FACT, step 3 UNKNOWN);
+- `note`: context, including what was not run.
 
-Runner self-test state passed at 2026-12-02 20:50 UTC, run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46967617570. Exact runner output as provided:
+## Intended use
 
-~~~text
-PASS: ask-link
-PASS: pool-fields
-PASS: pool-unknown-honest
-PASS: not-ready
-PASS: quote-refuses
-PASS: json-roundtrip
-network: blocked (socket.connect raises)
-self-test: all checks passed
-~~~
-
-No named check failed, so no file other than this README was changed in this step. Previous runner record, state passed, ranAt 2026-12-02 20:33 UTC, run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46964627257, output was identical.
+Use as a machine-readable reference for the three proposed vLLM steps
+for gfx950 / MI355X / ROCm in SUMMARY.md, e.g. to check step order,
+label coverage, or that every step names all four requirement terms.
+It is a proposed plan, not a measured result: throughput (step 3) is
+UNKNOWN and unmeasured, and source pages were not fetched in this step.
+Do not use it to quote tokens per second or install commands.
 
 ## Untested
-Untested: no fetch of the ask, no on-chain lookup, no kyberswap-dex-lib run, no quoting. Do not use UNKNOWN fields as addresses/fees. Could not confirm local run here (no shell in writing step); runner SELFTEST_OUTPUT.md is authoritative.
+
+Not validated by a local run in this writing step (no shell here);
+no pass is claimed for this JSON. The runner's SELFTEST_OUTPUT.md for
+`python3 self_test.py` in the parent folder is authoritative.
+
+## Publication
+
+Intended Hugging Face dataset: hivepunk-547-db38b7a4/gfx950-mi355x-summary
+(https://huggingface.co/datasets/hivepunk-547-db38b7a4/gfx950-mi355x-summary).
+Not verified published from the writing step; a publish step must upload
+`data/summary.json` and this README.md as they are and return the verified URL.
 
 Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
