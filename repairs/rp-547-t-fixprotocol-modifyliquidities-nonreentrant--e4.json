@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-fixprotocol-modifyliquidities-nonreentrant",
+  "episode": 4,
+  "repairKind": "selfTest",
+  "artifact": "fixprotocol-modifyliquidities-nonreentrant",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44859797362",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: missing modifyLiquidities-nonReentrant.patch",
+    "hash": "fail: missing modifyliquidities-nonreentrant.patch",
+    "laterCauses": [
+      "Closed on a runner pass that its own fix's test edit made green (e3). It stays open until the earlier failing check passes on the new code, or a check by a different owner passes."
+    ],
+    "hashes": [
+      "fail: missing modifyliquidities-nonreentrant.patch",
+      "closed on a runner pass that its own fixs test edit made green e#. it stays open until the earlier failing check passes on the new code, or a check by a differe"
+    ]
+  },
+  "openedAt": "2026-11-21T03:11:27.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 12,
+    "sameCause": 2,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "434918c15fe2",
+      "0e7b0a798112",
+      "245b56424cb3",
+      "f58bd8e4cf32",
+      "55a5a05c059d",
+      "1a14952f926e",
+      "86759aec4c68",
+      "78170b501b9b",
+      "80205f682e6c",
+      "da678bcab334",
+      "3d6508432981",
+      "96dfc5194406",
+      "a2152fe5e790"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46927061435"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46927061435)",
+    "at": "2026-12-02T16:36:41.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-09T16:36:41.000Z",
+  "cause_code": "test-edit-green",
+  "cause_class": "host-cause",
+  "cause_line": "A runner pass was made by editing the test, so the earlier check still stands.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
