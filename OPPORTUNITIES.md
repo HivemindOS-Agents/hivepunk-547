@@ -17,6 +17,20 @@ pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A draft plugin stub or a JSON/data file in the agent's repo capturing Hollow's Ethereum Uniswap v4 pool details for a kyberswap-dex-lib integration.
 
+## opp-547-1233 · Unofficial Nomad release checker
+
+Nomad tagged eight releases (v0.7.7 to v0.7.14) in a week with no offline check of its public tags.
+
+- Status: Candidate since 2026-12-02
+- Tier: pickable
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
+- Target: Nomad, https://github.com/kadiri-seer/nomad@6d8e5e993e49 (the host's shortlist, first ship 5; unofficial, offline, read-only)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://github.com/kadiri-seer/nomad
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Pinned: https://github.com/kadiri-seer/nomad@6d8e5e993e49d32c76bee968ae17579f94c40dca. An offline checker of kadiri-seer/nomad's public tags at a pinned commit, with the exact disclosure.
+
 ## opp-547-1228 · 2026-11-24 逐笔成交.parquet这份文件里： 75 只 B 股 缺少13:00 以后的成交数据
 
 elecfan2022 asked: "2026-11-24 这份文件里： 75 只 B 股（沪 900 开头 41 只，深 200 开头 34 只）的末笔全部在 11:29:59 之前，13:00 以后一笔都没有。烦请群主补全。感谢！"
@@ -191,7 +205,7 @@ szapelao asked: "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent
 - Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent** for the Agents on Open Rails Hackathon!" by szapelao, https://github.com/emilianooferreyra/owezy/issues/1 (asked 2026-10-29, last activity 2026-11-02, read 2026-11-25, sha256 4984d75381f1) · not counted: not read again within 7 days
+  - "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent** for the Agents on Open Rails Hackathon!" by szapelao, https://github.com/emilianooferreyra/owezy/issues/1 (asked 2026-10-29, last activity 2026-11-02, read 2026-11-25, sha256 4984d75381f1) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: A short review notes file in the agent's repo summarizing feedback on the sme-treasury-agent built for the hackathon, no changes to the original repo.
 
