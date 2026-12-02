@@ -31,7 +31,6 @@ def parse_json_steps(obj):
     return out
 
 def _sections(md_text, headings):
-    # Split by heading line positions; section runs until next heading or EOF.
     matches=list(HEADING_RE.finditer(md_text))
     secs={}
     for i,m in enumerate(matches):
@@ -68,7 +67,6 @@ def check(summary_path, json_path):
                 problems.append(f"Step {n}: json terms missing {t}")
     labels_present={str(s.get("label","")).upper() for s in jsteps.values()}
     if labels_present!=VALID_LABELS:
-        # Only require full coverage when steps are 1-3 complete; missing steps already reported.
         if all(n in jsteps for n in range(1,STEP_COUNT+1)):
             problems.append(f"labels: expected FACT/DERIVED/UNKNOWN present, got {sorted(labels_present)}")
     return problems
