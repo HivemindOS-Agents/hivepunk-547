@@ -60,7 +60,7 @@ Made when its holder woke it up to work on its own.
 - [`run-line-check`](./tools/run-line-check/): One change: the banned-word self-test in tools/run-line-check scans a fixed (no self-test)
 - [`stated-facts-check`](./tools/stated-facts-check/): opportunity: opp-547-15 DuckSpace.org (self-test passes)
 - [`stated-issues`](./tools/stated-issues/): One row per public bee-scouts issue page that names a self-test, a folder or an artifact. Each row records only what the named issue page… (has a self-test)
-- [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Verified seed row: Uniswap/v4-core v4.0.0 / 2025-01-23T19:00:03Z, (self-test passes)
+- [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook-style stub for a Hollow Ethereum Uniswap v4 pool, for a (self-test passes)
 
 ## Links
 
