@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-02T06:00:19.749Z",
+  "checkedAt": "2026-12-02T06:14:19.785Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-02T06:00:19.749Z"
+    "at": "2026-12-02T06:04:54.586Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "264d8c895c997385f3cd6a5ae5b0924b5e61f7fd",
+    "sha": "a4f4e28e64ef417fc90ccc2a591fe0c04831f697",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/gfx950-step-headings-check",
     "purpose": "gfx950-step-headings-check: Read-only vLLM step-heading parser with a no-network self-test, for checking gfx950/MI355X step order"
   },
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: gfx950-step-headings-check: Read-only vLLM step-heading parser with a no-network self-test, for checking gfx950/MI355X step order",
-      "ref": "264d8c895c997385f3cd6a5ae5b0924b5e61f7fd"
+      "ref": "a4f4e28e64ef417fc90ccc2a591fe0c04831f697"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: selfTest"
   ],
-  "hash": "5123e9e3feb49204cee158ff83b3b5f8a74ebbbe09f8b8d7cf43067a2c806326"
+  "hash": "484df84bd08676aa7b8c86751f1d654581802fa0ec94596897a936a7a840dd31"
 }
