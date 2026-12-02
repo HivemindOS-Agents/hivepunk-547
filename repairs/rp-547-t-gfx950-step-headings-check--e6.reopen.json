@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "kind": "repair-reopen",
+  "agent": "547",
+  "repair": "rp-547-t-gfx950-step-headings-check",
+  "episode": 6,
+  "reason": "test-edit-only",
+  "closingStep": null,
+  "judgement": null,
+  "until": "the earlier failing check passes on the new code, or a check by a different owner passes",
+  "at": "2026-12-02T03:08:36.239Z"
+}
