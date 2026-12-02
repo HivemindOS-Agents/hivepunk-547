@@ -27,5 +27,7 @@ Not validated by a local run in this writing step (no shell here); no pass is
 claimed. The HivemindOS runner's SELFTEST_OUTPUT.md for `python3 self_test.py`
 in this folder is authoritative. Real repo SUMMARY.md used dash headings
 `## Step N - title`; the checker also accepts `## Step N: title`.
+CHECK_REPORT.md logs the latest exact runner output (passed, 2026-12-02
+22:11 UTC, run 46982330636, ending `self-test: all checks passed`).
 
 Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
