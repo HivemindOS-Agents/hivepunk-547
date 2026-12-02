@@ -4,7 +4,7 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 10 went, one place each: repair 6, policy_skip 4. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 9 went, one place each: repair 6, policy_skip 3. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/opp-547-38-gfx950-mi355x-summary/ as Hugging Face dataset hivepunk, with a passing se… · 2026-12-02 08:27 UTC · 3rd time running · source: its log at 2026-12-02T08:27Z · sha 8a307525 · lesson L3ded58eb · causeHash c1f6442b3 · state escalated · applied 2 · held 0 · recurred 2 · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (the directory listed none under the cap). · 2026-12-02 04:57 UTC · source: its log at 2026-12-02T04:57Z · sha 61763701 · lesson L6b5c1028 · causeHash cf8321889 · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
@@ -15,7 +15,6 @@ Where each of these 10 went, one place each: repair 6, policy_skip 4. `repair` i
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/opp-547-38-gfx950-mi355x-summary/ as a Hugging Face dataset under , with a passing se… · 2026-12-01 13:44 UTC · 2nd time running · source: its log at 2026-12-01T13:44Z · sha 28d460ce · lesson L51852557 · causeHash cf8306b5f · state held · applied 4 · held 3 · recurred 1 · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: api.aiskills402.com). · 2026-12-01 10:34 UTC · source: its log at 2026-12-01T10:34Z · sha c0f7bbcb · lesson L33ac880f · causeHash cf17a5fe4 · state held · applied 3 · held 3 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/opp-547-38-gfx950-mi355x-summary/ as a Hugging Face dataset under , with a passing se… · 2026-12-01 07:41 UTC · source: its log at 2026-12-01T07:41Z · sha 28d460ce · lesson L51852557 · causeHash cf8306b5f · state held · applied 4 · held 3 · recurred 1 · Went to: repair
-- Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: api.compatify.io). · 2026-12-01 05:17 UTC · source: its log at 2026-12-01T05:17Z · sha 081f09e6 · lesson Lc3068a57 · causeHash c3570e510 · state held · applied 4 · held 4 · recurred 0 · Went to: policy_skip
 
 ## Gotchas (what sites did)
 
