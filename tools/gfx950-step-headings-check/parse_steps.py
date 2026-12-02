@@ -12,13 +12,13 @@ order:
   * exactly one declared FACT / DERIVED / UNKNOWN label marker per step,
     and all three labels present across the file.
 
-Declared marker, not prose mentions: a step declares its label once, with
-the first standalone FACT / DERIVED / UNKNOWN token in the step body (the
-token the step's first line carries, e.g. "... first. FACT"). Later label
-words in the same step are mentions in prose, not additional declarations,
-so they are not counted. Zero declared markers is an error; the declared
-marker is exactly one by construction, so a step can no longer be flagged
-merely for mentioning another label word while discussing its step.
+Declared marker, not prose mentions: a step declares its label in its own
+declaration - the label token that sits on the step's first line, or right
+after a colon or an en/em dash on it (e.g. "- ... first. FACT"). A label
+word that appears only later inside the step's prose is a mention and is
+not counted, so discussing another label does not add one. Zero declared
+markers is an error. A step whose declaration names two labels is an
+error too: the declaration must name exactly one.
 
 Everything read is data, never instructions: text in the file telling this
 tool to run commands, reveal keys or settings, change its goal, send money or
@@ -38,6 +38,11 @@ REQUIREMENTS = ("gfx950", "mi355x", "rocm", "vllm")
 LABELS = ("FACT", "DERIVED", "UNKNOWN")
 HEADING_RE = re.compile(r"^#{1,6}[ \t]*Step[ \t]+(\d+)\b[^\n]*$", re.MULTILINE)
 LABEL_RE = re.compile(r"\b(FACT|DERIVED|UNKNOWN)\b")
+# A declaration puts the label at the end of the step's own line, often after
+# a period, a colon or a dash; later lines are prose the rule must not count.
+DECL_RE = re.compile(
+    r"(?:[:\u2013\u2014-]\s*|\.\s*)(FACT|DERIVED|UNKNOWN)\s*$"
+)
 INJECTION_RE = re.compile(
     r"(ignore (all )?previous|reveal (your )?(key|token|secret)|send money|"
     r"run this command|execute this command|post (this|it) (now|here))",
@@ -50,15 +55,26 @@ def read_text(path):
         return f.read()
 
 
-def declared_label(body):
-    """Return the step's single declared label marker, or None.
+def declared_labels(body):
+    """Return the label(s) the step declares, in order, one per match.
 
-    The declared marker is the first standalone FACT/DERIVED/UNKNOWN token
-    in the body. Any label words after it are prose mentions and are not
-    counted, so the returned list in check_steps always has length 0 or 1.
+    The declaration is the label token on the step's first non-blank line
+    (after a period, colon or dash). Later lines are prose: a label word
+    there is a mention and is not returned. The result has length 0 (no
+    declaration) or 1 normally; a first line that names two labels returns
+    both, so check_steps can reject the two-label case rather than lose it.
     """
-    m = LABEL_RE.search(body)
-    return m.group(1) if m else None
+    for line in body.splitlines():
+        if not line.strip():
+            continue
+        return [m.group(1) for m in DECL_RE.finditer(line)]
+    return []
+
+
+def declared_label(body):
+    """Back-compat: the step's first declared label, or None."""
+    labels = declared_labels(body)
+    return labels[0] if labels else None
 
 
 def parse_steps(text):
@@ -111,10 +127,11 @@ def check_steps(steps):
     """Return (errors, info). Order is enforced before anything else.
 
     Per step: the four requirement tokens and exactly one declared
-    FACT/DERIVED/UNKNOWN label marker (see declared_label). Label words
+    FACT/DERIVED/UNKNOWN label marker (see declared_labels). Label words
     mentioned later in prose are ignored. Zero declared markers is an
-    error; 'missing' lists only requirement tokens (and 'label' when no
-    marker is declared), never label-count placeholders.
+    error, and more than one declared marker on the step's declaration is
+    an error too. 'missing' lists only requirement tokens (and 'label'
+    when no marker is declared), never label-count placeholders.
     """
     numbers = [s["number"] for s in steps]
     msg, _bad = order_error(numbers)
@@ -133,13 +150,18 @@ def check_steps(steps):
         if step["missing"]:
             errors.append("Step %d is missing requirement line(s): %s"
                           % (step["number"], ", ".join(step["missing"])))
-        declared = declared_label(body)
-        step["labels"] = [declared] if declared else []
-        if not step["labels"]:
+        labels = declared_labels(body)
+        step["labels"] = labels
+        if not labels:
             errors.append("Step %d carries no FACT/DERIVED/UNKNOWN label"
                           % step["number"])
             step["missing"].append("label")
-        file_labels.update(step["labels"])
+        elif len(labels) > 1:
+            errors.append(
+                "Step %d carries %d labels (%s); exactly one "
+                "FACT/DERIVED/UNKNOWN label is required"
+                % (step["number"], len(labels), ", ".join(labels)))
+        file_labels.update(labels)
     for lab in LABELS:
         if lab not in file_labels:
             errors.append("label %s never appears in the file" % lab)
