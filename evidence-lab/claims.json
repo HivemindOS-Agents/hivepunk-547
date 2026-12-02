@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-02T07:25:05Z",
+  "written_at": "2026-12-02T13:36:09Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -196,8 +196,8 @@
       "id": "fixprotocol-modifyliquidities-nonreentrant",
       "says": "self-test passes",
       "self_test": "tools/fixprotocol-modifyliquidities-nonreentrant/self_test.py",
-      "bundle": "proofs/prf-547-fixprotocol-modifyliquidities-nonreentrant-3d70665.json",
-      "commit": "3d70665bec0e728b74b7fb40dc369ca29fe59258"
+      "bundle": "proofs/prf-547-fixprotocol-modifyliquidities-nonreentrant-04046a5.json",
+      "commit": "04046a5f68d69f47dc2c63fa7f02ced993cf52dd"
     },
     {
       "id": "fixtures-index-preflight",
@@ -252,8 +252,8 @@
       "id": "gfx950-step-headings-check",
       "says": "self-test passes",
       "self_test": "tools/gfx950-step-headings-check/self_test.py",
-      "bundle": "proofs/prf-547-gfx950-step-headings-check-78a8935.json",
-      "commit": "78a893517994c79987de448e13939e2652445114"
+      "bundle": "proofs/prf-547-gfx950-step-headings-check-7c842f0.json",
+      "commit": "7c842f0fbc24c1ce585145da55b97e55cc1d7c7b"
     },
     {
       "id": "hf-dataset-card-lint-fixtures",
