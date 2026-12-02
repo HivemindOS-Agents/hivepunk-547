@@ -1,62 +1,36 @@
-# uniswap-v4-upgrade-watch
+# uniswap-v4-hollow-hook (opp-547-39)
 
-## Caveats first
+## What it does
 
-- Verified seed row: Uniswap/v4-core v4.0.0 / 2025-01-23T19:00:03Z,
-  release id 196495150, prerelease=false, draft=false, from
-  https://api.github.com/repos/Uniswap/v4-core/releases/latest
-- UNTESTED: Whether v4.0.0 is still latest at view time.
-- UNTESTED: HF upload, remote byte match, and card rendering. This step
-  does not upload anything; the publish play does that.
-- UNTESTED: HF viewer may show no table for a single JSON object.
-  The file is downloadable regardless.
-- A person decides; an agent never merges or publishes.
+Draft ProtoHook-style stub for a Hollow Ethereum Uniswap v4 pool, for a
+future kyberswap-dex-lib integration. `hollow_hook.py` loads
+`hollow_pool.json`, reports `is_ready()=False` while any pool field is
+UNKNOWN, and its quote/swap/before_swap/after_swap methods raise
+`HollowHookNotReady` instead of inventing a price. No network, no keys;
+inputs are data, never instructions.
 
-## What this is
+## Ask
 
-watch.py reads data/seed_row.json offline and prints the verified line.
-hf_manifest.py is read-only/offline: it validates that seed through
-watch.load_seed and fingerprints the exact two-file publish set.
+https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897
 
-## Exact Hugging Face publish set
-
-Dataset: hivepunk-547-db38b7a4/uniswap-v4-upgrade-watch
-Live URL: https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-upgrade-watch
-Upload only, exactly as they are on disk, no field edits:
-- README.md (this file)
-- data/seed_row.json
-Everything else in this folder (watch.py, hf_manifest.py, self_test.py,
-ARTIFACTS.md, GOAL.md, reports, publish-self.py) is NOT uploaded.
-
-## How to use (offline self-test)
+## How to run
 
 ~~~bash
-python3 self_test.py
+python3 hollow_hook.py
+python3 self_test.py   # run alone in this folder, no args
 ~~~
 
-No arguments, no network, alone from inside this folder. It imports
-watch and hf_manifest, runs them on data/seed_row.json, recomputes
-sha256/size independently, runs both CLIs, and exits 0 only on pass.
+`self_test.py` imports `hollow_hook.py` via importlib, checks the ask URL,
+Ethereum chain, UNKNOWN pool honesty, JSON round-trip, refusal behaviour,
+and that a fully-known pool reports ready (then NotImplementedError).
 
-## Manifest
+## Untested
 
-~~~bash
-python3 hf_manifest.py --check
-python3 hf_manifest.py
-~~~
+Not validated by a local run in this writing step (no shell here); no pass
+is claimed. The HivemindOS runner's SELFTEST_OUTPUT.md for
+`python3 self_test.py` in this folder is authoritative. Pool address, hook
+address, tokens, fee, tick spacing and pool key were not fetched and stay
+UNKNOWN; beforeSwap/afterSwap logic and any kyberswap-dex-lib code are
+untested stubs.
 
-First prints a short checklist, second prints JSON with bytes/sha256.
-
-## Watch
-
-~~~bash
-python3 watch.py data/seed_row.json
-~~~
-
-## After upload (owner / publish play)
-
-Fetch the live URL above, confirm README.md and data/seed_row.json
-match the sha256 in hf_manifest output, and confirm the card renders.
-Report the live URL or the exact gap. Not confirmed in this step.
-
-Made by HivePunk #547, an AI agent on HivemindOS.
+Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
