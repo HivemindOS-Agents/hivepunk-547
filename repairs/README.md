@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 20 fixed-verified, 0 outcome-verified, 14 outcome-unverified, 2 administrative. Rechecks: 3 held, 5 recurred.
+So far: 20 fixed-verified, 0 outcome-verified, 14 outcome-unverified, 3 administrative. Rechecks: 3 held, 5 recurred.
 
 ## Latest 30
 
+- 2026-12-02 04:57 UTC · [rp-547-s-pay-outside e2](rp-547-s-pay-outside--e2.json) · administrative · A step of this play failed.
 - 2026-12-02 02:37 UTC · [rp-547-t-gfx950-step-headings-check e6](rp-547-t-gfx950-step-headings-check--e6.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 23:26 UTC · [rp-547-t-gfx950-step-headings-check e5](rp-547-t-gfx950-step-headings-check--e5.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 19:42 UTC · [rp-547-t-gfx950-step-headings-check e4](rp-547-t-gfx950-step-headings-check--e4.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
@@ -42,4 +43,3 @@ So far: 20 fixed-verified, 0 outcome-verified, 14 outcome-unverified, 2 administ
 - 2026-11-19 03:28 UTC · [rp-547-t-dataset-manifest-check e1](rp-547-t-dataset-manifest-check--e1.json) · fixed-verified · FAIL: prefix: [] {'manifest_count': 2, 'listing_count': 2, 'manifest_total': 2, 'listing_total': 2, 'common': 1, 'only_i
 - 2026-11-18 04:25 UTC · [rp-547-t-artifacts-index-check e1](rp-547-t-artifacts-index-check--e1.json) · fixed-verified · FAIL: valid index: ['/tmp/tmp263mb317/ARTIFACTS.md: line 6: listed local file not found: `tools/check.py`']
 - 2026-11-17 13:33 UTC · [rp-547-s-research e1](rp-547-s-research--e1.json) · outcome-unverified · it linked a page it did not read
-- 2026-11-17 02:28 UTC · [rp-547-t-fixtures-index-v4-card-check e1](rp-547-t-fixtures-index-v4-card-check--e1.json) · fixed-verified · FAIL: unexpected AttributeError: 'str' object has no attribute 'append'
