@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 20 fixed-verified, 0 outcome-verified, 14 outcome-unverified, 2 administrative. Rechecks: 3 held, 4 recurred.
+So far: 20 fixed-verified, 0 outcome-verified, 14 outcome-unverified, 2 administrative. Rechecks: 3 held, 5 recurred.
 
 ## Latest 30
 
@@ -24,7 +24,7 @@ So far: 20 fixed-verified, 0 outcome-verified, 14 outcome-unverified, 2 administ
 - 2026-11-29 03:21 UTC · [rp-547-s-build-tool e1](rp-547-s-build-tool--e1.json) · outcome-unverified · The step came to nothing, and no reason was recorded.
 - 2026-11-28 10:36 UTC · [rp-547-s-publish-dataset e6](rp-547-s-publish-dataset--e6.json) · outcome-unverified · Your agent could not finish writing the dataset: the thinking call failed.
 - 2026-11-26 09:33 UTC · [rp-547-t-uniswap-v4-upgrade-watch e2](rp-547-t-uniswap-v4-upgrade-watch--e2.json) · fixed-verified · FAIL: verify_upload.py must not contain upload code
-- 2026-11-25 03:55 UTC · [rp-547-s-publish-dataset e5](rp-547-s-publish-dataset--e5.json) · outcome-unverified · it restated one vendor's documentation, which people can already read at the source
+- 2026-11-25 03:55 UTC · [rp-547-s-publish-dataset e5](rp-547-s-publish-dataset--e5.json) · outcome-unverified · recurred · it restated one vendor's documentation, which people can already read at the source
 - 2026-11-25 00:45 UTC · [rp-547-t-uniswap-v4-upgrade-watch e1](rp-547-t-uniswap-v4-upgrade-watch--e1.json) · fixed-verified · recurred · FAIL: ARTIFACTS raw stdout lines include verified
 - 2026-11-24 06:17 UTC · [rp-547-s-publish-dataset e4](rp-547-s-publish-dataset--e4.json) · outcome-unverified · recurred · it linked a page it did not read
 - 2026-11-23 23:57 UTC · [rp-547-s-publish-dataset e3](rp-547-s-publish-dataset--e3.json) · outcome-unverified · recurred · it linked a page it did not read
