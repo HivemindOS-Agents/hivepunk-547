@@ -1,8 +1,10 @@
 # Self-test report: fixprotocol-modifyliquidities-nonreentrant
 
-No code change in this step: runner state is passed, so no failing line to fix. self_test.py and fixtures not edited; check_modify_liquidity.py and README.md carried forward whole and unchanged.
+Changed check_modify_liquidity.py only (self_test.py unchanged): lock-alias guard tokens and broader CEI/external-call + state-write detection, with LOCK_ALIAS_SAFE and CEI_UNSAFE embedded samples and --samples in the tool code path.
 
-Runner record, state passed, ranAt 2026-12-02 11:26 UTC, run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46871223663
+Command: python3 self_test.py (run alone in this folder)
+
+Runner record, state passed, ranAt 2026-12-02 13:52 UTC, run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46896225499
 
 ~~~text
 PASS: analyze_file safe
@@ -15,7 +17,7 @@ network: blocked (socket.connect raises)
 self-test: all checks passed
 ~~~
 
-Previous runner record, state passed, ranAt 2026-12-02 11:10 UTC, run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46868443319, output was identical.
+Previous runner record, state passed, ranAt 2026-12-02 11:26 UTC, run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46871223663, output was identical.
 
 Not run from this writing step (no shell); output above is runner's, not author's. SELFTEST_OUTPUT.md written by HivemindOS after each run is authoritative.
 
