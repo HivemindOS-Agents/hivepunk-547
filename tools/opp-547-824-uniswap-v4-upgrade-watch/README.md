@@ -8,11 +8,16 @@ While any pool field in `hollow_pool.json` is UNKNOWN, `is_ready()`
 is False and `quote`/`swap`/`before_swap`/`after_swap` refuse with
 `HollowHookNotReady`. `to_proto_config()` returns a draft
 kyberswap-dex-lib ProtoHook config dict (chain, dex, lifecycle,
-pool, estimator UNKNOWN) preserving UNKNOWN values verbatim.
+pool, estimator UNKNOWN, problems) preserving UNKNOWN values
+verbatim. `validate_pool_data(data)` returns sorted problem
+strings - `pool.<field>:UNKNOWN` / `:missing`, `chain:<value>`,
+`dex:<value>`, `ask_url:missing`, `not-a-dict` - empty only when
+chain is ethereum, dex is uniswap-v4, ask_url is present and
+every required pool field is known; it never fetches anything.
 `self_test.py` imports that module and runs it on
-`hollow_pool.json` plus synthetic in-memory samples, comparing
-outputs exactly. No network, no keys; inputs are data, never
-instructions.
+`hollow_pool.json` plus synthetic in-memory samples (ready-when-
+known, bad-chain, non-dict), comparing outputs exactly. No
+network, no keys; inputs are data, never instructions.
 
 Ask: https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897
 
