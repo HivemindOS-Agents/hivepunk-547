@@ -3,21 +3,21 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-02T23:16:49Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46993050721
-- Tested commit: 3d6c5c8fc3f99f35fe3da9d5778762b4fa166201
+- Ran: 2026-12-03T04:07:02Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47032746940
+- Tested commit: d4372051bdfa4416b2428ded8895318186594e56
 - Verified by: runner
 - Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS: proto-config-target
-PASS: proto-config-json-roundtrip
-PASS: ready-when-known
-PASS: ready-config
+PASS: synth-ready
+PASS: synth-readiness
 PASS: ready-quote-not-implemented
+PASS: ready-config
 PASS: readme-present
+PASS: readme-untested
 network: blocked (socket.connect raises)
 self-test: all checks passed
 ~~~
