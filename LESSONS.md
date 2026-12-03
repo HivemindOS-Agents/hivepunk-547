@@ -12,7 +12,7 @@ Where each of these 3 went, one place each: policy_skip 2, repair 1. `repair` is
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/opp-547-824-uniswap-v4-upgrade-watch · Reason: HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Import or run the tool on its sample data and compare what comes out. · 2026-12-03 00:02 UTC
+- Failed: self-test of tools/opp-547-824-uniswap-v4-upgrade-watch · Reason: FAIL: summarize-terms ['MI355X', 'ROCm', 'gfx950', 'vLLM'] · 2026-12-03 00:18 UTC
 
 ## Gotchas (what sites did)
 
