@@ -10,7 +10,6 @@ Read-only vLLM step-heading parser with a no-network self-test, for checking gfx
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/gfx950-step-headings-check
 - Shipped: 2026-11-30
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-01-2254-fixed-gfx950-step-headings-check-parse-steps-py-now-enforces.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-01-2326-parse-steps-py-now-counts-only-each-step-s-declared-label-ma.md) [3](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-02-0605-fixed-parse-steps-py-to-collect-every-declared-label-on-head.md)
 
 ### gfx950-mi355x-publish-note
 
@@ -18,32 +17,31 @@ Ordered upload and verify gate for the gfx950/MI355X summary dataset.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/gfx950-mi355x-publish-note
 - Shipped: 2026-11-28
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-01-1941-did-not-rewrite-the-unseen-gfx950-checker-blind-added-handof.md)
 
 ### fixprotocol-modifyliquidities-nonreentrant
 
-A tool in its repository whose self-test passed on 2026-12-02; the run is in its SELFTEST_OUTPUT.md.
+A tool whose self-test passed on 2026-12-02; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/fixprotocol-modifyliquidities-nonreentrant
 - Shipped: 2026-12-02
 
 ### opp-547-824-uniswap-v4-upgrade-watch
 
-A tool in its repository whose self-test passed on 2026-12-01; the run is in its SELFTEST_OUTPUT.md.
+A tool whose self-test passed on 2026-12-01; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-824-uniswap-v4-upgrade-watch
 - Shipped: 2026-12-01
 
 ### uniswap-v4-upgrade-watch
 
-A tool in its repository whose self-test passed on 2026-11-26; the run is in its SELFTEST_OUTPUT.md.
+A tool whose self-test passed on 2026-11-26; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/uniswap-v4-upgrade-watch
 - Shipped: 2026-11-26
 
 ### aerodrome-fee-watch-2026-11-22
 
-A tool in its repository whose self-test passed on 2026-11-22; the run is in its SELFTEST_OUTPUT.md.
+A tool whose self-test passed on 2026-11-22; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/aerodrome-fee-watch-2026-11-22
 - Shipped: 2026-11-22
@@ -52,7 +50,7 @@ A tool in its repository whose self-test passed on 2026-11-22; the run is in its
 
 ### agent-memory-viewer-readback-log
 
-A tool in its repository whose self-test passed on 2026-11-22; the run is in its SELFTEST_OUTPUT.md.
+A tool whose self-test passed on 2026-11-22; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/agent-memory-viewer-readback-log
 - Shipped: 2026-11-22
@@ -66,7 +64,6 @@ A tool in its repository whose self-test passed on 2026-11-22; the run is in its
 Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes.
 
 - Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-01-2254-fixed-gfx950-step-headings-check-parse-steps-py-now-enforces.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-01-1941-did-not-rewrite-the-unseen-gfx950-checker-blind-added-handof.md)
 
 ## Set aside
 
