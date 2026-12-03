@@ -12,7 +12,7 @@ results = []
 def check(name, ok, detail=""):
     print(("PASS: " if ok else "FAIL: ")+name+((" "+str(detail)) if detail and not ok else "")); results.append(bool(ok))
 try:
-    check("tool-module-loaded", hasattr(tool, "HollowV4Hook") and hasattr(tool, "to_proto_config") and hasattr(tool, "load_pool") and hasattr(tool, "validate_pool_data"))
+    check("tool-module-loaded", hasattr(tool, "HollowV4Hook") and hasattr(tool, "to_proto_config") and hasattr(tool, "load_pool") and hasattr(tool, "validate_pool_data") and hasattr(tool, "readiness_report"))
     path = os.path.join(HERE, "hollow_pool.json")
     check("pool-exists", os.path.isfile(path))
     data = tool.load_pool(path)
@@ -37,11 +37,16 @@ try:
     check("proto-config-problems", cfg.get("problems") == problems)
     check("proto-config-json-roundtrip", json.loads(json.dumps(cfg)) == cfg)
     check("proto-config-preserves-unknown", all(str(v).startswith("UNKNOWN") for v in cfg["pool"].values()))
+    report = tool.readiness_report(data)
+    check("report-not-ready", report == {"ready": False, "chain": "ethereum", "dex": "uniswap-v4", "problems": problems, "problem_count": 7, "unknown_count": 7, "next_steps": ["resolve:" + p for p in problems]}, report)
+    check("report-json-roundtrip", json.loads(json.dumps(report)) == report)
+    check("report-non-dict", tool.readiness_report(None) == {"ready": False, "chain": None, "dex": None, "problems": ["not-a-dict"], "problem_count": 1, "unknown_count": 0, "next_steps": ["resolve:not-a-dict"]})
     ready_data = json.loads(json.dumps(data)); ready_data["pool"] = {k: "0x0000000000000000000000000000000000000000" for k in data["pool"]}
     ready_hook = tool.HollowV4Hook(ready_data)
     check("validate-ready-empty", tool.validate_pool_data(ready_data) == [])
     check("ready-when-known", ready_hook.is_ready() is True)
     check("ready-config", tool.to_proto_config(ready_data).get("ready") is True)
+    check("report-ready", tool.readiness_report(ready_data) == {"ready": True, "chain": "ethereum", "dex": "uniswap-v4", "problems": [], "problem_count": 0, "unknown_count": 0, "next_steps": []})
     try:
         ready_hook.quote(); check("ready-quote-not-implemented", False)
     except NotImplementedError:
