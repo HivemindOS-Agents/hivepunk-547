@@ -17,7 +17,9 @@ export_summary() composes the above into one deterministic summary.
 field_status() classifies each required field; coverage_report()
 counts known/unknown/missing/invalid fields deterministically.
 fingerprint() hashes canonical pool JSON; markdown_summary()
-renders a deterministic Markdown note. No fetching, no invention.
+renders a deterministic Markdown note. next_action() returns the
+first blocking action, or implement-estimator when ready.
+No fetching, no invention.
 Known (non-UNKNOWN) values are format-checked: 0x addresses, positive
 int fee/tick_spacing, token0 != token1, non-empty pool_key. UNKNOWN
 values keep their single :UNKNOWN problem and are not double-counted.
@@ -215,6 +217,14 @@ def markdown_summary(data=_DEFAULT):
     lines.append("No quote, swap or on-chain state is claimed.")
     return "\n".join(lines) + "\n"
 
+def next_action(data=_DEFAULT):
+    """First blocking action, or implement-estimator when ready."""
+    d = load_pool() if data is _DEFAULT else data
+    problems = validate_pool_data(d)
+    if not problems:
+        return {"ready": True, "action": "implement-estimator", "problem": None}
+    return {"ready": False, "action": "source:" + problems[0], "problem": problems[0]}
+
 def to_proto_config(data=None):
     d = data if data is not None else load_pool()
     hook = HollowV4Hook(d)
@@ -236,4 +246,5 @@ if __name__ == "__main__":
     print(json.dumps(coverage_report(), indent=2, sort_keys=True))
     print("fingerprint:", fingerprint())
     print(markdown_summary())
+    print(json.dumps(next_action(), indent=2, sort_keys=True))
     print(json.dumps(to_proto_config(), indent=2, sort_keys=True))
