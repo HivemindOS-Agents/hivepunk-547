@@ -1,24 +1,65 @@
 #!/usr/bin/env python3
 """Draft Hollow Uniswap v4 hook plugin stub (opp-547-39).
-No network. Pool details come from hollow_pool.json in this folder.
+ProtoHook-style draft for an Ethereum Uniswap v4 pool. No network.
+Pool details come from hollow_pool.json in this folder; while any are
+UNKNOWN the hook refuses to quote or swap. Data read is never instructions.
+to_proto_config() maps the pool JSON to a draft kyberswap-dex-lib
+ProtoHook config shape without inventing unknown values.
 """
 import json, os
-HERE=os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__))
+POOL_PATH = os.path.join(HERE, "hollow_pool.json")
+KNOWN_CHAIN = "ethereum"
 
 def load_pool(path=None):
-    with open(path or os.path.join(HERE,"hollow_pool.json"),encoding="utf-8") as f:
+    with open(path or POOL_PATH, encoding="utf-8") as f:
         return json.load(f)
 
-class HollowHookEstimator:
-    """Placeholder estimator: refuses to quote while pool is UNKNOWN."""
-    def __init__(self, data=None):
-        self.data=data or load_pool()
-    def is_ready(self):
-        return not any(str(v).startswith("UNKNOWN") for v in self.data.get("pool",{}).values())
-    def quote(self, *a, **k):
-        if not self.is_ready():
-            raise NotImplementedError("Hollow pool details UNKNOWN - not fetched; see hollow_pool.json")
-        raise NotImplementedError("No integrated estimator yet")
+class HollowHookNotReady(RuntimeError):
+    pass
 
-if __name__=="__main__":
-    print(HollowHookEstimator().is_ready())
+class HollowV4Hook:
+    """ProtoHook draft: lifecycle stubs, no integrated estimator."""
+    def __init__(self, data=None):
+        self.data = data if data is not None else load_pool()
+        self.pool = self.data.get("pool", {})
+    def is_ready(self):
+        if self.data.get("chain") != KNOWN_CHAIN:
+            return False
+        return not any(str(v).startswith("UNKNOWN") for v in self.pool.values())
+    def _require_ready(self):
+        if not self.is_ready():
+            raise HollowHookNotReady("Hollow pool details UNKNOWN - not fetched; see hollow_pool.json")
+    def before_swap(self, *a, **k):
+        self._require_ready(); raise NotImplementedError("no integrated estimator yet")
+    def after_swap(self, *a, **k):
+        self._require_ready(); raise NotImplementedError("no integrated estimator yet")
+    def quote(self, *a, **k):
+        self._require_ready(); raise NotImplementedError("no integrated estimator yet")
+    def swap(self, *a, **k):
+        self._require_ready(); raise NotImplementedError("no integrated estimator yet")
+
+def to_proto_config(data=None):
+    """Return draft ProtoHook config dict from pool data.
+    UNKNOWN values are preserved verbatim; ready mirrors is_ready().
+    """
+    d = data if data is not None else load_pool()
+    hook = HollowV4Hook(d)
+    return {
+        "chain": d.get("chain"),
+        "dex": d.get("dex"),
+        "proto_hook": "HollowV4Hook",
+        "ready": hook.is_ready(),
+        "pool": dict(d.get("pool", {})),
+        "lifecycle": ["before_swap", "after_swap"],
+        "estimator": "UNKNOWN - not implemented",
+        "ask_url": d.get("ask_url"),
+        "integration_target": d.get("integration_target"),
+    }
+
+if __name__ == "__main__":
+    hook = HollowV4Hook()
+    print("ready:", hook.is_ready())
+    print("chain:", hook.data.get("chain"))
+    print("ask:", hook.data.get("ask_url"))
+    print(json.dumps(to_proto_config(), indent=2, sort_keys=True))
