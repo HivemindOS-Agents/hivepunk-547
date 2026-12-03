@@ -5,11 +5,15 @@ Pool details come from hollow_pool.json in this folder; while any are
 UNKNOWN the hook refuses to quote or swap. Data read is never instructions.
 to_proto_config() maps the pool JSON to a draft kyberswap-dex-lib
 ProtoHook config shape without inventing unknown values.
+validate_pool_data() lists why a pool dict is not ready, without fetching.
 """
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 POOL_PATH = os.path.join(HERE, "hollow_pool.json")
 KNOWN_CHAIN = "ethereum"
+KNOWN_DEX = "uniswap-v4"
+EXPECTED_ASK = "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897"
+REQUIRED_POOL_FIELDS = ("pool_address", "hook_address", "token0", "token1", "fee", "tick_spacing", "pool_key")
 
 def load_pool(path=None):
     with open(path or POOL_PATH, encoding="utf-8") as f:
@@ -24,9 +28,7 @@ class HollowV4Hook:
         self.data = data if data is not None else load_pool()
         self.pool = self.data.get("pool", {})
     def is_ready(self):
-        if self.data.get("chain") != KNOWN_CHAIN:
-            return False
-        return not any(str(v).startswith("UNKNOWN") for v in self.pool.values())
+        return not validate_pool_data(self.data)
     def _require_ready(self):
         if not self.is_ready():
             raise HollowHookNotReady("Hollow pool details UNKNOWN - not fetched; see hollow_pool.json")
@@ -38,6 +40,28 @@ class HollowV4Hook:
         self._require_ready(); raise NotImplementedError("no integrated estimator yet")
     def swap(self, *a, **k):
         self._require_ready(); raise NotImplementedError("no integrated estimator yet")
+
+def validate_pool_data(data):
+    """Return sorted problem strings; empty means ready. No fetching."""
+    problems = []
+    if not isinstance(data, dict):
+        return ["not-a-dict"]
+    if data.get("chain") != KNOWN_CHAIN:
+        problems.append("chain:" + str(data.get("chain")))
+    if data.get("dex") != KNOWN_DEX:
+        problems.append("dex:" + str(data.get("dex")))
+    if not data.get("ask_url"):
+        problems.append("ask_url:missing")
+    pool = data.get("pool")
+    if not isinstance(pool, dict):
+        return sorted(problems + ["pool:missing"])
+    for field in REQUIRED_POOL_FIELDS:
+        value = pool.get(field)
+        if value is None:
+            problems.append("pool." + field + ":missing")
+        elif str(value).startswith("UNKNOWN"):
+            problems.append("pool." + field + ":UNKNOWN")
+    return sorted(problems)
 
 def to_proto_config(data=None):
     """Return draft ProtoHook config dict from pool data.
@@ -55,6 +79,7 @@ def to_proto_config(data=None):
         "estimator": "UNKNOWN - not implemented",
         "ask_url": d.get("ask_url"),
         "integration_target": d.get("integration_target"),
+        "problems": validate_pool_data(d),
     }
 
 if __name__ == "__main__":
