@@ -14,6 +14,8 @@ source_plan() lists, per problem, which field to fetch and from where.
 fill_template() returns a fill-in template; merge_fetched_pool()
 applies caller-fetched values to a copy, rejecting unknown fields.
 export_summary() composes the above into one deterministic summary.
+field_status() classifies each required field; coverage_report()
+counts known/unknown/missing/invalid fields deterministically.
 Known (non-UNKNOWN) values are format-checked: 0x addresses, positive
 int fee/tick_spacing, token0 != token1, non-empty pool_key. UNKNOWN
 values keep their single :UNKNOWN problem and are not double-counted.
@@ -167,6 +169,35 @@ def export_summary(data=_DEFAULT):
     pool = d.get("pool") if is_dict and isinstance(d.get("pool"), dict) else {}
     return {"chain": d.get("chain") if is_dict else None, "dex": d.get("dex") if is_dict else None, "ask_url": d.get("ask_url") if is_dict else None, "ready": not problems, "decision": gate["decision"], "problems": problems, "problem_count": len(problems), "unknown_count": len([p for p in problems if p.endswith(":UNKNOWN")]), "blocked_steps": gate["blocked_steps"], "source_items": plan["item_count"], "pool_fields": {f: pool.get(f) for f in REQUIRED_POOL_FIELDS}}
 
+def field_status(data=_DEFAULT):
+    """Per-field status in fixed REQUIRED order. No fetching.
+    status: missing (absent/None), unknown (UNKNOWN*), invalid
+    (a validate problem for that field), else known."""
+    d = load_pool() if data is _DEFAULT else data
+    pool = d.get("pool") if isinstance(d, dict) and isinstance(d.get("pool"), dict) else {}
+    problems = validate_pool_data(d)
+    out = []
+    for f in REQUIRED_POOL_FIELDS:
+        v = pool.get(f)
+        if v is None:
+            status = "missing"
+        elif _is_unknown(v):
+            status = "unknown"
+        elif any(p.startswith("pool." + f + ":") for p in problems):
+            status = "invalid"
+        else:
+            status = "known"
+        out.append({"field": f, "status": status})
+    return out
+
+def coverage_report(data=_DEFAULT):
+    """Counts of field_status plus known/total ratio. No fetching."""
+    d = load_pool() if data is _DEFAULT else data
+    fields = field_status(d)
+    counts = {s: len([x for x in fields if x["status"] == s]) for s in ("known", "unknown", "missing", "invalid")}
+    total = len(fields)
+    return {"ready": not validate_pool_data(d), "chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "total": total, "known_count": counts["known"], "unknown_count": counts["unknown"], "missing_count": counts["missing"], "invalid_count": counts["invalid"], "coverage_ratio": (counts["known"] / total if total else 0.0), "fields": fields}
+
 def to_proto_config(data=None):
     d = data if data is not None else load_pool()
     hook = HollowV4Hook(d)
@@ -184,4 +215,6 @@ if __name__ == "__main__":
     print(json.dumps(source_plan(), indent=2, sort_keys=True))
     print(json.dumps(fill_template(), indent=2, sort_keys=True))
     print(json.dumps(export_summary(), indent=2, sort_keys=True))
+    print(json.dumps(field_status(), indent=2, sort_keys=True))
+    print(json.dumps(coverage_report(), indent=2, sort_keys=True))
     print(json.dumps(to_proto_config(), indent=2, sort_keys=True))
