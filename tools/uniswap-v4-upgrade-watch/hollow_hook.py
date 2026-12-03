@@ -11,6 +11,8 @@ describe_lifecycle() describes each lifecycle step deterministically.
 integration_checklist() lists one source-it-yourself task per problem.
 gate_decision() returns a deterministic allow/block gate for callers.
 source_plan() lists, per problem, which field to fetch and from where.
+fill_template() returns a fill-in template; merge_fetched_pool()
+applies caller-fetched values to a copy, rejecting unknown fields.
 Known (non-UNKNOWN) values are format-checked: 0x addresses, positive
 int fee/tick_spacing, token0 != token1, non-empty pool_key. UNKNOWN
 values keep their single :UNKNOWN problem and are not double-counted.
@@ -131,6 +133,28 @@ def source_plan(data=_DEFAULT):
         items.append({"field": field, "problem": p, "action": "fetch:" + field + "-from-ask", "source": d.get("ask_url") if isinstance(d, dict) else None})
     return {"ready": not problems, "chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "ask_url": d.get("ask_url") if isinstance(d, dict) else None, "items": items, "item_count": len(items)}
 
+def fill_template(data=_DEFAULT):
+    """Template caller fills from the ask. No fetching, no invention."""
+    d = load_pool() if data is _DEFAULT else data
+    return {"chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "ask_url": d.get("ask_url") if isinstance(d, dict) else None, "pool": {f: "UNKNOWN - not fetched" for f in REQUIRED_POOL_FIELDS}}
+
+def merge_fetched_pool(data, fetched):
+    """Return a copy of data with fetched pool fields applied.
+    Only REQUIRED_POOL_FIELDS allowed; unknown keys raise ValueError.
+    Input data is not mutated. Caller supplies fetched values."""
+    if not isinstance(data, dict):
+        raise ValueError("data must be a dict")
+    if not isinstance(fetched, dict):
+        raise ValueError("fetched must be a dict")
+    unknown = sorted(set(fetched) - set(REQUIRED_POOL_FIELDS))
+    if unknown:
+        raise ValueError("unknown fetched fields: " + ",".join(unknown))
+    out = json.loads(json.dumps(data))
+    if not isinstance(out.get("pool"), dict):
+        out["pool"] = {}
+    out["pool"].update(fetched)
+    return out
+
 def to_proto_config(data=None):
     d = data if data is not None else load_pool()
     hook = HollowV4Hook(d)
@@ -146,4 +170,5 @@ if __name__ == "__main__":
     print(json.dumps(integration_checklist(), indent=2, sort_keys=True))
     print(json.dumps(gate_decision(), indent=2, sort_keys=True))
     print(json.dumps(source_plan(), indent=2, sort_keys=True))
+    print(json.dumps(fill_template(), indent=2, sort_keys=True))
     print(json.dumps(to_proto_config(), indent=2, sort_keys=True))
