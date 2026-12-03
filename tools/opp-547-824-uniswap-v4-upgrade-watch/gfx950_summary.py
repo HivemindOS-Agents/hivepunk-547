@@ -6,6 +6,8 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_PATH = os.path.join(HERE, "data", "summary.json")
 ALLOWED_LABELS = {"FACT", "DERIVED", "UNKNOWN"}
+EXPECTED_TERMS = ["gfx950", "MI355X", "ROCm", "vLLM"]
+EXPECTED_STEPS = [(1, "pin the stack", "DERIVED"), (2, "kernel path", "FACT"), (3, "throughput", "UNKNOWN")]
 
 def load_summary(path=None):
     with open(path or DEFAULT_PATH, encoding="utf-8") as f:
@@ -23,24 +25,34 @@ def validate_summary(data):
         problems.append("title-gfx950")
     if "mi355x" not in title:
         problems.append("title-mi355x")
+    if data.get("hardware_target") != "MI355X":
+        problems.append("hardware_target")
+    if data.get("llvm_target") != "gfx950":
+        problems.append("llvm_target")
+    if data.get("runtime") != "ROCm":
+        problems.append("runtime")
+    if data.get("serving_stack") != "vLLM":
+        problems.append("serving_stack")
     steps = data.get("steps")
-    if not isinstance(steps, list) or not steps:
-        problems.append("steps-present")
+    if not isinstance(steps, list) or len(steps) != 3:
+        problems.append("steps-count-3")
         return problems
     for i, s in enumerate(steps):
-        if not s.get("title"):
+        exp_step, exp_title, exp_label = EXPECTED_STEPS[i]
+        if s.get("step") != exp_step:
+            problems.append("step-%d-number" % i)
+        if s.get("title") != exp_title:
             problems.append("step-%d-title" % i)
-        if not s.get("terms"):
+        if s.get("label") != exp_label:
+            problems.append("step-%d-label" % i)
+        if s.get("label") not in ALLOWED_LABELS:
+            problems.append("step-%d-label-allowed" % i)
+        if s.get("terms") != EXPECTED_TERMS:
             problems.append("step-%d-terms" % i)
+        if not s.get("proposed"):
+            problems.append("step-%d-proposed" % i)
         if not s.get("sources"):
             problems.append("step-%d-sources" % i)
-        if s.get("label") not in ALLOWED_LABELS:
-            problems.append("step-%d-label" % i)
-    terms = " ".join(str(s.get("terms", [])) for s in steps).lower()
-    if "gfx950" not in terms:
-        problems.append("terms-gfx950")
-    if "mi355x" not in terms:
-        problems.append("terms-mi355x")
     return problems
 
 def summarize(data):
