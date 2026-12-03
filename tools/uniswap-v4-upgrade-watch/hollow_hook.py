@@ -10,6 +10,7 @@ readiness_report() summarises readiness deterministically for a caller.
 describe_lifecycle() describes each lifecycle step deterministically.
 integration_checklist() lists one source-it-yourself task per problem.
 gate_decision() returns a deterministic allow/block gate for callers.
+source_plan() lists, per problem, which field to fetch and from where.
 Known (non-UNKNOWN) values are format-checked: 0x addresses, positive
 int fee/tick_spacing, token0 != token1, non-empty pool_key. UNKNOWN
 values keep their single :UNKNOWN problem and are not double-counted.
@@ -119,6 +120,17 @@ def gate_decision(data=_DEFAULT):
     ready = not problems
     return {"decision": "allow" if ready else "block", "ready": ready, "chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "problems": problems, "blocked_steps": [] if ready else list(LIFECYCLE_STEPS)}
 
+def source_plan(data=_DEFAULT):
+    """Per problem: field to source and where from. No fetching.
+    Empty items when ready. Source is the ask_url from data."""
+    d = load_pool() if data is _DEFAULT else data
+    problems = validate_pool_data(d)
+    items = []
+    for p in problems:
+        field = p.split(":", 1)[0]
+        items.append({"field": field, "problem": p, "action": "fetch:" + field + "-from-ask", "source": d.get("ask_url") if isinstance(d, dict) else None})
+    return {"ready": not problems, "chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "ask_url": d.get("ask_url") if isinstance(d, dict) else None, "items": items, "item_count": len(items)}
+
 def to_proto_config(data=None):
     d = data if data is not None else load_pool()
     hook = HollowV4Hook(d)
@@ -133,4 +145,5 @@ if __name__ == "__main__":
     print(json.dumps(describe_lifecycle(), indent=2, sort_keys=True))
     print(json.dumps(integration_checklist(), indent=2, sort_keys=True))
     print(json.dumps(gate_decision(), indent=2, sort_keys=True))
+    print(json.dumps(source_plan(), indent=2, sort_keys=True))
     print(json.dumps(to_proto_config(), indent=2, sort_keys=True))
