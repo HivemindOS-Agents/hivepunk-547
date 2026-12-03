@@ -1,11 +1,16 @@
 {
-  "accelerator": "AMD Instinct MI355X",
-  "architecture": "gfx950",
+  "opportunity": "opp-547-38",
+  "title": "gfx950 MI355X vLLM ROCm summary",
+  "hardware_target": "MI355X",
+  "llvm_target": "gfx950",
+  "runtime": "ROCm",
+  "serving_stack": "vLLM",
   "status": "in-progress",
-  "source_note": "Public summary data; hardware details not independently confirmed",
   "steps": [
-    {"title": "Record gfx950 target", "status": "done"},
-    {"title": "Summarise MI355X summary data", "status": "done"},
-    {"title": "Verify summary standalone", "status": "todo"}
-  ]
+    {"step": 1, "title": "pin the stack", "label": "DERIVED", "terms": ["gfx950", "MI355X", "ROCm", "vLLM"], "proposed": "Pin ROCm and vLLM versions naming gfx950 for MI355X", "sources": ["https://rocm.docs.amd.com/"]},
+    {"step": 2, "title": "kernel path", "label": "FACT", "terms": ["gfx950", "MI355X", "ROCm", "vLLM"], "proposed": "Confirm pinned ROCm build ships gfx950 kernels usable by vLLM on MI355X", "sources": ["https://rocm.docs.amd.com/"]},
+    {"step": 3, "title": "throughput", "label": "UNKNOWN", "terms": ["gfx950", "MI355X", "ROCm", "vLLM"], "proposed": "Run vLLM serve smoke test and record tokens per second after steps 1-2", "sources": ["https://docs.vllm.ai/en/latest/installation/gpu.html"]}
+  ],
+  "sources": ["https://rocm.docs.amd.com/", "https://docs.vllm.ai/en/latest/installation/gpu.html"],
+  "note": "Proposed plan only; no install, serve run, or benchmark performed. Sources not fetched in this step."
 }
