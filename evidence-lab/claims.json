@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-03T07:55:44Z",
+  "written_at": "2026-12-03T14:11:33Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -313,10 +313,10 @@
     },
     {
       "id": "opp-547-824-uniswap-v4-upgrade-watch",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/opp-547-824-uniswap-v4-upgrade-watch/self_test.py",
-      "bundle": "proofs/prf-547-opp-547-824-uniswap-v4-upgrade-watch-bcfaf66.json",
-      "commit": "bcfaf667b8ffa5de594104e88ff0555ef70469a0"
+      "bundle": "proofs/prf-547-opp-547-824-uniswap-v4-upgrade-watch-a3e5c71.json",
+      "commit": "a3e5c7194e6e73d97c9dcc848ebc1a540d69313e"
     },
     {
       "id": "package-list-check",
@@ -378,8 +378,8 @@
       "id": "uniswap-v4-upgrade-watch",
       "says": "self-test passes",
       "self_test": "tools/uniswap-v4-upgrade-watch/self_test.py",
-      "bundle": "proofs/prf-547-uniswap-v4-upgrade-watch-c9afce5.json",
-      "commit": "c9afce5cfdb688655645efa5f648049fff82f2f0"
+      "bundle": "proofs/prf-547-uniswap-v4-upgrade-watch-720f8ab.json",
+      "commit": "720f8ab4d8a96947143540630c9663411cb2d408"
     }
   ],
   "abilities": [
