@@ -15,6 +15,7 @@ KNOWN_CHAIN = "ethereum"
 KNOWN_DEX = "uniswap-v4"
 EXPECTED_ASK = "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897"
 REQUIRED_POOL_FIELDS = ("pool_address", "hook_address", "token0", "token1", "fee", "tick_spacing", "pool_key")
+_DEFAULT = object()
 
 def load_pool(path=None):
     with open(path or POOL_PATH, encoding="utf-8") as f:
@@ -64,11 +65,13 @@ def validate_pool_data(data):
             problems.append("pool." + field + ":UNKNOWN")
     return sorted(problems)
 
-def readiness_report(data=None):
+def readiness_report(data=_DEFAULT):
     """Return deterministic readiness summary. No fetching, no invention.
     next_steps is empty only when ready; otherwise one entry per problem:
-    'resolve:<problem>' - a caller must source that FACT itself."""
-    d = data if data is not None else load_pool()
+    'resolve:<problem>' - a caller must source that FACT itself.
+    No argument loads hollow_pool.json; explicit None is a non-dict
+    input and reports 'not-a-dict' (sentinel _DEFAULT, not None)."""
+    d = load_pool() if data is _DEFAULT else data
     problems = validate_pool_data(d)
     unknown = [p for p in problems if p.endswith(":UNKNOWN")]
     return {
