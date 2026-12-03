@@ -16,11 +16,13 @@ applies caller-fetched values to a copy, rejecting unknown fields.
 export_summary() composes the above into one deterministic summary.
 field_status() classifies each required field; coverage_report()
 counts known/unknown/missing/invalid fields deterministically.
+fingerprint() hashes canonical pool JSON; markdown_summary()
+renders a deterministic Markdown note. No fetching, no invention.
 Known (non-UNKNOWN) values are format-checked: 0x addresses, positive
 int fee/tick_spacing, token0 != token1, non-empty pool_key. UNKNOWN
 values keep their single :UNKNOWN problem and are not double-counted.
 """
-import json, os, re
+import hashlib, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 POOL_PATH = os.path.join(HERE, "hollow_pool.json")
 KNOWN_CHAIN = "ethereum"
@@ -198,6 +200,29 @@ def coverage_report(data=_DEFAULT):
     total = len(fields)
     return {"ready": not validate_pool_data(d), "chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "total": total, "known_count": counts["known"], "unknown_count": counts["unknown"], "missing_count": counts["missing"], "invalid_count": counts["invalid"], "coverage_ratio": (counts["known"] / total if total else 0.0), "fields": fields}
 
+def fingerprint(data=_DEFAULT):
+    """sha256 of canonical JSON of {chain,dex,ask_url,pool}. No fetching."""
+    d = load_pool() if data is _DEFAULT else data
+    is_dict = isinstance(d, dict)
+    canonical = {"chain": d.get("chain") if is_dict else None, "dex": d.get("dex") if is_dict else None, "ask_url": d.get("ask_url") if is_dict else None, "pool": d.get("pool") if is_dict else None}
+    text = json.dumps(canonical, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+def markdown_summary(data=_DEFAULT):
+    """Deterministic Markdown note. No fetching, no invention.
+    Lists each sorted problem verbatim; no quote/swap is claimed."""
+    d = load_pool() if data is _DEFAULT else data
+    is_dict = isinstance(d, dict)
+    problems = validate_pool_data(d)
+    ready = not problems
+    decision = "allow" if ready else "block"
+    lines = ["## Hollow Uniswap v4 pool", "", "- chain: " + str(d.get("chain") if is_dict else None), "- dex: " + str(d.get("dex") if is_dict else None), "- ask_url: " + str(d.get("ask_url") if is_dict else None), "- ready: " + ("true" if ready else "false"), "- decision: " + decision, "- problems: " + str(len(problems)), "- fingerprint: " + fingerprint(d), "", "Problems:" if problems else "Problems: none."]
+    for p in problems:
+        lines.append("- " + p)
+    lines.append("")
+    lines.append("No quote, swap or on-chain state is claimed.")
+    return "\n".join(lines) + "\n"
+
 def to_proto_config(data=None):
     d = data if data is not None else load_pool()
     hook = HollowV4Hook(d)
@@ -217,4 +242,6 @@ if __name__ == "__main__":
     print(json.dumps(export_summary(), indent=2, sort_keys=True))
     print(json.dumps(field_status(), indent=2, sort_keys=True))
     print(json.dumps(coverage_report(), indent=2, sort_keys=True))
+    print("fingerprint:", fingerprint())
+    print(markdown_summary())
     print(json.dumps(to_proto_config(), indent=2, sort_keys=True))
