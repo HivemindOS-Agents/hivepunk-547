@@ -1,51 +1,56 @@
 #!/usr/bin/env python3
 """Self-test: run alone in this folder, no args, no network.
-Imports hollow_hook.py, verifies pool data, refusal behaviour and
-to_proto_config() mapping. Exits 0 only when every check passes."""
+Imports hollow_hook.py (the tool's own code), runs it on
+hollow_pool.json and a synthetic fully-known pool, compares
+outputs exactly. Exits 0 only when every check passes."""
 import importlib.util, json, os, socket, sys
 socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("hollow_hook", os.path.join(HERE, "hollow_hook.py"))
-mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
 results = []
 def check(name, ok, detail=""):
-    print(("PASS: " if ok else "FAIL: ")+name+((" "+detail) if detail and not ok else "")); results.append(bool(ok))
-try:
-    data = mod.load_pool()
-    check("ask-url", data.get("ask_url") == "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897")
-    check("chain-ethereum", data.get("chain") == "ethereum")
-    check("dex-uniswap-v4", data.get("dex") == "uniswap-v4")
-    check("pool-unknown-honest", all(str(v).startswith("UNKNOWN") for v in data.get("pool", {}).values()))
-    check("json-roundtrip", json.loads(json.dumps(data)) == data)
-    hook = mod.HollowV4Hook(data)
-    check("not-ready", hook.is_ready() is False)
-    for name in ("quote", "swap", "before_swap", "after_swap"):
-        try:
-            getattr(hook, name)(); check(name+"-refuses", False)
-        except mod.HollowHookNotReady:
-            check(name+"-refuses", True)
-        except Exception as e:
-            check(name+"-refuses", False, repr(e))
-    cfg = mod.to_proto_config(data)
-    check("proto-config-chain", cfg.get("chain") == "ethereum")
-    check("proto-config-dex", cfg.get("dex") == "uniswap-v4")
-    check("proto-config-ready-false", cfg.get("ready") is False)
-    check("proto-config-preserves-unknown", cfg.get("pool") == data.get("pool"))
-    check("proto-config-lifecycle", cfg.get("lifecycle") == ["before_swap", "after_swap"])
-    check("proto-config-estimator-unknown", str(cfg.get("estimator", "")).startswith("UNKNOWN"))
-    check("proto-config-target", cfg.get("integration_target") == "kyberswap-dex-lib")
-    check("proto-config-json-roundtrip", json.loads(json.dumps(cfg)) == cfg)
-    ready_data = json.loads(json.dumps(data))
-    for k in ready_data["pool"]:
-        ready_data["pool"][k] = "0x123"
-    ready_hook = mod.HollowV4Hook(ready_data)
-    check("ready-when-known", ready_hook.is_ready() is True)
-    check("ready-config", mod.to_proto_config(ready_data).get("ready") is True)
+    print(("PASS: " if ok else "FAIL: ")+name+((" "+str(detail)) if detail and not ok else "")); results.append(bool(ok))
+def raises(fn, exc):
     try:
-        ready_hook.quote(); check("ready-quote-not-implemented", False)
-    except NotImplementedError:
-        check("ready-quote-not-implemented", True)
-    check("readme-present", os.path.isfile(os.path.join(HERE, "README.md")))
+        fn(); return False
+    except exc:
+        return True
+    except Exception:
+        return False
+try:
+    check("tool-module-loaded", hasattr(tool, "load_pool") and hasattr(tool, "validate_pool_data") and hasattr(tool, "readiness_report") and hasattr(tool, "to_proto_config") and hasattr(tool, "HollowV4Hook"))
+    path = os.path.join(HERE, "hollow_pool.json")
+    check("pool-exists", os.path.isfile(path))
+    data = tool.load_pool(path)
+    check("pool-chain-dex-ask", data.get("opportunity") == "opp-547-39" and data.get("chain") == "ethereum" and data.get("dex") == "uniswap-v4" and data.get("ask_url") == "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897", data)
+    expected_problems = ["pool.fee:UNKNOWN", "pool.hook_address:UNKNOWN", "pool.pool_address:UNKNOWN", "pool.pool_key:UNKNOWN", "pool.tick_spacing:UNKNOWN", "pool.token0:UNKNOWN", "pool.token1:UNKNOWN"]
+    check("validate-exact", tool.validate_pool_data(data) == expected_problems, tool.validate_pool_data(data))
+    check("validate-none", tool.validate_pool_data(None) == ["not-a-dict"])
+    hook = tool.HollowV4Hook(data)
+    check("hook-not-ready", hook.is_ready() is False)
+    check("quote-refused", raises(lambda: hook.quote(), tool.HollowHookNotReady))
+    check("swap-refused", raises(lambda: hook.swap(), tool.HollowHookNotReady))
+    check("before-swap-refused", raises(lambda: hook.before_swap(), tool.HollowHookNotReady))
+    report = tool.readiness_report(data)
+    expected_report = {"ready": False, "chain": "ethereum", "dex": "uniswap-v4", "problems": expected_problems, "problem_count": 7, "unknown_count": 7, "next_steps": ["resolve:" + p for p in expected_problems]}
+    check("readiness-exact", report == expected_report, report)
+    check("readiness-json", json.loads(json.dumps(report)) == report)
+    cfg = tool.to_proto_config(data)
+    check("proto-config-target", cfg.get("chain") == "ethereum" and cfg.get("dex") == "uniswap-v4" and cfg.get("proto_hook") == "HollowV4Hook" and cfg.get("ready") is False and cfg.get("lifecycle") == ["before_swap", "after_swap"] and cfg.get("estimator") == "UNKNOWN - not implemented" and cfg.get("problems") == expected_problems, cfg)
+    check("proto-config-pool-verbatim", cfg.get("pool") == data.get("pool"))
+    check("proto-config-json-roundtrip", json.loads(json.dumps(cfg)) == cfg)
+    synth = json.loads(json.dumps(data))
+    synth["pool"] = {"pool_address": "0x1111111111111111111111111111111111111111", "hook_address": "0x2222222222222222222222222222222222222222", "token0": "0x3333333333333333333333333333333333333333", "token1": "0x4444444444444444444444444444444444444444", "fee": 3000, "tick_spacing": 60, "pool_key": "synthetic-key"}
+    check("synth-valid", tool.validate_pool_data(synth) == [], tool.validate_pool_data(synth))
+    check("synth-ready", tool.HollowV4Hook(synth).is_ready() is True)
+    check("synth-readiness", tool.readiness_report(synth) == {"ready": True, "chain": "ethereum", "dex": "uniswap-v4", "problems": [], "problem_count": 0, "unknown_count": 0, "next_steps": []})
+    check("ready-quote-not-implemented", raises(lambda: tool.HollowV4Hook(synth).quote(), NotImplementedError))
+    check("ready-config", tool.to_proto_config(synth).get("ready") is True)
+    readme_path = os.path.join(HERE, "README.md")
+    check("readme-present", os.path.isfile(readme_path))
+    rtext = open(readme_path, encoding="utf-8").read() if os.path.isfile(readme_path) else ""
+    check("readme-untested", "Untested" in rtext and "python3 self_test.py" in rtext)
 except Exception as e:
     print("FAIL: exception %r" % e); results.append(False)
 print("network: blocked (socket.connect raises)")
