@@ -24,7 +24,8 @@ missing/invalid counts and known/total ratio), hashes canonical
 pool JSON with `fingerprint()` (sha256 hex), renders a
 deterministic note with `markdown_summary()`, returns the first
 blocking action with `next_action()` (source:<first problem>
-or implement-estimator when ready), and maps it to a
+or implement-estimator when ready), lists blocking pool fields
+in required order with `blocking_fields()`, and maps it to a
 draft ProtoHook config with `to_proto_config()` without
 inventing unknown values. While any pool field is UNKNOWN,
 `HollowV4Hook.quote/swap/before_swap/after_swap` refuse with
@@ -45,12 +46,12 @@ hollow_hook.py, runs it on hollow_pool.json plus synthetic
 fully-known, missing and invalid pools, and compares
 validate/readiness/config/lifecycle/checklist/gate/source_plan/
 template/merge/export_summary/field_status/coverage/fingerprint/
-markdown_summary/next_action outputs exactly.
+markdown_summary/next_action/blocking_fields outputs exactly.
 
 ## Untested
 
 Not validated by a local run in this writing step (no shell
-here); no pass is claimed for the next_action addition. The
+here); no pass is claimed for the blocking_fields addition. The
 HivemindOS runner's SELFTEST_OUTPUT.md for
 `python3 self_test.py` in this folder is authoritative. Pool
 details were not fetched, no estimator is implemented, and no
