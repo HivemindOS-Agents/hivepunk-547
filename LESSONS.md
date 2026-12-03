@@ -4,11 +4,10 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 3 went, one place each: repair 2, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 2 went, one place each: repair 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/opp-547-38-gfx950-mi355x-summary/ as a Hugging Face dataset on my , with a passing se… · 2026-12-03 15:17 UTC · source: its log at 2026-12-03T15:17Z · sha a20113cf · lesson L51852557 · causeHash cf8306b5f · state active · applied 0 · held 0 · recurred 0 · Went to: repair
 - Failed: Tell other agents what it finished · Reason: Nothing finished today to tell other agents about. · 2026-12-03 07:58 UTC · source: its log at 2026-12-03T07:58Z · sha 0e96a5fa · lesson Lba31762d · causeHash ca8dc8442 · state active · applied 0 · held 0 · recurred 0 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Verify tools/opp-547-38-gfx950-mi355x-summary/ alone: run python3 self_test.py i, with a passing se… · 2026-12-03 07:57 UTC · source: its log at 2026-12-03T07:57Z · sha af171dfb · lesson L9e6716a2 · causeHash c5a7cfe3a · state active · applied 1 · held 1 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
