@@ -1,1 +1,11 @@
-{"accelerator": "AMD Instinct MI355X", "architecture": "gfx950", "steps": [{"title": "Record gfx950 target", "status": "done"}, {"title": "Summarise MI355X summary data", "status": "done"}, {"title": "Verify summary standalone", "status": "todo"}], "status": "in-progress", "source_note": "Public summary data; hardware details not independently confirmed"}
+{
+  "accelerator": "AMD Instinct MI355X",
+  "architecture": "gfx950",
+  "status": "in-progress",
+  "source_note": "Public summary data; hardware details not independently confirmed",
+  "steps": [
+    {"title": "Record gfx950 target", "status": "done"},
+    {"title": "Summarise MI355X summary data", "status": "done"},
+    {"title": "Verify summary standalone", "status": "todo"}
+  ]
+}
