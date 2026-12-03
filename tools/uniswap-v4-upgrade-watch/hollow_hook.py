@@ -8,6 +8,8 @@ ProtoHook config shape without inventing unknown values.
 validate_pool_data() lists why a pool dict is not ready, without fetching.
 readiness_report() summarises readiness deterministically for a caller.
 describe_lifecycle() describes each lifecycle step deterministically.
+integration_checklist() lists one source-it-yourself task per problem.
+gate_decision() returns a deterministic allow/block gate for callers.
 Known (non-UNKNOWN) values are format-checked: 0x addresses, positive
 int fee/tick_spacing, token0 != token1, non-empty pool_key. UNKNOWN
 values keep their single :UNKNOWN problem and are not double-counted.
@@ -19,6 +21,7 @@ KNOWN_CHAIN = "ethereum"
 KNOWN_DEX = "uniswap-v4"
 EXPECTED_ASK = "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897"
 REQUIRED_POOL_FIELDS = ("pool_address", "hook_address", "token0", "token1", "fee", "tick_spacing", "pool_key")
+LIFECYCLE_STEPS = ("before_swap", "quote", "swap", "after_swap")
 _ADDRESS_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
 _DEFAULT = object()
 
@@ -71,7 +74,6 @@ def validate_pool_data(data):
             problems.append("pool." + field + ":missing")
         elif _is_unknown(value):
             problems.append("pool." + field + ":UNKNOWN")
-    # Format checks only for known values (never for UNKNOWN/missing).
     for field in ("pool_address", "hook_address", "token0", "token1"):
         v = pool.get(field)
         if v is not None and not _is_unknown(v) and not _ADDRESS_RE.match(str(v)):
@@ -91,52 +93,36 @@ def validate_pool_data(data):
     return sorted(problems)
 
 def readiness_report(data=_DEFAULT):
-    """Return deterministic readiness summary. No fetching, no invention.
-    next_steps is empty only when ready; otherwise one entry per problem:
-    'resolve:<problem>' - a caller must source that FACT itself.
-    No argument loads hollow_pool.json; explicit None is a non-dict
-    input and reports 'not-a-dict' (sentinel _DEFAULT, not None)."""
     d = load_pool() if data is _DEFAULT else data
     problems = validate_pool_data(d)
     unknown = [p for p in problems if p.endswith(":UNKNOWN")]
-    return {
-        "ready": not problems,
-        "chain": d.get("chain") if isinstance(d, dict) else None,
-        "dex": d.get("dex") if isinstance(d, dict) else None,
-        "problems": problems,
-        "problem_count": len(problems),
-        "unknown_count": len(unknown),
-        "next_steps": ["resolve:" + p for p in problems],
-    }
+    return {"ready": not problems, "chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "problems": problems, "problem_count": len(problems), "unknown_count": len(unknown), "next_steps": ["resolve:" + p for p in problems]}
 
 def describe_lifecycle(data=_DEFAULT):
-    """Return each lifecycle step with a deterministic status.
-    Blocked steps name the first problem; ready steps are marked
-    ready but not implemented (no estimator is invented)."""
     d = load_pool() if data is _DEFAULT else data
     problems = validate_pool_data(d)
     ready = not problems
     status = "ready:not-implemented" if ready else "blocked:" + problems[0]
-    steps = [{"step": s, "status": status, "estimator": "UNKNOWN - not implemented" if ready else "UNKNOWN - not fetched"} for s in ("before_swap", "quote", "swap", "after_swap")]
+    steps = [{"step": s, "status": status, "estimator": "UNKNOWN - not implemented" if ready else "UNKNOWN - not fetched"} for s in LIFECYCLE_STEPS]
     return {"ready": ready, "chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "steps": steps, "problems": problems}
 
+def integration_checklist(data=_DEFAULT):
+    """One task per problem; caller must source each fact itself.
+    Empty when ready. No fetching, no invention."""
+    d = load_pool() if data is _DEFAULT else data
+    return [{"problem": p, "action": "source:" + p, "blocks": list(LIFECYCLE_STEPS)} for p in validate_pool_data(d)]
+
+def gate_decision(data=_DEFAULT):
+    """Deterministic allow/block gate. allow only when ready."""
+    d = load_pool() if data is _DEFAULT else data
+    problems = validate_pool_data(d)
+    ready = not problems
+    return {"decision": "allow" if ready else "block", "ready": ready, "chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "problems": problems, "blocked_steps": [] if ready else list(LIFECYCLE_STEPS)}
+
 def to_proto_config(data=None):
-    """Return draft ProtoHook config dict from pool data.
-    UNKNOWN values are preserved verbatim; ready mirrors is_ready()."""
     d = data if data is not None else load_pool()
     hook = HollowV4Hook(d)
-    return {
-        "chain": d.get("chain"),
-        "dex": d.get("dex"),
-        "proto_hook": "HollowV4Hook",
-        "ready": hook.is_ready(),
-        "pool": dict(d.get("pool", {})),
-        "lifecycle": ["before_swap", "after_swap"],
-        "estimator": "UNKNOWN - not implemented",
-        "ask_url": d.get("ask_url"),
-        "integration_target": d.get("integration_target"),
-        "problems": validate_pool_data(d),
-    }
+    return {"chain": d.get("chain"), "dex": d.get("dex"), "proto_hook": "HollowV4Hook", "ready": hook.is_ready(), "pool": dict(d.get("pool", {})), "lifecycle": ["before_swap", "after_swap"], "estimator": "UNKNOWN - not implemented", "ask_url": d.get("ask_url"), "integration_target": d.get("integration_target"), "problems": validate_pool_data(d)}
 
 if __name__ == "__main__":
     hook = HollowV4Hook()
@@ -145,4 +131,6 @@ if __name__ == "__main__":
     print("ask:", hook.data.get("ask_url"))
     print(json.dumps(readiness_report(), indent=2, sort_keys=True))
     print(json.dumps(describe_lifecycle(), indent=2, sort_keys=True))
+    print(json.dumps(integration_checklist(), indent=2, sort_keys=True))
+    print(json.dumps(gate_decision(), indent=2, sort_keys=True))
     print(json.dumps(to_proto_config(), indent=2, sort_keys=True))
