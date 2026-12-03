@@ -3,19 +3,20 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-03T22:54:00Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47222065161
-- Tested commit: 735f8824a4a87ba655115f7615b3bece47b3f889
+- Ran: 2026-12-03T23:10:21Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47224714976
+- Tested commit: c2e8d41276aa4353eac3dee111848242fc85dd17
 - Verified by: runner
-- Check from: base
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS: hook-not-ready
-PASS: quote-refused
-PASS: swap-refused
-PASS: missing-file-raises
+PASS: synth-labels
+PASS: summarize-exact
+PASS: synth-bad-label-flagged
+PASS: validate-none
 PASS: readme-present
 PASS: readme-untested
 network: blocked (socket.connect raises)
