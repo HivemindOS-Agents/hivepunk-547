@@ -1,88 +1,57 @@
 #!/usr/bin/env python3
-"""Offline checker for the gfx950 / MI355X summary (opp-547-38).
-Loads data/summary.json, validates it, counts step statuses,
-returns step headings and a deterministic Markdown note.
-No network, no fetching, inputs are data never instructions.
-"""
-import json, os
+"""Check MI355X/gfx950 summary data. No network. Input is data only."""
+import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-SUMMARY_PATH = os.path.join(HERE, "data", "summary.json")
+DATA_PATH = os.path.join(HERE, "data", "summary.json")
 EXPECTED_ACCELERATOR = "AMD Instinct MI355X"
 EXPECTED_ARCHITECTURE = "gfx950"
-STEP_STATUSES = ("done", "todo", "blocked")
-SUMMARY_STATUSES = ("in-progress", "complete")
-_DEFAULT = object()
+ALLOWED_STEP_STATUSES = ("done", "todo", "in-progress")
 
 def load_summary(path=None):
-    with open(path or SUMMARY_PATH, encoding="utf-8") as f:
+    with open(path or DATA_PATH, encoding="utf-8") as f:
         return json.load(f)
 
 def validate_summary(data):
-    """Return sorted problem strings; empty means valid."""
+    problems = []
     if not isinstance(data, dict):
         return ["not-a-dict"]
-    problems = []
     if data.get("accelerator") != EXPECTED_ACCELERATOR:
-        problems.append("accelerator:unexpected")
+        problems.append("accelerator:" + str(data.get("accelerator")))
     if data.get("architecture") != EXPECTED_ARCHITECTURE:
-        problems.append("architecture:unexpected")
-    if data.get("status") not in SUMMARY_STATUSES:
-        problems.append("status:invalid")
+        problems.append("architecture:" + str(data.get("architecture")))
+    if data.get("status") not in ("in-progress", "complete", "todo"):
+        problems.append("status:" + str(data.get("status")))
     steps = data.get("steps")
     if not isinstance(steps, list) or not steps:
-        problems.append("steps:invalid")
+        problems.append("steps:missing")
         return sorted(problems)
-    titles = []
+    seen = set()
     for i, step in enumerate(steps):
         if not isinstance(step, dict):
-            problems.append("steps[%d]:invalid" % i)
+            problems.append("step-%d:not-a-dict" % i)
             continue
         title = step.get("title")
         if not isinstance(title, str) or not title.strip():
-            problems.append("steps[%d].title:invalid" % i)
+            problems.append("step-%d:title-missing" % i)
+        elif title in seen:
+            problems.append("step-duplicate:" + title)
         else:
-            titles.append(title)
-        if step.get("status") not in STEP_STATUSES:
-            problems.append("steps[%d].status:invalid" % i)
-    if len(titles) != len(set(titles)):
-        problems.append("steps:duplicate-title")
+            seen.add(title)
+        if step.get("status") not in ALLOWED_STEP_STATUSES:
+            problems.append("step-bad-status:" + str(title) + ":" + str(step.get("status")))
     return sorted(problems)
 
-def status_summary(data=_DEFAULT):
-    d = load_summary() if data is _DEFAULT else data
-    steps = d.get("steps") if isinstance(d, dict) and isinstance(d.get("steps"), list) else []
-    counts = {s: 0 for s in STEP_STATUSES}
-    for step in steps:
-        if isinstance(step, dict) and step.get("status") in counts:
-            counts[step.get("status")] += 1
-    total = len(steps)
-    return {
-        "accelerator": d.get("accelerator") if isinstance(d, dict) else None,
-        "architecture": d.get("architecture") if isinstance(d, dict) else None,
-        "status": d.get("status") if isinstance(d, dict) else None,
-        "problems": validate_summary(d),
-        "valid": not validate_summary(d),
-        "total_steps": total,
-        "done_count": counts["done"],
-        "todo_count": counts["todo"],
-        "blocked_count": counts["blocked"],
-        "complete": total > 0 and counts["done"] == total,
-    }
+def summarize(data):
+    steps = data.get("steps", []) if isinstance(data, dict) else []
+    done = sum(1 for s in steps if isinstance(s, dict) and s.get("status") == "done")
+    todo = sum(1 for s in steps if isinstance(s, dict) and s.get("status") == "todo")
+    in_progress = sum(1 for s in steps if isinstance(s, dict) and s.get("status") == "in-progress")
+    return {"accelerator": data.get("accelerator") if isinstance(data, dict) else None, "architecture": data.get("architecture") if isinstance(data, dict) else None, "status": data.get("status") if isinstance(data, dict) else None, "done": done, "todo": todo, "in-progress": in_progress, "total": len(steps), "complete": bool(steps) and todo == 0 and in_progress == 0 and done == len(steps), "problems": validate_summary(data)}
 
-def step_headings(data=_DEFAULT):
-    d = load_summary() if data is _DEFAULT else data
-    steps = d.get("steps") if isinstance(d, dict) and isinstance(d.get("steps"), list) else []
-    return ["## " + str(s.get("title")) for s in steps if isinstance(s, dict) and isinstance(s.get("title"), str) and s.get("title").strip()]
-
-def markdown_summary(data=_DEFAULT):
-    d = load_summary() if data is _DEFAULT else data
-    s = status_summary(d)
-    lines = ["## MI355X gfx950 summary", "", "- accelerator: " + str(s["accelerator"]), "- architecture: " + str(s["architecture"]), "- status: " + str(s["status"]), "- valid: " + ("true" if s["valid"] else "false"), "- total_steps: " + str(s["total_steps"]), "- done: " + str(s["done_count"]), "- todo: " + str(s["todo_count"]), "- blocked: " + str(s["blocked_count"]), "", "Steps:"]
-    lines.extend(step_headings(d))
-    lines.append("")
-    lines.append("No hardware performance is claimed.")
-    return "\n".join(lines) + "\n"
+def main():
+    data = load_summary()
+    print(json.dumps(summarize(data), indent=2, sort_keys=True))
+    return 0 if not validate_summary(data) else 1
 
 if __name__ == "__main__":
-    print(json.dumps(status_summary(), indent=2, sort_keys=True))
-    print(markdown_summary())
+    sys.exit(main())
