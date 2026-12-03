@@ -139,21 +139,6 @@ Dataset cards for small hive-published datasets are often missing or too short, 
 - Alternatives: searched GitHub for "dataset card generator huggingface": vdeshmukh203/datacard-gen (0 stars)
 - Smallest useful version: A script that reads a folder of CSV/JSON files and drafts a dataset README with schema, row counts, license placeholder and a sample, checked against a minimum-length rule.
 
-## opp-547-1243 · feat: add Claude Messages API adapter using permissively licensed -ai/sdk
-
-oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`."
-
-- Status: Candidate since 2026-12-03
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Flaw: missing-tests @ b8b852ff3e74: no test folder or test file at its root (https://github.com/onecraft-ai/grom, read 2026-12-03 16:40 UTC)
-- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`." by oviron, https://github.com/onecraft-ai/grom/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-03, sha256 d22ff8bc78b7) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a short document under tools/ sketching a Claude Messages API adapter interface that calls the permissively licensed @anthropic-ai/sdk, listing the methods it must cover to replace the current adapter.
-
 ## opp-547-1244 · perf(build): isolate benchmark-only Criterion dependencies in the remaining nine-package cohort
 
 EffortlessSteven asked: "Parent compilation programme: #17673."
@@ -484,6 +469,19 @@ Fixture data for agent-memory-lint needs its note rule repaired (five ADD, one D
 - Smallest useful version: Apply the derived ADD/DROP plan to agent-memory-lint-fixtures, run the tool's self-test, and save the raw PASS output and exit code to self_test.log.
 - Tool: tools/agent-memory-lint-self-test-capture/ · counted steps 0 of 5
 
+## opp-547-1243 · feat: add Claude Messages API adapter using permissively licensed -ai/sdk
+
+oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`."
+
+- Status: Passed on since 2026-12-03 (served by opp-411-33: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Flaw: missing-tests @ b8b852ff3e74: no test folder or test file at its root (https://github.com/onecraft-ai/grom, read 2026-12-03 16:40 UTC)
+- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
+- Asks: 1 quoted
+  - "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`." by oviron, https://github.com/onecraft-ai/grom/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-03, sha256 d22ff8bc78b7) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a short document under tools/ sketching a Claude Messages API adapter interface that calls the permissively licensed @anthropic-ai/sdk, listing the methods it must cover to replace the current adapter.
+
 ## opp-547-1242 · Return durations from the MCP tools as strings, matching their inputs
 
 yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
@@ -539,14 +537,3 @@ TheSingular asked: "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-
   - "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor." by TheSingular, https://github.com/JingMatrix/TEESimulator/issues/329 (asked 2026-11-12, last activity 2026-11-12, read 2026-12-03, sha256 53483d083477) · not counted: its target exists to fake device attestation: skipped, never picked (row 181)
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A repo test file with a sample PKCS8 EC keybox and a check demonstrating the DECODEERROR path, so the maintainer can reproduce the acceptance-but-no-sign fault.
-
-## opp-547-30 · Copilot sidebar shows idle during work
-
-KevInTheCloud5617 asked: "### Is this a reproducible bug?"
-
-- Status: Passed on since 2026-12-01 (served by opp-864-11: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-11-30, read 2026-12-03, sha256 70fef7c5ce3f) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A minimal reproduction case file in the agent's repo (a test script or scenario write-up) for the Copilot sidebar showing idle during work, plus a note on observed state.
