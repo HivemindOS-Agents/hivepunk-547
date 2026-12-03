@@ -19,7 +19,7 @@ def raises(fn, exc):
     except Exception:
         return False
 try:
-    check("tool-module-loaded", hasattr(tool, "load_pool") and hasattr(tool, "validate_pool_data") and hasattr(tool, "readiness_report") and hasattr(tool, "to_proto_config") and hasattr(tool, "describe_lifecycle") and hasattr(tool, "integration_checklist") and hasattr(tool, "gate_decision") and hasattr(tool, "source_plan") and hasattr(tool, "fill_template") and hasattr(tool, "merge_fetched_pool") and hasattr(tool, "export_summary") and hasattr(tool, "HollowV4Hook"))
+    check("tool-module-loaded", hasattr(tool, "load_pool") and hasattr(tool, "validate_pool_data") and hasattr(tool, "readiness_report") and hasattr(tool, "to_proto_config") and hasattr(tool, "describe_lifecycle") and hasattr(tool, "integration_checklist") and hasattr(tool, "gate_decision") and hasattr(tool, "source_plan") and hasattr(tool, "fill_template") and hasattr(tool, "merge_fetched_pool") and hasattr(tool, "export_summary") and hasattr(tool, "field_status") and hasattr(tool, "coverage_report") and hasattr(tool, "HollowV4Hook"))
     path = os.path.join(HERE, "hollow_pool.json")
     check("pool-exists", os.path.isfile(path))
     data = tool.load_pool(path)
@@ -56,6 +56,13 @@ try:
     expected_summary = {"chain": "ethereum", "dex": "uniswap-v4", "ask_url": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897", "ready": False, "decision": "block", "problems": expected_problems, "problem_count": 7, "unknown_count": 7, "blocked_steps": ["before_swap", "quote", "swap", "after_swap"], "source_items": 7, "pool_fields": {f: "UNKNOWN - not fetched" for f in ("pool_address", "hook_address", "token0", "token1", "fee", "tick_spacing", "pool_key")}}
     check("export-summary-exact", summary == expected_summary, summary)
     check("export-summary-json", json.loads(json.dumps(summary)) == summary)
+    fields_req = ("pool_address", "hook_address", "token0", "token1", "fee", "tick_spacing", "pool_key")
+    fstatus = tool.field_status(data)
+    check("field-status-exact", fstatus == [{"field": f, "status": "unknown"} for f in fields_req], fstatus)
+    check("field-status-json", json.loads(json.dumps(fstatus)) == fstatus)
+    cov = tool.coverage_report(data)
+    check("coverage-exact", cov == {"ready": False, "chain": "ethereum", "dex": "uniswap-v4", "total": 7, "known_count": 0, "unknown_count": 7, "missing_count": 0, "invalid_count": 0, "coverage_ratio": 0.0, "fields": [{"field": f, "status": "unknown"} for f in fields_req]}, cov)
+    check("coverage-json", json.loads(json.dumps(cov)) == cov)
     cfg = tool.to_proto_config(data)
     check("proto-config-target", cfg.get("chain") == "ethereum" and cfg.get("dex") == "uniswap-v4" and cfg.get("proto_hook") == "HollowV4Hook" and cfg.get("ready") is False and cfg.get("lifecycle") == ["before_swap", "after_swap"] and cfg.get("estimator") == "UNKNOWN - not implemented" and cfg.get("problems") == expected_problems, cfg)
     check("proto-config-pool-verbatim", cfg.get("pool") == data.get("pool"))
@@ -81,16 +88,22 @@ try:
     check("synth-gate-allow", tool.gate_decision(synth) == {"decision": "allow", "ready": True, "chain": "ethereum", "dex": "uniswap-v4", "problems": [], "blocked_steps": []}, tool.gate_decision(synth))
     check("synth-source-plan-empty", tool.source_plan(synth) == {"ready": True, "chain": "ethereum", "dex": "uniswap-v4", "ask_url": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897", "items": [], "item_count": 0}, tool.source_plan(synth))
     check("synth-export-summary", tool.export_summary(synth) == {"chain": "ethereum", "dex": "uniswap-v4", "ask_url": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897", "ready": True, "decision": "allow", "problems": [], "problem_count": 0, "unknown_count": 0, "blocked_steps": [], "source_items": 0, "pool_fields": synth_pool}, tool.export_summary(synth))
+    check("synth-field-status-known", tool.field_status(synth) == [{"field": f, "status": "known"} for f in fields_req], tool.field_status(synth))
+    check("synth-coverage", tool.coverage_report(synth) == {"ready": True, "chain": "ethereum", "dex": "uniswap-v4", "total": 7, "known_count": 7, "unknown_count": 0, "missing_count": 0, "invalid_count": 0, "coverage_ratio": 1.0, "fields": [{"field": f, "status": "known"} for f in fields_req]}, tool.coverage_report(synth))
     check("ready-quote-not-implemented", raises(lambda: tool.HollowV4Hook(synth).quote(), NotImplementedError))
     check("ready-config", tool.to_proto_config(synth).get("ready") is True)
     bad = json.loads(json.dumps(synth)); bad["pool"]["fee"] = 0; bad["pool"]["pool_address"] = "not-an-address"; bad["pool"]["token1"] = bad["pool"]["token0"]
     check("bad-format-exact", tool.validate_pool_data(bad) == ["pool.fee:invalid", "pool.pool_address:invalid-address", "pool.tokens:duplicate"], tool.validate_pool_data(bad))
+    check("bad-field-status", tool.field_status(bad) == [{"field": "pool_address", "status": "invalid"}, {"field": "hook_address", "status": "known"}, {"field": "token0", "status": "known"}, {"field": "token1", "status": "known"}, {"field": "fee", "status": "invalid"}, {"field": "tick_spacing", "status": "known"}, {"field": "pool_key", "status": "known"}], tool.field_status(bad))
     bad2 = json.loads(json.dumps(synth)); bad2["pool"]["tick_spacing"] = -1; bad2["pool"]["pool_key"] = "  "
     check("bad-format-2", tool.validate_pool_data(bad2) == ["pool.pool_key:invalid", "pool.tick_spacing:invalid"], tool.validate_pool_data(bad2))
+    miss = json.loads(json.dumps(synth)); del miss["pool"]["fee"]; miss["pool"]["hook_address"] = None
+    check("missing-field-status", tool.field_status(miss) == [{"field": "pool_address", "status": "known"}, {"field": "hook_address", "status": "missing"}, {"field": "token0", "status": "known"}, {"field": "token1", "status": "known"}, {"field": "fee", "status": "missing"}, {"field": "tick_spacing", "status": "known"}, {"field": "pool_key", "status": "known"}], tool.field_status(miss))
+    check("missing-coverage", (tool.coverage_report(miss)["missing_count"], tool.coverage_report(miss)["known_count"]) == (2, 5), tool.coverage_report(miss))
     readme_path = os.path.join(HERE, "README.md")
     check("readme-present", os.path.isfile(readme_path))
     rtext = open(readme_path, encoding="utf-8").read() if os.path.isfile(readme_path) else ""
-    check("readme-untested", "Untested" in rtext and "python3 self_test.py" in rtext and "gate_decision" in rtext and "source_plan" in rtext and "fill_template" in rtext and "merge_fetched_pool" in rtext and "export_summary" in rtext)
+    check("readme-untested", "Untested" in rtext and "python3 self_test.py" in rtext and "gate_decision" in rtext and "source_plan" in rtext and "fill_template" in rtext and "merge_fetched_pool" in rtext and "export_summary" in rtext and "field_status" in rtext and "coverage_report" in rtext)
 except Exception as e:
     print("FAIL: exception %r" % e); results.append(False)
 print("network: blocked (socket.connect raises)")
