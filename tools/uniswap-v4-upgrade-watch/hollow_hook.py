@@ -13,6 +13,7 @@ gate_decision() returns a deterministic allow/block gate for callers.
 source_plan() lists, per problem, which field to fetch and from where.
 fill_template() returns a fill-in template; merge_fetched_pool()
 applies caller-fetched values to a copy, rejecting unknown fields.
+export_summary() composes the above into one deterministic summary.
 Known (non-UNKNOWN) values are format-checked: 0x addresses, positive
 int fee/tick_spacing, token0 != token1, non-empty pool_key. UNKNOWN
 values keep their single :UNKNOWN problem and are not double-counted.
@@ -155,6 +156,17 @@ def merge_fetched_pool(data, fetched):
     out["pool"].update(fetched)
     return out
 
+def export_summary(data=_DEFAULT):
+    """One deterministic summary composing validate/gate/source_plan.
+    No fetching, no invention; pool_fields are verbatim from data."""
+    d = load_pool() if data is _DEFAULT else data
+    is_dict = isinstance(d, dict)
+    problems = validate_pool_data(d)
+    gate = gate_decision(d)
+    plan = source_plan(d)
+    pool = d.get("pool") if is_dict and isinstance(d.get("pool"), dict) else {}
+    return {"chain": d.get("chain") if is_dict else None, "dex": d.get("dex") if is_dict else None, "ask_url": d.get("ask_url") if is_dict else None, "ready": not problems, "decision": gate["decision"], "problems": problems, "problem_count": len(problems), "unknown_count": len([p for p in problems if p.endswith(":UNKNOWN")]), "blocked_steps": gate["blocked_steps"], "source_items": plan["item_count"], "pool_fields": {f: pool.get(f) for f in REQUIRED_POOL_FIELDS}}
+
 def to_proto_config(data=None):
     d = data if data is not None else load_pool()
     hook = HollowV4Hook(d)
@@ -171,4 +183,5 @@ if __name__ == "__main__":
     print(json.dumps(gate_decision(), indent=2, sort_keys=True))
     print(json.dumps(source_plan(), indent=2, sort_keys=True))
     print(json.dumps(fill_template(), indent=2, sort_keys=True))
+    print(json.dumps(export_summary(), indent=2, sort_keys=True))
     print(json.dumps(to_proto_config(), indent=2, sort_keys=True))
