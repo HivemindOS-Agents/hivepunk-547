@@ -2,17 +2,17 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-03T00:18:10Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47002062842
-- Tested commit: 69b3504eb750d6755312c38ccd60b6dba8214cc2
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-03T00:34:27Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47004314523
+- Tested commit: bee18240aad002642c7bb3bcfd69520090e1e1d4
+- Verified by: runner
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-FAIL: summarize-terms ['MI355X', 'ROCm', 'gfx950', 'vLLM']
 PASS: synth-valid
 PASS: synth-step-count
 PASS: synth-labels
@@ -20,5 +20,5 @@ PASS: synth-bad-label-flagged
 PASS: readme-present
 PASS: check-report-present
 network: blocked (socket.connect raises)
-self-test: FAILED
+self-test: all checks passed
 ~~~
