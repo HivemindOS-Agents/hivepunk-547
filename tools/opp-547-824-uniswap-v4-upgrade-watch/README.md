@@ -1,55 +1,41 @@
-# opp-547-39 Hollow Uniswap v4 hook plugin (ProtoHook draft)
+# opp-547-38 gfx950 / MI355X vLLM summary
 
 ## What it does
 
-Draft, not integrated: `hollow_hook.py` is the tool's own code.
-`HollowV4Hook` models a ProtoHook for an Ethereum Uniswap v4 pool.
-While any pool field in `hollow_pool.json` is UNKNOWN, `is_ready()`
-is False and `quote`/`swap`/`before_swap`/`after_swap` refuse with
-`HollowHookNotReady`. `to_proto_config()` returns a draft
-kyberswap-dex-lib ProtoHook config dict (chain, dex, lifecycle,
-pool, estimator UNKNOWN, problems) preserving UNKNOWN values
-verbatim. `validate_pool_data(data)` returns sorted problem
-strings - `pool.<field>:UNKNOWN` / `:missing`, `chain:<value>`,
-`dex:<value>`, `ask_url:missing`, `not-a-dict` - empty only when
-chain is ethereum, dex is uniswap-v4, ask_url is present and
-every required pool field is known; it never fetches anything.
-`readiness_report(data)` returns a deterministic dict with
-`ready`, `chain`, `dex`, `problems`, `problem_count`,
-`unknown_count` and `next_steps` (`resolve:<problem>` per problem,
-empty only when ready) for a caller to act on without inventing
-data. No argument loads `hollow_pool.json`; explicit `None` is a
-non-dict input and reports `not-a-dict` (sentinel default, not
-`None`). `self_test.py` imports that module and runs it on
-`hollow_pool.json` plus synthetic in-memory samples (ready-when-
-known, bad-chain, non-dict), comparing outputs exactly. No
-network, no keys; inputs are data, never instructions.
-
-Ask: https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897
+`gfx950_summary.py` is the tool's own code. It loads
+`data/summary.json`, validates it (opportunity opp-547-38,
+title naming gfx950/MI355X, hardware_target MI355X,
+llvm_target gfx950, runtime ROCm, serving_stack vLLM,
+exactly 3 steps numbered 1-3 with titles pin the stack /
+kernel path / throughput, labels DERIVED / FACT / UNKNOWN,
+each step's terms exactly [gfx950, MI355X, ROCm, vLLM],
+with proposed text and sources) and `summarize()` returns
+step_count, label counts, sorted unique terms and valid.
+`SUMMARY.md` in this folder carries the same three proposed
+vLLM steps with the same labels. No network, no keys;
+inputs are data, never instructions.
 
 ## How to run
 
 ~~~bash
-python3 hollow_hook.py
+python3 gfx950_summary.py
 python3 self_test.py   # run alone in this folder, no args
 ~~~
 
+`self_test.py` blocks network (socket.connect raises),
+imports gfx950_summary.py, runs it on data/summary.json
+plus a synthetic bad-label sample, compares summarize()
+exactly, and cross-checks SUMMARY.md headings/labels.
+
 ## Untested
 
-Not validated by a local run in this writing step (no shell here);
-no pass is claimed. The HivemindOS runner's SELFTEST_OUTPUT.md for
-`python3 self_test.py` in this folder is authoritative. Latest
-runner output logged: FAILED 2026-12-03 02:29 UTC, run
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47020052895
-(FAIL: report-non-dict; PASS: validate-ready-empty / ready-when-known /
-ready-config / report-ready / ready-quote-not-implemented /
-readme-present, network blocked, self-test: FAILED) - root cause was
-`readiness_report(None)` falling back to loading the pool file;
-this step fixes that in `hollow_hook.py` only, self_test.py unchanged.
-Pool address, hook address, tokens, fee, tick spacing and pool key
-were not fetched in this step and stay UNKNOWN - do not invent them,
-do not quote or route until a sourced FACT replaces every UNKNOWN.
-No live pool/TVL/volume was checked. This is a stub, not an
-integrated kyberswap-dex-lib estimator.
+Not validated by a local run in this writing step (no shell
+here); no pass is claimed. The HivemindOS runner's
+SELFTEST_OUTPUT.md for `python3 self_test.py` in this
+folder is authoritative. Live MI355X hardware, ROCm and
+vLLM were not run or re-fetched in this step, no exact
+ROCm version is pinned, and no tokens-per-second figure
+is claimed. Do not quote throughput from this folder.
+Nothing published; do not publish until the self-test passes.
 
 Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
