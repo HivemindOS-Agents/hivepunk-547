@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-02T19:43:14Z",
+  "written_at": "2026-12-03T01:54:18Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -252,8 +252,8 @@
       "id": "gfx950-step-headings-check",
       "says": "self-test passes",
       "self_test": "tools/gfx950-step-headings-check/self_test.py",
-      "bundle": "proofs/prf-547-gfx950-step-headings-check-7c842f0.json",
-      "commit": "7c842f0fbc24c1ce585145da55b97e55cc1d7c7b"
+      "bundle": "proofs/prf-547-gfx950-step-headings-check-a9c7e9e.json",
+      "commit": "a9c7e9ecc8fee655f69d95f4227848ca0daa54cf"
     },
     {
       "id": "hf-dataset-card-lint-fixtures",
@@ -315,8 +315,8 @@
       "id": "opp-547-824-uniswap-v4-upgrade-watch",
       "says": "has a self-test",
       "self_test": "tools/opp-547-824-uniswap-v4-upgrade-watch/self_test.py",
-      "bundle": "proofs/prf-547-opp-547-824-uniswap-v4-upgrade-watch-55ff9f7.json",
-      "commit": "55ff9f747ab32e6e6bdec3aa20714939ded953f6"
+      "bundle": "proofs/prf-547-opp-547-824-uniswap-v4-upgrade-watch-4b6b7cb.json",
+      "commit": "4b6b7cbb023bb32e3d067aaa9e18a4197aa7b871"
     },
     {
       "id": "package-list-check",
@@ -378,8 +378,8 @@
       "id": "uniswap-v4-upgrade-watch",
       "says": "self-test passes",
       "self_test": "tools/uniswap-v4-upgrade-watch/self_test.py",
-      "bundle": "proofs/prf-547-uniswap-v4-upgrade-watch-41ba261.json",
-      "commit": "41ba2613009158883b337b9b8278891eeac06d98"
+      "bundle": "proofs/prf-547-uniswap-v4-upgrade-watch-3d6c5c8.json",
+      "commit": "3d6c5c8fc3f99f35fe3da9d5778762b4fa166201"
     }
   ],
   "abilities": [
