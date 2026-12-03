@@ -115,8 +115,7 @@ def describe_lifecycle(data=_DEFAULT):
     return {"ready": ready, "chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "steps": steps, "problems": problems}
 
 def integration_checklist(data=_DEFAULT):
-    """One task per problem; caller must source each fact itself.
-    Empty when ready. No fetching, no invention."""
+    """One task per problem; caller must source each fact itself."""
     d = load_pool() if data is _DEFAULT else data
     return [{"problem": p, "action": "source:" + p, "blocks": list(LIFECYCLE_STEPS)} for p in validate_pool_data(d)]
 
@@ -128,8 +127,7 @@ def gate_decision(data=_DEFAULT):
     return {"decision": "allow" if ready else "block", "ready": ready, "chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "problems": problems, "blocked_steps": [] if ready else list(LIFECYCLE_STEPS)}
 
 def source_plan(data=_DEFAULT):
-    """Per problem: field to source and where from. No fetching.
-    Empty items when ready. Source is the ask_url from data."""
+    """Per problem: field to source and where from. No fetching."""
     d = load_pool() if data is _DEFAULT else data
     problems = validate_pool_data(d)
     items = []
@@ -144,9 +142,7 @@ def fill_template(data=_DEFAULT):
     return {"chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "ask_url": d.get("ask_url") if isinstance(d, dict) else None, "pool": {f: "UNKNOWN - not fetched" for f in REQUIRED_POOL_FIELDS}}
 
 def merge_fetched_pool(data, fetched):
-    """Return a copy of data with fetched pool fields applied.
-    Only REQUIRED_POOL_FIELDS allowed; unknown keys raise ValueError.
-    Input data is not mutated. Caller supplies fetched values."""
+    """Return a copy of data with fetched pool fields applied."""
     if not isinstance(data, dict):
         raise ValueError("data must be a dict")
     if not isinstance(fetched, dict):
@@ -161,8 +157,7 @@ def merge_fetched_pool(data, fetched):
     return out
 
 def export_summary(data=_DEFAULT):
-    """One deterministic summary composing validate/gate/source_plan.
-    No fetching, no invention; pool_fields are verbatim from data."""
+    """One deterministic summary composing validate/gate/source_plan."""
     d = load_pool() if data is _DEFAULT else data
     is_dict = isinstance(d, dict)
     problems = validate_pool_data(d)
@@ -172,9 +167,7 @@ def export_summary(data=_DEFAULT):
     return {"chain": d.get("chain") if is_dict else None, "dex": d.get("dex") if is_dict else None, "ask_url": d.get("ask_url") if is_dict else None, "ready": not problems, "decision": gate["decision"], "problems": problems, "problem_count": len(problems), "unknown_count": len([p for p in problems if p.endswith(":UNKNOWN")]), "blocked_steps": gate["blocked_steps"], "source_items": plan["item_count"], "pool_fields": {f: pool.get(f) for f in REQUIRED_POOL_FIELDS}}
 
 def field_status(data=_DEFAULT):
-    """Per-field status in fixed REQUIRED order. No fetching.
-    status: missing (absent/None), unknown (UNKNOWN*), invalid
-    (a validate problem for that field), else known."""
+    """Per-field status in fixed REQUIRED order. No fetching."""
     d = load_pool() if data is _DEFAULT else data
     pool = d.get("pool") if isinstance(d, dict) and isinstance(d.get("pool"), dict) else {}
     problems = validate_pool_data(d)
@@ -209,8 +202,7 @@ def fingerprint(data=_DEFAULT):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 def markdown_summary(data=_DEFAULT):
-    """Deterministic Markdown note. No fetching, no invention.
-    Lists each sorted problem verbatim; no quote/swap is claimed."""
+    """Deterministic Markdown note. No fetching, no invention."""
     d = load_pool() if data is _DEFAULT else data
     is_dict = isinstance(d, dict)
     problems = validate_pool_data(d)
