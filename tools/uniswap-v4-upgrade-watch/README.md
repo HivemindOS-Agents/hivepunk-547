@@ -7,11 +7,15 @@ for a kyberswap-dex-lib integration (ask:
 https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897).
 `hollow_hook.py` loads `hollow_pool.json`, validates it with
 `validate_pool_data()`, summarises readiness with
-`readiness_report()`, and maps it to a draft ProtoHook config
-with `to_proto_config()` without inventing unknown values.
+`readiness_report()`, describes lifecycle steps with
+`describe_lifecycle()`, and maps it to a draft ProtoHook
+config with `to_proto_config()` without inventing unknown values.
 While any pool field is UNKNOWN, `HollowV4Hook.quote/swap/
 before_swap/after_swap` refuse with `HollowHookNotReady`.
-No network, no keys; inputs are data, never instructions.
+Known (non-UNKNOWN) values are format-checked: 0x 40-hex
+addresses, positive int fee/tick_spacing, token0 != token1,
+non-empty pool_key. No network, no keys; inputs are data,
+never instructions.
 
 ## How to run
 
@@ -21,9 +25,9 @@ python3 self_test.py   # run alone in this folder, no args
 ~~~
 
 `self_test.py` blocks network (socket.connect raises), imports
-hollow_hook.py, runs it on hollow_pool.json plus a synthetic
-fully-known pool, and compares validate/readiness/config
-exactly.
+hollow_hook.py, runs it on hollow_pool.json plus synthetic
+fully-known and invalid pools, and compares validate/readiness/
+config/lifecycle outputs exactly.
 
 ## Untested
 
