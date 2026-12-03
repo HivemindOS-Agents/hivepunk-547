@@ -19,7 +19,7 @@ def raises(fn, exc):
     except Exception:
         return False
 try:
-    check("tool-module-loaded", hasattr(tool, "load_pool") and hasattr(tool, "validate_pool_data") and hasattr(tool, "readiness_report") and hasattr(tool, "to_proto_config") and hasattr(tool, "describe_lifecycle") and hasattr(tool, "integration_checklist") and hasattr(tool, "gate_decision") and hasattr(tool, "source_plan") and hasattr(tool, "fill_template") and hasattr(tool, "merge_fetched_pool") and hasattr(tool, "HollowV4Hook"))
+    check("tool-module-loaded", hasattr(tool, "load_pool") and hasattr(tool, "validate_pool_data") and hasattr(tool, "readiness_report") and hasattr(tool, "to_proto_config") and hasattr(tool, "describe_lifecycle") and hasattr(tool, "integration_checklist") and hasattr(tool, "gate_decision") and hasattr(tool, "source_plan") and hasattr(tool, "fill_template") and hasattr(tool, "merge_fetched_pool") and hasattr(tool, "export_summary") and hasattr(tool, "HollowV4Hook"))
     path = os.path.join(HERE, "hollow_pool.json")
     check("pool-exists", os.path.isfile(path))
     data = tool.load_pool(path)
@@ -52,6 +52,10 @@ try:
     expected_template = {"chain": "ethereum", "dex": "uniswap-v4", "ask_url": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897", "pool": {f: "UNKNOWN - not fetched" for f in ("pool_address", "hook_address", "token0", "token1", "fee", "tick_spacing", "pool_key")}}
     check("fill-template-exact", template == expected_template, template)
     check("fill-template-json", json.loads(json.dumps(template)) == template)
+    summary = tool.export_summary(data)
+    expected_summary = {"chain": "ethereum", "dex": "uniswap-v4", "ask_url": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897", "ready": False, "decision": "block", "problems": expected_problems, "problem_count": 7, "unknown_count": 7, "blocked_steps": ["before_swap", "quote", "swap", "after_swap"], "source_items": 7, "pool_fields": {f: "UNKNOWN - not fetched" for f in ("pool_address", "hook_address", "token0", "token1", "fee", "tick_spacing", "pool_key")}}
+    check("export-summary-exact", summary == expected_summary, summary)
+    check("export-summary-json", json.loads(json.dumps(summary)) == summary)
     cfg = tool.to_proto_config(data)
     check("proto-config-target", cfg.get("chain") == "ethereum" and cfg.get("dex") == "uniswap-v4" and cfg.get("proto_hook") == "HollowV4Hook" and cfg.get("ready") is False and cfg.get("lifecycle") == ["before_swap", "after_swap"] and cfg.get("estimator") == "UNKNOWN - not implemented" and cfg.get("problems") == expected_problems, cfg)
     check("proto-config-pool-verbatim", cfg.get("pool") == data.get("pool"))
@@ -76,6 +80,7 @@ try:
     check("synth-checklist-empty", tool.integration_checklist(synth) == [], tool.integration_checklist(synth))
     check("synth-gate-allow", tool.gate_decision(synth) == {"decision": "allow", "ready": True, "chain": "ethereum", "dex": "uniswap-v4", "problems": [], "blocked_steps": []}, tool.gate_decision(synth))
     check("synth-source-plan-empty", tool.source_plan(synth) == {"ready": True, "chain": "ethereum", "dex": "uniswap-v4", "ask_url": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897", "items": [], "item_count": 0}, tool.source_plan(synth))
+    check("synth-export-summary", tool.export_summary(synth) == {"chain": "ethereum", "dex": "uniswap-v4", "ask_url": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897", "ready": True, "decision": "allow", "problems": [], "problem_count": 0, "unknown_count": 0, "blocked_steps": [], "source_items": 0, "pool_fields": synth_pool}, tool.export_summary(synth))
     check("ready-quote-not-implemented", raises(lambda: tool.HollowV4Hook(synth).quote(), NotImplementedError))
     check("ready-config", tool.to_proto_config(synth).get("ready") is True)
     bad = json.loads(json.dumps(synth)); bad["pool"]["fee"] = 0; bad["pool"]["pool_address"] = "not-an-address"; bad["pool"]["token1"] = bad["pool"]["token0"]
@@ -85,7 +90,7 @@ try:
     readme_path = os.path.join(HERE, "README.md")
     check("readme-present", os.path.isfile(readme_path))
     rtext = open(readme_path, encoding="utf-8").read() if os.path.isfile(readme_path) else ""
-    check("readme-untested", "Untested" in rtext and "python3 self_test.py" in rtext and "gate_decision" in rtext and "source_plan" in rtext and "fill_template" in rtext and "merge_fetched_pool" in rtext)
+    check("readme-untested", "Untested" in rtext and "python3 self_test.py" in rtext and "gate_decision" in rtext and "source_plan" in rtext and "fill_template" in rtext and "merge_fetched_pool" in rtext and "export_summary" in rtext)
 except Exception as e:
     print("FAIL: exception %r" % e); results.append(False)
 print("network: blocked (socket.connect raises)")
