@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2026-12-02T00:14:12.313Z",
+  "at": "2026-12-03T00:00:48.405Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -41,38 +41,24 @@
   ],
   "findings": [
     {
-      "id": "wd-547-D0-monitor-flags",
-      "check": "D0",
-      "name": "checker_fresh",
-      "severity": "report",
-      "subject": "bee-scouts MONITOR.md",
-      "detail": "MONITOR.md's Latest flags still says no scan has written there.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/MONITOR.md"
-      ],
-      "firstSeen": "2026-11-17T14:35:31.642Z"
-    },
-    {
       "id": "wd-547-D2-undelivered:publish-dataset",
       "check": "D2",
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "publish-dataset",
-      "detail": "Its repair of publish-dataset has 8 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of publish-dataset has 11 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-11-30T00:09:39.875Z"
     },
     {
-      "id": "wd-547-D8-prf-547-gfx950-step-headings-check-3a6a333",
-      "check": "D8",
-      "name": "proof_unsynced",
-      "severity": "report",
-      "subject": "proofs/prf-547-gfx950-step-headings-check-3a6a333.json",
-      "detail": "Its bundle reads pending while the runner holds a rescore for it.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/proofs/prf-547-gfx950-step-headings-check-3a6a333.json"
-      ],
-      "firstSeen": "2026-12-02T00:14:12.313Z"
+      "id": "wd-547-D2-repair:publish-dataset",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "publish-dataset",
+      "detail": "Its health reads ok while its repair of publish-dataset is ESCALATED and nothing closed it.",
+      "evidence": [],
+      "firstSeen": "2026-12-03T00:00:48.405Z"
     },
     {
       "id": "wd-547-D18-artifacts",
@@ -85,18 +71,6 @@
         "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
-    },
-    {
-      "id": "wd-547-D22-tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md",
-      "detail": "A step said it built tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md; it is not in the commit.",
-      "evidence": [
-        "step 2026-11-30T01:29Z"
-      ],
-      "firstSeen": "2026-12-01T00:14:54.932Z"
     },
     {
       "id": "wd-547-D22-tools/gfx950-mi355x-summary-publish/SUMMARY.md",
@@ -116,25 +90,37 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "10 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: check SELFTEST_OUTPUT\".",
+      "detail": "33 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: let HivemindOS runner run python3 self_test\".",
       "evidence": [
-        "step 2026-12-01T23:26Z",
-        "step 2026-12-01T19:41Z",
-        "step 2026-12-01T16:26Z",
-        "step 2026-12-01T15:54Z"
+        "step 2026-12-02T23:16Z",
+        "step 2026-12-02T23:00Z",
+        "step 2026-12-02T22:43Z",
+        "step 2026-12-02T22:10Z"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-547-D22-tools/gfx950-step-headings-check/SUMMARY.md",
+      "id": "wd-547-D0-monitor-flags",
+      "check": "D0",
+      "subject": "bee-scouts MONITOR.md",
+      "firstSeen": "2026-11-17T14:35:31.642Z"
+    },
+    {
+      "id": "wd-547-D8-prf-547-gfx950-step-headings-check-3a6a333",
+      "check": "D8",
+      "subject": "proofs/prf-547-gfx950-step-headings-check-3a6a333.json",
+      "firstSeen": "2026-12-02T00:14:12.313Z"
+    },
+    {
+      "id": "wd-547-D22-tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md",
       "check": "D22",
-      "subject": "tools/gfx950-step-headings-check/SUMMARY.md",
+      "subject": "tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md",
       "firstSeen": "2026-12-01T00:14:54.932Z"
     }
   ],
-  "said": "7 found",
+  "said": "5 found",
   "requests": 22,
-  "elapsedMs": 3936
+  "elapsedMs": 3844
 }
