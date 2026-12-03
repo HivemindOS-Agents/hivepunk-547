@@ -15,8 +15,10 @@ https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897).
 returns a fill-in template with `fill_template()`, applies
 caller-fetched values with `merge_fetched_pool(data, fetched)`
 (only required pool fields, unknown keys raise ValueError,
-input not mutated), and maps it to a draft ProtoHook config
-with `to_proto_config()` without inventing unknown values.
+input not mutated), composes one deterministic summary with
+`export_summary()` (ready/decision/counts/blocked steps/source
+items/verbatim pool_fields), and maps it to a draft ProtoHook
+config with `to_proto_config()` without inventing unknown values.
 While any pool field is UNKNOWN, `HollowV4Hook.quote/swap/
 before_swap/after_swap` refuse with `HollowHookNotReady`,
 and the gate is `block`. Known values are format-checked:
@@ -34,13 +36,13 @@ python3 self_test.py   # run alone in this folder, no args
 `self_test.py` blocks network (socket.connect raises), imports
 hollow_hook.py, runs it on hollow_pool.json plus synthetic
 fully-known and invalid pools, and compares validate/readiness/
-config/lifecycle/checklist/gate/source_plan/template/merge
-outputs exactly.
+config/lifecycle/checklist/gate/source_plan/template/merge/
+export_summary outputs exactly.
 
 ## Untested
 
 Not validated by a local run in this writing step (no shell
-here); no pass is claimed for the fill_template/merge addition.
+here); no pass is claimed for the export_summary addition.
 The HivemindOS runner's SELFTEST_OUTPUT.md for
 `python3 self_test.py` in this folder is authoritative. Pool
 details were not fetched, no estimator is implemented, and no
