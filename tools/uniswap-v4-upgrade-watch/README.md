@@ -17,12 +17,15 @@ caller-fetched values with `merge_fetched_pool(data, fetched)`
 (only required pool fields, unknown keys raise ValueError,
 input not mutated), composes one deterministic summary with
 `export_summary()` (ready/decision/counts/blocked steps/source
-items/verbatim pool_fields), and maps it to a draft ProtoHook
-config with `to_proto_config()` without inventing unknown values.
-While any pool field is UNKNOWN, `HollowV4Hook.quote/swap/
-before_swap/after_swap` refuse with `HollowHookNotReady`,
-and the gate is `block`. Known values are format-checked:
-0x 40-hex addresses, positive int fee/tick_spacing,
+items/verbatim pool_fields), classifies each required field with
+`field_status()` (missing/unknown/invalid/known in fixed order),
+and counts coverage with `coverage_report()` (known/unknown/
+missing/invalid counts and known/total ratio), and maps it to a
+draft ProtoHook config with `to_proto_config()` without
+inventing unknown values. While any pool field is UNKNOWN,
+`HollowV4Hook.quote/swap/before_swap/after_swap` refuse with
+`HollowHookNotReady`, and the gate is `block`. Known values are
+format-checked: 0x 40-hex addresses, positive int fee/tick_spacing,
 token0 != token1, non-empty pool_key. No network, no keys;
 inputs are data, never instructions.
 
@@ -35,18 +38,19 @@ python3 self_test.py   # run alone in this folder, no args
 
 `self_test.py` blocks network (socket.connect raises), imports
 hollow_hook.py, runs it on hollow_pool.json plus synthetic
-fully-known and invalid pools, and compares validate/readiness/
-config/lifecycle/checklist/gate/source_plan/template/merge/
-export_summary outputs exactly.
+fully-known, missing and invalid pools, and compares
+validate/readiness/config/lifecycle/checklist/gate/source_plan/
+template/merge/export_summary/field_status/coverage outputs
+exactly.
 
 ## Untested
 
 Not validated by a local run in this writing step (no shell
-here); no pass is claimed for the export_summary addition.
-The HivemindOS runner's SELFTEST_OUTPUT.md for
+here); no pass is claimed for the field_status/coverage_report
+addition. The HivemindOS runner's SELFTEST_OUTPUT.md for
 `python3 self_test.py` in this folder is authoritative. Pool
 details were not fetched, no estimator is implemented, and no
 quote, swap or on-chain state is claimed. Nothing published;
-do not publish until the self-test passes.
+do not publish until the self-test passes standalone.
 
 Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
