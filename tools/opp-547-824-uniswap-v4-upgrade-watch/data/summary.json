@@ -12,7 +12,7 @@
     {
       "title": "MI355X runtime and serving stack notes",
       "label": "UNKNOWN",
-      "terms": ["MI355X", "ROCm", "vLLM"],
+      "terms": ["MI355X", "ROCm"],
       "sources": ["UNKNOWN - not fetched in this step"]
     },
     {
