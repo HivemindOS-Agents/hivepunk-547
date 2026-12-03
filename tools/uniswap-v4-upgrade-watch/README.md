@@ -51,7 +51,7 @@ markdown_summary/next_action/blocking_fields outputs exactly.
 ## Untested
 
 Not validated by a local run in this writing step (no shell
-here); no pass is claimed for the blocking_fields addition. The
+here); no pass is claimed for this resubmission. The
 HivemindOS runner's SELFTEST_OUTPUT.md for
 `python3 self_test.py` in this folder is authoritative. Pool
 details were not fetched, no estimator is implemented, and no
