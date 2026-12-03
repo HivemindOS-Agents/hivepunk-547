@@ -11,14 +11,18 @@ https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897).
 `describe_lifecycle()`, lists source-it-yourself tasks with
 `integration_checklist()`, returns an allow/block gate with
 `gate_decision()`, plans per-field fetching with `source_plan()`
-(action is fetch:<field>-from-ask, source is the ask_url), and
-maps it to a draft ProtoHook config with `to_proto_config()`
-without inventing unknown values. While any pool field is
-UNKNOWN, `HollowV4Hook.quote/swap/before_swap/after_swap`
-refuse with `HollowHookNotReady`, and the gate is `block`.
-Known values are format-checked: 0x 40-hex addresses, positive
-int fee/tick_spacing, token0 != token1, non-empty pool_key.
-No network, no keys; inputs are data, never instructions.
+(action is fetch:<field>-from-ask, source is the ask_url),
+returns a fill-in template with `fill_template()`, applies
+caller-fetched values with `merge_fetched_pool(data, fetched)`
+(only required pool fields, unknown keys raise ValueError,
+input not mutated), and maps it to a draft ProtoHook config
+with `to_proto_config()` without inventing unknown values.
+While any pool field is UNKNOWN, `HollowV4Hook.quote/swap/
+before_swap/after_swap` refuse with `HollowHookNotReady`,
+and the gate is `block`. Known values are format-checked:
+0x 40-hex addresses, positive int fee/tick_spacing,
+token0 != token1, non-empty pool_key. No network, no keys;
+inputs are data, never instructions.
 
 ## How to run
 
@@ -30,12 +34,13 @@ python3 self_test.py   # run alone in this folder, no args
 `self_test.py` blocks network (socket.connect raises), imports
 hollow_hook.py, runs it on hollow_pool.json plus synthetic
 fully-known and invalid pools, and compares validate/readiness/
-config/lifecycle/checklist/gate/source_plan outputs exactly.
+config/lifecycle/checklist/gate/source_plan/template/merge
+outputs exactly.
 
 ## Untested
 
 Not validated by a local run in this writing step (no shell
-here); no pass is claimed for the source_plan addition.
+here); no pass is claimed for the fill_template/merge addition.
 The HivemindOS runner's SELFTEST_OUTPUT.md for
 `python3 self_test.py` in this folder is authoritative. Pool
 details were not fetched, no estimator is implemented, and no
