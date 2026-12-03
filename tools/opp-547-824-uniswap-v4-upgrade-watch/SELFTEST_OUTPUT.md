@@ -3,17 +3,18 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-03T19:07:49Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47181489512
-- Tested commit: da6bab9b3e010a0a7a9892ed8fbb74525b34a87a
+- Ran: 2026-12-03T19:40:41Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47187509952
+- Tested commit: 7623f29afd89c35dc42e5572ae6bf8eb324471ad
 - Verified by: runner
-- Check from: base
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS: validate-bad-step
 PASS: validate-duplicate
+PASS: validate-wrong-arch
 PASS: synthetic-complete
 PASS: missing-file-raises
 PASS: readme-present
