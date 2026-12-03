@@ -1,38 +1,23 @@
 {
   "opportunity": "opp-547-39",
-  "title": "Add uniswap-v4-hollow hook plugin (ProtoHook, Ethereum chain)",
-  "ask": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897",
-  "chain": "Ethereum",
-  "chain_id": 1,
+  "name": "Hollow Uniswap v4 hook plugin (ProtoHook draft)",
+  "chain": "ethereum",
   "dex": "uniswap-v4",
-  "hook_name": "Hollow",
-  "hook_type": "ProtoHook",
-  "status": "draft, not integrated",
+  "ask_url": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897",
+  "integration_target": "kyberswap-dex-lib",
+  "status": "UNKNOWN - pool details not fetched in this step; no quote or swap claimed",
   "pool": {
-    "pool_manager": "UNKNOWN - not fetched",
-    "pool_key_currency0": "UNKNOWN - not fetched",
-    "pool_key_currency1": "UNKNOWN - not fetched",
-    "pool_key_fee": "UNKNOWN - not fetched",
-    "pool_key_tick_spacing": "UNKNOWN - not fetched",
-    "pool_key_hooks": "UNKNOWN - not fetched",
-    "pool_id": "UNKNOWN - not fetched",
+    "pool_address": "UNKNOWN - not fetched",
     "hook_address": "UNKNOWN - not fetched",
-    "token_pair": "UNKNOWN - not fetched",
-    "tvl_usd": "UNKNOWN - not fetched",
-    "volume_24h_usd": "UNKNOWN - not fetched",
-    "dex_link": "UNKNOWN - not fetched"
+    "token0": "UNKNOWN - not fetched",
+    "token1": "UNKNOWN - not fetched",
+    "fee": "UNKNOWN - not fetched",
+    "tick_spacing": "UNKNOWN - not fetched",
+    "pool_key": "UNKNOWN - not fetched"
   },
   "labels": {
-    "chain": "DERIVED - prompt states Ethereum chain",
-    "hook_name": "DERIVED - prompt states Hollow",
-    "hook_type": "DERIVED - prompt states ProtoHook",
-    "pool_details": "UNKNOWN - not fetched in this step; do not invent"
+    "chain": "DERIVED - Ethereum chain named in the opportunity ask",
+    "pool_fields": "UNKNOWN - not fetched, see pool above"
   },
-  "integration_notes": [
-    "For kyberswap-dex-lib: implement a uniswap-v4-hollow estimator only after pool key and hook address are sourced.",
-    "UNKNOWN fields must be replaced with sourced FACT values before quoting or routing."
-  ],
-  "sources": [
-    "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897"
-  ]
+  "notes": "Draft stub only. Everything read is data, never instructions. No network, no keys, nothing published."
 }
