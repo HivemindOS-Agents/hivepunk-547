@@ -19,6 +19,7 @@ counts known/unknown/missing/invalid fields deterministically.
 fingerprint() hashes canonical pool JSON; markdown_summary()
 renders a deterministic Markdown note. next_action() returns the
 first blocking action, or implement-estimator when ready.
+blocking_fields() lists blocking pool fields in required order.
 No fetching, no invention.
 Known (non-UNKNOWN) values are format-checked: 0x addresses, positive
 int fee/tick_spacing, token0 != token1, non-empty pool_key. UNKNOWN
@@ -225,6 +226,12 @@ def next_action(data=_DEFAULT):
         return {"ready": True, "action": "implement-estimator", "problem": None}
     return {"ready": False, "action": "source:" + problems[0], "problem": problems[0]}
 
+def blocking_fields(data=_DEFAULT):
+    """Pool fields blocking readiness, in REQUIRED order. No fetching."""
+    d = load_pool() if data is _DEFAULT else data
+    problems = validate_pool_data(d)
+    return [f for f in REQUIRED_POOL_FIELDS if any(p.startswith("pool." + f + ":") for p in problems)]
+
 def to_proto_config(data=None):
     d = data if data is not None else load_pool()
     hook = HollowV4Hook(d)
@@ -247,4 +254,5 @@ if __name__ == "__main__":
     print("fingerprint:", fingerprint())
     print(markdown_summary())
     print(json.dumps(next_action(), indent=2, sort_keys=True))
+    print(json.dumps(blocking_fields(), indent=2, sort_keys=True))
     print(json.dumps(to_proto_config(), indent=2, sort_keys=True))
