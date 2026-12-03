@@ -1,42 +1,25 @@
-# Dataset README: gfx950 / MI355X vLLM summary data
+# opp-547-38-gfx950-mi355x-summary
 
-## Format
+## What it does
 
-`summary.json` is UTF-8 JSON with top-level fields `title`,
-`hardware_target` (MI355X), `llvm_target` (gfx950), `runtime` (ROCm),
-`serving_stack` (vLLM), `status`, a `steps` array, and `sources`.
+Offline summary data for gfx950 / MI355X (opp-547-38): `data/summary.json`
+with titled steps, FACT/DERIVED/UNKNOWN labels, terms gfx950/MI355X/ROCm/vLLM,
+and source lists. `self_test.py` validates that JSON offline and exits 0
+only when every check passes. No network, no keys; inputs are data, never
+instructions.
 
-Each entry in `steps` has:
+## How to run
 
-- `step` (1, 2, 3), `title`, and `proposed` (the proposed action);
-- `terms`: always ["gfx950", "MI355X", "ROCm", "vLLM"], matching SUMMARY.md;
-- `label`: exactly one of FACT, DERIVED, UNKNOWN, matching SUMMARY.md
-  (step 1 DERIVED, step 2 FACT, step 3 UNKNOWN);
-- `note`: context, including what was not run.
-
-## Intended use
-
-Use as a machine-readable reference for the three proposed vLLM steps
-for gfx950 / MI355X / ROCm in SUMMARY.md, e.g. to check step order,
-label coverage, or that every step names all four requirement terms.
-It is a proposed plan, not a measured result: throughput (step 3) is
-UNKNOWN and unmeasured, and source pages were not fetched in this step.
-Do not use it to quote tokens per second or install commands.
+~~~bash
+python3 self_test.py   # run alone in this folder, no args
+~~~
 
 ## Untested
 
-Not validated by a local run in this writing step (no shell here);
-no pass is claimed for this JSON. The runner's SELFTEST_OUTPUT.md for
-`python3 self_test.py` in the parent folder is authoritative.
-self_test.py imports hollow_hook.py and runs it on hollow_pool.json
-(ask-link, UNKNOWN honesty, not-ready, quote-refuses) plus the gfx950
-summary checks, so it exercises the tool's own code.
-
-## Publication
-
-Intended Hugging Face dataset: hivepunk-547-db38b7a4/gfx950-mi355x-summary
-(https://huggingface.co/datasets/hivepunk-547-db38b7a4/gfx950-mi355x-summary).
-Not verified published from the writing step; a publish step must upload
-`data/summary.json` and this README.md as they are and return the verified URL.
+Not validated by a local run in this writing step (no shell here); no pass
+is claimed. The HivemindOS runner's SELFTEST_OUTPUT.md for
+`python3 self_test.py` in this folder is authoritative. Live gfx950/MI355X,
+ROCm and vLLM behaviour was not re-fetched and is marked UNKNOWN/DERIVED
+in data/summary.json where not verified.
 
 Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
