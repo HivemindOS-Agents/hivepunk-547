@@ -10,9 +10,9 @@ spec = importlib.util.spec_from_file_location("hollow_hook", os.path.join(HERE, 
 tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
 results = []
 def check(name, ok, detail=""):
-    print(("PASS: " if ok else "FAIL: ")+name+((" "+detail) if detail and not ok else "")); results.append(bool(ok))
+    print(("PASS: " if ok else "FAIL: ")+name+((" "+str(detail)) if detail and not ok else "")); results.append(bool(ok))
 try:
-    check("tool-module-loaded", hasattr(tool, "HollowV4Hook") and hasattr(tool, "to_proto_config") and hasattr(tool, "load_pool"))
+    check("tool-module-loaded", hasattr(tool, "HollowV4Hook") and hasattr(tool, "to_proto_config") and hasattr(tool, "load_pool") and hasattr(tool, "validate_pool_data"))
     path = os.path.join(HERE, "hollow_pool.json")
     check("pool-exists", os.path.isfile(path))
     data = tool.load_pool(path)
@@ -22,6 +22,11 @@ try:
     check("pool-ask", data.get("ask_url") == "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897")
     hook = tool.HollowV4Hook(data)
     check("not-ready-unknown-pool", hook.is_ready() is False)
+    problems = tool.validate_pool_data(data)
+    check("validate-unknown-count", problems == sorted("pool." + k + ":UNKNOWN" for k in tool.REQUIRED_POOL_FIELDS), problems)
+    check("validate-non-dict", tool.validate_pool_data(None) == ["not-a-dict"])
+    bad_chain = json.loads(json.dumps(data)); bad_chain["chain"] = "base"
+    check("validate-bad-chain", "chain:base" in tool.validate_pool_data(bad_chain))
     try:
         hook.quote(); check("quote-refused-when-not-ready", False)
     except tool.HollowHookNotReady:
@@ -29,10 +34,12 @@ try:
     cfg = tool.to_proto_config(data)
     check("proto-config-target", cfg.get("integration_target") == "kyberswap-dex-lib" and cfg.get("proto_hook") == "HollowV4Hook")
     check("proto-config-not-ready", cfg.get("ready") is False and cfg.get("lifecycle") == ["before_swap", "after_swap"])
+    check("proto-config-problems", cfg.get("problems") == problems)
     check("proto-config-json-roundtrip", json.loads(json.dumps(cfg)) == cfg)
     check("proto-config-preserves-unknown", all(str(v).startswith("UNKNOWN") for v in cfg["pool"].values()))
     ready_data = json.loads(json.dumps(data)); ready_data["pool"] = {k: "0x0000000000000000000000000000000000000000" for k in data["pool"]}
     ready_hook = tool.HollowV4Hook(ready_data)
+    check("validate-ready-empty", tool.validate_pool_data(ready_data) == [])
     check("ready-when-known", ready_hook.is_ready() is True)
     check("ready-config", tool.to_proto_config(ready_data).get("ready") is True)
     try:
