@@ -19,7 +19,7 @@ def raises(fn, exc):
     except Exception:
         return False
 try:
-    check("tool-module-loaded", hasattr(tool, "load_pool") and hasattr(tool, "validate_pool_data") and hasattr(tool, "readiness_report") and hasattr(tool, "to_proto_config") and hasattr(tool, "describe_lifecycle") and hasattr(tool, "integration_checklist") and hasattr(tool, "gate_decision") and hasattr(tool, "source_plan") and hasattr(tool, "HollowV4Hook"))
+    check("tool-module-loaded", hasattr(tool, "load_pool") and hasattr(tool, "validate_pool_data") and hasattr(tool, "readiness_report") and hasattr(tool, "to_proto_config") and hasattr(tool, "describe_lifecycle") and hasattr(tool, "integration_checklist") and hasattr(tool, "gate_decision") and hasattr(tool, "source_plan") and hasattr(tool, "fill_template") and hasattr(tool, "merge_fetched_pool") and hasattr(tool, "HollowV4Hook"))
     path = os.path.join(HERE, "hollow_pool.json")
     check("pool-exists", os.path.isfile(path))
     data = tool.load_pool(path)
@@ -48,12 +48,27 @@ try:
     check("source-plan-exact", plan == expected_plan, plan)
     check("source-plan-fields", [i["field"] for i in plan["items"]] == ["pool.fee", "pool.hook_address", "pool.pool_address", "pool.pool_key", "pool.tick_spacing", "pool.token0", "pool.token1"], plan)
     check("source-plan-json", json.loads(json.dumps(plan)) == plan)
+    template = tool.fill_template(data)
+    expected_template = {"chain": "ethereum", "dex": "uniswap-v4", "ask_url": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897", "pool": {f: "UNKNOWN - not fetched" for f in ("pool_address", "hook_address", "token0", "token1", "fee", "tick_spacing", "pool_key")}}
+    check("fill-template-exact", template == expected_template, template)
+    check("fill-template-json", json.loads(json.dumps(template)) == template)
     cfg = tool.to_proto_config(data)
     check("proto-config-target", cfg.get("chain") == "ethereum" and cfg.get("dex") == "uniswap-v4" and cfg.get("proto_hook") == "HollowV4Hook" and cfg.get("ready") is False and cfg.get("lifecycle") == ["before_swap", "after_swap"] and cfg.get("estimator") == "UNKNOWN - not implemented" and cfg.get("problems") == expected_problems, cfg)
     check("proto-config-pool-verbatim", cfg.get("pool") == data.get("pool"))
     check("proto-config-json-roundtrip", json.loads(json.dumps(cfg)) == cfg)
+    synth_pool = {"pool_address": "0x1111111111111111111111111111111111111111", "hook_address": "0x2222222222222222222222222222222222222222", "token0": "0x3333333333333333333333333333333333333333", "token1": "0x4444444444444444444444444444444444444444", "fee": 3000, "tick_spacing": 60, "pool_key": "synthetic-key"}
+    before = json.loads(json.dumps(data))
+    merged = tool.merge_fetched_pool(data, synth_pool)
+    check("merge-original-unchanged", data == before, data)
+    check("merge-pool-exact", merged.get("pool") == synth_pool, merged)
+    check("merge-valid", tool.validate_pool_data(merged) == [], tool.validate_pool_data(merged))
+    check("merge-ready", tool.HollowV4Hook(merged).is_ready() is True)
+    check("merge-gate-allow", tool.gate_decision(merged)["decision"] == "allow")
+    check("merge-json", json.loads(json.dumps(merged)) == merged)
+    check("merge-unknown-field-refused", raises(lambda: tool.merge_fetched_pool(data, {"bogus": 1}), ValueError))
+    check("merge-non-dict-refused", raises(lambda: tool.merge_fetched_pool(data, [1]), ValueError))
     synth = json.loads(json.dumps(data))
-    synth["pool"] = {"pool_address": "0x1111111111111111111111111111111111111111", "hook_address": "0x2222222222222222222222222222222222222222", "token0": "0x3333333333333333333333333333333333333333", "token1": "0x4444444444444444444444444444444444444444", "fee": 3000, "tick_spacing": 60, "pool_key": "synthetic-key"}
+    synth["pool"] = dict(synth_pool)
     check("synth-valid", tool.validate_pool_data(synth) == [], tool.validate_pool_data(synth))
     check("synth-ready", tool.HollowV4Hook(synth).is_ready() is True)
     check("synth-readiness", tool.readiness_report(synth) == {"ready": True, "chain": "ethereum", "dex": "uniswap-v4", "problems": [], "problem_count": 0, "unknown_count": 0, "next_steps": []})
@@ -70,7 +85,7 @@ try:
     readme_path = os.path.join(HERE, "README.md")
     check("readme-present", os.path.isfile(readme_path))
     rtext = open(readme_path, encoding="utf-8").read() if os.path.isfile(readme_path) else ""
-    check("readme-untested", "Untested" in rtext and "python3 self_test.py" in rtext and "gate_decision" in rtext and "source_plan" in rtext)
+    check("readme-untested", "Untested" in rtext and "python3 self_test.py" in rtext and "gate_decision" in rtext and "source_plan" in rtext and "fill_template" in rtext and "merge_fetched_pool" in rtext)
 except Exception as e:
     print("FAIL: exception %r" % e); results.append(False)
 print("network: blocked (socket.connect raises)")
