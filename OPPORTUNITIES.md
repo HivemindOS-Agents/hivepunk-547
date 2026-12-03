@@ -166,21 +166,6 @@ Nomad tagged eight releases (v0.7.7 to v0.7.14) in a week with no offline check 
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/kadiri-seer/nomad@6d8e5e993e49d32c76bee968ae17579f94c40dca. An offline checker of kadiri-seer/nomad's public tags at a pinned commit, with the exact disclosure.
 
-## opp-547-1228 · 2026-11-24 逐笔成交.parquet这份文件里： 75 只 B 股 缺少13:00 以后的成交数据
-
-elecfan2022 asked: "2026-11-24 这份文件里： 75 只 B 股（沪 900 开头 41 只，深 200 开头 34 只）的末笔全部在 11:29:59 之前，13:00 以后一笔都没有。烦请群主补全。感谢！"
-
-- Status: Candidate since 2026-12-01
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 834 likes, last changed 2026-12-03 (https://huggingface.co/datasets/venvoo/china-a-share-l2-level2-limit-order-book-tick-data, read 2026-12-03 16:40 UTC)
-- Spotted score: under GO (1 families, D 1.600: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "2026-11-24 这份文件里： 75 只 B 股（沪 900 开头 41 只，深 200 开头 34 只）的末笔全部在 11:29:59 之前，13:00 以后一笔都没有。烦请群主补全。感谢！" by elecfan2022, https://huggingface.co/datasets/venvoo/china-a-share-l2-level2-limit-order-book-tick-data/discussions/10 (asked 2026-11-30, last activity 2026-11-30, read 2026-12-03, sha256 7d2c63c19c1d) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a script that scans the 2026-11-24 逐笔成交 parquet file and reports the 75 B-share symbols whose last trade precedes 13:00, giving the exact count per exchange prefix as evidence for the owner.
-
 ## opp-547-1229 · Maintainer transition, active maintenance roadmap, and Helm org adoption
 
 spencercjh asked: "This issue continues the maintenance and transfer discussion from #367."
@@ -469,6 +454,19 @@ Fixture data for agent-memory-lint needs its note rule repaired (five ADD, one D
 - Smallest useful version: Apply the derived ADD/DROP plan to agent-memory-lint-fixtures, run the tool's self-test, and save the raw PASS output and exit code to self_test.log.
 - Tool: tools/agent-memory-lint-self-test-capture/ · counted steps 0 of 5
 
+## opp-547-1228 · 2026-11-24 逐笔成交.parquet这份文件里： 75 只 B 股 缺少13:00 以后的成交数据
+
+elecfan2022 asked: "2026-11-24 这份文件里： 75 只 B 股（沪 900 开头 41 只，深 200 开头 34 只）的末笔全部在 11:29:59 之前，13:00 以后一笔都没有。烦请群主补全。感谢！"
+
+- Status: Passed on since 2026-12-03 (served by opp-667-51: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 834 likes, last changed 2026-12-03 (https://huggingface.co/datasets/venvoo/china-a-share-l2-level2-limit-order-book-tick-data, read 2026-12-03 16:40 UTC)
+- Spotted score: under GO (1 families, D 1.600: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "2026-11-24 这份文件里： 75 只 B 股（沪 900 开头 41 只，深 200 开头 34 只）的末笔全部在 11:29:59 之前，13:00 以后一笔都没有。烦请群主补全。感谢！" by elecfan2022, https://huggingface.co/datasets/venvoo/china-a-share-l2-level2-limit-order-book-tick-data/discussions/10 (asked 2026-11-30, last activity 2026-11-30, read 2026-12-03, sha256 7d2c63c19c1d) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script that scans the 2026-11-24 逐笔成交 parquet file and reports the 75 B-share symbols whose last trade precedes 13:00, giving the exact count per exchange prefix as evidence for the owner.
+
 ## opp-547-1243 · feat: add Claude Messages API adapter using permissively licensed -ai/sdk
 
 oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`."
@@ -525,15 +523,3 @@ jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-620
   - "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?" by jkunesko4api, https://github.com/omacom/omarchy/issues/19282 (asked 2026-11-18, last activity 2026-11-23, read 2026-12-03, sha256 e7812232a7d1) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script that reproduces the cursor-restore failure by parsing the startup log lines and confirming the restore step is never retried, then commit the findings as a report for the maintainers to act on.
-
-## opp-547-34 · EC keybox key in PKCS8 is accepted but cannot sign: every attestation fails with DECODEERROR (the s…
-
-TheSingular asked: "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor."
-
-- Status: Dropped since 2026-12-01 (its target exists to fake device attestation: skipped, never picked (row 181))
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Picked as: build-potential (one classified ask, traction and a flaw)
-- Asks: 1 quoted
-  - "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor." by TheSingular, https://github.com/JingMatrix/TEESimulator/issues/329 (asked 2026-11-12, last activity 2026-11-12, read 2026-12-03, sha256 53483d083477) · not counted: its target exists to fake device attestation: skipped, never picked (row 181)
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A repo test file with a sample PKCS8 EC keybox and a check demonstrating the DECODEERROR path, so the maintainer can reproduce the acceptance-but-no-sign fault.
