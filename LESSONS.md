@@ -4,10 +4,9 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 2 went, one place each: policy_skip 1, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 1 went, one place each: policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Skipped (rule held): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: agent-data-tools.revmesh2074.workers.dev). · 2026-12-02 17:48 UTC · source: its log at 2026-12-02T17:48Z · sha c6335557 · lesson L8cb64adf · causeHash cc58f1dfe · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish opp-547-38-gfx950-mi355x-summary: in tools/gfx950-step-headings-check/ on, with a passing se… · 2026-12-02 14:39 UTC · source: its log at 2026-12-02T14:39Z · sha 768b0540 · lesson L0a005628 · causeHash cd1d3e0f0 · state active · applied 0 · held 0 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
