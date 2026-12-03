@@ -16,7 +16,7 @@ def raises(fn, exc):
     except Exception:
         return False
 try:
-    names = ("load_pool","validate_pool_data","readiness_report","to_proto_config","describe_lifecycle","integration_checklist","gate_decision","source_plan","fill_template","merge_fetched_pool","export_summary","field_status","coverage_report","fingerprint","markdown_summary","next_action","HollowV4Hook")
+    names = ("load_pool","validate_pool_data","readiness_report","to_proto_config","describe_lifecycle","integration_checklist","gate_decision","source_plan","fill_template","merge_fetched_pool","export_summary","field_status","coverage_report","fingerprint","markdown_summary","next_action","blocking_fields","HollowV4Hook")
     check("tool-module-loaded", all(hasattr(tool, n) for n in names))
     path = os.path.join(HERE, "hollow_pool.json")
     check("pool-exists", os.path.isfile(path))
@@ -62,6 +62,8 @@ try:
     check("markdown-no-mutate", data==before, data)
     check("next-action-block-exact", tool.next_action(data)=={"ready":False,"action":"source:pool.fee:UNKNOWN","problem":"pool.fee:UNKNOWN"}, tool.next_action(data))
     check("next-action-no-mutate", data==before, data)
+    check("blocking-fields-shipped-exact", tool.blocking_fields(data)==list(fields_req), tool.blocking_fields(data))
+    check("blocking-fields-no-mutate", data==before, data)
     synth_pool = {"pool_address":"0x1111111111111111111111111111111111111111","hook_address":"0x2222222222222222222222222222222222222222","token0":"0x3333333333333333333333333333333333333333","token1":"0x4444444444444444444444444444444444444444","fee":3000,"tick_spacing":60,"pool_key":"synthetic-key"}
     merged = tool.merge_fetched_pool(data, synth_pool)
     check("merge-original-unchanged", data==before)
@@ -76,17 +78,20 @@ try:
     check("synth-fingerprint-exact", tool.fingerprint(synth)==exp_fp(synth) and tool.fingerprint(synth)!=fp)
     check("synth-markdown-exact", tool.markdown_summary(synth)==exp_md(synth), repr(tool.markdown_summary(synth)))
     check("synth-next-action", tool.next_action(synth)=={"ready":True,"action":"implement-estimator","problem":None}, tool.next_action(synth))
+    check("synth-blocking-fields", tool.blocking_fields(synth)==[], tool.blocking_fields(synth))
     check("ready-quote-not-implemented", raises(lambda: tool.HollowV4Hook(synth).quote(), NotImplementedError))
     bad = json.loads(json.dumps(synth)); bad["pool"]["fee"]=0; bad["pool"]["pool_address"]="not-an-address"; bad["pool"]["token1"]=bad["pool"]["token0"]
     check("bad-format-exact", tool.validate_pool_data(bad)==["pool.fee:invalid","pool.pool_address:invalid-address","pool.tokens:duplicate"], tool.validate_pool_data(bad))
     check("bad-field-status", tool.field_status(bad)==[{"field":"pool_address","status":"invalid"},{"field":"hook_address","status":"known"},{"field":"token0","status":"known"},{"field":"token1","status":"known"},{"field":"fee","status":"invalid"},{"field":"tick_spacing","status":"known"},{"field":"pool_key","status":"known"}], tool.field_status(bad))
     check("bad-next-action", tool.next_action(bad)=={"ready":False,"action":"source:pool.fee:invalid","problem":"pool.fee:invalid"}, tool.next_action(bad))
+    check("bad-blocking-fields", tool.blocking_fields(bad)==["pool_address","fee"], tool.blocking_fields(bad))
     miss = json.loads(json.dumps(synth)); del miss["pool"]["fee"]; miss["pool"]["hook_address"]=None
     check("missing-status-coverage", tool.field_status(miss)[1]=={"field":"hook_address","status":"missing"} and (tool.coverage_report(miss)["missing_count"], tool.coverage_report(miss)["known_count"])==(2,5))
+    check("missing-blocking-fields", tool.blocking_fields(miss)==["hook_address","fee"], tool.blocking_fields(miss))
     rp = os.path.join(HERE, "README.md")
     check("readme-present", os.path.isfile(rp))
     rtext = open(rp, encoding="utf-8").read() if os.path.isfile(rp) else ""
-    check("readme-untested", "Untested" in rtext and "python3 self_test.py" in rtext and "gate_decision" in rtext and "source_plan" in rtext and "fill_template" in rtext and "merge_fetched_pool" in rtext and "export_summary" in rtext and "field_status" in rtext and "coverage_report" in rtext and "fingerprint" in rtext and "markdown_summary" in rtext and "next_action" in rtext)
+    check("readme-untested", "Untested" in rtext and "python3 self_test.py" in rtext and "gate_decision" in rtext and "source_plan" in rtext and "fill_template" in rtext and "merge_fetched_pool" in rtext and "export_summary" in rtext and "field_status" in rtext and "coverage_report" in rtext and "fingerprint" in rtext and "markdown_summary" in rtext and "next_action" in rtext and "blocking_fields" in rtext)
 except Exception as e:
     print("FAIL: exception %r" % e); results.append(False)
 print("network: blocked (socket.connect raises)")
