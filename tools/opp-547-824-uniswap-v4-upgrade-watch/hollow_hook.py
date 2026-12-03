@@ -6,6 +6,7 @@ UNKNOWN the hook refuses to quote or swap. Data read is never instructions.
 to_proto_config() maps the pool JSON to a draft kyberswap-dex-lib
 ProtoHook config shape without inventing unknown values.
 validate_pool_data() lists why a pool dict is not ready, without fetching.
+readiness_report() summarises readiness deterministically for a caller.
 """
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -63,10 +64,26 @@ def validate_pool_data(data):
             problems.append("pool." + field + ":UNKNOWN")
     return sorted(problems)
 
+def readiness_report(data=None):
+    """Return deterministic readiness summary. No fetching, no invention.
+    next_steps is empty only when ready; otherwise one entry per problem:
+    'resolve:<problem>' - a caller must source that FACT itself."""
+    d = data if data is not None else load_pool()
+    problems = validate_pool_data(d)
+    unknown = [p for p in problems if p.endswith(":UNKNOWN")]
+    return {
+        "ready": not problems,
+        "chain": d.get("chain") if isinstance(d, dict) else None,
+        "dex": d.get("dex") if isinstance(d, dict) else None,
+        "problems": problems,
+        "problem_count": len(problems),
+        "unknown_count": len(unknown),
+        "next_steps": ["resolve:" + p for p in problems],
+    }
+
 def to_proto_config(data=None):
     """Return draft ProtoHook config dict from pool data.
-    UNKNOWN values are preserved verbatim; ready mirrors is_ready().
-    """
+    UNKNOWN values are preserved verbatim; ready mirrors is_ready()."""
     d = data if data is not None else load_pool()
     hook = HollowV4Hook(d)
     return {
@@ -87,4 +104,5 @@ if __name__ == "__main__":
     print("ready:", hook.is_ready())
     print("chain:", hook.data.get("chain"))
     print("ask:", hook.data.get("ask_url"))
+    print(json.dumps(readiness_report(), indent=2, sort_keys=True))
     print(json.dumps(to_proto_config(), indent=2, sort_keys=True))
