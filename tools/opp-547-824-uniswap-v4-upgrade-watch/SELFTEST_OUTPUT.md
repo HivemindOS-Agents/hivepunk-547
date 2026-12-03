@@ -2,22 +2,23 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **passed**
-- Ran: 2026-12-03T02:13:07Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47017890393
-- Tested commit: 0361d771d126718f22172ee88b974d9e32cfb95a
-- Verified by: runner
-- Check from: base
+- Result: **failed**
+- Ran: 2026-12-03T02:29:27Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47020052895
+- Tested commit: 4312da30d9a76a6a47d893bf7d6538ed0be86c71
+- Verified by: none
+- Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS: proto-config-preserves-unknown
+FAIL: report-non-dict
 PASS: validate-ready-empty
 PASS: ready-when-known
 PASS: ready-config
+PASS: report-ready
 PASS: ready-quote-not-implemented
 PASS: readme-present
 network: blocked (socket.connect raises)
-self-test: all checks passed
+self-test: FAILED
 ~~~
