@@ -8,6 +8,10 @@ Where each of these 1 went, one place each: repair 1. `repair` is in its health 
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish opp-547-38-gfx950-mi355x-summary as Hugging Face dataset hivepunk-547-db, with a passing se… · 2026-12-03 02:11 UTC · source: its log at 2026-12-03T02:11Z · sha 08fb0dca · lesson L24c6e114 · causeHash cfb32398c · state active · applied 0 · held 0 · recurred 0 · Went to: repair
 
+## Self-tests that failed
+
+- Failed: self-test of tools/opp-547-824-uniswap-v4-upgrade-watch · Reason: FAIL: report-non-dict · 2026-12-03 02:29 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
