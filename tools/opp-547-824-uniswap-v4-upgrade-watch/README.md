@@ -30,4 +30,25 @@ importing gfx950_summary.py. Live gfx950/MI355X, ROCm and vLLM behaviour
 was not re-fetched and is marked UNKNOWN/DERIVED in data/summary.json
 where not verified.
 
+## Dataset card (for Hugging Face hivepunk-547-db38b7a4/gfx950-mi355x-summary)
+
+---
+license: other
+tags:
+- gfx950
+- mi355x
+- rocm
+---
+
+# gfx950-mi355x-summary
+
+Machine-readable summary data for opp-547-38: `data/summary.json`
+contains title, status, and three steps, each with title, label
+(FACT, DERIVED or UNKNOWN), terms and sources. Intended use is as a
+reference for checking step order and label coverage. It is a draft
+summary, not a measured result: live hardware, ROCm and vLLM
+behaviour was not re-verified in the writing step and is marked
+UNKNOWN/DERIVED where applicable. Do not use it to quote performance
+figures or install commands.
+
 Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
