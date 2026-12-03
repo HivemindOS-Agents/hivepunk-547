@@ -19,8 +19,10 @@ input not mutated), composes one deterministic summary with
 `export_summary()` (ready/decision/counts/blocked steps/source
 items/verbatim pool_fields), classifies each required field with
 `field_status()` (missing/unknown/invalid/known in fixed order),
-and counts coverage with `coverage_report()` (known/unknown/
-missing/invalid counts and known/total ratio), and maps it to a
+counts coverage with `coverage_report()` (known/unknown/
+missing/invalid counts and known/total ratio), hashes canonical
+pool JSON with `fingerprint()` (sha256 hex), renders a
+deterministic note with `markdown_summary()`, and maps it to a
 draft ProtoHook config with `to_proto_config()` without
 inventing unknown values. While any pool field is UNKNOWN,
 `HollowV4Hook.quote/swap/before_swap/after_swap` refuse with
@@ -40,13 +42,13 @@ python3 self_test.py   # run alone in this folder, no args
 hollow_hook.py, runs it on hollow_pool.json plus synthetic
 fully-known, missing and invalid pools, and compares
 validate/readiness/config/lifecycle/checklist/gate/source_plan/
-template/merge/export_summary/field_status/coverage outputs
-exactly.
+template/merge/export_summary/field_status/coverage/fingerprint/
+markdown_summary outputs exactly.
 
 ## Untested
 
 Not validated by a local run in this writing step (no shell
-here); no pass is claimed for the field_status/coverage_report
+here); no pass is claimed for the fingerprint/markdown_summary
 addition. The HivemindOS runner's SELFTEST_OUTPUT.md for
 `python3 self_test.py` in this folder is authoritative. Pool
 details were not fetched, no estimator is implemented, and no
