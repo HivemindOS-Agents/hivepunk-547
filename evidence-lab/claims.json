@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-04T08:37:03Z",
+  "written_at": "2026-12-04T14:37:13Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -315,8 +315,8 @@
       "id": "opp-547-824-uniswap-v4-upgrade-watch",
       "says": "has a self-test",
       "self_test": "tools/opp-547-824-uniswap-v4-upgrade-watch/self_test.py",
-      "bundle": "proofs/prf-547-opp-547-824-uniswap-v4-upgrade-watch-f7b2123.json",
-      "commit": "f7b2123ff83a31d5a609025bb9d9b365a690d59d"
+      "bundle": "proofs/prf-547-opp-547-824-uniswap-v4-upgrade-watch-7c8dc2f.json",
+      "commit": "7c8dc2fa2e4e2b998c7a7c8bf7b035537a538f9e"
     },
     {
       "id": "package-list-check",
