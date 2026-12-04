@@ -66,7 +66,6 @@ A tool whose self-test passed on 2026-11-22; the run is in its SELFTEST_OUTPUT.m
 Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes.
 
 - Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-04-1135-resubmitted-opp-547-39-hollow-hook-unchanged-matching-passin.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-04-1119-resubmitted-gfx950-summary-unchanged-matching-passing-runner.md)
 
 ## Set aside
 
