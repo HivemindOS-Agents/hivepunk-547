@@ -3,21 +3,21 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-04T02:25:53Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47251472124
-- Tested commit: bcf56bdabcdd0dd1d680c407369f5c7e1fe14278
+- Ran: 2026-12-04T02:42:20Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47253602506
+- Tested commit: 5180e6fa9026c7b54861429613475e5c18e9fc67
 - Verified by: runner
 - Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
+PASS: markdown
+PASS: quote-refused
 PASS: synth-ready
-PASS: synth-ready-quote-notimpl
+PASS: bad-data
 PASS: readme-present
 PASS: readme-untested
-PASS: publish-manifest
-PASS: hf-publish-card
 network: blocked (socket.connect raises)
 self-test: all checks passed
 ~~~
