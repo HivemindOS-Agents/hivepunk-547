@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Self-test: run alone with python3 self_test.py, no args, no network."""
-import copy, importlib.util, os, socket, sys
+import copy, importlib.util, json, os, socket, sys
 socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 def load(name):
@@ -26,6 +26,18 @@ try:
     check("synth-bad-label-flagged", "step-0-label" in tool.validate_summary(bad), tool.validate_summary(bad))
     check("readme-present", os.path.isfile(os.path.join(HERE, "README.md")))
     check("check-report-present", os.path.isfile(os.path.join(HERE, "CHECK_REPORT.md")))
+    hf_path = os.path.join(HERE, "HF_PUBLISH.md")
+    hf_text = open(hf_path, encoding="utf-8").read() if os.path.isfile(hf_path) else ""
+    for token in ["hivepunk-547-db38b7a4", "FACT", "DERIVED", "UNKNOWN", "https://rocm.docs.amd.com/", "https://docs.vllm.ai/en/latest/installation/gpu.html", "live AMD ROCm/vLLM docs", "MI355X/gfx950 freshness", "hardware run", "agent-memory-lint-fixtures", "DRAFT, not published"]:
+        check("hf-contains:" + token, token in hf_text)
+    man_path = os.path.join(HERE, "publish_manifest.json")
+    manifest = json.load(open(man_path, encoding="utf-8")) if os.path.isfile(man_path) else {}
+    check("manifest-opportunity", manifest.get("opportunity") == "opp-547-38", manifest)
+    check("manifest-owner", manifest.get("dataset_owner") == "hivepunk-547-db38b7a4", manifest)
+    check("manifest-do-not-publish", manifest.get("do_not_publish_to") == "agent-memory-lint-fixtures", manifest)
+    check("manifest-labels", set(manifest.get("labels", {})) == {"FACT", "DERIVED", "UNKNOWN"}, manifest)
+    check("manifest-could-not-confirm", manifest.get("could_not_confirm") == ["live AMD ROCm/vLLM docs", "MI355X/gfx950 freshness", "hardware run", "verified Hugging Face dataset URL"], manifest)
+    check("manifest-files", manifest.get("files") == ["data/summary.json", "data/README.md", "README.md", "SUMMARY.md", "gfx950_summary.py", "HF_PUBLISH.md", "publish_manifest.json"], manifest)
 except Exception as e:
     print("FAIL: exception %r" % e); results.append(False)
 print("network: blocked (socket.connect raises)")
