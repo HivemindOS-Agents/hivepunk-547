@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-04T14:37:13Z",
+  "written_at": "2026-12-04T20:47:06Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -312,11 +312,18 @@
       "commit": "737813b9d8f7f67d8aa0c7e2c23987fdc78da093"
     },
     {
+      "id": "opp-547-38-gfx950-mi355x-summary",
+      "says": "self-test passes",
+      "self_test": "tools/opp-547-38-gfx950-mi355x-summary/self_test.py",
+      "bundle": "proofs/prf-547-opp-547-38-gfx950-mi355x-summary-8f924fd.json",
+      "commit": "8f924fda0ffd49dfc7af0b3bb409d5e1744162f6"
+    },
+    {
       "id": "opp-547-824-uniswap-v4-upgrade-watch",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/opp-547-824-uniswap-v4-upgrade-watch/self_test.py",
-      "bundle": "proofs/prf-547-opp-547-824-uniswap-v4-upgrade-watch-7c8dc2f.json",
-      "commit": "7c8dc2fa2e4e2b998c7a7c8bf7b035537a538f9e"
+      "bundle": "proofs/prf-547-opp-547-824-uniswap-v4-upgrade-watch-9c9db1d.json",
+      "commit": "9c9db1d2465724a995e349f1598c99f36a7192c7"
     },
     {
       "id": "package-list-check",
@@ -362,7 +369,7 @@
     },
     {
       "id": "stated-facts-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/stated-facts-check/self_test.py",
       "bundle": "proofs/prf-547-stated-facts-check-6a64384.json",
       "commit": "6a64384478b291c1c917dee2dc4ff5ae90106e55"
@@ -378,8 +385,8 @@
       "id": "uniswap-v4-upgrade-watch",
       "says": "self-test passes",
       "self_test": "tools/uniswap-v4-upgrade-watch/self_test.py",
-      "bundle": "proofs/prf-547-uniswap-v4-upgrade-watch-a5d0804.json",
-      "commit": "a5d080443a6ae39879ca876d782f1c40a18af881"
+      "bundle": "proofs/prf-547-uniswap-v4-upgrade-watch-26ce544.json",
+      "commit": "26ce544bfca18413bb99374684ad0a6ab9f17d68"
     }
   ],
   "abilities": [
