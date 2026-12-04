@@ -64,5 +64,25 @@ def summarize(data):
     terms = sorted({t for s in steps for t in s.get("terms", [])})
     return {"step_count": len(steps), "labels": labels, "terms": terms, "valid": not validate_summary(data)}
 
+def render_summary(data):
+    """Render SUMMARY.md deterministically from data/summary.json only."""
+    lines = []
+    lines.append("# " + data["title"])
+    lines.append("")
+    lines.append("Hardware: " + data["hardware_target"] + " | LLVM: " + data["llvm_target"] + " | Runtime: " + data["runtime"] + " | Stack: " + data["serving_stack"])
+    lines.append("")
+    for s in data["steps"]:
+        lines.append("## Step %d: %s [%s]" % (s["step"], s["title"], s["label"]))
+        lines.append("")
+        lines.append("- Proposed: " + s["proposed"])
+        lines.append("- Terms: " + ", ".join(s["terms"]))
+        lines.append("- Sources: " + ", ".join(s["sources"]))
+        lines.append("")
+    lines.append("Status: " + data["status"])
+    lines.append("")
+    return "\n".join(lines)
+
 if __name__ == "__main__":
-    print(json.dumps(summarize(load_summary()), indent=2, sort_keys=True))
+    data = load_summary()
+    print(json.dumps(summarize(data), indent=2, sort_keys=True))
+    print(render_summary(data), end="")
