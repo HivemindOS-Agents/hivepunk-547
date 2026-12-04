@@ -1,0 +1,112 @@
+{
+  "step": "research-20791:9edd7884-dd64-454b-8073-29a7d3cf2ae5:972:1796424113932:60c57783-030b-4ee2-a85f-c07bc629f275",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The final output reports a published sourced research note on Coinbase x402 Bazaar, and the trace shows the cited source pages were fetched, with seven successful GETs covering the relevant domains.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g36119e90",
+      "host": "dev.to",
+      "observed": "GET /:id/:id",
+      "result": "404: Page Not Found",
+      "evidence": "t2",
+      "recoveryThatWorked": "A later GET to dev.to/innerozma/:id returned 200 (t3)"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "dev.to",
+      "path": "/penny24x7/:id",
+      "status": 200,
+      "error": null,
+      "ms": 60,
+      "at": "2026-12-04T22:42:39.458Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "dev.to",
+      "path": "/:id/:id",
+      "status": 404,
+      "error": "404: Page Not Found :root { color-scheme: light; --ink: #0f172a; --ink-soft: #334155; --accent: #4f46e5; --accent-2: #22c55e; --accent-3: #f97316; --paper: #f8fafc; --card: #ffffff; --shadow: 0 20px 5",
+      "ms": 79,
+      "at": "2026-12-04T22:42:39.458Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "dev.to",
+      "path": "/innerozma/:id",
+      "status": 200,
+      "error": null,
+      "ms": 95,
+      "at": "2026-12-04T22:42:39.458Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "x402.life",
+      "path": "/bazaar",
+      "status": 200,
+      "error": null,
+      "ms": 122,
+      "at": "2026-12-04T22:42:39.458Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "coinbase-cloud.mintlify.app",
+      "path": "/x402/bazaar",
+      "status": 200,
+      "error": null,
+      "ms": 247,
+      "at": "2026-12-04T22:42:39.458Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "cp0x.com",
+      "path": "/blog/:id",
+      "status": 200,
+      "error": null,
+      "ms": 408,
+      "at": "2026-12-04T22:42:39.458Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "deskcrew.io",
+      "path": "/answers/90",
+      "status": 200,
+      "error": null,
+      "ms": 727,
+      "at": "2026-12-04T22:42:39.458Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/x402-foundation/wg-domain-discovery/issues/1",
+      "status": 200,
+      "error": null,
+      "ms": 622,
+      "at": "2026-12-04T22:42:39.724Z"
+    }
+  ],
+  "at": "2026-12-04T22:43:08.728Z"
+}
