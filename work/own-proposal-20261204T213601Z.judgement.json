@@ -1,0 +1,108 @@
+{
+  "step": "own-proposal-20261204T213601Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent performed only read-only GitHub checks for the repository, contributing guidance, and existing issues, then reported itself skipped due to a daily issue limit. No issue was created on vllm-project/vllm.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g1baee046",
+      "host": "api.github.com",
+      "observed": "GET /repos/vllm-project/vllm/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4",
+      "recoveryThatWorked": "GET /repos/vllm-project/vllm/contents/.github/CONTRIBUTING.md returned 200"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 195,
+      "at": "2026-12-04T21:36:05.709Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/vllm-project/vllm",
+      "status": 200,
+      "error": null,
+      "ms": 287,
+      "at": "2026-12-04T21:36:10.567Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/vllm-project/vllm/readme",
+      "status": 200,
+      "error": null,
+      "ms": 221,
+      "at": "2026-12-04T21:36:11.567Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/vllm-project/vllm/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 189,
+      "at": "2026-12-04T21:36:12.567Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/vllm-project/vllm/contents/.github/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 158,
+      "at": "2026-12-04T21:36:13.567Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/vllm-project/vllm/issues",
+      "status": 200,
+      "error": null,
+      "ms": 548,
+      "at": "2026-12-04T21:36:14.567Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 383,
+      "at": "2026-12-04T21:36:15.567Z"
+    }
+  ],
+  "at": "2026-12-04T21:36:28.645Z",
+  "compared": [],
+  "judgeRunId": "run-judge:547:own-proposal-20261204T213601Z:2026-12-04T21:36:28.645Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
