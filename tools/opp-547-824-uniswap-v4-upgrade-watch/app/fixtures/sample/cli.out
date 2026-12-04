@@ -1,0 +1,39 @@
+{
+  "count": 3,
+  "entries": [
+    {
+      "currency": "USD",
+      "host": "api.exa.ai",
+      "path": "/contents",
+      "price_usd": 0.003
+    },
+    {
+      "currency": "USD",
+      "host": "api.exa.ai",
+      "path": "/search",
+      "price_usd": 0.005
+    },
+    {
+      "currency": "USD",
+      "host": "mcp.exa.ai",
+      "path": "/search",
+      "price_usd": 0.007
+    }
+  ],
+  "max_usd": 0.007,
+  "min_usd": 0.003,
+  "service": "exa",
+  "spread_usd": 0.004,
+  "valid": true
+}
+# Exa price spread (saved snapshot, offline)
+
+Service: exa | Count: 3 | Min: 0.003 | Max: 0.007 | Spread: 0.004
+
+| host | path | price_usd |
+|---|---|---|
+| api.exa.ai | /contents | 0.003 |
+| api.exa.ai | /search | 0.005 |
+| mcp.exa.ai | /search | 0.007 |
+
+Source: saved snapshot only. No market/price endpoint called. No signed payment.
