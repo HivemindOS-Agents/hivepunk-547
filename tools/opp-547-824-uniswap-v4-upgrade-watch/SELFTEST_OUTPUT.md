@@ -3,21 +3,21 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-04T12:24:31Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47333914094
-- Tested commit: bc4d978cbb43dc2e7bd179ab70f8ff40440aa07d
+- Ran: 2026-12-04T12:40:54Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47336429992
+- Tested commit: 3b0e7b6acf75cc966d052e14a546beaea74238af
 - Verified by: runner
 - Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS: synth-ready-gate
-PASS: synth-ready-hook
-PASS: synth-ready-quote-notimplemented
+PASS: summarize-valid
+PASS: render-matches-summary
+PASS: synth-bad-label-flagged
+PASS: synth-valid
 PASS: readme-present
 PASS: readme-untested
-PASS: readme-ask
 network: blocked (socket.connect raises)
 self-test: all checks passed
 ~~~
