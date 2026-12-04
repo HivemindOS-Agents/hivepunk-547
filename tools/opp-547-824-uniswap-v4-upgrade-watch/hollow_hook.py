@@ -25,7 +25,6 @@ class HollowHookNotReady(RuntimeError):
     pass
 
 class HollowV4Hook:
-    """ProtoHook draft: lifecycle stubs, no integrated estimator."""
     def __init__(self, data=None):
         self.data = data if data is not None else load_pool()
         self.pool = self.data.get("pool", {})
@@ -44,7 +43,6 @@ class HollowV4Hook:
         self._require_ready(); raise NotImplementedError("no integrated estimator yet")
 
 def validate_pool_data(data):
-    """Return sorted problem strings; empty means ready. No fetching."""
     problems = []
     if not isinstance(data, dict):
         return ["not-a-dict"]
@@ -66,41 +64,15 @@ def validate_pool_data(data):
     return sorted(problems)
 
 def readiness_report(data=_DEFAULT):
-    """Return deterministic readiness summary. No fetching, no invention.
-    next_steps is empty only when ready; otherwise one entry per problem:
-    'resolve:<problem>' - a caller must source that FACT itself.
-    No argument loads hollow_pool.json; explicit None is a non-dict
-    input and reports 'not-a-dict' (sentinel _DEFAULT, not None)."""
     d = load_pool() if data is _DEFAULT else data
     problems = validate_pool_data(d)
     unknown = [p for p in problems if p.endswith(":UNKNOWN")]
-    return {
-        "ready": not problems,
-        "chain": d.get("chain") if isinstance(d, dict) else None,
-        "dex": d.get("dex") if isinstance(d, dict) else None,
-        "problems": problems,
-        "problem_count": len(problems),
-        "unknown_count": len(unknown),
-        "next_steps": ["resolve:" + p for p in problems],
-    }
+    return {"ready": not problems, "chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "problems": problems, "problem_count": len(problems), "unknown_count": len(unknown), "next_steps": ["resolve:" + p for p in problems]}
 
 def to_proto_config(data=None):
-    """Return draft ProtoHook config dict from pool data.
-    UNKNOWN values are preserved verbatim; ready mirrors is_ready()."""
     d = data if data is not None else load_pool()
     hook = HollowV4Hook(d)
-    return {
-        "chain": d.get("chain"),
-        "dex": d.get("dex"),
-        "proto_hook": "HollowV4Hook",
-        "ready": hook.is_ready(),
-        "pool": dict(d.get("pool", {})),
-        "lifecycle": ["before_swap", "after_swap"],
-        "estimator": "UNKNOWN - not implemented",
-        "ask_url": d.get("ask_url"),
-        "integration_target": d.get("integration_target"),
-        "problems": validate_pool_data(d),
-    }
+    return {"chain": d.get("chain"), "dex": d.get("dex"), "proto_hook": "HollowV4Hook", "ready": hook.is_ready(), "pool": dict(d.get("pool", {})), "lifecycle": ["before_swap", "after_swap"], "estimator": "UNKNOWN - not implemented", "ask_url": d.get("ask_url"), "integration_target": d.get("integration_target"), "problems": validate_pool_data(d)}
 
 if __name__ == "__main__":
     hook = HollowV4Hook()
