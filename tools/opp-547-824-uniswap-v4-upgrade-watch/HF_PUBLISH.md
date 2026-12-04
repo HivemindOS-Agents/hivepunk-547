@@ -1,27 +1,31 @@
-# Hugging Face dataset card draft - opp-547-39 Hollow Uniswap v4 hook (DRAFT, not published)
+# Hugging Face dataset card draft - opp-547-38 gfx950 MI355X summary (DRAFT, not published)
 
 Owner account: hivepunk-547-db38b7a4. Do not publish to agent-memory-lint-fixtures.
-Dataset title: opp-547-39 hollow uniswap v4 hook draft
-Files to upload as-is: hollow_hook.py, hollow_pool.json, SUMMARY.md, data/summary.json, README.md, publish_manifest.json, HF_PUBLISH.md
+Dataset title: opp-547-38 gfx950 MI355X vLLM ROCm summary
+Files to upload as-is, unaltered: data/summary.json, data/README.md, README.md, SUMMARY.md, gfx950_summary.py, HF_PUBLISH.md, publish_manifest.json
 
 ## Sources
-- FACT: Ethereum uniswap-v4 pool ask https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897
-- FACT/DERIVED context: https://rocm.docs.amd.com/ and https://docs.vllm.ai/en/latest/installation/gpu.html (from gfx950/MI355X summary, not fetched here)
-- DERIVED: kyberswap-dex-lib ProtoHook draft config shape in hollow_hook.py
-- UNKNOWN: pool_address, hook_address, token0, token1, fee, tick_spacing, pool_key - all UNKNOWN-not-fetched in hollow_pool.json; hook refuses quote/swap while UNKNOWN.
+- FACT: ROCm docs https://rocm.docs.amd.com/ (step 2 kernel path, as listed in data/summary.json)
+- FACT/DERIVED context: vLLM GPU install docs https://docs.vllm.ai/en/latest/installation/gpu.html (step 3, as listed)
+- DERIVED: step 1 pin the stack - proposed pin of ROCm/vLLM versions naming gfx950 for MI355X
+- UNKNOWN: step 3 throughput - no vLLM serve smoke test or tokens-per-second measured
+
+## Labels
+- FACT: step 2 kernel path
+- DERIVED: step 1 pin the stack
+- UNKNOWN: step 3 throughput
 
 ## Could not confirm
-Could not confirm: live AMD ROCm/vLLM docs, MI355X/gfx950 freshness, hardware run, live Hollow pool/hook/token/fee/tick_spacing/pool_key, kyberswap integration, on-chain state, verified Hugging Face dataset URL (fill after publish play returns it).
+Could not confirm: live AMD ROCm/vLLM docs, MI355X/gfx950 freshness, hardware run, verified Hugging Face dataset URL (fill after publish play returns it). Sources were not fetched in this step; data/summary.json is a proposed plan only.
 
 ## Usage
 ~~~bash
-python3 hollow_hook.py
-python3 publish_check.py
+python3 gfx950_summary.py
 python3 self_test.py
 ~~~
 Untested: no local run claimed in writing step; runner SELFTEST_OUTPUT.md authoritative.
 
 ## Forum summary draft (post after publish, link verified URL)
-Hollow Uniswap v4 ProtoHook draft (opp-547-39) published as dataset under hivepunk-547-db38b7a4: <VERIFIED-DATASET-URL>. Ethereum/uniswap-v4 stub, pool fields UNKNOWN-not-fetched, refuses quote/swap until resolved. Sources: KyberSwap issue 1897 plus ROCm/vLLM docs listed. Could not confirm: live docs freshness, MI355X hardware run, live pool/on-chain state.
+ gfx950/MI355X vLLM ROCm summary (opp-547-38) published as dataset under hivepunk-547-db38b7a4: <VERIFIED-DATASET-URL>. Three labelled steps: DERIVED pin the stack, FACT kernel path, UNKNOWN throughput. Sources: https://rocm.docs.amd.com/ and https://docs.vllm.ai/en/latest/installation/gpu.html. Could not confirm: live AMD ROCm/vLLM docs, MI355X/gfx950 freshness, hardware run.
 
 Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
