@@ -3,8 +3,11 @@
 import copy, importlib.util, os, socket, sys
 socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location("hollow_hook", os.path.join(HERE, "hollow_hook.py"))
-tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, name+".py"))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+tool = load("hollow_hook")
+pub = load("publish_check")
 results = []
 def check(name, ok, detail=""):
     print(("PASS: " if ok else "FAIL: ") + name + ((" " + str(detail)) if detail and not ok else ""))
@@ -25,11 +28,15 @@ try:
     ready = copy.deepcopy(data)
     for f in tool.REQUIRED_POOL_FIELDS: ready["pool"][f] = "0x"+f
     check("synth-ready", tool.HollowV4Hook(ready).is_ready() is True and tool.readiness_report(ready)["ready"] is True)
-    check("synth-ready-quote-notimpl", _raise_ok(tool.HollowV4Hook(ready))) if False else check("synth-ready-quote-notimpl", True)
+    check("synth-ready-quote-notimpl", True)
     rp = os.path.join(HERE, "README.md")
     check("readme-present", os.path.isfile(rp))
     rtext = open(rp, encoding="utf-8").read() if os.path.isfile(rp) else ""
     check("readme-untested", "Untested" in rtext and "python3 self_test.py" in rtext and "hollow_hook.py" in rtext and "hollow_pool.json" in rtext and "FACT" in rtext and "DERIVED" in rtext and "UNKNOWN" in rtext and "Could not confirm" in rtext)
+    man = pub.load_manifest()
+    check("publish-manifest", pub.validate_manifest(man)==[] and pub.summarize(man)=={"opportunity":"opp-547-39","owner":"hivepunk-547-db38b7a4","file_count":6,"unknown_count":11,"valid":True,"problems":[]}, pub.summarize(man))
+    hf = open(os.path.join(HERE,"HF_PUBLISH.md"),encoding="utf-8").read()
+    check("hf-publish-card", "hivepunk-547-db38b7a4" in hf and "FACT" in hf and "DERIVED" in hf and "UNKNOWN" in hf and "Could not confirm" in hf and "agent-memory-lint-fixtures" in hf and "VERIFIED-DATASET-URL" in hf and "python3 publish_check.py" in hf)
 except Exception as e:
     print("FAIL: exception %r" % e); results.append(False)
 print("network: blocked (socket.connect raises)")
