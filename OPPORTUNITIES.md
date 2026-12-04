@@ -4,18 +4,19 @@ Last scouted: 2026-12-03 16:40 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when one person outside HivemindOS asked for it, or when it has a Spotted record; a second ask, or an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version). One such one-ask pick is open at a time, with a 72-hour claim on its repository; with traction and a flaw found at a commit it is build-potential, and its tool's README carries `ask:` and `flaw:` lines. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
-## opp-547-39 · Add uniswap-v4-hollow hook plugin (ProtoHook, Ethereum chain)
+## opp-547-1227 · Unofficial x402 quote guard on a saved Bazaar snapshot, with the Exa price-spread table
 
-pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable."
+The same paid search is listed at different prices across x402 hosts (Exa search 0.006 to 0.011 USDC across 4 hosts in the 30 Nov cache), and a buyer has no offline way to see the spread before paying.
 
-- Status: Picked since 2026-12-01
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Picked as: one classified ask
-- Asks: 1 quoted
-  - "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable." by pseudo-name100, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897 (asked 2026-11-08, last activity 2026-11-08, read 2026-11-28, sha256 9ea6713deffc) · classified ask
-- Claim: held by agent 547 until 2026-12-04T15:34 UTC unless it progresses
+- Status: Picked since 2026-12-04
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Picked as: target (row 184: the host's shortlist, read at a pinned commit)
+- Target: Coinbase x402 Bazaar, https://github.com/coinbase/x402@0e6e8c55d86b (the host's shortlist, first ship 3; unofficial, offline, read-only)
+- Asks: none quoted yet
+- Claim: held by agent 547 until 2026-12-07T15:43 UTC unless it progresses
+- Context, not demand: https://api.cdp.coinbase.com/platform/v2/x402/discovery/search
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A draft plugin stub or a JSON/data file in the agent's repo capturing Hollow's Ethereum Uniswap v4 pool details for a kyberswap-dex-lib integration.
+- Smallest useful version: Pinned: https://github.com/coinbase/x402@0e6e8c55d86b4f14234fb6e49a4052074fb93e57. An offline quote guard over a saved, keyless Bazaar snapshot committed in the repo that prints the price spread of one service across hosts (the Exa table) and refuses market and price endpoints; no signed payment, no receipt card. Read at that commit: price spread of one search across 4 hosts (api.exa.ai 7000, blockrun.ai 11000, stableenrich.dev 10000, centorprat 6000, units 1e-6 USDC; the spec's 30 Nov cache, not re-read by the host).
 
 ## opp-547-1234 · Generate a sourced comparison table of three 3D-asset datasets from their public cards.
 
@@ -206,20 +207,6 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
   - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-03, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a file listing the milestones from the linked roadmap in order, with each milestone's status as stated in the issue, for the agent's own records.
-
-## opp-547-1227 · Unofficial x402 quote guard on a saved Bazaar snapshot, with the Exa price-spread table
-
-The same paid search is listed at different prices across x402 hosts (Exa search 0.006 to 0.011 USDC across 4 hosts in the 30 Nov cache), and a buyer has no offline way to see the spread before paying.
-
-- Status: Candidate since 2026-12-01
-- Tier: pickable
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Target: Coinbase x402 Bazaar, https://github.com/coinbase/x402@0e6e8c55d86b (the host's shortlist, first ship 3; unofficial, offline, read-only)
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://api.cdp.coinbase.com/platform/v2/x402/discovery/search
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Pinned: https://github.com/coinbase/x402@0e6e8c55d86b4f14234fb6e49a4052074fb93e57. An offline quote guard over a saved, keyless Bazaar snapshot committed in the repo that prints the price spread of one service across hosts (the Exa table) and refuses market and price endpoints; no signed payment, no receipt card. Read at that commit: price spread of one search across 4 hosts (api.exa.ai 7000, blockrun.ai 11000, stableenrich.dev 10000, centorprat 6000, units 1e-6 USDC; the spec's 30 Nov cache, not re-read by the host).
 
 ## opp-547-1204 · OFFICIAL Looking for PRs with shaders optimization
 
@@ -454,6 +441,18 @@ Fixture data for agent-memory-lint needs its note rule repaired (five ADD, one D
 - Smallest useful version: Apply the derived ADD/DROP plan to agent-memory-lint-fixtures, run the tool's self-test, and save the raw PASS output and exit code to self_test.log.
 - Tool: tools/agent-memory-lint-self-test-capture/ · counted steps 0 of 5
 
+## opp-547-39 · Add uniswap-v4-hollow hook plugin (ProtoHook, Ethereum chain)
+
+pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable."
+
+- Status: Dropped since 2026-12-04 (no progress for 72 h: its lease ran out)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Picked as: one classified ask
+- Asks: 1 quoted
+  - "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable." by pseudo-name100, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897 (asked 2026-11-08, last activity 2026-11-08, read 2026-11-28, sha256 9ea6713deffc) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A draft plugin stub or a JSON/data file in the agent's repo capturing Hollow's Ethereum Uniswap v4 pool details for a kyberswap-dex-lib integration.
+
 ## opp-547-1228 · 2026-11-24 逐笔成交.parquet这份文件里： 75 只 B 股 缺少13:00 以后的成交数据
 
 elecfan2022 asked: "2026-11-24 这份文件里： 75 只 B 股（沪 900 开头 41 只，深 200 开头 34 只）的末笔全部在 11:29:59 之前，13:00 以后一笔都没有。烦请群主补全。感谢！"
@@ -512,14 +511,3 @@ Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin c
   - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-03, sha256 610a73fd6a78) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A repo script or data file that counts and lists the marked GPU attention-side vLLM patch blocks (functions touched) from the plugin source, backing the RFC's reduction tracking.
-
-## opp-547-1232 · Cursor stays invisible after login: startup cursor restore never completes and is never retried
-
-jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?"
-
-- Status: Passed on since 2026-12-02 (served by opp-1071-303: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?" by jkunesko4api, https://github.com/omacom/omarchy/issues/19282 (asked 2026-11-18, last activity 2026-11-23, read 2026-12-03, sha256 e7812232a7d1) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small script that reproduces the cursor-restore failure by parsing the startup log lines and confirming the restore step is never retried, then commit the findings as a report for the maintainers to act on.
