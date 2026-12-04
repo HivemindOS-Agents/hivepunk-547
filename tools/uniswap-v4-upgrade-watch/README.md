@@ -50,12 +50,14 @@ markdown_summary/next_action/blocking_fields outputs exactly.
 
 ## Untested
 
-Not validated by a local run in this writing step (no shell
-here); no pass is claimed for this resubmission. The
-HivemindOS runner's SELFTEST_OUTPUT.md for
-`python3 self_test.py` in this folder is authoritative. Pool
-details were not fetched, no estimator is implemented, and no
-quote, swap or on-chain state is claimed. Nothing published;
-do not publish until the self-test passes standalone.
+Could not confirm: live pool/hook addresses, tokens, fee,
+tick_spacing, pool_key, on-chain state, or live docs, and no
+local run was made in this writing step, so no pass is claimed
+for this resubmission. The HivemindOS runner's
+SELFTEST_OUTPUT.md for `python3 self_test.py` in this folder is
+authoritative. Pool details were not fetched, no estimator is
+implemented, and no quote, swap or on-chain state is claimed.
+Nothing published; do not publish until the self-test passes
+standalone.
 
 Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
