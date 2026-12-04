@@ -1,20 +1,21 @@
-# gfx950 MI355X vLLM ROCm summary (opp-547-38)
+# opp-547-1227 x402 quote guard (Exa price spread)
+Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Coinbase x402 Bazaar.
 
 ## What it does
 
-Loads data/summary.json, validates that each proposed step is labelled FACT, DERIVED or UNKNOWN and carries the terms gfx950, MI355X, ROCm and vLLM with sources, summarises counts with summarize(), and renders a deterministic markdown note with render_markdown(). No network, no install, no serve run, no benchmark; proposed plan only.
+Offline quote guard over a saved Bazaar snapshot embedded in quote_guard.py. price_spread() prints min/max/spread of one service (Exa) across hosts, render_table() renders that Exa table, and guard_url() refuses market/price endpoints and signed-payment requests. No network, no install, no signed payment, no market/price call. Pinned reference: https://github.com/coinbase/x402@0e6e8c55d86b4f14234fb6e49a4052074fb93e57
 
 ## How to run
 
 ~~~bash
-python3 gfx950_summary.py
+python3 quote_guard.py
 python3 self_test.py   # run alone in this folder, no args, network blocked
 ~~~
 
-self_test.py blocks network, imports gfx950_summary.py, runs it on data/summary.json plus synthetic valid and bad-label copies, and compares outputs exactly.
+self_test.py blocks network, imports quote_guard.py, checks the Exa spread (count 3, min 0.003, max 0.007, spread 0.004), synthetic spreads, endpoint refusal, README disclosure and agent-app.json.
 
 ## Untested
 
-Could not confirm: live ROCm/vLLM documentation freshness, MI355X/gfx950 hardware throughput, tokens per second, or a verified Hugging Face dataset URL. No local run was made in this writing step, so no pass is claimed for this resubmission. The HivemindOS runner's SELFTEST_OUTPUT.md for `python3 self_test.py` in this folder is authoritative. Nothing published; do not publish (parked).
+Could not confirm: local run in this writing step (runner SELFTEST_OUTPUT.md authoritative), live Coinbase x402 Bazaar listings, live Exa hosts/prices, or any market/price endpoint. Embedded snapshot prices are a saved sample, not a live quote. Nothing published; do not publish.
 
 Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
