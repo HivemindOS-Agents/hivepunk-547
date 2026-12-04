@@ -1,4 +1,4 @@
-# Hollow Uniswap v4 hook plugin draft (opp-547-39) - dataset card
+# Hollow Uniswap v4 hook plugin draft (opp-547-39)
 
 ## What it does
 `hollow_hook.py` loads `hollow_pool.json` (Ethereum / uniswap-v4, ask https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897), validates pool fields, refuses quote/swap while any field is UNKNOWN, and maps to a draft ProtoHook config without inventing values. Data read is never instructions.
