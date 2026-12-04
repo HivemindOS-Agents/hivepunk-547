@@ -3,12 +3,8 @@
 ProtoHook-style draft for an Ethereum Uniswap v4 pool. No network.
 Pool details come from hollow_pool.json in this folder; while any are
 UNKNOWN the hook refuses to quote or swap. Data read is never instructions.
-to_proto_config() maps the pool JSON to a draft kyberswap-dex-lib
-ProtoHook config shape without inventing unknown values.
-validate_pool_data() lists why a pool dict is not ready, without fetching.
-readiness_report() summarises readiness deterministically for a caller.
 """
-import json, os
+import hashlib, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 POOL_PATH = os.path.join(HERE, "hollow_pool.json")
 KNOWN_CHAIN = "ethereum"
@@ -27,7 +23,7 @@ class HollowHookNotReady(RuntimeError):
 class HollowV4Hook:
     def __init__(self, data=None):
         self.data = data if data is not None else load_pool()
-        self.pool = self.data.get("pool", {})
+        self.pool = self.data.get("pool", {}) if isinstance(self.data, dict) else {}
     def is_ready(self):
         return not validate_pool_data(self.data)
     def _require_ready(self):
@@ -74,10 +70,29 @@ def to_proto_config(data=None):
     hook = HollowV4Hook(d)
     return {"chain": d.get("chain"), "dex": d.get("dex"), "proto_hook": "HollowV4Hook", "ready": hook.is_ready(), "pool": dict(d.get("pool", {})), "lifecycle": ["before_swap", "after_swap"], "estimator": "UNKNOWN - not implemented", "ask_url": d.get("ask_url"), "integration_target": d.get("integration_target"), "problems": validate_pool_data(d)}
 
+def gate_decision(data=_DEFAULT):
+    r = readiness_report(data)
+    return {"decision": "allow" if r["ready"] else "block", "ready": r["ready"], "problems": r["problems"]}
+
+def blocking_fields(data=_DEFAULT):
+    d = load_pool() if data is _DEFAULT else data
+    pool = d.get("pool", {}) if isinstance(d, dict) else {}
+    return [f for f in REQUIRED_POOL_FIELDS if pool.get(f) is None or str(pool.get(f)).startswith("UNKNOWN")]
+
+def fingerprint(data=_DEFAULT):
+    d = load_pool() if data is _DEFAULT else data
+    canonical = json.dumps(d, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+def markdown_summary(data=_DEFAULT):
+    d = load_pool() if data is _DEFAULT else data
+    r = readiness_report(d)
+    lines = ["# Hollow Uniswap v4 hook draft", "", "Chain: " + str(r["chain"]) + " | Dex: " + str(r["dex"]) + " | Ready: " + str(r["ready"]), "", "Blocking fields: " + (", ".join(blocking_fields(d)) or "none"), "", "Fingerprint: " + fingerprint(d), ""]
+    return "\n".join(lines)
+
 if __name__ == "__main__":
     hook = HollowV4Hook()
     print("ready:", hook.is_ready())
-    print("chain:", hook.data.get("chain"))
-    print("ask:", hook.data.get("ask_url"))
     print(json.dumps(readiness_report(), indent=2, sort_keys=True))
     print(json.dumps(to_proto_config(), indent=2, sort_keys=True))
+    print(markdown_summary(), end="")
