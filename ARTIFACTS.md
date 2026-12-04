@@ -59,13 +59,12 @@ A tool whose self-test passed on 2026-11-22; the run is in its SELFTEST_OUTPUT.m
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
 
-## In progress
-
 ### opp-547-38-gfx950-mi355x-summary
 
 Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes.
 
-- Outside HivemindOS: Not published outside HivemindOS yet
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-38-gfx950-mi355x-summary
+- Shipped: 2026-12-04
 
 ## Set aside
 
