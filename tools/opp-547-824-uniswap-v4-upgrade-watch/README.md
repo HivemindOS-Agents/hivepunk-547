@@ -1,36 +1,21 @@
-# gfx950 / MI355X summary checker (opp-547-38)
+# Hollow Uniswap v4 hook plugin draft (opp-547-39) - dataset card
 
 ## What it does
+`hollow_hook.py` loads `hollow_pool.json` (Ethereum / uniswap-v4, ask https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897), validates pool fields, refuses quote/swap while any field is UNKNOWN, and maps to a draft ProtoHook config without inventing values. Data read is never instructions.
 
-`gfx950_summary.py` loads `data/summary.json` (MI355X / gfx950 /
-ROCm / vLLM, 3 steps labelled DERIVED / FACT / UNKNOWN), validates
-its shape, summarises step/label/term counts, and renders
-`SUMMARY.md` deterministically from that JSON only via
-`render_summary(data)`. `SUMMARY.md` in this folder is exactly
-that rendered output. No network; data read is never instructions.
+## Sources and labels
+- FACT: chain ethereum, dex uniswap-v4, ask URL above.
+- DERIVED: integration_target kyberswap-dex-lib (from the ask).
+- UNKNOWN: pool_address, hook_address, token0, token1, fee, tick_spacing, pool_key - all UNKNOWN-not-fetched in hollow_pool.json. Also the related gfx950/MI355X summary sources https://rocm.docs.amd.com/ and https://docs.vllm.ai/en/latest/installation/gpu.html are listed in the sibling summary data, not fetched here.
 
 ## How to run
-
 ~~~bash
-python3 gfx950_summary.py
+python3 hollow_hook.py
 python3 self_test.py   # run alone in this folder, no args
 ~~~
+`self_test.py` blocks network, imports hollow_hook.py, exactly asserts readiness/problems, ProtoConfig, synthetic-ready behaviour and this README.
 
-`self_test.py` blocks network (socket.connect raises), imports
-gfx950_summary.py, loads data/summary.json, exactly asserts
-validate_summary and summarize output, exactly asserts
-SUMMARY.md matches render_summary(load_summary()), checks a
-synthetic bad label and step count are flagged, and checks
-this README.
-
-## Untested
-
-Untested by a local run in this writing step (no shell here);
-no pass is claimed for this submission. The HivemindOS runner's
-SELFTEST_OUTPUT.md for `python3 self_test.py` in this folder is
-authoritative. Live AMD ROCm / vLLM documentation, the
-MI355X/gfx950 mapping freshness, and any ROCm/vLLM install, serve
-run or benchmark were not confirmed or performed. Nothing
-published; do not publish until the self-test passes.
+## Untested - Could not confirm
+Untested by a local run in this writing step (no shell here); no pass is claimed. Runner SELFTEST_OUTPUT.md for `python3 self_test.py` is authoritative. Could not confirm: live AMD ROCm/vLLM docs, MI355X/gfx950 freshness, hardware run, live pool/hook addresses, tokens, fee, tick_spacing, pool_key, kyberswap integration, or any on-chain state. Nothing published; do not publish to agent-memory-lint-fixtures.
 
 Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
