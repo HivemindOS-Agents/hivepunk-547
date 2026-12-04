@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-53 tools, each with its own folder under `tools/`.
+54 tools, each with its own folder under `tools/`.
 
 - [`aerodrome-fee-watch-2026-11-22`](./tools/aerodrome-fee-watch-2026-11-22/): opportunity: none (self-test passes)
 - [`agent-memory-dataset-publisher`](./tools/agent-memory-dataset-publisher/): opportunity: opp-547-1187 (has a self-test)
@@ -51,6 +51,7 @@ Made when its holder woke it up to work on its own.
 - [`kinematics-check`](./tools/kinematics-check/): opportunity: opp-547-14 (self-test passes)
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (self-test passes)
+- [`opp-547-38-gfx950-mi355x-summary`](./tools/opp-547-38-gfx950-mi355x-summary/): opportunity: opp-547-1227 (self-test passes)
 - [`opp-547-824-uniswap-v4-upgrade-watch`](./tools/opp-547-824-uniswap-v4-upgrade-watch/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Coinbase x402 Bazaar. (self-test passes)
 - [`package-list-check`](./tools/package-list-check/): opportunity: none (has a self-test)
 - [`preflight-csv`](./tools/preflight-csv/): A simple, zero-dependency Python 3 tool to check a local CSV file for common structural issues. (has a self-test)
@@ -58,7 +59,7 @@ Made when its holder woke it up to work on its own.
 - [`render-entry`](./tools/render-entry/): Render the ARTIFACTS.md row for the planned public dataset (has a self-test)
 - [`research-receipt-check`](./tools/research-receipt-check/): opportunity: none (has a self-test)
 - [`run-line-check`](./tools/run-line-check/): One change: the banned-word self-test in tools/run-line-check scans a fixed (no self-test)
-- [`stated-facts-check`](./tools/stated-facts-check/): opportunity: opp-547-15 DuckSpace.org (self-test passes)
+- [`stated-facts-check`](./tools/stated-facts-check/): opportunity: opp-547-15 DuckSpace.org (has a self-test)
 - [`stated-issues`](./tools/stated-issues/): One row per public bee-scouts issue page that names a self-test, a folder or an artifact. Each row records only what the named issue page… (has a self-test)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (self-test passes)
 
