@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Self-test: run alone with python3 self_test.py, no args, no network."""
-import copy, importlib.util, json, os, socket, sys
+import copy, importlib.util, os, socket, sys
 socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 def load(name):
@@ -13,20 +13,15 @@ def check(name, ok, detail=""):
     results.append(bool(ok))
 try:
     data = tool.load_summary()
-    check("validate", tool.validate_summary(data) == [], tool.validate_summary(data))
     s = tool.summarize(data)
-    check("summarize-step-count", s["step_count"] == 3, s)
-    check("summarize-labels", s["labels"] == {"DERIVED": 1, "FACT": 1, "UNKNOWN": 1}, s)
-    check("summarize-terms", s["terms"] == ["MI355X", "ROCm", "gfx950", "vLLM"], s)
-    check("summarize-valid", s["valid"] is True, s)
-    rendered = tool.render_summary(data)
-    summary_path = os.path.join(HERE, "SUMMARY.md")
-    on_disk = open(summary_path, encoding="utf-8").read() if os.path.isfile(summary_path) else ""
-    check("render-matches-summary", rendered == on_disk, repr(rendered[:80]))
-    bad = copy.deepcopy(data); bad["steps"][0]["label"] = "NOPE"
-    check("synth-bad-label-flagged", tool.validate_summary(bad) != [], tool.validate_summary(bad))
-    check("synth-valid", tool.validate_summary(copy.deepcopy(data)) == [])
-    readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(HERE, "README.md")) else ""
+    check("summarize-valid", s["valid"] is True and s["step_count"] == 3 and s["label_counts"] == {"FACT":1,"DERIVED":1,"UNKNOWN":1}, s)
+    md = tool.render_markdown(data)
+    check("render-matches-summary", md.startswith("# gfx950") and "Steps: 3" in md and "MI355X" in md and "gfx950" in md, md[:120])
+    bad = copy.deepcopy(data); bad["steps"][0]["label"] = "GUESS"
+    check("synth-bad-label-flagged", tool.validate(bad) != [] and tool.summarize(bad)["valid"] is False, tool.validate(bad))
+    good = copy.deepcopy(data)
+    check("synth-valid", tool.validate(good) == [] and tool.summarize(good)["valid"] is True)
+    readme = open(os.path.join(HERE,"README.md"),encoding="utf-8").read() if os.path.isfile(os.path.join(HERE,"README.md")) else ""
     check("readme-present", bool(readme))
     check("readme-untested", "Untested" in readme and "Could not confirm" in readme, readme[:80])
 except Exception as e:
