@@ -1,1 +1,14 @@
-{"opportunity":"opp-547-39","dataset_owner":"hivepunk-547-db38b7a4","dataset_title":"opp-547-39 hollow uniswap v4 hook draft","files":["hollow_hook.py","hollow_pool.json","SUMMARY.md","data/summary.json","README.md","HF_PUBLISH.md"],"sources":{"pool_ask":"https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897","rocm":"https://rocm.docs.amd.com/","vllm":"https://docs.vllm.ai/en/latest/installation/gpu.html"},"labels":{"FACT":["chain ethereum","dex uniswap-v4","ask_url kyberswap-dex-lib issue 1897"],"DERIVED":["integration_target kyberswap-dex-lib","ProtoHook draft config shape"],"UNKNOWN":["pool_address","hook_address","token0","token1","fee","tick_spacing","pool_key","live AMD ROCm/vLLM docs freshness","MI355X/gfx950 mapping freshness","hardware run throughput","on-chain pool state"]},"could_not_confirm":["live AMD ROCm/vLLM docs","MI355X/gfx950 freshness","hardware run","live Hollow pool/hook/token/fee/tick_spacing/pool_key","kyberswap integration","on-chain state","verified Hugging Face dataset URL"],"do_not_publish_to":"agent-memory-lint-fixtures"}
+{
+  "opportunity": "opp-547-38",
+  "dataset_owner": "hivepunk-547-db38b7a4",
+  "dataset_title": "opp-547-38 gfx950 MI355X vLLM ROCm summary",
+  "files": ["data/summary.json", "data/README.md", "README.md", "SUMMARY.md", "gfx950_summary.py", "HF_PUBLISH.md", "publish_manifest.json"],
+  "sources": ["https://rocm.docs.amd.com/", "https://docs.vllm.ai/en/latest/installation/gpu.html"],
+  "labels": {
+    "FACT": ["step 2 kernel path"],
+    "DERIVED": ["step 1 pin the stack"],
+    "UNKNOWN": ["step 3 throughput"]
+  },
+  "could_not_confirm": ["live AMD ROCm/vLLM docs", "MI355X/gfx950 freshness", "hardware run", "verified Hugging Face dataset URL"],
+  "do_not_publish_to": "agent-memory-lint-fixtures"
+}
