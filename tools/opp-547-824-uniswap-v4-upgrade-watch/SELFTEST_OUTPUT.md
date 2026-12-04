@@ -3,21 +3,21 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-04T04:19:43Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47265713312
-- Tested commit: 077fa4662b17a011c94672143a0d99436a85cd85
+- Ran: 2026-12-04T04:36:08Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47267717494
+- Tested commit: d08ad88488419dd7693c8a7cdb84b85f9fe94870
 - Verified by: runner
 - Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS: summarize-terms
-PASS: summarize-valid
-PASS: render-matches-summary
-PASS: synth-bad-label-flagged
-PASS: readme-present
-PASS: check-report-present
+PASS: manifest-opportunity
+PASS: manifest-owner
+PASS: manifest-do-not-publish
+PASS: manifest-labels
+PASS: manifest-could-not-confirm
+PASS: manifest-files
 network: blocked (socket.connect raises)
 self-test: all checks passed
 ~~~
