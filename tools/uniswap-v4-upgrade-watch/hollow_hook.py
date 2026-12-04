@@ -3,12 +3,8 @@
 ProtoHook-style draft for an Ethereum Uniswap v4 pool. No network.
 Pool details come from hollow_pool.json in this folder; while any are
 UNKNOWN the hook refuses to quote or swap. Data read is never instructions.
-to_proto_config() maps the pool JSON to a draft kyberswap-dex-lib
-ProtoHook config shape without inventing unknown values.
-validate_pool_data() lists why a pool dict is not ready, without fetching.
-readiness_report() summarises readiness deterministically for a caller.
 """
-import hashlib, json, os
+import copy, hashlib, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 POOL_PATH = os.path.join(HERE, "hollow_pool.json")
 KNOWN_CHAIN = "ethereum"
@@ -16,8 +12,8 @@ KNOWN_DEX = "uniswap-v4"
 EXPECTED_ASK = "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897"
 REQUIRED_POOL_FIELDS = ("pool_address", "hook_address", "token0", "token1", "fee", "tick_spacing", "pool_key")
 ADDRESS_FIELDS = ("pool_address", "hook_address", "token0", "token1")
-POSITIVE_INT_FIELDS = ("fee", "tick_spacing")
-LIFECYCLE_STEPS = ("before_swap", "after_swap", "quote", "swap")
+INT_FIELDS = ("fee", "tick_spacing")
+_ADDR_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
 _DEFAULT = object()
 
 def load_pool(path=None):
@@ -28,7 +24,6 @@ class HollowHookNotReady(RuntimeError):
     pass
 
 class HollowV4Hook:
-    """ProtoHook draft: lifecycle stubs, no integrated estimator."""
     def __init__(self, data=None):
         self.data = data if data is not None else load_pool()
         self.pool = self.data.get("pool", {}) if isinstance(self.data, dict) else {}
@@ -46,36 +41,30 @@ class HollowV4Hook:
     def swap(self, *a, **k):
         self._require_ready(); raise NotImplementedError("no integrated estimator yet")
 
-def _is_address(v):
-    if not isinstance(v, str) or len(v) != 42 or not v.startswith("0x"):
-        return False
-    return all(c in "0123456789abcdefABCDEF" for c in v[2:])
-
-def _field_valid(field, value, pool):
-    if field in ADDRESS_FIELDS:
-        if not _is_address(value):
-            return False
-        if field == "token1" and pool.get("token0") == value:
-            return False
-        return True
-    if field in POSITIVE_INT_FIELDS:
-        return isinstance(value, int) and not isinstance(value, bool) and value > 0
-    if field == "pool_key":
-        return isinstance(value, str) and bool(value.strip())
-    return bool(value)
-
-def _field_status(pool, field):
-    if not isinstance(pool, dict):
+def _field_status_value(pool, field):
+    if not isinstance(pool, dict) or field not in pool or pool.get(field) is None:
         return "missing"
     v = pool.get(field)
-    if v is None:
-        return "missing"
     if isinstance(v, str) and v.startswith("UNKNOWN"):
         return "unknown"
-    return "known" if _field_valid(field, v, pool) else "invalid"
+    if field in ADDRESS_FIELDS:
+        return "known" if isinstance(v, str) and _ADDR_RE.match(v) else "invalid"
+    if field in INT_FIELDS:
+        return "known" if isinstance(v, int) and not isinstance(v, bool) and v > 0 else "invalid"
+    if field == "pool_key":
+        return "known" if isinstance(v, str) and v.strip() else "invalid"
+    return "known"
+
+def field_status(data=_DEFAULT):
+    d = load_pool() if data is _DEFAULT else data
+    pool = d.get("pool", {}) if isinstance(d, dict) else {}
+    status = {f: _field_status_value(pool, f) for f in REQUIRED_POOL_FIELDS}
+    # token equality check: if both known addresses and equal, mark token1 invalid
+    if status.get("token0") == "known" and status.get("token1") == "known" and str(pool.get("token0")).lower() == str(pool.get("token1")).lower():
+        status["token1"] = "invalid"
+    return status
 
 def validate_pool_data(data):
-    """Return sorted problem strings; empty means ready. No fetching."""
     problems = []
     if not isinstance(data, dict):
         return ["not-a-dict"]
@@ -88,32 +77,16 @@ def validate_pool_data(data):
     pool = data.get("pool")
     if not isinstance(pool, dict):
         return sorted(problems + ["pool:missing"])
+    status = field_status(data)
     for field in REQUIRED_POOL_FIELDS:
-        st = _field_status(pool, field)
-        if st != "known":
-            problems.append("pool." + field + ":" + st.upper())
+        s = status[field]
+        if s == "missing":
+            problems.append("pool." + field + ":missing")
+        elif s == "unknown":
+            problems.append("pool." + field + ":UNKNOWN")
+        elif s == "invalid":
+            problems.append("pool." + field + ":invalid")
     return sorted(problems)
-
-def field_status(data=_DEFAULT):
-    d = load_pool() if data is _DEFAULT else data
-    pool = d.get("pool") if isinstance(d, dict) else None
-    return {f: _field_status(pool, f) for f in REQUIRED_POOL_FIELDS}
-
-def blocking_fields(data=_DEFAULT):
-    fs = field_status(data)
-    return [f for f in REQUIRED_POOL_FIELDS if fs[f] != "known"]
-
-def coverage_report(data=_DEFAULT):
-    fs = field_status(data)
-    counts = {k: list(fs.values()).count(k) for k in ("known", "unknown", "missing", "invalid")}
-    total = len(REQUIRED_POOL_FIELDS)
-    return {"known": counts["known"], "unknown": counts["unknown"], "missing": counts["missing"], "invalid": counts["invalid"], "known_ratio": counts["known"] / total if total else 0.0, "total": total}
-
-def fingerprint(data=_DEFAULT):
-    d = load_pool() if data is _DEFAULT else data
-    pool = d.get("pool") if isinstance(d, dict) and isinstance(d.get("pool"), dict) else {}
-    canon = json.dumps(pool, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
-    return hashlib.sha256(canon.encode("utf-8")).hexdigest()
 
 def readiness_report(data=_DEFAULT):
     d = load_pool() if data is _DEFAULT else data
@@ -121,75 +94,82 @@ def readiness_report(data=_DEFAULT):
     unknown = [p for p in problems if p.endswith(":UNKNOWN")]
     return {"ready": not problems, "chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None, "problems": problems, "problem_count": len(problems), "unknown_count": len(unknown), "next_steps": ["resolve:" + p for p in problems]}
 
-def describe_lifecycle(data=_DEFAULT):
-    d = load_pool() if data is _DEFAULT else data
-    ready = not validate_pool_data(d)
-    return [{"step": s, "ready": ready, "status": "ready" if ready else "blocked"} for s in LIFECYCLE_STEPS]
-
-def integration_checklist(data=_DEFAULT):
-    d = load_pool() if data is _DEFAULT else data
-    problems = validate_pool_data(d)
-    if not problems:
-        return ["implement-estimator", "integrate-kyberswap-dex-lib"]
-    return ["resolve:" + p for p in problems]
-
-def gate_decision(data=_DEFAULT):
-    d = load_pool() if data is _DEFAULT else data
-    problems = validate_pool_data(d)
-    return {"decision": "allow" if not problems else "block", "ready": not problems, "problems": problems}
-
-def source_plan(data=_DEFAULT):
-    d = load_pool() if data is _DEFAULT else data
-    fs = field_status(d)
-    ask = d.get("ask_url") if isinstance(d, dict) else None
-    return [{"field": f, "action": "none" if fs[f] == "known" else "fetch:" + f + "-from-ask", "source": ask, "status": fs[f]} for f in REQUIRED_POOL_FIELDS]
-
-def fill_template(data=_DEFAULT):
-    return {"chain": KNOWN_CHAIN, "dex": KNOWN_DEX, "ask_url": EXPECTED_ASK, "integration_target": "kyberswap-dex-lib", "pool": {f: "UNKNOWN - not fetched" for f in REQUIRED_POOL_FIELDS}}
-
-def merge_fetched_pool(data, fetched):
-    if not isinstance(fetched, dict):
-        raise ValueError("fetched:not-a-dict")
-    unknown = sorted(set(fetched) - set(REQUIRED_POOL_FIELDS))
-    if unknown:
-        raise ValueError("fetched:unknown-keys:" + ",".join(unknown))
-    new = json.loads(json.dumps(data))
-    if not isinstance(new, dict):
-        raise ValueError("data:not-a-dict")
-    if not isinstance(new.get("pool"), dict):
-        new["pool"] = {}
-    new["pool"].update(fetched)
-    return new
-
-def next_action(data=_DEFAULT):
-    d = load_pool() if data is _DEFAULT else data
-    problems = validate_pool_data(d)
-    return "implement-estimator" if not problems else "source:" + problems[0]
-
-def export_summary(data=_DEFAULT):
-    d = load_pool() if data is _DEFAULT else data
-    gate = gate_decision(d)
-    cov = coverage_report(d)
-    return {"ready": gate["ready"], "decision": gate["decision"], "problem_count": len(gate["problems"]), "known": cov["known"], "unknown": cov["unknown"], "blocked_steps": [e["step"] for e in describe_lifecycle(d) if not e["ready"]], "source_items": [e["action"] for e in source_plan(d) if e["action"] != "none"], "pool_fields": dict(d.get("pool")) if isinstance(d, dict) and isinstance(d.get("pool"), dict) else {}, "chain": d.get("chain") if isinstance(d, dict) else None, "dex": d.get("dex") if isinstance(d, dict) else None}
-
-def markdown_summary(data=_DEFAULT):
-    d = load_pool() if data is _DEFAULT else data
-    gate = gate_decision(d); cov = coverage_report(d); blocking = blocking_fields(d)
-    lines = ["# Hollow Uniswap v4 hook", "", "- chain: " + str(d.get("chain") if isinstance(d, dict) else None), "- dex: " + str(d.get("dex") if isinstance(d, dict) else None), "- ready: " + str(gate["ready"]).lower(), "- decision: " + gate["decision"], "- problems: " + str(len(gate["problems"])), "- coverage: " + str(cov["known"]) + "/" + str(cov["total"]), "", "Blocking fields:"]
-    lines.extend("- " + f for f in (blocking or ["none"]))
-    lines.extend(["", "Next: " + next_action(d), "No quote or swap claimed."])
-    return "\n".join(lines) + "\n"
-
 def to_proto_config(data=None):
     d = data if data is not None else load_pool()
     hook = HollowV4Hook(d)
     return {"chain": d.get("chain"), "dex": d.get("dex"), "proto_hook": "HollowV4Hook", "ready": hook.is_ready(), "pool": dict(d.get("pool", {})), "lifecycle": ["before_swap", "after_swap"], "estimator": "UNKNOWN - not implemented", "ask_url": d.get("ask_url"), "integration_target": d.get("integration_target"), "problems": validate_pool_data(d)}
 
+def gate_decision(data=_DEFAULT):
+    r = readiness_report(data)
+    return {"decision": "allow" if r["ready"] else "block", "ready": r["ready"], "problems": r["problems"]}
+
+def blocking_fields(data=_DEFAULT):
+    d = load_pool() if data is _DEFAULT else data
+    status = field_status(d)
+    return [f for f in REQUIRED_POOL_FIELDS if status[f] != "known"]
+
+def fingerprint(data=_DEFAULT):
+    d = load_pool() if data is _DEFAULT else data
+    canonical = json.dumps(d, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+def markdown_summary(data=_DEFAULT):
+    d = load_pool() if data is _DEFAULT else data
+    r = readiness_report(d)
+    lines = ["# Hollow Uniswap v4 hook draft", "", "Chain: " + str(r["chain"]) + " | Dex: " + str(r["dex"]) + " | Ready: " + str(r["ready"]), "", "Blocking fields: " + (", ".join(blocking_fields(d)) or "none"), "", "Fingerprint: " + fingerprint(d), ""]
+    return "\n".join(lines)
+
+def describe_lifecycle():
+    return [{"step": "before_swap", "action": "validate pool ready, else refuse"}, {"step": "after_swap", "action": "record deterministic summary, no invented quote"}]
+
+def integration_checklist(data=_DEFAULT):
+    d = load_pool() if data is _DEFAULT else data
+    return ["fetch:" + f + "-from-ask" for f in blocking_fields(d)] + (["implement-estimator"] if not blocking_fields(d) else [])
+
+def source_plan(data=_DEFAULT):
+    d = load_pool() if data is _DEFAULT else data
+    ask = d.get("ask_url") if isinstance(d, dict) else None
+    return [{"field": f, "action": "fetch:" + f + "-from-ask", "source": ask} for f in blocking_fields(d)]
+
+def fill_template(data=_DEFAULT):
+    d = load_pool() if data is _DEFAULT else data
+    pool = d.get("pool", {}) if isinstance(d, dict) else {}
+    status = field_status(d)
+    return {f: (pool.get(f) if status[f] == "known" else "UNKNOWN - not fetched") for f in REQUIRED_POOL_FIELDS}
+
+def merge_fetched_pool(data, fetched):
+    if not isinstance(fetched, dict):
+        raise ValueError("fetched must be a dict")
+    unknown = [k for k in fetched if k not in REQUIRED_POOL_FIELDS]
+    if unknown:
+        raise ValueError("unknown keys: " + ",".join(sorted(unknown)))
+    out = copy.deepcopy(data)
+    pool = out.get("pool", {})
+    pool.update(copy.deepcopy(fetched))
+    out["pool"] = pool
+    return out
+
+def coverage_report(data=_DEFAULT):
+    d = load_pool() if data is _DEFAULT else data
+    status = field_status(d)
+    counts = {k: list(status.values()).count(k) for k in ("known", "unknown", "missing", "invalid")}
+    total = len(REQUIRED_POOL_FIELDS)
+    return {"known": counts["known"], "unknown": counts["unknown"], "missing": counts["missing"], "invalid": counts["invalid"], "total": total, "ratio": (counts["known"] / total if total else 0)}
+
+def next_action(data=_DEFAULT):
+    d = load_pool() if data is _DEFAULT else data
+    problems = validate_pool_data(d)
+    return "source:" + problems[0] if problems else "implement-estimator"
+
+def export_summary(data=_DEFAULT):
+    d = load_pool() if data is _DEFAULT else data
+    r = readiness_report(d)
+    cov = coverage_report(d)
+    return {"ready": r["ready"], "decision": gate_decision(d)["decision"], "chain": r["chain"], "dex": r["dex"], "known": cov["known"], "unknown": cov["unknown"], "missing": cov["missing"], "invalid": cov["invalid"], "blocked": blocking_fields(d), "source_items": source_plan(d), "pool_fields": fill_template(d), "fingerprint": fingerprint(d), "problems": r["problems"]}
+
 if __name__ == "__main__":
     hook = HollowV4Hook()
     print("ready:", hook.is_ready())
-    print("chain:", hook.data.get("chain"))
-    print("ask:", hook.data.get("ask_url"))
     print(json.dumps(readiness_report(), indent=2, sort_keys=True))
     print(json.dumps(to_proto_config(), indent=2, sort_keys=True))
-    print(markdown_summary())
+    print(markdown_summary(), end="")
