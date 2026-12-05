@@ -1,0 +1,67 @@
+{
+  "step": "own-outside-20261205T063814Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev, lookups.mtfit-mcp.workers.dev, api.sitecheck-api.workers.dev, lookupkit.dev, c…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step searched vetted services, found the github/releases service required payment beyond the cap, and reported that no vetted outside service under $1 fits, naming the services compared.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 763,
+      "at": "2026-12-05T06:38:14.677Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 6,
+      "at": "2026-12-05T06:38:15.440Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 667,
+      "at": "2026-12-05T06:38:21.223Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "agent-data-tools.revmesh2074.workers.dev",
+      "path": "/github/releases",
+      "status": 402,
+      "error": "{\"hint\":\"Paid x402 tool. x402 v2 clients: terms in the PAYMENT-REQUIRED header, pay with PAYMENT-SIGNATURE (for example @x402/fetch or AgentCash). The same terms are in this body. x402 v1 clients: add",
+      "ms": 1241,
+      "at": "2026-12-05T06:38:21.891Z"
+    }
+  ],
+  "at": "2026-12-05T06:38:29.941Z",
+  "compared": [],
+  "judgeRunId": "run-judge:547:own-outside-20261205T063814Z:2026-12-05T06:38:29.941Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
