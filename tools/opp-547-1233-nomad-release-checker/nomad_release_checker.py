@@ -156,10 +156,10 @@ def markdown_report(data=None, diff=None):
     s = summary(d)
     rows = sorted_tags(d)
     lat = s["latest"]["name"] if s["latest"] else None
-    lines = ["# Nomad release checker report (offline)", "", "Repo: " + _cell(s["repo"]), "Pinned commit: " + _cell(s["pinned_commit"]), "Pin matches: " + str(s["pin_check"]["matches"]), "Valid: " + str(s["valid"]), "Tag count: " + str(s["tag_count"]), "Latest: " + _cell(lat), "", "## Sorted tags", "", "| tag | commit | published |", "|---|---|---|"]
+    lines = ["# Nomad release checker report (offline)", "", "Repo: " + _cell(s["repo"]), "Pinned commit: " + _cell(s["pinned_commit"]), "Pin matches: " + str(s["pin_check"]["matches"]), "Valid: " + str(s["valid"]), "Tag count: " + str(s["tag_count"]), "", "## Sorted tags", "", "| tag | commit | published |", "|---|---|---|"]
     for t in rows:
         lines.append("| " + _cell(t.get("name", "")) + " | " + _cell(t.get("commit", "")) + " | " + _cell(t.get("published", "")) + " |")
-    lines += ["", "## Problems", ""]
+    lines += ["", "Latest: " + _cell(lat), "", "## Problems", ""]
     if s["problems"]:
         for p in s["problems"]:
             lines.append("- " + _cell(p))
