@@ -112,8 +112,12 @@ def main(argv=None):
     if argv:
         files = {}
         for path in argv:
-            with open(path, encoding="utf-8") as fh:
-                files[os.path.basename(path)] = fh.read()
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    files[os.path.basename(path)] = fh.read()
+            except OSError as exc:
+                print("error: cannot read " + path + ": " + str(exc), file=sys.stderr)
+                return 2
     else:
         files = scan_directory()
         if not files:
