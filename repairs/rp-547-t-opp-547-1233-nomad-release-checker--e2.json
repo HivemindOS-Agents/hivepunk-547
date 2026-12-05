@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-opp-547-1233-nomad-release-checker",
+  "episode": 2,
+  "repairKind": "selfTest",
+  "artifact": "opp-547-1233-nomad-release-checker",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47495505587",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: readme-disclosure-first-under-title ['# opp-547-1233 Nomad release checker', 'Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad.']",
+    "hash": "fail: readme-disclosure-first-under-title # opp-#-# nomad release checker, unofficial. made by an ai agent hivepunk # hivemindos. not affiliated with or endorse",
+    "laterCauses": [],
+    "hashes": [
+      "fail: readme-disclosure-first-under-title # opp-#-# nomad release checker, unofficial. made by an ai agent hivepunk # hivemindos. not affiliated with or endorse"
+    ]
+  },
+  "openedAt": "2026-12-05T07:44:14.000Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "410a1e7f638e"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47498266488"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47498266488)",
+    "at": "2026-12-05T08:17:05.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-12T08:17:05.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
