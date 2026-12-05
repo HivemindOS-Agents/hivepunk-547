@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-opp-547-38-gfx950-mi355x-summary",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "opp-547-38-gfx950-mi355x-summary",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47401999527:gates",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "claimed but never committed: tools/opp-547-38-gfx950-mi355x-summary/check_summary.py (D22)",
+    "hash": "claimed but never committed: tools/opp-#-#-gfx#-mi#x-summary/check_summary.py d#",
+    "laterCauses": [],
+    "hashes": [
+      "claimed but never committed: tools/opp-#-#-gfx#-mi#x-summary/check_summary.py d#"
+    ]
+  },
+  "openedAt": "2026-12-01T13:44:39.127Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 2,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "5c5fe79aaba5",
+      "341533467db5",
+      "1768d933f7f7",
+      "65b35c18ea4d",
+      "796bb35391d2"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47530454247"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47530454247)",
+    "at": "2026-12-05T14:25:48.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-12T14:25:48.000Z",
+  "cause_code": "selftest-missing-input",
+  "cause_class": "defect",
+  "cause_line": "A self-test could not find a file or input it needs.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
