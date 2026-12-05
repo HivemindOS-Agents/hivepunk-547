@@ -102,6 +102,26 @@ def diff_snapshots(before, after):
         direction = "forward" if parse_tag(a_name) > parse_tag(b_name) else "backwards"
     return {"before_count": len(b_names), "after_count": len(a_names), "added": added, "removed": removed, "latest_before": b_name, "latest_after": a_name, "latest_moved": moved, "direction": direction, "before_problems": validate(b), "after_problems": validate(a), "pin_matches_before": check_pin(b)["matches"], "pin_matches_after": check_pin(a)["matches"]}
 
+def export_snapshot(data=None, diff=None):
+    """Build the offline JSON-export payload (data only, no network).
+    Contains the validated/sorted snapshot plus an optional diff report.
+    data: snapshot dict (or None for embedded). diff: result of
+    diff_snapshots(), or None."""
+    d = load_snapshot(data)
+    s = sorted_tags(d)
+    lat = latest(d)
+    problems = validate(d)
+    return {"export_format": "nomad-release-checker/1", "repo": d.get("repo") if isinstance(d, dict) else None, "pinned_commit": d.get("pinned_commit") if isinstance(d, dict) else None, "source": d.get("source") if isinstance(d, dict) else None, "valid": problems == [], "problems": problems, "tag_count": len(s), "latest": lat, "tags_sorted": s, "tag_names_sorted": [t["name"] for t in s], "pin_check": check_pin(d), "diff": diff}
+
+def export_to_file(path, data=None, diff=None):
+    """Write export_snapshot() as JSON to path (local file only) and
+    return the payload dict. No network."""
+    payload = export_snapshot(data, diff)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, sort_keys=True)
+        f.write("\n")
+    return payload
+
 def render(data=None):
     s = summary(data)
     lines = ["# Nomad public tags (pinned commit checker, offline)", "", "Repo: " + str(s["repo"]), "Pinned: " + str(s["pinned_commit"]) + " | Matches pin: " + str(s["pin_check"]["matches"]), "Tags: " + str(s["tag_count"]) + " | Valid: " + str(s["valid"]) + " | Latest: " + str(s["latest"]["name"] if s["latest"] else None), "", "| tag | commit |", "|---|---|"]
@@ -111,17 +131,36 @@ def render(data=None):
     return "\n".join(lines)
 
 if __name__ == "__main__":
+    args = sys.argv[1:]
     data = None
-    if "--diff" in sys.argv:
-        idx = sys.argv.index("--diff")
-        if idx + 2 >= len(sys.argv):
-            raise SystemExit("usage: nomad_release_checker.py --diff BEFORE.json AFTER.json")
-        print(json.dumps(diff_snapshots(load_from_file(sys.argv[idx + 1]), load_from_file(sys.argv[idx + 2])), indent=2, sort_keys=True))
+    diff = None
+    export_path = None
+    i = 0
+    while i < len(args):
+        if args[i] == "--diff":
+            if i + 2 >= len(args):
+                raise SystemExit("usage: nomad_release_checker.py --diff BEFORE.json AFTER.json [--export PATH]")
+            diff = diff_snapshots(load_from_file(args[i + 1]), load_from_file(args[i + 2]))
+            data = load_from_file(args[i + 2])
+            i += 3
+        elif args[i] == "--file":
+            if i + 1 >= len(args):
+                raise SystemExit("usage: nomad_release_checker.py [--file PATH] [--export PATH]")
+            data = load_from_file(args[i + 1])
+            i += 2
+        elif args[i] == "--export":
+            if i + 1 >= len(args):
+                raise SystemExit("usage: nomad_release_checker.py --export PATH [--file PATH | --diff BEFORE.json AFTER.json]")
+            export_path = args[i + 1]
+            i += 2
+        else:
+            raise SystemExit("unknown argument: " + args[i])
+    if export_path is not None:
+        payload = export_to_file(export_path, data, diff)
+        print(json.dumps(payload, indent=2, sort_keys=True))
         sys.exit(0)
-    if "--file" in sys.argv:
-        idx = sys.argv.index("--file")
-        if idx + 1 >= len(sys.argv):
-            raise SystemExit("usage: nomad_release_checker.py [--file PATH]")
-        data = load_from_file(sys.argv[idx + 1])
+    if diff is not None:
+        print(json.dumps(diff, indent=2, sort_keys=True))
+        sys.exit(0)
     print(json.dumps(summary(data), indent=2, sort_keys=True))
     print(render(data), end="")
