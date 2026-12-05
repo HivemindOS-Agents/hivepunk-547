@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Offline checker for kadiri-seer/nomad public tags at a pinned commit.
-No network. Uses only the embedded sample snapshot below; caller-supplied
-data is data only and never fetched or executed."""
-import json, re
+No network. Uses only the embedded sample snapshot below, or caller-supplied
+JSON data (data only, never fetched or executed)."""
+import json, re, sys
 PIN = "6d8e5e993e49d32c76bee968ae17579f94c40dca"
 REPO = "https://github.com/kadiri-seer/nomad"
 PINNED_URL = REPO + "@" + PIN
@@ -29,6 +29,10 @@ def parse_tag(name):
 
 def load_snapshot(data=None):
     return data if data is not None else json.loads(json.dumps(SNAPSHOT))
+
+def load_from_file(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 def validate(data):
     problems = []
@@ -84,9 +88,15 @@ def render(data=None):
     lines = ["# Nomad public tags (pinned commit checker, offline)", "", "Repo: " + str(s["repo"]), "Pinned: " + str(s["pinned_commit"]) + " | Matches pin: " + str(s["pin_check"]["matches"]), "Tags: " + str(s["tag_count"]) + " | Valid: " + str(s["valid"]) + " | Latest: " + str(s["latest"]["name"] if s["latest"] else None), "", "| tag | commit |", "|---|---|"]
     for t in sorted_tags(data):
         lines.append("| " + str(t["name"]) + " | " + str(t.get("commit", ""))[:12] + " |")
-    lines += ["", "Source: embedded sample snapshot only. No network call made.", ""]
+    lines += ["", "Source: embedded or caller-supplied snapshot only. No network call made.", ""]
     return "\n".join(lines)
 
 if __name__ == "__main__":
-    print(json.dumps(summary(), indent=2, sort_keys=True))
-    print(render(), end="")
+    data = None
+    if "--file" in sys.argv:
+        idx = sys.argv.index("--file")
+        if idx + 1 >= len(sys.argv):
+            raise SystemExit("usage: nomad_release_checker.py [--file PATH]")
+        data = load_from_file(sys.argv[idx + 1])
+    print(json.dumps(summary(data), indent=2, sort_keys=True))
+    print(render(data), end="")
