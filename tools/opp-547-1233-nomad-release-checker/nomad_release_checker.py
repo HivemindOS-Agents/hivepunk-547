@@ -2,7 +2,7 @@
 """Offline checker for kadiri-seer/nomad public tags at a pinned commit.
 No network. Uses only the embedded sample snapshot below, or caller-supplied
 JSON data (data only, never fetched or executed)."""
-import json, re, sys
+import csv, io, json, re, sys
 PIN = "6d8e5e993e49d32c76bee968ae17579f94c40dca"
 REPO = "https://github.com/kadiri-seer/nomad"
 PINNED_URL = REPO + "@" + PIN
@@ -183,6 +183,43 @@ def markdown_to_file(path, data=None, diff=None):
         f.write(report)
     return report
 
+def csv_report(data=None, diff=None):
+    """Build a CSV report (data only, no network) for a snapshot,
+    optionally with a diff. Columns: section,tag,commit,published.
+    Snapshot rows are the validated/sorted tags (section=snapshot);
+    when diff is given (result of diff_snapshots()), added and removed
+    rows follow (section=added/removed, in semver order). Added
+    commit/published are looked up from data when present (data is
+    the after snapshot when used via --diff), otherwise blank;
+    removed rows have blank commit/published. Returns a string
+    ending with a newline."""
+    d = load_snapshot(data)
+    rows = sorted_tags(d)
+    lookup = {}
+    for t in rows:
+        lookup[t.get("name")] = t
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["section", "tag", "commit", "published"])
+    for t in rows:
+        w.writerow(["snapshot", t.get("name", ""), t.get("commit", "") or "", t.get("published", "") or ""])
+    if diff is not None:
+        for name in diff.get("added", []) or []:
+            t = lookup.get(name, {})
+            w.writerow(["added", name, t.get("commit", "") or "", t.get("published", "") or ""])
+        for name in diff.get("removed", []) or []:
+            t = lookup.get(name, {})
+            w.writerow(["removed", name, t.get("commit", "") or "", t.get("published", "") or ""])
+    return buf.getvalue()
+
+def csv_to_file(path, data=None, diff=None):
+    """Write csv_report() to path (local file only) and return the
+    CSV string. No network."""
+    report = csv_report(data, diff)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(report)
+    return report
+
 def render(data=None):
     s = summary(data)
     lines = ["# Nomad public tags (pinned commit checker, offline)", "", "Repo: " + str(s["repo"]), "Pinned: " + str(s["pinned_commit"]) + " | Matches pin: " + str(s["pin_check"]["matches"]), "Tags: " + str(s["tag_count"]) + " | Valid: " + str(s["valid"]) + " | Latest: " + str(s["latest"]["name"] if s["latest"] else None), "", "| tag | commit |", "|---|---|"]
@@ -197,18 +234,19 @@ if __name__ == "__main__":
     diff = None
     export_path = None
     md_path = None
+    csv_path = None
     want_summary = False
     i = 0
     while i < len(args):
         if args[i] == "--diff":
             if i + 2 >= len(args):
-                raise SystemExit("usage: nomad_release_checker.py --diff BEFORE.json AFTER.json [--export PATH] [--md PATH] [--summary]")
+                raise SystemExit("usage: nomad_release_checker.py --diff BEFORE.json AFTER.json [--export PATH] [--md PATH] [--csv PATH] [--summary]")
             diff = diff_snapshots(load_from_file(args[i + 1]), load_from_file(args[i + 2]))
             data = load_from_file(args[i + 2])
             i += 3
         elif args[i] == "--file":
             if i + 1 >= len(args):
-                raise SystemExit("usage: nomad_release_checker.py [--file PATH] [--export PATH] [--md PATH] [--summary]")
+                raise SystemExit("usage: nomad_release_checker.py [--file PATH] [--export PATH] [--md PATH] [--csv PATH] [--summary]")
             data = load_from_file(args[i + 1])
             i += 2
         elif args[i] == "--export":
@@ -221,11 +259,20 @@ if __name__ == "__main__":
                 raise SystemExit("usage: nomad_release_checker.py --md PATH [--file PATH | --diff BEFORE.json AFTER.json]")
             md_path = args[i + 1]
             i += 2
+        elif args[i] == "--csv":
+            if i + 1 >= len(args):
+                raise SystemExit("usage: nomad_release_checker.py --csv PATH [--file PATH | --diff BEFORE.json AFTER.json]")
+            csv_path = args[i + 1]
+            i += 2
         elif args[i] == "--summary":
             want_summary = True
             i += 1
         else:
             raise SystemExit("unknown argument: " + args[i])
+    if csv_path is not None:
+        report = csv_to_file(csv_path, data, diff)
+        print(report, end="")
+        sys.exit(0)
     if md_path is not None:
         report = markdown_to_file(md_path, data, diff)
         print(report, end="")
