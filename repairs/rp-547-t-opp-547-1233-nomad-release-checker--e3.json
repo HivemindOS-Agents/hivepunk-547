@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-opp-547-1233-nomad-release-checker",
+  "episode": 3,
+  "repairKind": "selfTest",
+  "artifact": "opp-547-1233-nomad-release-checker",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47503753705",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: goal-artifacts-dataset-prep ('# GOAL\\n\\nDataset: hivepunk-547-db38b7a4/opp-547-1233-nomad-release-checker-v1\\n\\nPublish the data and README.md of tools/op', '')",
+    "hash": "fail: goal-artifacts-dataset-prep # goal\\n\\ndataset: hivepunk-#- /opp-#-#-nomad-release-checker-v#\\n\\npublish the data and readme.md of tools/op,",
+    "laterCauses": [],
+    "hashes": [
+      "fail: goal-artifacts-dataset-prep # goal\\n\\ndataset: hivepunk-#- /opp-#-#-nomad-release-checker-v#\\n\\npublish the data and readme.md of tools/op,"
+    ]
+  },
+  "openedAt": "2026-12-05T09:20:59.000Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 2,
+    "recurrences": 2
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "4a87363ffb90",
+      "8e89830294d4",
+      "db4ebaa8de6e"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47576562603"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47576562603)",
+    "at": "2026-12-05T22:23:09.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-12T22:23:09.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
