@@ -13,7 +13,6 @@ Where each of these 3 went, one place each: policy_skip 2, host_cause 1. `repair
 ## Self-tests that failed
 
 - Failed: self-test of tools/opp-547-2002-artifact-link-lint · Reason: PASS: render-markdown · 2026-12-05 21:50 UTC
-- Failed: self-test of tools/opp-547-1233-nomad-release-checker · Reason: PASS: csv-embedded · 2026-12-05 10:10 UTC
 
 ## Gotchas (what sites did)
 
