@@ -49,10 +49,19 @@ try:
         check("export-to-file-roundtrip", reloaded == returned and reloaded["tag_names_sorted"] == ["v0.1.0", "v0.2.0"] and reloaded["diff"]["added"] == ["v0.3.0"] and reloaded["latest"]["name"] == "v0.2.0", reloaded)
     exp_embedded = tool.export_snapshot()
     check("export-embedded-no-diff", exp_embedded["tag_count"] == 4 and exp_embedded["tag_names_sorted"] == ["v1.4.0", "v1.5.0", "v1.6.0", "v1.6.1"] and exp_embedded["diff"] is None and exp_embedded["valid"] is True, exp_embedded)
+    # Offline --summary (human_summary) on synthetic snapshot and diff.
+    hs = tool.human_summary(synth)
+    check("human-summary-synth", "Tags: 2" in hs and "Latest: v0.2.0" in hs and "Valid: True" in hs and "Problems: none" in hs and "Sorted tags: v0.1.0, v0.2.0" in hs and "Pin matches: True" in hs and hs.endswith("\n") and "Added:" not in hs, hs)
+    hs_diff = tool.human_summary({"repo": tool.REPO, "pinned_commit": tool.PIN, "source": "synth-after", "tags": [{"name": "v0.3.0", "commit": "a" * 40}, {"name": "v0.1.0", "commit": "e" * 40}]}, d_synth)
+    check("human-summary-diff", "Added: v0.3.0" in hs_diff and "Removed: v0.2.0" in hs_diff and "Latest: v0.2.0 -> v0.3.0 (forward)" in hs_diff and "Diff: 2 -> 2 tags" in hs_diff and "Diff problems: none" in hs_diff, hs_diff)
+    hs_bad = tool.human_summary(bad)
+    check("human-summary-problems", "Valid: False" in hs_bad and "pinned_commit:bad-sha" in hs_bad and "tag:invalid-semver:release-x" in hs_bad, hs_bad)
+    hs_embedded = tool.human_summary()
+    check("human-summary-embedded", "Tags: 4" in hs_embedded and "Latest: v1.6.1" in hs_embedded and "Sorted tags: v1.4.0, v1.5.0, v1.6.0, v1.6.1" in hs_embedded, hs_embedded)
     readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(HERE, "README.md")) else ""
     disclosure = "Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad."
     lines = readme.splitlines()
-    check("readme-disclosure-first-under-title", len(lines) >= 2 and lines[1] == disclosure and "Untested" in readme and "Could not confirm" in readme and "--diff" in readme and "--export" in readme, lines[:2])
+    check("readme-disclosure-first-under-title", len(lines) >= 2 and lines[1] == disclosure and "Untested" in readme and "Could not confirm" in readme and "--diff" in readme and "--export" in readme and "--summary" in readme, lines[:2])
     app = json.load(open(os.path.join(HERE, "agent-app.json"), encoding="utf-8"))
     check("agent-app-thirdparty", app == {"thirdParty": "Nomad"}, app)
 except Exception as e:
