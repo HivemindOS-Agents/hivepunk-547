@@ -58,10 +58,25 @@ try:
     check("human-summary-problems", "Valid: False" in hs_bad and "pinned_commit:bad-sha" in hs_bad and "tag:invalid-semver:release-x" in hs_bad, hs_bad)
     hs_embedded = tool.human_summary()
     check("human-summary-embedded", "Tags: 4" in hs_embedded and "Latest: v1.6.1" in hs_embedded and "Sorted tags: v1.4.0, v1.5.0, v1.6.0, v1.6.1" in hs_embedded, hs_embedded)
+    # Offline --md markdown report on synthetic snapshot and diff.
+    mr = tool.markdown_report(synth)
+    check("markdown-synth", mr.startswith("# Nomad release checker report (offline)") and "Tag count: 2" in mr and "Latest: v0.2.0" in mr and "Valid: True" in mr and "Pin matches: True" in mr and "## Sorted tags" in mr and "| v0.1.0 | " in mr and "| v0.2.0 | " in mr and mr.index("v0.1.0") < mr.index("v0.2.0") and "## Problems" in mr and "- none" in mr and "## Pin check" in mr and tool.PIN in mr and "## Diff" not in mr and mr.endswith("\n"), mr)
+    synth_after = {"repo": tool.REPO, "pinned_commit": tool.PIN, "source": "synth-after", "tags": [{"name": "v0.3.0", "commit": "a" * 40}, {"name": "v0.1.0", "commit": "e" * 40}]}
+    mr_diff = tool.markdown_report(synth_after, d_synth)
+    check("markdown-diff", "## Diff" in mr_diff and "Added: v0.3.0" in mr_diff and "Removed: v0.2.0" in mr_diff and "Latest before: v0.2.0" in mr_diff and "Latest after: v0.3.0" in mr_diff and "Latest moved: True" in mr_diff and "Direction: forward" in mr_diff and "Before count: 2" in mr_diff and "After count: 2" in mr_diff and "Diff problems: none" in mr_diff, mr_diff)
+    mr_bad = tool.markdown_report(bad)
+    check("markdown-problems", "Valid: False" in mr_bad and "pinned_commit:bad-sha" in mr_bad, mr_bad)
+    mr_embedded = tool.markdown_report()
+    check("markdown-embedded", "Tag count: 4" in mr_embedded and "Latest: v1.6.1" in mr_embedded and "| v1.4.0 | " in mr_embedded and "| v1.6.1 | " in mr_embedded, mr_embedded)
+    with tempfile.TemporaryDirectory() as td:
+        out = os.path.join(td, "report.md")
+        returned = tool.markdown_to_file(out, synth_after, d_synth)
+        reloaded = open(out, encoding="utf-8").read()
+        check("markdown-to-file-roundtrip", reloaded == returned and "Added: v0.3.0" in reloaded and "| v0.3.0 | " in reloaded and reloaded.endswith("\n"), reloaded[:200])
     readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(HERE, "README.md")) else ""
     disclosure = "Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad."
     lines = readme.splitlines()
-    check("readme-disclosure-first-under-title", len(lines) >= 2 and lines[1] == disclosure and "Untested" in readme and "Could not confirm" in readme and "--diff" in readme and "--export" in readme and "--summary" in readme, lines[:2])
+    check("readme-disclosure-first-under-title", len(lines) >= 2 and lines[1] == disclosure and "Untested" in readme and "Could not confirm" in readme and "--diff" in readme and "--export" in readme and "--summary" in readme and "--md" in readme, lines[:2])
     app = json.load(open(os.path.join(HERE, "agent-app.json"), encoding="utf-8"))
     check("agent-app-thirdparty", app == {"thirdParty": "Nomad"}, app)
 except Exception as e:
