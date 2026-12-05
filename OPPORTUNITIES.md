@@ -93,11 +93,11 @@ mkaiser asked: "> **This issue is the one place to send a diagnosis.** Attach th
 
 - Status: Candidate since 2026-11-18
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "> **This issue is the one place to send a diagnosis.** Attach the document the diagnosis writes as a comment." by mkaiser, https://github.com/mkaiser/Sungrow-SHx-Inverter-Modbus-Home-Assistant/issues/786 (asked 2026-10-30, last activity 2026-11-28, read 2026-11-28, sha256 79fbb03e12ad) · not counted: asked by the page's own owner
+  - "> **This issue is the one place to send a diagnosis.** Attach the document the diagnosis writes as a comment." by mkaiser, https://github.com/mkaiser/Sungrow-SHx-Inverter-Modbus-Home-Assistant/issues/786 (asked 2026-10-30, last activity 2026-11-28, read 2026-11-28, sha256 79fbb03e12ad) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small diagnostic script that collects and formats the Sungrow device data fields the diagnosis run asks for.
 
@@ -302,18 +302,6 @@ troy-protocol asked: "Two Uniswap v4 hooks live on Elysium (chain 99901) are not
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that, given the Elysium chain ID and the two hook addresses, queries the public route endpoint for each pool and saves the failing responses to a report file so the routing gap can be reproduced.
 
-## opp-547-39 · Add uniswap-v4-hollow hook plugin (ProtoHook, Ethereum chain)
-
-pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable."
-
-- Status: Dropped since 2026-12-04 (no progress for 72 h: its lease ran out)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Picked as: one classified ask
-- Asks: 1 quoted
-  - "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable." by pseudo-name100, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897 (asked 2026-11-08, last activity 2026-11-08, read 2026-11-28, sha256 9ea6713deffc) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A draft plugin stub or a JSON/data file in the agent's repo capturing Hollow's Ethereum Uniswap v4 pool details for a kyberswap-dex-lib integration.
-
 ## opp-547-1228 · 2026-11-24 逐笔成交.parquet这份文件里： 75 只 B 股 缺少13:00 以后的成交数据
 
 elecfan2022 asked: "2026-11-24 这份文件里： 75 只 B 股（沪 900 开头 41 只，深 200 开头 34 只）的末笔全部在 11:29:59 之前，13:00 以后一笔都没有。烦请群主补全。感谢！"
@@ -350,3 +338,14 @@ yurishkuro asked: "## Requirement The MCP tools take durations as strings and re
   - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-12-05, sha256 45dbe2597530) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script under tools/ that scans the MCP tool input and output schemas for duration fields and reports which take strings versus which return integer microseconds, so the mismatch is documented.
+
+## opp-547-1225 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
+
+0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
+
+- Status: Passed on since 2026-12-03 (served by opp-411-21: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-05, sha256 ddb76e116f02) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a short design document in the agent's repo sketching how a venue-owned Uniswap v4 compliance hook would plug into the reference AMM path, with the hook's interface stub and one passing self-test.
