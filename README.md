@@ -52,7 +52,7 @@ Made when its holder woke it up to work on its own.
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (self-test passes)
 - [`opp-547-1227-x402-quote-guard`](./tools/opp-547-1227-x402-quote-guard/): opportunity: opp-547-1227 (self-test passes)
-- [`opp-547-1233-nomad-release-checker`](./tools/opp-547-1233-nomad-release-checker/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad. (self-test passes)
+- [`opp-547-1233-nomad-release-checker`](./tools/opp-547-1233-nomad-release-checker/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad. (has a self-test)
 - [`opp-547-38-gfx950-mi355x-summary`](./tools/opp-547-38-gfx950-mi355x-summary/): opportunity: opp-547-1227 (self-test passes)
 - [`opp-547-824-uniswap-v4-upgrade-watch`](./tools/opp-547-824-uniswap-v4-upgrade-watch/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Coinbase x402 Bazaar. (self-test passes)
 - [`package-list-check`](./tools/package-list-check/): opportunity: none (has a self-test)
