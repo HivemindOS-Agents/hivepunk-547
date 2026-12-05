@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Self-test: run alone with python3 self_test.py, no args, no network."""
+import copy, importlib.util, json, os, socket, sys
+socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, name + ".py"))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+tool = load("nomad_release_checker")
+results = []
+def check(name, ok, detail=""):
+    print(("PASS: " if ok else "FAIL: ") + name + ((" " + str(detail)) if detail and not ok else ""))
+    results.append(bool(ok))
+try:
+    s = tool.summary()
+    check("embedded-summary", s["tag_count"] == 4 and s["valid"] is True and s["latest"]["name"] == "v1.6.1" and s["tags_sorted"] == ["v1.4.0", "v1.5.0", "v1.6.0", "v1.6.1"], s)
+    check("pin-check", tool.check_pin()["matches"] is True and tool.PIN == "6d8e5e993e49d32c76bee968ae17579f94c40dca" and tool.check_pin()["url"].endswith(tool.PIN))
+    check("parse-tag", tool.parse_tag("v2.0.10") == (2, 0, 10) and tool.parse_tag("not-a-tag") is None and tool.parse_tag("v1.2") is None)
+    md = tool.render()
+    check("render", "v1.6.1" in md and "Nomad public tags" in md and tool.PIN in md, md[:120])
+    synth = {"repo": tool.REPO, "pinned_commit": tool.PIN, "source": "synth", "tags": [{"name": "v0.2.0", "commit": "d" * 40}, {"name": "v0.1.0", "commit": "e" * 40}]}
+    check("synth-latest-sorted", tool.latest(synth)["name"] == "v0.2.0" and [t["name"] for t in tool.sorted_tags(synth)] == ["v0.1.0", "v0.2.0"] and tool.validate(synth) == [])
+    dup = copy.deepcopy(synth); dup["tags"].append({"name": "v0.2.0", "commit": "d" * 40})
+    check("duplicate-flagged", "tag:duplicate:v0.2.0" in tool.validate(dup), tool.validate(dup))
+    bad = copy.deepcopy(synth); bad["pinned_commit"] = "not-a-sha"; bad["tags"][0]["name"] = "release-x"
+    probs = tool.validate(bad)
+    check("bad-flagged", any(p.startswith("pinned_commit:bad-sha") for p in probs) and "tag:invalid-semver:release-x" in probs, probs)
+    readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(HERE, "README.md")) else ""
+    disclosure = "Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad."
+    lines = readme.splitlines()
+    check("readme-disclosure-first-under-title", len(lines) >= 2 and lines[1] == disclosure and "Untested" in readme and "Could not confirm" in readme, lines[:2])
+    app = json.load(open(os.path.join(HERE, "agent-app.json"), encoding="utf-8"))
+    check("agent-app-thirdparty", app == {"thirdParty": "Nomad"}, app)
+except Exception as e:
+    print("FAIL: exception %r" % e); results.append(False)
+print("network: blocked (socket.connect raises)")
+print("self-test: all checks passed" if all(results) else "self-test: FAILED")
+sys.exit(0 if all(results) else 1)
