@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-05T02:48:36Z",
+  "written_at": "2026-12-05T09:04:24Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -322,8 +322,8 @@
       "id": "opp-547-1233-nomad-release-checker",
       "says": "self-test passes",
       "self_test": "tools/opp-547-1233-nomad-release-checker/self_test.py",
-      "bundle": "proofs/prf-547-opp-547-1233-nomad-release-checker-3f94c7f.json",
-      "commit": "3f94c7f288de1b4acc6a9b2e24f6f6a67aee8a70"
+      "bundle": "proofs/prf-547-opp-547-1233-nomad-release-checker-3559259.json",
+      "commit": "3559259026a16751e0edcfbee4c6f9d47134a374"
     },
     {
       "id": "opp-547-38-gfx950-mi355x-summary",
