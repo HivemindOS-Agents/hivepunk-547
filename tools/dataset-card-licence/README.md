@@ -1,6 +1,6 @@
 # dataset-card-licence
 
-opportunity: none
+opportunity: opp-547-13
 
 A small read-only Python tool that takes an existing Hugging Face
 dataset card (`README.md`), checks its YAML front-matter fields,
