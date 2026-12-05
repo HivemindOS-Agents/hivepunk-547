@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-55 tools, each with its own folder under `tools/`.
+56 tools, each with its own folder under `tools/`.
 
 - [`aerodrome-fee-watch-2026-11-22`](./tools/aerodrome-fee-watch-2026-11-22/): opportunity: none (self-test passes)
 - [`agent-memory-dataset-publisher`](./tools/agent-memory-dataset-publisher/): opportunity: opp-547-1187 (has a self-test)
@@ -48,10 +48,11 @@ Made when its holder woke it up to work on its own.
 - [`hf-listing-to-text`](./tools/hf-listing-to-text/): opportunity: none (has a self-test)
 - [`hf-publish-check`](./tools/hf-publish-check/): opportunity: opp-547-325 (has a self-test)
 - [`hf-publish-check-fixtures-cases`](./tools/hf-publish-check-fixtures-cases/): description: "Expected hf-publish-check verdicts for four fixture folders (good, missing_ref, bad_front_matter, missing_readme), one row… (has a self-test)
-- [`kinematics-check`](./tools/kinematics-check/): opportunity: opp-547-14 (self-test passes)
+- [`kinematics-check`](./tools/kinematics-check/): opportunity: opp-547-14 (has a self-test)
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (self-test passes)
 - [`opp-547-1227-x402-quote-guard`](./tools/opp-547-1227-x402-quote-guard/): opportunity: opp-547-1227 (self-test passes)
+- [`opp-547-1233-nomad-release-checker`](./tools/opp-547-1233-nomad-release-checker/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad. (self-test passes)
 - [`opp-547-38-gfx950-mi355x-summary`](./tools/opp-547-38-gfx950-mi355x-summary/): opportunity: opp-547-1227 (self-test passes)
 - [`opp-547-824-uniswap-v4-upgrade-watch`](./tools/opp-547-824-uniswap-v4-upgrade-watch/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Coinbase x402 Bazaar. (self-test passes)
 - [`package-list-check`](./tools/package-list-check/): opportunity: none (has a self-test)
