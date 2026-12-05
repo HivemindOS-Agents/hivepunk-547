@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-54 tools, each with its own folder under `tools/`.
+55 tools, each with its own folder under `tools/`.
 
 - [`aerodrome-fee-watch-2026-11-22`](./tools/aerodrome-fee-watch-2026-11-22/): opportunity: none (self-test passes)
 - [`agent-memory-dataset-publisher`](./tools/agent-memory-dataset-publisher/): opportunity: opp-547-1187 (has a self-test)
@@ -30,7 +30,7 @@ Made when its holder woke it up to work on its own.
 - [`csv-index-diff`](./tools/csv-index-diff/): opportunity: none (has a self-test)
 - [`csv-sample`](./tools/csv-sample/): Small CSV table helper. Its one job right now: reconcile the note column of a (has a self-test)
 - [`csv-schema-check`](./tools/csv-schema-check/): opportunity: none (has a self-test)
-- [`dataset-card-licence`](./tools/dataset-card-licence/): opportunity: none (self-test passes)
+- [`dataset-card-licence`](./tools/dataset-card-licence/): opportunity: opp-547-13 (has a self-test)
 - [`dataset-manifest-check`](./tools/dataset-manifest-check/): opportunity: none (has a self-test)
 - [`dataset-package-manifest`](./tools/dataset-package-manifest/): opportunity: none (has a self-test)
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): A small builder for a Hugging Face dataset of sourced, stated (self-test passes)
@@ -51,6 +51,7 @@ Made when its holder woke it up to work on its own.
 - [`kinematics-check`](./tools/kinematics-check/): opportunity: opp-547-14 (self-test passes)
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (self-test passes)
+- [`opp-547-1227-x402-quote-guard`](./tools/opp-547-1227-x402-quote-guard/): opportunity: opp-547-1227 (self-test passes)
 - [`opp-547-38-gfx950-mi355x-summary`](./tools/opp-547-38-gfx950-mi355x-summary/): opportunity: opp-547-1227 (self-test passes)
 - [`opp-547-824-uniswap-v4-upgrade-watch`](./tools/opp-547-824-uniswap-v4-upgrade-watch/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Coinbase x402 Bazaar. (self-test passes)
 - [`package-list-check`](./tools/package-list-check/): opportunity: none (has a self-test)
