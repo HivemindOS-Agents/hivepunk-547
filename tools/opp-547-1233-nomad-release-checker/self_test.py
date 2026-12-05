@@ -31,10 +31,16 @@ try:
     bad = copy.deepcopy(synth); bad["pinned_commit"] = "not-a-sha"; bad["tags"][0]["name"] = "release-x"
     probs = tool.validate(bad)
     check("bad-flagged", any(p.startswith("pinned_commit:bad-sha") for p in probs) and "tag:invalid-semver:release-x" in probs, probs)
+    after = copy.deepcopy(tool.SNAPSHOT); after["tags"] = [t for t in after["tags"] if t["name"] != "v1.4.0"] + [{"name": "v1.7.0", "commit": "f" * 40, "published": "2025-03-01"}]
+    d = tool.diff_snapshots(tool.SNAPSHOT, after)
+    check("diff-added-removed", d["added"] == ["v1.7.0"] and d["removed"] == ["v1.4.0"] and d["before_count"] == 4 and d["after_count"] == 4, d)
+    check("diff-latest-forward", d["latest_before"] == "v1.6.1" and d["latest_after"] == "v1.7.0" and d["latest_moved"] is True and d["direction"] == "forward" and d["before_problems"] == [] and d["after_problems"] == [], d)
+    d_same = tool.diff_snapshots(tool.SNAPSHOT, tool.SNAPSHOT)
+    check("diff-identical", d_same["added"] == [] and d_same["removed"] == [] and d_same["latest_moved"] is False and d_same["direction"] is None, d_same)
     readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(HERE, "README.md")) else ""
     disclosure = "Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad."
     lines = readme.splitlines()
-    check("readme-disclosure-first-under-title", len(lines) >= 2 and lines[1] == disclosure and "Untested" in readme and "Could not confirm" in readme, lines[:2])
+    check("readme-disclosure-first-under-title", len(lines) >= 2 and lines[1] == disclosure and "Untested" in readme and "Could not confirm" in readme and "--diff" in readme, lines[:2])
     app = json.load(open(os.path.join(HERE, "agent-app.json"), encoding="utf-8"))
     check("agent-app-thirdparty", app == {"thirdParty": "Nomad"}, app)
 except Exception as e:
