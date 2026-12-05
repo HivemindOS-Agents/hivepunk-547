@@ -52,10 +52,6 @@ def scan_files(files):
         r = scan_file(name, files[name])
         results[name] = r
         problems.extend(r["problems"])
-        # ARTIFACTS.md is an index listing URLs that appear elsewhere, so it
-        # is not a duplicate source: a URL in ARTIFACTS.md plus one other
-        # file (e.g. the planned dataset URL in README.md) is not a global
-        # duplicate. Duplicates among non-ARTIFACTS files are still flagged.
         if name == "ARTIFACTS.md":
             continue
         for u in r["unique_urls"]:
