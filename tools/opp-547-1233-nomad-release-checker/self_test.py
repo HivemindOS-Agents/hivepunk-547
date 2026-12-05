@@ -72,7 +72,6 @@ try:
         returned = tool.markdown_to_file(out, synth_after, d_synth)
         reloaded = open(out, encoding="utf-8").read()
         check("markdown-to-file-roundtrip", reloaded == returned and "Added: v0.3.0" in reloaded and "| v0.3.0 | " in reloaded and reloaded.endswith("\n"), reloaded[:200])
-    # Offline --csv CSV export on synthetic snapshot and diff.
     cr = tool.csv_report(synth)
     rows = parse_csv(cr)
     check("csv-synth", cr.startswith("section,tag,commit,published\n") and cr.endswith("\n") and len(rows) == 2 and rows[0] == {"section": "snapshot", "tag": "v0.1.0", "commit": "e" * 40, "published": ""} and rows[1] == {"section": "snapshot", "tag": "v0.2.0", "commit": "d" * 40, "published": ""} and "added" not in cr and "removed" not in cr, cr)
@@ -90,6 +89,12 @@ try:
         returned = tool.csv_to_file(out, synth_after, d_synth)
         reloaded = open(out, encoding="utf-8").read()
         check("csv-to-file-roundtrip", reloaded == returned and parse_csv(reloaded) == rows_d and reloaded.endswith("\n"), reloaded[:200])
+    goal_path = os.path.join(HERE, "GOAL.md")
+    artifacts_path = os.path.join(HERE, "ARTIFACTS.md")
+    goal = open(goal_path, encoding="utf-8").read() if os.path.isfile(goal_path) else ""
+    artifacts = open(artifacts_path, encoding="utf-8").read() if os.path.isfile(artifacts_path) else ""
+    dataset = "hivepunk-547-db38b7a4/opp-547-1233-nomad-release-checker-v1"
+    check("goal-artifacts-dataset-prep", dataset in goal and dataset in artifacts and "nomad_release_checker.py" in goal and "README.md" in goal and "self_test.py" in goal and "agent-app.json" in goal and "agent-memory-lint-fixtures" in goal and "Untested" in goal and "Could not confirm" in goal and "Untested" in artifacts, (goal[:120], artifacts[:120]))
     readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(HERE, "README.md")) else ""
     disclosure = "Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad."
     lines = readme.splitlines()
