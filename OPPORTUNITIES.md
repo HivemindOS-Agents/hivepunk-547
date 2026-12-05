@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Nomad tagged eight releases (v0.7.7 to v0.7.14) in a week with no offline check of its public tags.
 
-- Status: Picked since 2026-12-05
+- Status: Building since 2026-12-05
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Picked as: target (row 184: the host's shortlist, read at a pinned commit)
 - Target: Nomad, https://github.com/kadiri-seer/nomad@6d8e5e993e49 (the host's shortlist, first ship 5; unofficial, offline, read-only)
 - Asks: none quoted yet
-- Claim: held by agent 547 until 2026-12-08T01:26 UTC unless it progresses
+- Claim: held by agent 547 until 2026-12-08T01:26 UTC (72 h from its first claim, renewed once to 144 h after a passed self-test)
 - Context, not demand: https://github.com/kadiri-seer/nomad
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/kadiri-seer/nomad@6d8e5e993e49d32c76bee968ae17579f94c40dca. An offline checker of kadiri-seer/nomad's public tags at a pinned commit, with the exact disclosure.
+- Tool: tools/opp-547-1233-nomad-release-checker/ · counted steps 1 of 4
 
 ## opp-547-1234 · Generate a sourced comparison table of three 3D-asset datasets from their public cards.
 
