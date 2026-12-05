@@ -83,6 +83,25 @@ def summary(data=None):
     lat = latest(d)
     return {"repo": d.get("repo") if isinstance(d, dict) else None, "pinned_commit": d.get("pinned_commit") if isinstance(d, dict) else None, "tag_count": len(s), "valid": validate(d) == [], "problems": validate(d), "latest": lat, "tags_sorted": [t["name"] for t in s], "pin_check": check_pin(d)}
 
+def diff_snapshots(before, after):
+    """Compare two snapshots (data only). Returns added/removed tag names
+    in semver order, latest before/after, counts, and validation problems
+    for each side. No network."""
+    b = load_snapshot(before); a = load_snapshot(after)
+    b_names = [t["name"] for t in sorted_tags(b)]
+    a_names = [t["name"] for t in sorted_tags(a)]
+    b_set, a_set = set(b_names), set(a_names)
+    added = [n for n in a_names if n not in b_set]
+    removed = [n for n in b_names if n not in a_set]
+    b_lat, a_lat = latest(b), latest(a)
+    b_name = b_lat["name"] if b_lat else None
+    a_name = a_lat["name"] if a_lat else None
+    moved = (b_name != a_name)
+    direction = None
+    if moved and b_name and a_name:
+        direction = "forward" if parse_tag(a_name) > parse_tag(b_name) else "backwards"
+    return {"before_count": len(b_names), "after_count": len(a_names), "added": added, "removed": removed, "latest_before": b_name, "latest_after": a_name, "latest_moved": moved, "direction": direction, "before_problems": validate(b), "after_problems": validate(a), "pin_matches_before": check_pin(b)["matches"], "pin_matches_after": check_pin(a)["matches"]}
+
 def render(data=None):
     s = summary(data)
     lines = ["# Nomad public tags (pinned commit checker, offline)", "", "Repo: " + str(s["repo"]), "Pinned: " + str(s["pinned_commit"]) + " | Matches pin: " + str(s["pin_check"]["matches"]), "Tags: " + str(s["tag_count"]) + " | Valid: " + str(s["valid"]) + " | Latest: " + str(s["latest"]["name"] if s["latest"] else None), "", "| tag | commit |", "|---|---|"]
@@ -93,6 +112,12 @@ def render(data=None):
 
 if __name__ == "__main__":
     data = None
+    if "--diff" in sys.argv:
+        idx = sys.argv.index("--diff")
+        if idx + 2 >= len(sys.argv):
+            raise SystemExit("usage: nomad_release_checker.py --diff BEFORE.json AFTER.json")
+        print(json.dumps(diff_snapshots(load_from_file(sys.argv[idx + 1]), load_from_file(sys.argv[idx + 2])), indent=2, sort_keys=True))
+        sys.exit(0)
     if "--file" in sys.argv:
         idx = sys.argv.index("--file")
         if idx + 1 >= len(sys.argv):
