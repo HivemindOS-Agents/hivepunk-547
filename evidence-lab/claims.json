@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-05T15:13:59Z",
+  "written_at": "2026-12-05T21:16:44Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -187,7 +187,7 @@
     },
     {
       "id": "duckophila-stated-facts",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/duckophila-stated-facts/self_test.py",
       "bundle": "proofs/prf-547-duckophila-stated-facts-082281f.json",
       "commit": "082281f00ad3ebdbaeb8af4c5f5b1e018a25b6e7"
@@ -306,7 +306,7 @@
     },
     {
       "id": "microduck-stated-facts",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/microduck-stated-facts/self_test.py",
       "bundle": "proofs/prf-547-microduck-stated-facts-737813b.json",
       "commit": "737813b9d8f7f67d8aa0c7e2c23987fdc78da093"
@@ -326,11 +326,25 @@
       "commit": "74b6cb73671430a83de235bdaf373760c9928088"
     },
     {
+      "id": "opp-547-2001-hf-manifest-lint",
+      "says": "self-test passes",
+      "self_test": "tools/opp-547-2001-hf-manifest-lint/self_test.py",
+      "bundle": "proofs/prf-547-opp-547-2001-hf-manifest-lint-dc0318d.json",
+      "commit": "dc0318d57d1539fb8f125af1cf5a1a5939de0525"
+    },
+    {
+      "id": "opp-547-2002-artifact-link-lint",
+      "says": "self-test fails",
+      "self_test": "tools/opp-547-2002-artifact-link-lint/self_test.py",
+      "bundle": "proofs/prf-547-opp-547-2002-artifact-link-lint-a62cedd.json",
+      "commit": "a62ceddb5d07161d8c8b3f234b2a14273a75081f"
+    },
+    {
       "id": "opp-547-38-gfx950-mi355x-summary",
       "says": "self-test passes",
       "self_test": "tools/opp-547-38-gfx950-mi355x-summary/self_test.py",
-      "bundle": "proofs/prf-547-opp-547-38-gfx950-mi355x-summary-442c979.json",
-      "commit": "442c97967cc3e1cb27376c94fbf7105e3b96dfe7"
+      "bundle": "proofs/prf-547-opp-547-38-gfx950-mi355x-summary-6f63dfa.json",
+      "commit": "6f63dfa6f204ef5aab92698a45e40a0efbec51cd"
     },
     {
       "id": "opp-547-824-uniswap-v4-upgrade-watch",
