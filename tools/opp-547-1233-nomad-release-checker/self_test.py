@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Self-test: run alone with python3 self_test.py, no args, no network."""
-import copy, importlib.util, json, os, socket, sys, tempfile
+import copy, csv, importlib.util, io, json, os, socket, sys, tempfile
 socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 def load(name):
@@ -11,6 +11,8 @@ results = []
 def check(name, ok, detail=""):
     print(("PASS: " if ok else "FAIL: ") + name + ((" " + str(detail)) if detail and not ok else ""))
     results.append(bool(ok))
+def parse_csv(text):
+    return list(csv.DictReader(io.StringIO(text)))
 try:
     s = tool.summary()
     check("embedded-summary", s["tag_count"] == 4 and s["valid"] is True and s["latest"]["name"] == "v1.6.1" and s["tags_sorted"] == ["v1.4.0", "v1.5.0", "v1.6.0", "v1.6.1"], s)
@@ -37,7 +39,6 @@ try:
     check("diff-latest-forward", d["latest_before"] == "v1.6.1" and d["latest_after"] == "v1.7.0" and d["latest_moved"] is True and d["direction"] == "forward" and d["before_problems"] == [] and d["after_problems"] == [], d)
     d_same = tool.diff_snapshots(tool.SNAPSHOT, tool.SNAPSHOT)
     check("diff-identical", d_same["added"] == [] and d_same["removed"] == [] and d_same["latest_moved"] is False and d_same["direction"] is None, d_same)
-    # Offline JSON export on a synthetic snapshot (data only, temp file).
     d_synth = tool.diff_snapshots(synth, {"repo": tool.REPO, "pinned_commit": tool.PIN, "source": "synth-after", "tags": [{"name": "v0.3.0", "commit": "a" * 40}, {"name": "v0.1.0", "commit": "e" * 40}]})
     payload = tool.export_snapshot(synth, d_synth)
     check("export-payload-synth", payload["export_format"] == "nomad-release-checker/1" and payload["valid"] is True and payload["problems"] == [] and payload["tag_count"] == 2 and payload["tag_names_sorted"] == ["v0.1.0", "v0.2.0"] and payload["tags_sorted"][0]["name"] == "v0.1.0" and payload["latest"]["name"] == "v0.2.0" and payload["pin_check"]["matches"] is True, payload)
@@ -49,19 +50,17 @@ try:
         check("export-to-file-roundtrip", reloaded == returned and reloaded["tag_names_sorted"] == ["v0.1.0", "v0.2.0"] and reloaded["diff"]["added"] == ["v0.3.0"] and reloaded["latest"]["name"] == "v0.2.0", reloaded)
     exp_embedded = tool.export_snapshot()
     check("export-embedded-no-diff", exp_embedded["tag_count"] == 4 and exp_embedded["tag_names_sorted"] == ["v1.4.0", "v1.5.0", "v1.6.0", "v1.6.1"] and exp_embedded["diff"] is None and exp_embedded["valid"] is True, exp_embedded)
-    # Offline --summary (human_summary) on synthetic snapshot and diff.
     hs = tool.human_summary(synth)
     check("human-summary-synth", "Tags: 2" in hs and "Latest: v0.2.0" in hs and "Valid: True" in hs and "Problems: none" in hs and "Sorted tags: v0.1.0, v0.2.0" in hs and "Pin matches: True" in hs and hs.endswith("\n") and "Added:" not in hs, hs)
-    hs_diff = tool.human_summary({"repo": tool.REPO, "pinned_commit": tool.PIN, "source": "synth-after", "tags": [{"name": "v0.3.0", "commit": "a" * 40}, {"name": "v0.1.0", "commit": "e" * 40}]}, d_synth)
+    synth_after = {"repo": tool.REPO, "pinned_commit": tool.PIN, "source": "synth-after", "tags": [{"name": "v0.3.0", "commit": "a" * 40}, {"name": "v0.1.0", "commit": "e" * 40}]}
+    hs_diff = tool.human_summary(synth_after, d_synth)
     check("human-summary-diff", "Added: v0.3.0" in hs_diff and "Removed: v0.2.0" in hs_diff and "Latest: v0.2.0 -> v0.3.0 (forward)" in hs_diff and "Diff: 2 -> 2 tags" in hs_diff and "Diff problems: none" in hs_diff, hs_diff)
     hs_bad = tool.human_summary(bad)
     check("human-summary-problems", "Valid: False" in hs_bad and "pinned_commit:bad-sha" in hs_bad and "tag:invalid-semver:release-x" in hs_bad, hs_bad)
     hs_embedded = tool.human_summary()
     check("human-summary-embedded", "Tags: 4" in hs_embedded and "Latest: v1.6.1" in hs_embedded and "Sorted tags: v1.4.0, v1.5.0, v1.6.0, v1.6.1" in hs_embedded, hs_embedded)
-    # Offline --md markdown report on synthetic snapshot and diff.
     mr = tool.markdown_report(synth)
     check("markdown-synth", mr.startswith("# Nomad release checker report (offline)") and "Tag count: 2" in mr and "Latest: v0.2.0" in mr and "Valid: True" in mr and "Pin matches: True" in mr and "## Sorted tags" in mr and "| v0.1.0 | " in mr and "| v0.2.0 | " in mr and mr.index("v0.1.0") < mr.index("v0.2.0") and "## Problems" in mr and "- none" in mr and "## Pin check" in mr and tool.PIN in mr and "## Diff" not in mr and mr.endswith("\n"), mr)
-    synth_after = {"repo": tool.REPO, "pinned_commit": tool.PIN, "source": "synth-after", "tags": [{"name": "v0.3.0", "commit": "a" * 40}, {"name": "v0.1.0", "commit": "e" * 40}]}
     mr_diff = tool.markdown_report(synth_after, d_synth)
     check("markdown-diff", "## Diff" in mr_diff and "Added: v0.3.0" in mr_diff and "Removed: v0.2.0" in mr_diff and "Latest before: v0.2.0" in mr_diff and "Latest after: v0.3.0" in mr_diff and "Latest moved: True" in mr_diff and "Direction: forward" in mr_diff and "Before count: 2" in mr_diff and "After count: 2" in mr_diff and "Diff problems: none" in mr_diff, mr_diff)
     mr_bad = tool.markdown_report(bad)
@@ -73,10 +72,28 @@ try:
         returned = tool.markdown_to_file(out, synth_after, d_synth)
         reloaded = open(out, encoding="utf-8").read()
         check("markdown-to-file-roundtrip", reloaded == returned and "Added: v0.3.0" in reloaded and "| v0.3.0 | " in reloaded and reloaded.endswith("\n"), reloaded[:200])
+    # Offline --csv CSV export on synthetic snapshot and diff.
+    cr = tool.csv_report(synth)
+    rows = parse_csv(cr)
+    check("csv-synth", cr.startswith("section,tag,commit,published\n") and cr.endswith("\n") and len(rows) == 2 and rows[0] == {"section": "snapshot", "tag": "v0.1.0", "commit": "e" * 40, "published": ""} and rows[1] == {"section": "snapshot", "tag": "v0.2.0", "commit": "d" * 40, "published": ""} and "added" not in cr and "removed" not in cr, cr)
+    cr_diff = tool.csv_report(synth_after, d_synth)
+    rows_d = parse_csv(cr_diff)
+    check("csv-diff", len(rows_d) == 4 and [r["section"] for r in rows_d] == ["snapshot", "snapshot", "added", "removed"] and rows_d[0]["tag"] == "v0.1.0" and rows_d[1]["tag"] == "v0.3.0" and rows_d[2] == {"section": "added", "tag": "v0.3.0", "commit": "a" * 40, "published": ""} and rows_d[3] == {"section": "removed", "tag": "v0.2.0", "commit": "", "published": ""}, cr_diff)
+    cr_embedded = tool.csv_report()
+    rows_e = parse_csv(cr_embedded)
+    check("csv-embedded", len(rows_e) == 4 and [r["tag"] for r in rows_e] == ["v1.4.0", "v1.5.0", "v1.6.0", "v1.6.1"] and all(r["section"] == "snapshot" for r in rows_e) and rows_e[0]["commit"] == "c" * 40 and rows_e[0]["published"] == "2024-09-01" and rows_e[-1]["commit"] == "b" * 40, cr_embedded)
+    cr_bad = tool.csv_report(bad)
+    rows_b = parse_csv(cr_bad)
+    check("csv-invalid-excluded", all(r["tag"] != "release-x" for r in rows_b) and [r["tag"] for r in rows_b] == ["v0.1.0"], cr_bad)
+    with tempfile.TemporaryDirectory() as td:
+        out = os.path.join(td, "report.csv")
+        returned = tool.csv_to_file(out, synth_after, d_synth)
+        reloaded = open(out, encoding="utf-8").read()
+        check("csv-to-file-roundtrip", reloaded == returned and parse_csv(reloaded) == rows_d and reloaded.endswith("\n"), reloaded[:200])
     readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(HERE, "README.md")) else ""
     disclosure = "Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad."
     lines = readme.splitlines()
-    check("readme-disclosure-first-under-title", len(lines) >= 2 and lines[1] == disclosure and "Untested" in readme and "Could not confirm" in readme and "--diff" in readme and "--export" in readme and "--summary" in readme and "--md" in readme, lines[:2])
+    check("readme-disclosure-first-under-title", len(lines) >= 2 and lines[1] == disclosure and "Untested" in readme and "Could not confirm" in readme and "--diff" in readme and "--export" in readme and "--summary" in readme and "--md" in readme and "--csv" in readme, lines[:2])
     app = json.load(open(os.path.join(HERE, "agent-app.json"), encoding="utf-8"))
     check("agent-app-thirdparty", app == {"thirdParty": "Nomad"}, app)
 except Exception as e:
