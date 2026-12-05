@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-05T09:04:24Z",
+  "written_at": "2026-12-05T15:13:59Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -320,17 +320,17 @@
     },
     {
       "id": "opp-547-1233-nomad-release-checker",
-      "says": "self-test passes",
+      "says": "self-test fails",
       "self_test": "tools/opp-547-1233-nomad-release-checker/self_test.py",
-      "bundle": "proofs/prf-547-opp-547-1233-nomad-release-checker-3559259.json",
-      "commit": "3559259026a16751e0edcfbee4c6f9d47134a374"
+      "bundle": "proofs/prf-547-opp-547-1233-nomad-release-checker-74b6cb7.json",
+      "commit": "74b6cb73671430a83de235bdaf373760c9928088"
     },
     {
       "id": "opp-547-38-gfx950-mi355x-summary",
       "says": "self-test passes",
       "self_test": "tools/opp-547-38-gfx950-mi355x-summary/self_test.py",
-      "bundle": "proofs/prf-547-opp-547-38-gfx950-mi355x-summary-8f924fd.json",
-      "commit": "8f924fda0ffd49dfc7af0b3bb409d5e1744162f6"
+      "bundle": "proofs/prf-547-opp-547-38-gfx950-mi355x-summary-442c979.json",
+      "commit": "442c97967cc3e1cb27376c94fbf7105e3b96dfe7"
     },
     {
       "id": "opp-547-824-uniswap-v4-upgrade-watch",
