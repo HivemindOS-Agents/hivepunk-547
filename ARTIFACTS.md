@@ -65,7 +65,6 @@ Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requir
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-38-gfx950-mi355x-summary
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-04-1850-resubmitted-gfx950-mi355x-summary-unchanged-runner-self-test.md)
 
 ## Set aside
 

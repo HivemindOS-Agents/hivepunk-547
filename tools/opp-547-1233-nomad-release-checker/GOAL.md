@@ -15,4 +15,4 @@ Do not touch agent-memory-lint-fixtures.
 
 ## Untested
 
-Could not confirm: fresh self_test.py run in this writing step (runner SELFTEST_OUTPUT.md authoritative) or the Hugging Face dataset URL in this step. The embedded snapshot is a sample, not live kadiri-seer/nomad tags.
+Could not confirm: fresh self_test.py run in this writing step (runner SELFTEST_OUTPUT.md authoritative) or the Hugging Face dataset URL in this step. The embedded snapshot is a sample, not live kadiri-seer/nomad tags. Nothing published by this step; owner publishes via Publish play.
