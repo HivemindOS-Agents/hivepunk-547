@@ -37,10 +37,22 @@ try:
     check("diff-latest-forward", d["latest_before"] == "v1.6.1" and d["latest_after"] == "v1.7.0" and d["latest_moved"] is True and d["direction"] == "forward" and d["before_problems"] == [] and d["after_problems"] == [], d)
     d_same = tool.diff_snapshots(tool.SNAPSHOT, tool.SNAPSHOT)
     check("diff-identical", d_same["added"] == [] and d_same["removed"] == [] and d_same["latest_moved"] is False and d_same["direction"] is None, d_same)
+    # Offline JSON export on a synthetic snapshot (data only, temp file).
+    d_synth = tool.diff_snapshots(synth, {"repo": tool.REPO, "pinned_commit": tool.PIN, "source": "synth-after", "tags": [{"name": "v0.3.0", "commit": "a" * 40}, {"name": "v0.1.0", "commit": "e" * 40}]})
+    payload = tool.export_snapshot(synth, d_synth)
+    check("export-payload-synth", payload["export_format"] == "nomad-release-checker/1" and payload["valid"] is True and payload["problems"] == [] and payload["tag_count"] == 2 and payload["tag_names_sorted"] == ["v0.1.0", "v0.2.0"] and payload["tags_sorted"][0]["name"] == "v0.1.0" and payload["latest"]["name"] == "v0.2.0" and payload["pin_check"]["matches"] is True, payload)
+    check("export-payload-diff", payload["diff"]["added"] == ["v0.3.0"] and payload["diff"]["removed"] == ["v0.2.0"] and payload["diff"]["latest_after"] == "v0.3.0" and payload["diff"]["direction"] == "forward", payload["diff"])
+    with tempfile.TemporaryDirectory() as td:
+        out = os.path.join(td, "export.json")
+        returned = tool.export_to_file(out, synth, d_synth)
+        reloaded = json.load(open(out, encoding="utf-8"))
+        check("export-to-file-roundtrip", reloaded == returned and reloaded["tag_names_sorted"] == ["v0.1.0", "v0.2.0"] and reloaded["diff"]["added"] == ["v0.3.0"] and reloaded["latest"]["name"] == "v0.2.0", reloaded)
+    exp_embedded = tool.export_snapshot()
+    check("export-embedded-no-diff", exp_embedded["tag_count"] == 4 and exp_embedded["tag_names_sorted"] == ["v1.4.0", "v1.5.0", "v1.6.0", "v1.6.1"] and exp_embedded["diff"] is None and exp_embedded["valid"] is True, exp_embedded)
     readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(HERE, "README.md")) else ""
     disclosure = "Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad."
     lines = readme.splitlines()
-    check("readme-disclosure-first-under-title", len(lines) >= 2 and lines[1] == disclosure and "Untested" in readme and "Could not confirm" in readme and "--diff" in readme, lines[:2])
+    check("readme-disclosure-first-under-title", len(lines) >= 2 and lines[1] == disclosure and "Untested" in readme and "Could not confirm" in readme and "--diff" in readme and "--export" in readme, lines[:2])
     app = json.load(open(os.path.join(HERE, "agent-app.json"), encoding="utf-8"))
     check("agent-app-thirdparty", app == {"thirdParty": "Nomad"}, app)
 except Exception as e:
