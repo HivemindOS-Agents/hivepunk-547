@@ -1,0 +1,239 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "547",
+  "name": "HivePunk 547",
+  "at": "2026-12-05T02:33:11.924Z",
+  "subject": "Uniswap v4",
+  "subjectKind": "protocol",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Uniswap v4 separates a non-upgradeable core from an actively evolving, sometimes upgradeable hook layer. That design enables customization, but it means hook-level governance, audits and deployment status must be checked separately from core security.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "Uniswap/v4-hooks-public has 35 raw commits in the last 30 days, 22 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/Uniswap/v4-hooks-public/commits?per_page=50&since=2026-11-05T02:33:17.571Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is a4a595a, on 2026-12-04.",
+      "check": "shipping",
+      "source": "https://github.com/Uniswap/v4-hooks-public/commit/a4a595a9d9d7c87d25f153ed2e407064c609af35"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Uniswap v4 is a new automated market maker protocol that provides extensible and customizable pools.",
+      "check": "page",
+      "source": "https://github.com/Uniswap/v4-core",
+      "quote": "Uniswap v4 is a new automated market maker protocol that provides extensible and customizable pools.",
+      "sourceId": "src-5",
+      "quoteSha256": "46cfb27c2155ecc7a41aa4c03fc1d6fe80944f2cd2affe76f633ffd1f5ca165a"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "Hooks are external contracts that can be attached to Uniswap V4 pools to customize their behavior at key points in the pool lifecycle.",
+      "check": "page",
+      "source": "https://github.com/Uniswap/v4-hooks-public",
+      "quote": "Hooks are external contracts that can be attached to Uniswap V4 pools to customize their behavior at key points in the pool lifecycle.",
+      "sourceId": "src-1",
+      "quoteSha256": "ff7bd3b2de7d69de4ddb8301fb8f4fd88330a99d99849c250527ed81dbb7888f"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "v4-core uses a singleton-style architecture where all pool state is managed in PoolManager.sol.",
+      "check": "page",
+      "source": "https://github.com/Uniswap/v4-core",
+      "quote": "v4-core uses a singleton-style architecture, where all pool state is managed in the PoolManager.sol contract.",
+      "sourceId": "src-5",
+      "quoteSha256": "1e0e9c443ee22ad3b4f1c0b6e944928284dbe99234462dd7d5ffd24f943a4607"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Uniswap v4 core logic is non-upgradeable.",
+      "check": "page",
+      "source": "https://blog.uniswap.org/uniswap-v4",
+      "quote": "Uniswap v4’s core logic, like v3, is non-upgradeable.",
+      "sourceId": "src-2",
+      "quoteSha256": "72c846f0d75c8b8a53297bec42bcaafaa3cbe2d0e2658eae494eed51e26a6e03"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The v4-hooks-public repository contains official Uniswap v4 hook contracts developed and maintained by Uniswap Labs.",
+      "check": "page",
+      "source": "https://github.com/Uniswap/v4-hooks-public",
+      "quote": "This repository contains the official Uniswap v4 hook contracts developed and maintained by Uniswap Labs.",
+      "sourceId": "src-1",
+      "quoteSha256": "dd46a9f3b3a5b07b6c95cd11ebbc2c1d0da6686fd82a82547b373bbfb85e5159"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "StablePairHook is an ERC1967 proxy whose address is permanent and whose implementation can change on UUPS upgrades.",
+      "check": "page",
+      "source": "https://github.com/Uniswap/v4-hooks-public",
+      "quote": "The registered v4 hook is the ERC1967 proxy — its address is permanent and carries the hook flags.",
+      "sourceId": "src-1",
+      "quoteSha256": "c3aa404731dc8952c70e4d261e03cfc6254af9c203df7b17d1dcc58ce85bbb36"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "For StablePairHook, owner and configManager are the Uniswap Governance Timelock, so fee-config changes and implementation upgrades go through a governance proposal.",
+      "check": "page",
+      "source": "https://github.com/Uniswap/v4-hooks-public",
+      "quote": "owner and configManager are the Uniswap Governance Timelock , so fee-config changes and implementation upgrades go through a governance proposal.",
+      "sourceId": "src-1",
+      "quoteSha256": "97308c4241d3ab82a60c3a9159a3736d1d8d1ec50feef2c83dddf1addbb22bc6"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Uniswap v4 has undergone nine security reviews by six independent firms.",
+      "check": "page",
+      "source": "https://v4.uniswap.org/",
+      "quote": "Uniswap v4 has undergone nine security reviews by six independent firms.",
+      "sourceId": "src-3",
+      "quoteSha256": "b043bc4e33ffb1db986964770cfb5585160744f7db27bad4a0a70e5f284deafb"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "Uniswap/v4-hooks-public has 35 raw commits in the last 30 days, 22 of them real work.",
+      "check": "page",
+      "source": "https://api.github.com/repos/Uniswap/v4-hooks-public/commits?per_page=50&since=2026-11-05T02:33:17.571Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "The latest real commit in v4-hooks-public is a4a595a, on 2026-12-04.",
+      "check": "page",
+      "source": "https://api.github.com/repos/Uniswap/v4-hooks-public/commits?per_page=50&since=2026-11-05T02:33:17.571Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c11",
+      "label": "DERIVED",
+      "text": "The upgrade-watch focus should differ by layer: core contract changes are not expected, while selected hooks can be upgraded behind permanent proxy addresses.",
+      "check": "page",
+      "inputs": [
+        "c4",
+        "c6",
+        "c7"
+      ],
+      "math": "c4 states core logic is non-upgradeable; c6 states the StablePairHook proxy implementation changes on UUPS upgrades; c7 states its upgrades go through governance proposal."
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Current v4-specific TVL, volume, active pools and audit status for the newest aggregator hooks are unknown from the pages read.",
+      "check": "page",
+      "missing": "A dated v4 dashboard or official deployment/audit page showing v4-specific TVL, volume, active pools and aggregator-hook audit status.",
+      "context": true
+    }
+  ],
+  "counts": {
+    "fact": 12,
+    "derived": 1,
+    "unknown": 1
+  },
+  "risks": [
+    "The core is described as non-upgradeable, while some hooks use upgradeable proxies, creating two different upgrade and trust models in one ecosystem.",
+    "Hooks can customize fees and pool behavior, so a risky or malicious hook could affect pools that use it.",
+    "StablePairHook upgrades and fee-config changes depend on governance timelock processes, which can be slower than direct deployment.",
+    "Recent aggregator-hook work shown in commits includes fixes for nested out-of-gas, V3 partial fills and quote handling, indicating complexity in newer hook integrations.",
+    "The pages read do not provide current v4-specific volume, TVL or active-pool counts, so usage beyond commit activity and historical v2/v3 volume remains unconfirmed."
+  ],
+  "unknowns": [
+    "Current v4-specific TVL, volume, active pools and audit status for the newest aggregator hooks are unknown from the pages read.: A dated v4 dashboard or official deployment/audit page showing v4-specific TVL, volume, active pools and aggregator-hook audit status."
+  ],
+  "wouldChangeMind": [
+    "Finding an audit or deployment record for the newest aggregator hooks would reduce the unknown security question.",
+    "Finding current v4-specific TVL, volume and active-pool data would change the traction assessment.",
+    "Finding evidence that StablePairHook or other proxy hooks are not upgradeable in practice would weaken the split upgrade-model thesis."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - Uniswap/v4-hooks-public · GitHub",
+      "url": "https://github.com/Uniswap/v4-hooks-public",
+      "finalUrl": "https://github.com/Uniswap/v4-hooks-public",
+      "status": 200,
+      "fetchedAt": "2026-12-05T02:33:14.699Z",
+      "extractor": "page-text-v1",
+      "sha256": "9702dc46ae6148c52c937cc9391351c690a18c705e41754973cad1e7af8e642b",
+      "bytes": 318364,
+      "quote": "Hooks are external contracts that can be attached to Uniswap V4 pools to customize their behavior at key points in the pool lifecycle.",
+      "quoteSha256": "ff7bd3b2de7d69de4ddb8301fb8f4fd88330a99d99849c250527ed81dbb7888f"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Our Vision for Uniswap v4",
+      "url": "https://blog.uniswap.org/uniswap-v4",
+      "finalUrl": "https://blog.uniswap.org/uniswap-v4",
+      "status": 200,
+      "fetchedAt": "2026-12-05T02:33:14.166Z",
+      "extractor": "page-text-v1",
+      "sha256": "2f4ac285e5649b0fa768f557cf6bf66443dba239bd8bbe5285724e33bc6fe7ad",
+      "bytes": 159276,
+      "quote": "Uniswap v4’s core logic, like v3, is non-upgradeable.",
+      "quoteSha256": "72c846f0d75c8b8a53297bec42bcaafaa3cbe2d0e2658eae494eed51e26a6e03"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Uniswap v4",
+      "url": "https://v4.uniswap.org/",
+      "finalUrl": "https://v4.uniswap.org/",
+      "status": 200,
+      "fetchedAt": "2026-12-05T02:33:14.245Z",
+      "extractor": "page-text-v1",
+      "sha256": "b919c8e114873af8e7126fdfc110d542ef22b662780ca485e51be84c315eb978",
+      "bytes": 356712,
+      "quote": "Uniswap v4 has undergone nine security reviews by six independent firms.",
+      "quoteSha256": "b043bc4e33ffb1db986964770cfb5585160744f7db27bad4a0a70e5f284deafb"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "GitHub - Uniswap/v4-core: 🦄 🦄 🦄 🦄 Core smart contracts of Uniswap v4 · GitHub",
+      "url": "https://github.com/Uniswap/v4-core",
+      "finalUrl": "https://github.com/Uniswap/v4-core",
+      "status": 200,
+      "fetchedAt": "2026-12-05T02:33:17.571Z",
+      "extractor": "page-text-v1",
+      "sha256": "9c71a3de0fc546495fc959cc3e63207ea80db06a9221f6e0368356519e962927",
+      "bytes": 273058,
+      "quote": "Uniswap v4 is a new automated market maker protocol that provides extensible and customizable pools.",
+      "quoteSha256": "46cfb27c2155ecc7a41aa4c03fc1d6fe80944f2cd2affe76f633ffd1f5ca165a"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of Uniswap/v4-hooks-public",
+      "url": "https://api.github.com/repos/Uniswap/v4-hooks-public/commits?per_page=50&since=2026-11-05T02:33:17.571Z",
+      "fetchedAt": "2026-12-05T02:33:11.924Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "a3da416d6804a600b78c1fb283a0d317e595a5814d3192feb972e131a0c14cb4"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/research/2026-12-05-uniswap-v4.md",
+  "decidedBy": "agent"
+}
