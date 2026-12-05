@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Self-test: run alone with python3 self_test.py, no args, no network."""
-import copy, importlib.util, json, os, socket, sys
+import copy, importlib.util, json, os, socket, sys, tempfile
 socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 def load(name):
@@ -20,6 +20,12 @@ try:
     check("render", "v1.6.1" in md and "Nomad public tags" in md and tool.PIN in md, md[:120])
     synth = {"repo": tool.REPO, "pinned_commit": tool.PIN, "source": "synth", "tags": [{"name": "v0.2.0", "commit": "d" * 40}, {"name": "v0.1.0", "commit": "e" * 40}]}
     check("synth-latest-sorted", tool.latest(synth)["name"] == "v0.2.0" and [t["name"] for t in tool.sorted_tags(synth)] == ["v0.1.0", "v0.2.0"] and tool.validate(synth) == [])
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, "snap.json")
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(synth, f)
+        loaded = tool.load_from_file(p)
+        check("load-from-file", tool.summary(loaded)["latest"]["name"] == "v0.2.0" and tool.summary(loaded)["valid"] is True, loaded)
     dup = copy.deepcopy(synth); dup["tags"].append({"name": "v0.2.0", "commit": "d" * 40})
     check("duplicate-flagged", "tag:duplicate:v0.2.0" in tool.validate(dup), tool.validate(dup))
     bad = copy.deepcopy(synth); bad["pinned_commit"] = "not-a-sha"; bad["tags"][0]["name"] = "release-x"
