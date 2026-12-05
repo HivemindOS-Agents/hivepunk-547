@@ -143,6 +143,46 @@ def export_to_file(path, data=None, diff=None):
         f.write("\n")
     return payload
 
+def _cell(value):
+    return str(value).replace("|", "\\|").replace("\n", " ")
+
+def markdown_report(data=None, diff=None):
+    """Build a Markdown report (data only, no network) for a snapshot,
+    optionally with a diff. Renders the validated snapshot summary,
+    sorted tags table, problems, pin check, and -- when diff is given
+    (result of diff_snapshots()) -- added/removed/latest movement.
+    Returns a string ending with a newline."""
+    d = load_snapshot(data)
+    s = summary(d)
+    rows = sorted_tags(d)
+    lat = s["latest"]["name"] if s["latest"] else None
+    lines = ["# Nomad release checker report (offline)", "", "Repo: " + _cell(s["repo"]), "Pinned commit: " + _cell(s["pinned_commit"]), "Pin matches: " + str(s["pin_check"]["matches"]), "Valid: " + str(s["valid"]), "Tag count: " + str(s["tag_count"]), "Latest: " + _cell(lat), "", "## Sorted tags", "", "| tag | commit | published |", "|---|---|---|"]
+    for t in rows:
+        lines.append("| " + _cell(t.get("name", "")) + " | " + _cell(t.get("commit", "")) + " | " + _cell(t.get("published", "")) + " |")
+    lines += ["", "## Problems", ""]
+    if s["problems"]:
+        for p in s["problems"]:
+            lines.append("- " + _cell(p))
+    else:
+        lines.append("- none")
+    lines += ["", "## Pin check", "", "| pinned | matches | is_sha | url |", "|---|---|---|---|", "| " + _cell(s["pin_check"]["pinned"]) + " | " + str(s["pin_check"]["matches"]) + " | " + str(s["pin_check"]["is_sha"]) + " | " + _cell(s["pin_check"]["url"]) + " |"]
+    if diff is not None:
+        added = diff.get("added", []) or []
+        removed = diff.get("removed", []) or []
+        lines += ["", "## Diff", "", "Before count: " + str(diff.get("before_count")), "After count: " + str(diff.get("after_count")), "Added: " + (", ".join(_cell(n) for n in added) if added else "none"), "Removed: " + (", ".join(_cell(n) for n in removed) if removed else "none"), "Latest before: " + _cell(diff.get("latest_before")), "Latest after: " + _cell(diff.get("latest_after")), "Latest moved: " + str(diff.get("latest_moved")), "Direction: " + _cell(diff.get("direction"))]
+        all_probs = sorted(set(list(diff.get("before_problems", [])) + list(diff.get("after_problems", []))))
+        lines.append("Diff problems: " + (", ".join(_cell(p) for p in all_probs) if all_probs else "none"))
+    lines += ["", "Source: embedded or caller-supplied snapshot only. No network call made.", ""]
+    return "\n".join(lines)
+
+def markdown_to_file(path, data=None, diff=None):
+    """Write markdown_report() to path (local file only) and return
+    the report string. No network."""
+    report = markdown_report(data, diff)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(report)
+    return report
+
 def render(data=None):
     s = summary(data)
     lines = ["# Nomad public tags (pinned commit checker, offline)", "", "Repo: " + str(s["repo"]), "Pinned: " + str(s["pinned_commit"]) + " | Matches pin: " + str(s["pin_check"]["matches"]), "Tags: " + str(s["tag_count"]) + " | Valid: " + str(s["valid"]) + " | Latest: " + str(s["latest"]["name"] if s["latest"] else None), "", "| tag | commit |", "|---|---|"]
@@ -156,18 +196,19 @@ if __name__ == "__main__":
     data = None
     diff = None
     export_path = None
+    md_path = None
     want_summary = False
     i = 0
     while i < len(args):
         if args[i] == "--diff":
             if i + 2 >= len(args):
-                raise SystemExit("usage: nomad_release_checker.py --diff BEFORE.json AFTER.json [--export PATH] [--summary]")
+                raise SystemExit("usage: nomad_release_checker.py --diff BEFORE.json AFTER.json [--export PATH] [--md PATH] [--summary]")
             diff = diff_snapshots(load_from_file(args[i + 1]), load_from_file(args[i + 2]))
             data = load_from_file(args[i + 2])
             i += 3
         elif args[i] == "--file":
             if i + 1 >= len(args):
-                raise SystemExit("usage: nomad_release_checker.py [--file PATH] [--export PATH] [--summary]")
+                raise SystemExit("usage: nomad_release_checker.py [--file PATH] [--export PATH] [--md PATH] [--summary]")
             data = load_from_file(args[i + 1])
             i += 2
         elif args[i] == "--export":
@@ -175,11 +216,20 @@ if __name__ == "__main__":
                 raise SystemExit("usage: nomad_release_checker.py --export PATH [--file PATH | --diff BEFORE.json AFTER.json]")
             export_path = args[i + 1]
             i += 2
+        elif args[i] == "--md":
+            if i + 1 >= len(args):
+                raise SystemExit("usage: nomad_release_checker.py --md PATH [--file PATH | --diff BEFORE.json AFTER.json]")
+            md_path = args[i + 1]
+            i += 2
         elif args[i] == "--summary":
             want_summary = True
             i += 1
         else:
             raise SystemExit("unknown argument: " + args[i])
+    if md_path is not None:
+        report = markdown_to_file(md_path, data, diff)
+        print(report, end="")
+        sys.exit(0)
     if export_path is not None:
         payload = export_to_file(export_path, data, diff)
         print(json.dumps(payload, indent=2, sort_keys=True))
