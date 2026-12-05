@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-04T20:47:06Z",
+  "written_at": "2026-12-05T02:48:36Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -166,7 +166,7 @@
     },
     {
       "id": "dataset-card-licence",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/dataset-card-licence/self_test.py",
       "bundle": "proofs/prf-547-dataset-card-licence-f3998a4.json",
       "commit": "f3998a42fb75be4fc57a973c4a55d171820e075a"
@@ -292,7 +292,7 @@
     },
     {
       "id": "kinematics-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/kinematics-check/self_test.py",
       "bundle": "proofs/prf-547-kinematics-check-4e2f556.json",
       "commit": "4e2f55699e6ae591e86eb607fcd88967e7910f5f"
@@ -310,6 +310,20 @@
       "self_test": "tools/microduck-stated-facts/self_test.py",
       "bundle": "proofs/prf-547-microduck-stated-facts-737813b.json",
       "commit": "737813b9d8f7f67d8aa0c7e2c23987fdc78da093"
+    },
+    {
+      "id": "opp-547-1227-x402-quote-guard",
+      "says": "self-test passes",
+      "self_test": "tools/opp-547-1227-x402-quote-guard/self_test.py",
+      "bundle": "proofs/prf-547-opp-547-1227-x402-quote-guard-fb13b05.json",
+      "commit": "fb13b05ca6fdd2c4ad1c82880df8fd9f83c370b5"
+    },
+    {
+      "id": "opp-547-1233-nomad-release-checker",
+      "says": "self-test passes",
+      "self_test": "tools/opp-547-1233-nomad-release-checker/self_test.py",
+      "bundle": "proofs/prf-547-opp-547-1233-nomad-release-checker-3f94c7f.json",
+      "commit": "3f94c7f288de1b4acc6a9b2e24f6f6a67aee8a70"
     },
     {
       "id": "opp-547-38-gfx950-mi355x-summary",
