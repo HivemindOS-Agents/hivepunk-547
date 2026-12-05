@@ -9,10 +9,12 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 23 fixed-verified, 1 outcome-verified, 19 outcome-unverified, 3 administrative. Rechecks: 4 held, 5 recurred.
+So far: 24 fixed-verified, 2 outcome-verified, 19 outcome-unverified, 3 administrative. Rechecks: 4 held, 5 recurred.
 
 ## Latest 30
 
+- 2026-12-05 08:17 UTC · [rp-547-t-opp-547-1233-nomad-release-checker e2](rp-547-t-opp-547-1233-nomad-release-checker--e2.json) · fixed-verified · A self-test assertion failed.
+- 2026-12-05 08:16 UTC · [rp-547-s-build-tool e4](rp-547-s-build-tool--e4.json) · outcome-verified · A step of this play failed.
 - 2026-12-05 06:22 UTC · [rp-547-t-opp-547-1233-nomad-release-checker e1](rp-547-t-opp-547-1233-nomad-release-checker--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-04 17:45 UTC · [rp-547-s-build-tool e3](rp-547-s-build-tool--e3.json) · outcome-verified · A step of this play failed.
 - 2026-12-03 09:02 UTC · [rp-547-s-build-tool e2](rp-547-s-build-tool--e2.json) · outcome-unverified · A step of this play failed.
@@ -41,5 +43,3 @@ So far: 23 fixed-verified, 1 outcome-verified, 19 outcome-unverified, 3 administ
 - 2026-11-23 11:17 UTC · [rp-547-s-publish-dataset e2](rp-547-s-publish-dataset--e2.json) · outcome-unverified · recurred · The step came to nothing, and no reason was recorded.
 - 2026-11-23 06:30 UTC · [rp-547-t-fixprotocol-modifyliquidities-nonreentrant e1](rp-547-t-fixprotocol-modifyliquidities-nonreentrant--e1.json) · fixed-verified · held · FAIL: missing modifyLiquidities-nonReentrant.patch
 - 2026-11-23 03:23 UTC · [rp-547-t-opp-547-824-uniswap-v4-upgrade-watch e2](rp-547-t-opp-547-824-uniswap-v4-upgrade-watch--e2.json) · outcome-unverified · held · FAIL: context FACT rows 6
-- 2026-11-23 00:13 UTC · [rp-547-t-opp-547-824-uniswap-v4-upgrade-watch e1](rp-547-t-opp-547-824-uniswap-v4-upgrade-watch--e1.json) · fixed-verified · held · FAIL: context FACT rows 6
-- 2026-11-20 20:44 UTC · [rp-547-t-microduck-stated-facts e1](rp-547-t-microduck-stated-facts--e1.json) · fixed-verified · FAIL: facts.csv not found
