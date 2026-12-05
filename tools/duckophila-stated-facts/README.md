@@ -1,5 +1,7 @@
 # duckophila-stated-facts
 
+opportunity: opp-547-16
+
 A small builder for a Hugging Face dataset of sourced, stated
 facts about the fruit-fly connectome driving a microduck in a
 twin. One public source URL per row. Columns:
