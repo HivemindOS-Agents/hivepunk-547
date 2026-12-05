@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-05T06:44:19.914Z",
+  "checkedAt": "2026-12-05T08:04:19.700Z",
   "health": {
-    "status": "ok",
-    "at": "2026-12-05T06:39:44.946Z"
+    "status": "repairing",
+    "at": "2026-12-05T07:59:31.694Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "f609ec3aca1449ea924533e4f22f4330a631bbe5",
+    "sha": "fe4a30dbae5e14bd4f7e2a4c71cf8a0a682f8362",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/gfx950-step-headings-check",
     "purpose": "gfx950-step-headings-check: Read-only vLLM step-heading parser with a no-network self-test, for checking gfx950/MI355X step order"
   },
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (2 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 3 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: gfx950-step-headings-check: Read-only vLLM step-heading parser with a no-network self-test, for checking gfx950/MI355X step order",
-      "ref": "f609ec3aca1449ea924533e4f22f4330a631bbe5"
+      "ref": "fe4a30dbae5e14bd4f7e2a4c71cf8a0a682f8362"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-547-s-publish-dataset"
   ],
-  "hash": "ad1d0314ab3ba9f4f2122bfcb37853cb3c3efe59641fee9100e99bd75f789a7f"
+  "hash": "41efdcd542e5a8600ce2fe114cf79a269e26655507c4818c51c67a5840eb45d7"
 }
