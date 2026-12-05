@@ -102,6 +102,27 @@ def diff_snapshots(before, after):
         direction = "forward" if parse_tag(a_name) > parse_tag(b_name) else "backwards"
     return {"before_count": len(b_names), "after_count": len(a_names), "added": added, "removed": removed, "latest_before": b_name, "latest_after": a_name, "latest_moved": moved, "direction": direction, "before_problems": validate(b), "after_problems": validate(a), "pin_matches_before": check_pin(b)["matches"], "pin_matches_after": check_pin(a)["matches"]}
 
+def human_summary(data=None, diff=None):
+    """Short human-readable summary of a validated/sorted snapshot, or of
+a diff between two snapshots. Data only, no network. Returns a string
+ending with a newline. diff, if given, is the result of diff_snapshots()."""
+    s = summary(data)
+    lat = s["latest"]["name"] if s["latest"] else None
+    lines = ["Nomad release checker - summary (offline)", "Tags: " + str(s["tag_count"]) + " | Latest: " + str(lat), "Valid: " + str(s["valid"]) + " | Pin matches: " + str(s["pin_check"]["matches"])]
+    if s["problems"]:
+        lines.append("Problems: " + ", ".join(s["problems"]))
+    else:
+        lines.append("Problems: none")
+    lines.append("Sorted tags: " + (", ".join(s["tags_sorted"]) if s["tags_sorted"] else "none"))
+    if diff is not None:
+        lines.append("Diff: " + str(diff.get("before_count")) + " -> " + str(diff.get("after_count")) + " tags")
+        lines.append("Added: " + (", ".join(diff.get("added", [])) if diff.get("added") else "none"))
+        lines.append("Removed: " + (", ".join(diff.get("removed", [])) if diff.get("removed") else "none"))
+        lines.append("Latest: " + str(diff.get("latest_before")) + " -> " + str(diff.get("latest_after")) + (" (" + str(diff.get("direction")) + ")" if diff.get("direction") else ""))
+        all_probs = sorted(set(list(diff.get("before_problems", [])) + list(diff.get("after_problems", []))))
+        lines.append("Diff problems: " + (", ".join(all_probs) if all_probs else "none"))
+    return "\n".join(lines) + "\n"
+
 def export_snapshot(data=None, diff=None):
     """Build the offline JSON-export payload (data only, no network).
     Contains the validated/sorted snapshot plus an optional diff report.
@@ -135,17 +156,18 @@ if __name__ == "__main__":
     data = None
     diff = None
     export_path = None
+    want_summary = False
     i = 0
     while i < len(args):
         if args[i] == "--diff":
             if i + 2 >= len(args):
-                raise SystemExit("usage: nomad_release_checker.py --diff BEFORE.json AFTER.json [--export PATH]")
+                raise SystemExit("usage: nomad_release_checker.py --diff BEFORE.json AFTER.json [--export PATH] [--summary]")
             diff = diff_snapshots(load_from_file(args[i + 1]), load_from_file(args[i + 2]))
             data = load_from_file(args[i + 2])
             i += 3
         elif args[i] == "--file":
             if i + 1 >= len(args):
-                raise SystemExit("usage: nomad_release_checker.py [--file PATH] [--export PATH]")
+                raise SystemExit("usage: nomad_release_checker.py [--file PATH] [--export PATH] [--summary]")
             data = load_from_file(args[i + 1])
             i += 2
         elif args[i] == "--export":
@@ -153,11 +175,17 @@ if __name__ == "__main__":
                 raise SystemExit("usage: nomad_release_checker.py --export PATH [--file PATH | --diff BEFORE.json AFTER.json]")
             export_path = args[i + 1]
             i += 2
+        elif args[i] == "--summary":
+            want_summary = True
+            i += 1
         else:
             raise SystemExit("unknown argument: " + args[i])
     if export_path is not None:
         payload = export_to_file(export_path, data, diff)
         print(json.dumps(payload, indent=2, sort_keys=True))
+        sys.exit(0)
+    if want_summary:
+        print(human_summary(data, diff), end="")
         sys.exit(0)
     if diff is not None:
         print(json.dumps(diff, indent=2, sort_keys=True))
