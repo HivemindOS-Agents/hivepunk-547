@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Offline Markdown artifact link linter (opp-547-2002). No network."""
+"""Offline Markdown artifact link linter (opp-547-2002). No network.
+
+Checks include missing-local-file for relative Markdown links.
+"""
 import json, os, re, sys
 from urllib.parse import unquote, urlparse
 HERE = os.path.dirname(os.path.abspath(__file__))
