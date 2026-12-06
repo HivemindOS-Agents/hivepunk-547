@@ -14,7 +14,7 @@ def check(name, ok, detail=""):
 def read(name):
     p = os.path.join(HERE, name)
     return open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
-URL = "https://example.com/page"
+URL = "https://docs.python.org/3/library/os.html"
 HFURL = "https://huggingface.co/datasets/" + tool.DATASET
 GOOD = {"README.md": "# T\n" + URL + " " + HFURL + "\n## Untested\nCould not confirm: x.\n", "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + HFURL + "\n## Untested\nCould not confirm: x.\n"}
 # Synthesized ARTIFACTS.md: self-test must not assume this file exists on disk.
@@ -25,12 +25,25 @@ ART_TEXT = ("# ARTIFACTS\n\nDataset: " + tool.DATASET + "\n"
     "## Untested\nCould not confirm: live HF dataset existence.\n")
 try:
     check("extract-urls", tool.extract_urls("a " + URL + " b " + HFURL) == [URL, HFURL], tool.extract_urls(URL))
-    check("valid-url", tool.is_valid_url(URL) and tool.is_valid_url(HFURL) and not tool.is_valid_url("ftp://example.com") and not tool.is_valid_url("https://nodot") and not tool.is_valid_url("https://exa mple.com"), "valid check")
+    check("valid-url", tool.is_valid_url(URL) and tool.is_valid_url(HFURL) and not tool.is_valid_url("ftp://docs.python.org") and not tool.is_valid_url("https://nodot") and not tool.is_valid_url("https://exa mple.com"), "valid check")
     check("sample-valid", tool.scan_files(tool.SAMPLE_FILES)[0] == [] and tool.summarize(tool.SAMPLE_FILES)["valid"] is True, tool.scan_files(tool.SAMPLE_FILES)[0])
     check("good-valid", tool.scan_files(GOOD)[0] == [], tool.scan_files(GOOD)[0])
     bad = {"README.md": "# T\nhttps://nodot https://nodot " + URL + " " + URL + "\n", "other.md": URL + "\n## Untested\nCould not confirm: x.\n"}
     probs = tool.scan_files(bad)[0]
     check("bad-flagged", "invalid-url:README.md:https://nodot" in probs and "duplicate-url:README.md:" + URL in probs and "missing-label:README.md:Untested" in probs and "missing-label:README.md:Could not confirm" in probs and "missing-file:ARTIFACTS.md" in probs and any(p.startswith("duplicate-url-global:" + URL) for p in probs), probs)
+    # New: duplicate URLs within one ARTIFACTS.md
+    dup_art = {"README.md": GOOD["README.md"], "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + URL + " " + HFURL + "\n## Untested\nCould not confirm: x.\n"}
+    probs_dup = tool.scan_files(dup_art)[0]
+    check("duplicate-artifacts", "duplicate-url:ARTIFACTS.md:" + URL in probs_dup, probs_dup)
+    # New: placeholder hosts
+    ph = {"README.md": "# T\nhttps://example.com/x https://localhost:8000/x https://127.0.0.1/x\n## Untested\nCould not confirm: x.\n", "ARTIFACTS.md": "# ARTIFACTS\nhttps://example.com/x https://localhost:8000/x https://127.0.0.1/x\n## Untested\nCould not confirm: x.\n"}
+    probs_ph = tool.scan_files(ph)[0]
+    check("placeholder-hosts", "placeholder-host:README.md:https://example.com/x" in probs_ph and "placeholder-host:README.md:https://localhost:8000/x" in probs_ph and "placeholder-host:README.md:https://127.0.0.1/x" in probs_ph and tool.placeholder_host("https://example.com/x") and tool.placeholder_host("http://localhost/x") and tool.placeholder_host("http://127.0.0.1:9000/x") and not tool.placeholder_host(URL), probs_ph)
+    # New: markdown link with unbalanced parentheses (missing close and extra close)
+    r1 = tool.scan_file("README.md", "# T\n[x](https://docs.python.org/3/library/os.html\n## Untested\nCould not confirm: x.\n")
+    r2 = tool.scan_file("README.md", "# T\n[x](https://docs.python.org/3/library/os.html))\n## Untested\nCould not confirm: x.\n")
+    r3 = tool.scan_file("README.md", "# T\n[x](https://docs.python.org/3/library/os.html)\n## Untested\nCould not confirm: x.\n")
+    check("unbalanced-paren", any(p.startswith("unbalanced-paren:README.md:") for p in r1["problems"]) and any(p.startswith("unbalanced-paren:README.md:") for p in r2["problems"]) and not any(p.startswith("unbalanced-paren:") for p in r3["problems"]) and tool.find_unbalanced_paren_links("[a](https://docs.python.org/3/" ) != [], (r1["problems"], r2["problems"], r3["problems"]))
     missing_art = {"README.md": GOOD["README.md"], "ARTIFACTS.md": "# ARTIFACTS\n## Untested\nCould not confirm: x.\n"}
     probs2 = tool.scan_files(missing_art)[0]
     check("not-in-artifacts", "not-in-artifacts:" + URL in probs2 and "not-in-artifacts:" + HFURL in probs2, probs2)
@@ -50,8 +63,6 @@ try:
             fh.write(ART_TEXT)
         out = subprocess.run([sys.executable, os.path.join(HERE, "artifact_link_lint.py"), os.path.join(td, "README.md"), os.path.join(td, "ARTIFACTS.md")], capture_output=True, text=True, timeout=30)
         check("cli-files", out.returncode == 0 and tool.DATASET in out.stdout and "README.md" in out.stdout and "ARTIFACTS.md" in out.stdout, (out.returncode, out.stdout[:200], out.stderr[:200]))
-        # Relative names resolved from script dir even when cwd is the temp dir:
-        # copy CLI inputs are in td but script dir has README.md; use absolute script and relative README.md.
         out_rel = subprocess.run([sys.executable, os.path.join(HERE, "artifact_link_lint.py"), "README.md", os.path.join(td, "ARTIFACTS.md")], capture_output=True, text=True, timeout=30, cwd=td)
         check("cli-files-relative-script-dir", out_rel.returncode == 0 and "README.md" in out_rel.stdout, (out_rel.returncode, out_rel.stdout[:200], out_rel.stderr[:200]))
         out2 = subprocess.run([sys.executable, os.path.join(HERE, "artifact_link_lint.py")], capture_output=True, text=True, timeout=30, cwd=td)
