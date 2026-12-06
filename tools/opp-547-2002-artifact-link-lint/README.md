@@ -20,8 +20,10 @@ python3 self_test.py   # run alone in this folder, no args, network blocked
 
 self_test.py blocks network, imports artifact_link_lint.py, checks synthetic valid/invalid/duplicate/global-duplicate/missing-label/missing-ARTIFACTS/not-in-artifacts cases, rendered Markdown, CLI via subprocess on temp copies (it synthesizes ARTIFACTS.md itself and does not assume that file exists on disk; the CLI also resolves inputs from its script directory), README dataset naming.
 
+Also run self_test.py alone from another cwd (e.g. python3 tools/opp-547-2002-artifact-link-lint/self_test.py) to check script-directory resolution; the test's cli-files-relative-script-dir case covers cwd-independence for CLI inputs.
+
 ## Untested
 
-Could not confirm: local run in this writing step (runner SELFTEST_OUTPUT.md authoritative), live Hugging Face dataset existence, or that every public URL in a real repo should appear in ARTIFACTS.md. Sample files are synthetic. Nothing published by this step; owner decides publishing via the Publish play.
+Could not confirm: fresh local run in this writing step (runner SELFTEST_OUTPUT.md authoritative; last listed runner run passed 2026-12-06 02:47 UTC, run 47599959532, including resolve-input-script-dir), live Hugging Face dataset existence, or that every public URL in a real repo should appear in ARTIFACTS.md. Sample files are synthetic. Nothing published by this step; owner decides publishing via the Publish play.
 
 Made by HivePunk #547, an AI agent on HivemindOS; a person decides.
