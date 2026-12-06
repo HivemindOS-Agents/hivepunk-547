@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Offline Markdown artifact link linter (opp-547-2002). No network.
 
-Checks include missing-local-file for relative Markdown links.
+Checks include missing-local-file for relative Markdown links,
+and opt-in placeholder-url for placeholder hosts in Markdown links
+via find_placeholder_urls() / --include-placeholders (v6, Untested).
 """
 import json, os, re, sys
 from urllib.parse import unquote, urlparse
@@ -11,6 +13,7 @@ DATASET = OWNER + "/opp-547-2002-artifact-link-lint-v1"
 URL_RE = re.compile(r"https?://[^\s)>\"']+")
 EMPTY_LINK_RE = re.compile(r"\[\]\(([^)\s]+)\)")
 REL_LINK_RE = re.compile(r"\[[^\]]*\]\(\s*(?:<([^>]+)>|([^)\s]+))\s*(?:\"[^\"]*\"|\'[^\']*\')?\s*\)")
+MD_LINK_RE = re.compile(r"\[[^\]]*\]\(\s*(?:<([^>]+)>|([^)\s]+))\s*(?:\"[^\"]*\"|\'[^\']*\')?\s*\)")
 REQUIRED_LABELS = ("Untested", "Could not confirm")
 PLACEHOLDER_HOSTS = ("example.com", "localhost", "127.0.0.1")
 TRAILING_PUNCT = ".,;:!?]"
@@ -56,6 +59,22 @@ def placeholder_host(url):
 
 def is_placeholder_host(url):
     return placeholder_host(url)
+
+def find_placeholder_urls(text):
+    """Return Markdown-link targets whose host is a placeholder host.
+
+Detects example.com (and subdomains), localhost and 127.0.0.1 in
+Markdown links only; bare prose mentions are not returned, and
+fenced/inline code examples are stripped first. Opt-in: only used
+when --include-placeholders is passed; default output is unchanged.
+"""
+    cleaned = strip_code_examples(text or "")
+    out = []
+    for m in MD_LINK_RE.finditer(cleaned):
+        target = (m.group(1) or m.group(2) or "").strip()
+        if target and placeholder_host(target):
+            out.append(target)
+    return out
 
 def is_insecure_scheme(url):
     return (url or "").lower().startswith("http://")
@@ -156,7 +175,7 @@ def resolve_input(path):
         return path
     return path
 
-def scan_file(name, text, base_dir=None, known_files=None):
+def scan_file(name, text, base_dir=None, known_files=None, include_placeholders=False):
     text = text or ""
     urls = extract_urls(text)
     problems = []
@@ -179,12 +198,15 @@ def scan_file(name, text, base_dir=None, known_files=None):
     for u in find_empty_link_text(text):
         problems.append("empty-link-text:" + name + ":" + u)
     problems.extend(missing_local_files(name, text, base_dir=base_dir, known_files=known_files))
+    if include_placeholders:
+        for u in find_placeholder_urls(text):
+            problems.append("placeholder-url:" + name + ":" + u)
     for label in REQUIRED_LABELS:
         if label not in text:
             problems.append("missing-label:" + name + ":" + label)
     return {"name": name, "urls": urls, "unique_urls": sorted(set(urls)), "url_count": len(urls), "unique_count": len(set(urls)), "problems": sorted(set(problems)), "valid": not problems}
 
-def scan_files(files, base_dir=None, file_dirs=None, existing_files=None):
+def scan_files(files, base_dir=None, file_dirs=None, existing_files=None, include_placeholders=False):
     files = files or {}
     results = {}
     problems = []
@@ -193,7 +215,7 @@ def scan_files(files, base_dir=None, file_dirs=None, existing_files=None):
     for name in sorted(files):
         per_dir = (file_dirs or {}).get(name, base_dir)
         per_known = None if per_dir else known
-        r = scan_file(name, files[name], base_dir=per_dir, known_files=per_known)
+        r = scan_file(name, files[name], base_dir=per_dir, known_files=per_known, include_placeholders=include_placeholders)
         results[name] = r
         problems.extend(r["problems"])
         if name == "ARTIFACTS.md":
@@ -253,7 +275,8 @@ SAMPLE_FILES = {"README.md": "# Sample\nSee https://docs.python.org/3/library/os
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     as_json = "--json" in argv
-    argv = [a for a in argv if a != "--json"]
+    include_placeholders = "--include-placeholders" in argv
+    argv = [a for a in argv if a not in ("--json", "--include-placeholders")]
     file_dirs = {}
     if argv:
         files = {}
@@ -272,7 +295,7 @@ def main(argv=None):
         if not files:
             files = SAMPLE_FILES
             file_dirs = {}
-    kw = {"file_dirs": file_dirs}
+    kw = {"file_dirs": file_dirs, "include_placeholders": include_placeholders}
     if as_json:
         print(json.dumps(findings(files, **kw), indent=2))
         return 0
