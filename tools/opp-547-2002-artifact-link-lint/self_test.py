@@ -60,6 +60,23 @@ try:
     tp = {"README.md": "# T\nSee " + URL + ".\nAlso " + HFURL + ",\n## Untested\nCould not confirm: x.\n", "ARTIFACTS.md": "# ARTIFACTS\n" + URL + ". " + HFURL + "\n## Untested\nCould not confirm: x.\n"}
     probs_tp = tool.scan_files(tp)[0]
     check("trailing-punct", "trailing-punct:README.md:" + URL + "." in probs_tp and "trailing-punct:README.md:" + HFURL + "," in probs_tp and tool.has_trailing_punct(URL + ".") and tool.has_trailing_punct(URL + ",") and not tool.has_trailing_punct(URL) and "trailing-punct:ARTIFACTS.md:" + URL + "." in probs_tp, probs_tp)
+    # inline fixture: relative-link-targets classification
+    check("relative-link-targets", tool.find_relative_links("[a](docs/page.md) [b](" + URL + ") [c](#sec) [d](mailto:x@example.com) [e](/abs.md) [f](<./sp%20ace.md>) [g]()) == ["docs/page.md", "./sp%20ace.md"] and tool.is_relative_link_target("docs/page.md") and tool.is_relative_link_target("./a.md#top") and not tool.is_relative_link_target(URL) and not tool.is_relative_link_target("#sec") and not tool.is_relative_link_target("/abs.md") and not tool.is_relative_link_target("mailto:a@b.com") and not tool.is_relative_link_target("URL") and not tool.is_relative_link_target(""), tool.find_relative_links("[a](docs/page.md) [b](" + URL + ")"))
+    # inline fixture: missing-local-file - in-memory known files
+    miss = {"README.md": "# T\n" + URL + " " + HFURL + " [ok](other.md) [gone](gone.md) [anch](other.md#part) [ext](" + URL + ")" + TAIL, "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + HFURL + TAIL, "other.md": "# Other\n" + URL + " " + HFURL + TAIL}
+    probs_miss = tool.scan_files(miss)[0]
+    check("missing-local-file", "missing-local-file:README.md:gone.md" in probs_miss and not any(p.startswith("missing-local-file:README.md:other.md") for p in probs_miss) and not any(p.startswith("missing-local-file:") and p.endswith(":" + URL) for p in probs_miss) and tool.missing_local_files("README.md", "[x](a.md) [y](b.md)", known_files={"a.md"}) == ["missing-local-file:README.md:b.md"] and tool.missing_local_files("README.md", "[x](a.md)") == [], probs_miss)
+    # inline fixture: missing-local-file against real temp dir on disk
+    with tempfile.TemporaryDirectory() as td2:
+        for fn, body in (("README.md", "# T\n[ok](present.md) [gone](gone.md) [sp](my%20file.md) [anch](present.md#s) [code](#x) ` [no](in-code.md) `\n" + URL + " " + HFURL + TAIL), ("present.md", "# P\n" + URL + " " + HFURL + TAIL), ("my file.md", "# S\n" + URL + " " + HFURL + TAIL), ("ARTIFACTS.md", "# ARTIFACTS\n" + URL + " " + HFURL + TAIL)):
+            with open(os.path.join(td2, fn), "w", encoding="utf-8") as fh:
+                fh.write(body)
+        disk_files = {}
+        for fn in sorted(os.listdir(td2)):
+            with open(os.path.join(td2, fn), encoding="utf-8") as fh:
+                disk_files[fn] = fh.read()
+        probs_disk = tool.scan_files(disk_files, base_dir=td2)[0]
+        check("missing-local-file-tempdir", "missing-local-file:README.md:gone.md" in probs_disk and not any(p.startswith("missing-local-file:README.md:present.md") or p.startswith("missing-local-file:README.md:my%20file.md") or p.startswith("missing-local-file:README.md:in-code.md") for p in probs_disk) and tool.missing_local_files("README.md", disk_files["README.md"], base_dir=td2) == ["missing-local-file:README.md:gone.md"], probs_disk)
     missing_art = {"README.md": GOOD["README.md"], "ARTIFACTS.md": "# ARTIFACTS\n## Untested\nCould not confirm: x.\n"}
     probs2 = tool.scan_files(missing_art)[0]
     check("not-in-artifacts", "not-in-artifacts:" + URL in probs2 and "not-in-artifacts:" + HFURL in probs2, probs2)
@@ -92,7 +109,7 @@ try:
             parsed = None
         check("cli-json", out3.returncode == 0 and isinstance(parsed, list) and all(isinstance(p, str) for p in parsed) and any(p.startswith("insecure-scheme:README.md:") for p in parsed), (out3.returncode, out3.stdout[:200], out3.stderr[:200]))
     readme = read("README.md")
-    check("readme-usage-untested", "python3 artifact_link_lint.py" in readme and "python3 self_test.py" in readme and "--json" in readme and "insecure-scheme" in readme and "trailing-punct" in readme and "duplicate-url" in readme and "empty-link-text" in readme and "Untested" in readme and "Could not confirm" in readme and tool.DATASET in readme and "agent-memory-lint-fixtures" in readme, readme[:100])
+    check("readme-usage-untested", "python3 artifact_link_lint.py" in readme and "python3 self_test.py" in readme and "--json" in readme and "insecure-scheme" in readme and "trailing-punct" in readme and "duplicate-url" in readme and "empty-link-text" in readme and "missing-local-file" in readme and "Untested" in readme and "Could not confirm" in readme and tool.DATASET in readme and "agent-memory-lint-fixtures" in readme, readme[:100])
     synth_files = {"README.md": read("README.md") or GOOD["README.md"], "ARTIFACTS.md": ART_TEXT}
     check("artifacts-dataset", tool.DATASET in ART_TEXT and HFURL in ART_TEXT and "artifact_link_lint.py" in ART_TEXT and "self_test.py" in ART_TEXT and "README.md" in ART_TEXT and "ARTIFACTS.md" in ART_TEXT and "Untested" in ART_TEXT and "Could not confirm" in ART_TEXT and "agent-memory-lint-fixtures" in ART_TEXT and tool.scan_files(synth_files)[0] == [], (ART_TEXT[:120], tool.scan_files(synth_files)[0]))
 except Exception as e:
