@@ -7,9 +7,17 @@ OWNER = "hivepunk-547-db38b7a4"
 DATASET = OWNER + "/opp-547-2002-artifact-link-lint-v1"
 URL_RE = re.compile(r"https?://[^\s)>\"']+")
 REQUIRED_LABELS = ("Untested", "Could not confirm")
+PLACEHOLDER_HOSTS = ("example.com", "localhost", "127.0.0.1")
 
 def extract_urls(text):
     return URL_RE.findall(text or "")
+
+def _host(url):
+    try:
+        p = urlparse(url or "")
+    except Exception:
+        return ""
+    return (p.netloc.split("@")[-1].split(":")[0] or "").lower()
 
 def is_valid_url(url):
     if not url or " " in url:
@@ -25,6 +33,40 @@ def is_valid_url(url):
 
 def validate_url(url):
     return [] if is_valid_url(url) else ["invalid-url:" + str(url)]
+
+def placeholder_host(url):
+    host = _host(url)
+    return host in PLACEHOLDER_HOSTS or host.endswith(".example.com")
+
+def is_placeholder_host(url):
+    return placeholder_host(url)
+
+def find_unbalanced_paren_links(text):
+    found = []
+    for line in (text or "").splitlines():
+        idx = 0
+        while True:
+            i = line.find("] (".replace(" ", ""), idx)
+            if i < 0:
+                break
+            j = i + 2
+            k = j
+            while k < len(line) and not line[k].isspace():
+                k += 1
+            token = line[j:k]
+            depth = 1
+            bad = False
+            for ch in token:
+                if ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+                    if depth < 0:
+                        bad = True
+            if bad or depth != 0:
+                found.append(line[i:k])
+            idx = max(k, i + 2)
+    return found
 
 def resolve_input(path):
     # Contract expected by self_test.py's resolve-input-script-dir check:
@@ -46,11 +88,16 @@ def scan_file(name, text):
     for u in urls:
         if not is_valid_url(u):
             problems.append("invalid-url:" + name + ":" + u)
+        if placeholder_host(u):
+            problems.append("placeholder-host:" + name + ":" + u)
     seen = set()
     for u in urls:
         if u in seen:
+            # Covers duplicate URLs within one file, including ARTIFACTS.md.
             problems.append("duplicate-url:" + name + ":" + u)
         seen.add(u)
+    for snippet in find_unbalanced_paren_links(text):
+        problems.append("unbalanced-paren:" + name + ":" + snippet)
     for label in REQUIRED_LABELS:
         if label not in text:
             problems.append("missing-label:" + name + ":" + label)
@@ -114,7 +161,7 @@ def scan_directory(path=None):
                 files[name] = fh.read()
     return files
 
-SAMPLE_FILES = {"README.md": "# Sample\nSee https://example.com/page and https://huggingface.co/datasets/" + DATASET + "\n## Untested\nCould not confirm: live run.\n", "ARTIFACTS.md": "# ARTIFACTS\nDataset: " + DATASET + "\nhttps://example.com/page https://huggingface.co/datasets/" + DATASET + "\n## Untested\nCould not confirm: live run.\n"}
+SAMPLE_FILES = {"README.md": "# Sample\nSee https://docs.python.org/3/library/os.html and https://huggingface.co/datasets/" + DATASET + "\n## Untested\nCould not confirm: live run.\n", "ARTIFACTS.md": "# ARTIFACTS\nDataset: " + DATASET + "\nhttps://docs.python.org/3/library/os.html https://huggingface.co/datasets/" + DATASET + "\n## Untested\nCould not confirm: live run.\n"}
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
