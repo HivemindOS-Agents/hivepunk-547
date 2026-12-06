@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-06T00:44:19.716Z",
+  "checkedAt": "2026-12-06T00:54:19.701Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-06T00:35:40.391Z"
+    "at": "2026-12-06T00:51:58.027Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -136,5 +136,5 @@
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-547-s-publish-dataset",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "f14fadf6c504b42fac9776aee220aab17e2a0e0af086dca676339befbe026ad2"
+  "hash": "4d58d106671af959eb47f4ef4b7b11943ed13dabe21b2386b5280cfcade8fe60"
 }
