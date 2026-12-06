@@ -26,6 +26,15 @@ def is_valid_url(url):
 def validate_url(url):
     return [] if is_valid_url(url) else ["invalid-url:" + str(url)]
 
+def resolve_input(path):
+    # Resolve inputs from the script directory if not found relative to cwd.
+    if os.path.isfile(path):
+        return path
+    for cand in (os.path.join(HERE, path), os.path.join(HERE, os.path.basename(path))):
+        if os.path.isfile(cand):
+            return cand
+    return path
+
 def scan_file(name, text):
     text = text or ""
     urls = extract_urls(text)
@@ -108,9 +117,10 @@ def main(argv=None):
     if argv:
         files = {}
         for path in argv:
+            resolved = resolve_input(path)
             try:
-                with open(path, encoding="utf-8") as fh:
-                    files[os.path.basename(path)] = fh.read()
+                with open(resolved, encoding="utf-8") as fh:
+                    files[os.path.basename(resolved)] = fh.read()
             except OSError as exc:
                 print("error: cannot read " + path + ": " + str(exc), file=sys.stderr)
                 return 2
