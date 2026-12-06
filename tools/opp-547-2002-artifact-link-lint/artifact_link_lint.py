@@ -27,7 +27,9 @@ def validate_url(url):
     return [] if is_valid_url(url) else ["invalid-url:" + str(url)]
 
 def resolve_input(path):
-    # Relative inputs resolve from the script directory first, before cwd.
+    # Contract expected by self_test.py's resolve-input-script-dir check:
+    # returns a str; for a relative path the script directory (HERE) is tried
+    # BEFORE cwd, so with README.md present this returns os.path.join(HERE, "README.md").
     if os.path.isabs(path):
         return path
     for cand in (os.path.join(HERE, path), os.path.join(HERE, os.path.basename(path))):
