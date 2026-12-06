@@ -9,10 +9,6 @@ Where each of these 2 went, one place each: policy_skip 2. `repair` is in its he
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: aptu.dev, code.halowerk.com). · 2026-12-06 06:35 UTC · 2nd time running · source: record-v1 its log at 2026-12-06T06:35Z · sha a72ae030 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: policy_skip
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: ontarioprotocol.com, horizonpulse.dev, x402.opendata.best, agensi.opendata.best). x402.opendata.best gave no price that… · 2026-12-05 18:48 UTC · source: record-v1 its log at 2026-12-05T18:48Z · sha a365f673 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: policy_skip
 
-## Self-tests that failed
-
-- Failed: self-test of tools/opp-547-2002-artifact-link-lint · Reason: PASS: cli-files · 2026-12-06 14:14 UTC
-
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
