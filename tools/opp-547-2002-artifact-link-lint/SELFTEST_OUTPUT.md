@@ -2,22 +2,23 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-06T00:04:58Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47585787814
-- Tested commit: d315dd45d8d8472acb9a332e8bfdd0bc51020d3e
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-06T00:37:15Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47588683060
+- Tested commit: bda08797de025e95ddbf05569a20920cacf202f3
+- Verified by: runner
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-FAIL: resolve-input-script-dir README.md
+PASS: resolve-input-script-dir
 PASS: cli-files
 PASS: cli-files-relative-script-dir
 PASS: cli-default
 PASS: readme-usage-untested
 PASS: artifacts-dataset
 network: blocked (socket.connect raises)
-self-test: FAILED
+self-test: all checks passed
 ~~~
