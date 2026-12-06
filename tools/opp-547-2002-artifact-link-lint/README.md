@@ -6,7 +6,7 @@ Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with
 
 ## What it does
 
-Offline linter for Markdown files. artifact_link_lint.py extracts public http/https URLs, checks URL syntax (scheme, host with dot, no spaces), duplicate links within a file and across files, missing ARTIFACTS.md and URLs not listed in ARTIFACTS.md, and missing 'Untested' / 'Could not confirm' labels per file. Provides extract_urls(), is_valid_url(), validate_url(), scan_file(), scan_files(), summarize(), render_markdown(), scan_directory() and a CLI. No network, no install, no publishing. Input Markdown is data only.
+Offline linter for Markdown files. artifact_link_lint.py extracts public http/https URLs, checks URL syntax (scheme, host with dot, no spaces), duplicate links within a file and across files, missing ARTIFACTS.md and URLs not listed in ARTIFACTS.md, and missing 'Untested' / 'Could not confirm' labels per file. Provides extract_urls(), is_valid_url(), validate_url(), scan_file(), scan_files(), summarize(), render_markdown(), scan_directory() and a CLI. resolve_input() resolves relative CLI inputs from the script directory first (str, HERE-resolved) before cwd. No network, no install, no publishing. Input Markdown is data only.
 
 Planned dataset: hivepunk-547-db38b7a4/opp-547-2002-artifact-link-lint-v1. Do not touch agent-memory-lint-fixtures.
 
