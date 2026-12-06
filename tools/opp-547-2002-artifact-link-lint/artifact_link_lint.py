@@ -27,12 +27,14 @@ def validate_url(url):
     return [] if is_valid_url(url) else ["invalid-url:" + str(url)]
 
 def resolve_input(path):
-    # Resolve inputs from the script directory if not found relative to cwd.
-    if os.path.isfile(path):
+    # Relative inputs resolve from the script directory first, before cwd.
+    if os.path.isabs(path):
         return path
     for cand in (os.path.join(HERE, path), os.path.join(HERE, os.path.basename(path))):
         if os.path.isfile(cand):
             return cand
+    if os.path.isfile(path):
+        return path
     return path
 
 def scan_file(name, text):

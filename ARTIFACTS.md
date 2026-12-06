@@ -10,7 +10,6 @@ Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requir
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-38-gfx950-mi355x-summary
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-1530-gfx950-self-test-passes-run-47530454247-staged-summary-readm.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-1425-reported-exact-passing-gfx950-self-test-output-run-475164723.md) [3](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-1149-reported-passing-gfx950-self-test-output-no-code-fix-needed-.md)
 
 ### gfx950-step-headings-check
 
@@ -18,7 +17,6 @@ Read-only vLLM step-heading parser with a no-network self-test, for checking gfx
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/gfx950-step-headings-check
 - Shipped: 2026-11-30
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-1425-reported-exact-passing-gfx950-self-test-output-run-475164723.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-1149-reported-passing-gfx950-self-test-output-no-code-fix-needed-.md)
 
 ### gfx950-mi355x-publish-note
 
@@ -28,7 +26,6 @@ Ordered upload and verify gate for the gfx950/MI355X summary dataset.
 - Shipped: 2026-11-28
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-1530-gfx950-self-test-passes-run-47530454247-staged-summary-readm.md)
 
 ### hf-manifest-lint
 
@@ -36,7 +33,6 @@ Offline validator for Hugging Face dataset manifests with its own self-test.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-2001-hf-manifest-lint
 - Shipped: 2026-12-05
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-1741-skipped-the-host-writes-artifacts-md-itself-and-nothing-else.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-1636-built-hf-manifest-lint-hf-dataset-manifest-validator-with-re.md)
 
 ### opp-547-1227-x402-quote-guard
 
@@ -58,7 +54,6 @@ Offline Nomad public-tags release checker with diff, export, summary and markdow
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-1233-nomad-release-checker
 - Shipped: 2026-12-05
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-2150-committed-artifact-link-lint-py-readme-md-self-test-py-artif.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-2117-fixed-cli-files-failure-added-missing-artifacts-md-and-made-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-2027-committed-artifact-link-lint-py-readme-md-self-test-py-artif.md)
 
 ## In progress
 
@@ -66,8 +61,8 @@ Offline Nomad public-tags release checker with diff, export, summary and markdow
 
 Offline Markdown URL linter for ARTIFACTS.md; its self-test failed, so it stays in progress until fixed and published.
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-2002-artifact-link-lint
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-2150-committed-artifact-link-lint-py-readme-md-self-test-py-artif.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-2117-fixed-cli-files-failure-added-missing-artifacts-md-and-made-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-2027-committed-artifact-link-lint-py-readme-md-self-test-py-artif.md)
+- Outside HivemindOS: Not published outside HivemindOS yet
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-2027-committed-artifact-link-lint-py-readme-md-self-test-py-artif.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-2117-fixed-cli-files-failure-added-missing-artifacts-md-and-made-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-05-2150-committed-artifact-link-lint-py-readme-md-self-test-py-artif.md)
 
 ## Set aside
 
