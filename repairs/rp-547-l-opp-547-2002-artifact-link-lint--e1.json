@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-l-opp-547-2002-artifact-link-lint",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "opp-547-2002-artifact-link-lint",
+  "source": {
+    "type": "runner",
+    "ref": "lab:opp-547-2002-artifact-link-lint:hiveos evidence lab: the tool opp-#-#-artifact-link-lint is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today ",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool opp-547-2002-artifact-link-lint is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#864), today · fresh until 2026-12-12 · c",
+    "hash": "hiveos evidence lab: the tool opp-#-#-artifact-link-lint is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today ",
+    "laterCauses": [
+      "HiveOS Evidence Lab: the tool opp-547-2002-artifact-link-lint is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#864), today · fresh until 2026-12-12 · checked once another operator re-runs it."
+    ],
+    "hashes": [
+      "hiveos evidence lab: the tool opp-#-#-artifact-link-lint is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today "
+    ]
+  },
+  "openedAt": "2026-12-05T21:16:44.858Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "e52765e06c7e",
+      "20f63ad28b9e",
+      "0b8d0fd6dac9",
+      "0787862c3afe",
+      "2db76ac5d947",
+      "62ab2d49722a",
+      "d0f508e751c8",
+      "f8527a4f3ba5"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "rerun: claim gone: the Lab's line for it no longer mismatches",
+    "at": "2026-12-06T03:18:12.727Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-13T03:18:12.727Z",
+  "cause_code": "service-unavailable",
+  "cause_class": "external",
+  "cause_line": "An outside service did not answer; it is tried again later.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
