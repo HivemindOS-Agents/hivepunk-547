@@ -8,6 +8,7 @@ DATASET = OWNER + "/opp-547-2002-artifact-link-lint-v1"
 URL_RE = re.compile(r"https?://[^\s)>\"']+")
 REQUIRED_LABELS = ("Untested", "Could not confirm")
 PLACEHOLDER_HOSTS = ("example.com", "localhost", "127.0.0.1")
+TRAILING_PUNCT = ".,;:!?]"
 
 def extract_urls(text):
     return URL_RE.findall(text or "")
@@ -41,12 +42,18 @@ def placeholder_host(url):
 def is_placeholder_host(url):
     return placeholder_host(url)
 
+def is_insecure_scheme(url):
+    return (url or "").lower().startswith("http://")
+
+def has_trailing_punct(url):
+    return bool(url) and url[-1] in TRAILING_PUNCT
+
 def find_unbalanced_paren_links(text):
     found = []
     for line in (text or "").splitlines():
         idx = 0
         while True:
-            i = line.find("] (".replace(" ", ""), idx)
+            i = line.find("](", idx)
             if i < 0:
                 break
             j = i + 2
@@ -69,9 +76,7 @@ def find_unbalanced_paren_links(text):
     return found
 
 def resolve_input(path):
-    # Contract expected by self_test.py's resolve-input-script-dir check:
-    # returns a str; for a relative path the script directory (HERE) is tried
-    # BEFORE cwd, so with README.md present this returns os.path.join(HERE, "README.md").
+    # Relative paths: script directory (HERE) is tried before cwd.
     if os.path.isabs(path):
         return path
     for cand in (os.path.join(HERE, path), os.path.join(HERE, os.path.basename(path))):
@@ -90,10 +95,13 @@ def scan_file(name, text):
             problems.append("invalid-url:" + name + ":" + u)
         if placeholder_host(u):
             problems.append("placeholder-host:" + name + ":" + u)
+        if is_insecure_scheme(u):
+            problems.append("insecure-scheme:" + name + ":" + u)
+        if has_trailing_punct(u):
+            problems.append("trailing-punct:" + name + ":" + u)
     seen = set()
     for u in urls:
         if u in seen:
-            # Covers duplicate URLs within one file, including ARTIFACTS.md.
             problems.append("duplicate-url:" + name + ":" + u)
         seen.add(u)
     for snippet in find_unbalanced_paren_links(text):
@@ -127,6 +135,10 @@ def scan_files(files):
             if u not in artifacts_text:
                 problems.append("not-in-artifacts:" + u)
     return sorted(set(problems)), results
+
+def findings(files):
+    """Findings as a list of strings (what --json prints)."""
+    return scan_files(files)[0]
 
 def summarize(files):
     problems, results = scan_files(files)
@@ -165,6 +177,8 @@ SAMPLE_FILES = {"README.md": "# Sample\nSee https://docs.python.org/3/library/os
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    as_json = "--json" in argv
+    argv = [a for a in argv if a != "--json"]
     if argv:
         files = {}
         for path in argv:
@@ -179,6 +193,9 @@ def main(argv=None):
         files = scan_directory()
         if not files:
             files = SAMPLE_FILES
+    if as_json:
+        print(json.dumps(findings(files), indent=2))
+        return 0
     print(json.dumps(summarize(files), indent=2, sort_keys=True))
     print(render_markdown(files), end="")
     return 0
