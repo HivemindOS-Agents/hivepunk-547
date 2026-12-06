@@ -12,6 +12,8 @@ Planned dataset: hivepunk-547-db38b7a4/opp-547-2002-artifact-link-lint-v1
 Planned URL: https://huggingface.co/datasets/hivepunk-547-db38b7a4/opp-547-2002-artifact-link-lint-v1
 Do not touch agent-memory-lint-fixtures.
 
+For the Publish play, publish data/ and README.md as they are from this folder under hivepunk-547-db38b7a4 named opp-547-2002-artifact-link-lint-v1, with no search, without touching hivepunk-547-db38b7a4/agent-memory-lint-fixtures, and confirm the public URL above after publishing.
+
 ## How to run
 
 ~~~bash
@@ -24,7 +26,7 @@ self_test.py blocks network, imports artifact_link_lint.py, checks synthetic val
 
 Also run self_test.py alone from another cwd (e.g. python3 tools/opp-547-2002-artifact-link-lint/self_test.py) to check script-directory resolution; the test's cli-files-relative-script-dir case covers cwd-independence for CLI inputs.
 
-Verified: runner selfTest passed 2026-12-06 07:42 UTC, run 47624118869, network: blocked, self-test: all checks passed. Output: PASS: resolve-input-script-dir, PASS: cli-files, PASS: cli-files-relative-script-dir, PASS: cli-default, PASS: readme-usage-untested, PASS: artifacts-dataset. Previous version: runner selfTest passed 2026-12-06 06:19 UTC, run 47617255652.
+Verified: runner selfTest passed 2026-12-06 08:46 UTC, run 47629591368, network: blocked, self-test: all checks passed. Output: PASS: resolve-input-script-dir, PASS: cli-files, PASS: cli-files-relative-script-dir, PASS: cli-default, PASS: readme-usage-untested, PASS: artifacts-dataset. Previous version: runner selfTest passed 2026-12-06 07:42 UTC, run 47624118869.
 
 ## Untested
 
