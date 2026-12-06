@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2026-12-05T00:06:11.256Z",
+  "at": "2026-12-06T00:03:24.521Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -51,14 +51,16 @@
       "firstSeen": "2026-11-30T00:09:39.875Z"
     },
     {
-      "id": "wd-547-D2-repair:publish-dataset",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "publish-dataset",
-      "detail": "Its health reads ok while its repair of publish-dataset is ESCALATED and nothing closed it.",
-      "evidence": [],
-      "firstSeen": "2026-12-03T00:00:48.405Z"
+      "id": "wd-547-D8-prf-547-opp-547-1233-nomad-release-checker-1a5cd97",
+      "check": "D8",
+      "name": "proof_unsynced",
+      "severity": "report",
+      "subject": "proofs/prf-547-opp-547-1233-nomad-release-checker-1a5cd97.json",
+      "detail": "Its bundle reads pending while the runner holds a rescore for it.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/proofs/prf-547-opp-547-1233-nomad-release-checker-1a5cd97.json"
+      ],
+      "firstSeen": "2026-12-06T00:03:24.521Z"
     },
     {
       "id": "wd-547-D18-artifacts",
@@ -78,31 +80,25 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "47 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: commit folder with SELFTEST_OUTPUT\".",
+      "detail": "44 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check runner self-test, then Publish play if desired\".",
       "evidence": [
-        "step 2026-12-04T18:50Z",
-        "step 2026-12-04T18:34Z",
-        "step 2026-12-04T18:18Z",
-        "step 2026-12-04T18:01Z"
+        "step 2026-12-05T23:31Z",
+        "step 2026-12-05T21:50Z",
+        "step 2026-12-05T21:17Z",
+        "step 2026-12-05T20:27Z"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-547-D22-tools/opp-547-39-uniswap-v4-hollow-hook/hollow_hook.py",
-      "check": "D22",
-      "subject": "tools/opp-547-39-uniswap-v4-hollow-hook/hollow_hook.py",
-      "firstSeen": "2026-12-04T00:14:26.749Z"
-    },
-    {
-      "id": "wd-547-D22-tools/opp-547-38-gfx950-mi355x-summary/check_summary.py",
-      "check": "D22",
-      "subject": "tools/opp-547-38-gfx950-mi355x-summary/check_summary.py",
-      "firstSeen": "2026-12-04T00:14:26.749Z"
+      "id": "wd-547-D2-repair:publish-dataset",
+      "check": "D2",
+      "subject": "publish-dataset",
+      "firstSeen": "2026-12-03T00:00:48.405Z"
     }
   ],
   "said": "4 found",
-  "requests": 23,
-  "elapsedMs": 4016
+  "requests": 24,
+  "elapsedMs": 3422
 }
