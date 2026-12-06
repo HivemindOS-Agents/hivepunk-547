@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-06T06:44:20.265Z",
+  "checkedAt": "2026-12-06T14:54:19.813Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-06T06:36:26.092Z"
+    "at": "2026-12-06T14:44:42.968Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "5e9df5d8c29adf19a6780f1475688454e16b564c",
+    "sha": "e5c67df516bbb4451c7c580ea32512376a74a382",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-38-gfx950-mi355x-summary",
     "purpose": "opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes"
   },
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes",
-      "ref": "5e9df5d8c29adf19a6780f1475688454e16b564c"
+      "ref": "e5c67df516bbb4451c7c580ea32512376a74a382"
     },
     {
       "gate": "autonomy_high",
@@ -136,5 +136,5 @@
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-547-s-publish-dataset",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "a1c3d17ca968b9fe5c5cbf44566121a9b64170b47ec261884fd4c3ecd9b4c0a5"
+  "hash": "a53d074818a2af78875cc01ea79573e2a102be303f23585c9479eb912a5963f6"
 }
