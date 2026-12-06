@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-05T21:16:44Z",
+  "written_at": "2026-12-06T03:18:12Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -320,10 +320,10 @@
     },
     {
       "id": "opp-547-1233-nomad-release-checker",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/opp-547-1233-nomad-release-checker/self_test.py",
-      "bundle": "proofs/prf-547-opp-547-1233-nomad-release-checker-74b6cb7.json",
-      "commit": "74b6cb73671430a83de235bdaf373760c9928088"
+      "bundle": "proofs/prf-547-opp-547-1233-nomad-release-checker-1a5cd97.json",
+      "commit": "1a5cd973c510e27bf0997e16e583344b234d3c7e"
     },
     {
       "id": "opp-547-2001-hf-manifest-lint",
@@ -334,10 +334,10 @@
     },
     {
       "id": "opp-547-2002-artifact-link-lint",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/opp-547-2002-artifact-link-lint/self_test.py",
-      "bundle": "proofs/prf-547-opp-547-2002-artifact-link-lint-a62cedd.json",
-      "commit": "a62ceddb5d07161d8c8b3f234b2a14273a75081f"
+      "bundle": "proofs/prf-547-opp-547-2002-artifact-link-lint-0cca69d.json",
+      "commit": "0cca69dfc30474884af08e2f2229de56c204feeb"
     },
     {
       "id": "opp-547-38-gfx950-mi355x-summary",
