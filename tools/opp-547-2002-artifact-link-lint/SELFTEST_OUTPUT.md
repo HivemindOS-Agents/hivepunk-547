@@ -2,12 +2,12 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-06T14:14:01Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47659562165
-- Tested commit: a0d92bc2902a8220db1341b54fd6516c5d392c0d
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-06T14:46:12Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47662787495
+- Tested commit: 87ec532f27dc89b71d498f6718832bc87f075b3c
+- Verified by: runner
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
@@ -17,7 +17,7 @@ PASS: cli-files-relative-script-dir
 PASS: cli-default
 PASS: cli-json
 PASS: readme-usage-untested
-FAIL: artifacts-dataset ('# ARTIFACTS\n\nDataset: hivepunk-547-db38b7a4/opp-547-2002-artifact-link-lint-v1\nPlanned URL: https://huggingface.co/datas', ['empty-link-text:README.md:URL'])
+PASS: artifacts-dataset
 network: blocked (socket.connect raises)
-self-test: FAILED
+self-test: all checks passed
 ~~~
