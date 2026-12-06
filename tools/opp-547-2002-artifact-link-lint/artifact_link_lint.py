@@ -88,11 +88,6 @@ def find_unbalanced_paren_links(text):
     return found
 
 def find_empty_link_text(text):
-    """URLs used in markdown links with empty text, e.g. [](https://...).
-
-    Fenced/inline code examples are stripped first, and the literal
-    placeholder target 'URL' (as in prose examples like [](URL))
-    is skipped."""
     cleaned = strip_code_examples(text or "")
     return [u for u in EMPTY_LINK_RE.findall(cleaned) if u != PLACEHOLDER_URL]
 
@@ -100,7 +95,6 @@ def is_empty_link_text(text):
     return bool(find_empty_link_text(text))
 
 def is_relative_link_target(target):
-    """True for a Markdown link target that is a local relative path."""
     t = (target or "").strip().strip("<>")
     if not t or t == PLACEHOLDER_URL:
         return False
@@ -119,11 +113,6 @@ def is_relative_link_target(target):
     return bool(path) and not path.startswith("/")
 
 def find_relative_links(text):
-    """Relative link targets in Markdown, e.g. [x](docs/page.md#top).
-
-    Fenced/inline code examples are stripped first. Returns the
-    targets as written (angle brackets removed), excluding
-    http/https, mailto:, pure anchors and root-absolute paths."""
     cleaned = strip_code_examples(text or "")
     out = []
     for m in REL_LINK_RE.finditer(cleaned):
@@ -138,14 +127,6 @@ def _local_path(target):
     return unquote(t).strip()
 
 def missing_local_files(name, text, base_dir=None, known_files=None):
-    """Relative link targets that do not exist beside the scanned file.
-
-    If base_dir is given, existence is checked on disk beside that
-    directory (the scanned file's directory). Otherwise, if
-    known_files (a set of present names/paths) is given, membership
-    is checked against it. With neither, no check is possible and
-    [] is returned. Returns missing-local-file:<name>:<target>
-    strings, with target as written in the link."""
     out = []
     for target in find_relative_links(text):
         rel = _local_path(target)
@@ -163,7 +144,6 @@ def missing_local_files(name, text, base_dir=None, known_files=None):
     return out
 
 def resolve_input(path):
-    # Relative paths: script directory (HERE) is tried before cwd.
     if os.path.isabs(path):
         return path
     for cand in (os.path.join(HERE, path), os.path.join(HERE, os.path.basename(path))):
@@ -230,7 +210,6 @@ def scan_files(files, base_dir=None, file_dirs=None, existing_files=None):
     return sorted(set(problems)), results
 
 def findings(files, **kw):
-    """Findings as a list of strings (what --json prints)."""
     return scan_files(files, **kw)[0]
 
 def summarize(files, **kw):
