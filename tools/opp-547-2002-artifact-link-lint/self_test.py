@@ -31,6 +31,14 @@ try:
     bad = {"README.md": "# T\nhttps://nodot https://nodot " + URL + " " + URL + "\n", "other.md": URL + TAIL}
     probs = tool.scan_files(bad)[0]
     check("bad-flagged", "invalid-url:README.md:https://nodot" in probs and "duplicate-url:README.md:" + URL in probs and "missing-label:README.md:Untested" in probs and "missing-label:README.md:Could not confirm" in probs and "missing-file:ARTIFACTS.md" in probs and any(p.startswith("duplicate-url-global:" + URL) for p in probs), probs)
+    # inline fixture: duplicate-url - same URL twice in one file
+    dup = {"README.md": "# T\n" + URL + " " + URL + " " + HFURL + TAIL, "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + HFURL + TAIL}
+    probs_dup1 = tool.scan_files(dup)[0]
+    check("duplicate-url", "duplicate-url:README.md:" + URL in probs_dup1 and not any(p.startswith("duplicate-url:README.md:" + HFURL) for p in probs_dup1) and tool.scan_file("README.md", URL + " " + HFURL + TAIL)["valid"] is True, probs_dup1)
+    # inline fixture: empty-link-text - [](URL) has no link text
+    empty = {"README.md": "# T\n[](" + URL + ") [docs](" + HFURL + ")" + TAIL, "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + HFURL + TAIL}
+    probs_empty = tool.scan_files(empty)[0]
+    check("empty-link-text", "empty-link-text:README.md:" + URL in probs_empty and not any(p.startswith("empty-link-text:README.md:" + HFURL) for p in probs_empty) and tool.find_empty_link_text("[](" + URL + ")") == [URL] and tool.find_empty_link_text("[x](" + URL + ")") == [] and tool.find_empty_link_text("[ ](" + URL + ")") == [] and tool.is_empty_link_text("[](" + URL + ")") and not tool.is_empty_link_text("[x](" + URL + ")"), probs_empty)
     # inline fixture: duplicate URLs within one ARTIFACTS.md
     dup_art = {"README.md": GOOD["README.md"], "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + URL + " " + HFURL + TAIL}
     probs_dup = tool.scan_files(dup_art)[0]
@@ -84,7 +92,7 @@ try:
             parsed = None
         check("cli-json", out3.returncode == 0 and isinstance(parsed, list) and all(isinstance(p, str) for p in parsed) and any(p.startswith("insecure-scheme:README.md:") for p in parsed), (out3.returncode, out3.stdout[:200], out3.stderr[:200]))
     readme = read("README.md")
-    check("readme-usage-untested", "python3 artifact_link_lint.py" in readme and "python3 self_test.py" in readme and "--json" in readme and "insecure-scheme" in readme and "trailing-punct" in readme and "Untested" in readme and "Could not confirm" in readme and tool.DATASET in readme and "agent-memory-lint-fixtures" in readme, readme[:100])
+    check("readme-usage-untested", "python3 artifact_link_lint.py" in readme and "python3 self_test.py" in readme and "--json" in readme and "insecure-scheme" in readme and "trailing-punct" in readme and "duplicate-url" in readme and "empty-link-text" in readme and "Untested" in readme and "Could not confirm" in readme and tool.DATASET in readme and "agent-memory-lint-fixtures" in readme, readme[:100])
     synth_files = {"README.md": read("README.md") or GOOD["README.md"], "ARTIFACTS.md": ART_TEXT}
     check("artifacts-dataset", tool.DATASET in ART_TEXT and HFURL in ART_TEXT and "artifact_link_lint.py" in ART_TEXT and "self_test.py" in ART_TEXT and "README.md" in ART_TEXT and "ARTIFACTS.md" in ART_TEXT and "Untested" in ART_TEXT and "Could not confirm" in ART_TEXT and "agent-memory-lint-fixtures" in ART_TEXT and tool.scan_files(synth_files)[0] == [], (ART_TEXT[:120], tool.scan_files(synth_files)[0]))
 except Exception as e:
