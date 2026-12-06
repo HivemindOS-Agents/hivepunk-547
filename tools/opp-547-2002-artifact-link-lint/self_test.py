@@ -31,42 +31,32 @@ try:
     bad = {"README.md": "# T\nhttps://nodot https://nodot " + URL + " " + URL + "\n", "other.md": URL + TAIL}
     probs = tool.scan_files(bad)[0]
     check("bad-flagged", "invalid-url:README.md:https://nodot" in probs and "duplicate-url:README.md:" + URL in probs and "missing-label:README.md:Untested" in probs and "missing-label:README.md:Could not confirm" in probs and "missing-file:ARTIFACTS.md" in probs and any(p.startswith("duplicate-url-global:" + URL) for p in probs), probs)
-    # inline fixture: duplicate-url - same URL twice in one file
     dup = {"README.md": "# T\n" + URL + " " + URL + " " + HFURL + TAIL, "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + HFURL + TAIL}
     probs_dup1 = tool.scan_files(dup)[0]
     check("duplicate-url", "duplicate-url:README.md:" + URL in probs_dup1 and not any(p.startswith("duplicate-url:README.md:" + HFURL) for p in probs_dup1) and tool.scan_file("README.md", URL + " " + HFURL + TAIL)["valid"] is True, probs_dup1)
-    # inline fixture: empty-link-text - [](URL) has no link text
     empty = {"README.md": "# T\n[](" + URL + ") [docs](" + HFURL + ")" + TAIL, "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + HFURL + TAIL}
     probs_empty = tool.scan_files(empty)[0]
     check("empty-link-text", "empty-link-text:README.md:" + URL in probs_empty and not any(p.startswith("empty-link-text:README.md:" + HFURL) for p in probs_empty) and tool.find_empty_link_text("[](" + URL + ")") == [URL] and tool.find_empty_link_text("[x](" + URL + ")") == [] and tool.find_empty_link_text("[ ](" + URL + ")") == [] and tool.is_empty_link_text("[](" + URL + ")") and not tool.is_empty_link_text("[x](" + URL + ")"), probs_empty)
-    # inline fixture: duplicate URLs within one ARTIFACTS.md
     dup_art = {"README.md": GOOD["README.md"], "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + URL + " " + HFURL + TAIL}
     probs_dup = tool.scan_files(dup_art)[0]
     check("duplicate-artifacts", "duplicate-url:ARTIFACTS.md:" + URL in probs_dup, probs_dup)
-    # inline fixture: placeholder hosts
     ph = {"README.md": "# T\nhttps://example.com/x https://localhost:8000/x https://127.0.0.1/x\n## Untested\nCould not confirm: x.\n", "ARTIFACTS.md": "# ARTIFACTS\nhttps://example.com/x https://localhost:8000/x https://127.0.0.1/x\n## Untested\nCould not confirm: x.\n"}
     probs_ph = tool.scan_files(ph)[0]
     check("placeholder-hosts", "placeholder-host:README.md:https://example.com/x" in probs_ph and "placeholder-host:README.md:https://localhost:8000/x" in probs_ph and "placeholder-host:README.md:https://127.0.0.1/x" in probs_ph and tool.placeholder_host("https://example.com/x") and tool.placeholder_host("http://localhost/x") and tool.placeholder_host("http://127.0.0.1:9000/x") and not tool.placeholder_host(URL), probs_ph)
-    # inline fixture: markdown links with unbalanced parentheses
     r1 = tool.scan_file("README.md", "# T\n[x](https://docs.python.org/3/library/os.html\n## Untested\nCould not confirm: x.\n")
     r2 = tool.scan_file("README.md", "# T\n[x](https://docs.python.org/3/library/os.html))\n## Untested\nCould not confirm: x.\n")
     r3 = tool.scan_file("README.md", "# T\n[x](https://docs.python.org/3/library/os.html)\n## Untested\nCould not confirm: x.\n")
     check("unbalanced-paren", any(p.startswith("unbalanced-paren:README.md:") for p in r1["problems"]) and any(p.startswith("unbalanced-paren:README.md:") for p in r2["problems"]) and not any(p.startswith("unbalanced-paren:") for p in r3["problems"]) and tool.find_unbalanced_paren_links("[a](https://docs.python.org/3/") != [], (r1["problems"], r2["problems"], r3["problems"]))
-    # inline fixture: plain http:// links
     ins = {"README.md": "# T\nhttp://docs.python.org/3/library/os.html " + URL + " " + HFURL + TAIL, "ARTIFACTS.md": "# ARTIFACTS\nhttp://docs.python.org/3/library/os.html " + URL + " " + HFURL + TAIL}
     probs_ins = tool.scan_files(ins)[0]
     check("insecure-scheme", "insecure-scheme:README.md:http://docs.python.org/3/library/os.html" in probs_ins and tool.is_insecure_scheme("http://x") and not tool.is_insecure_scheme(URL) and not tool.is_insecure_scheme(""), probs_ins)
-    # inline fixture: trailing punctuation captured from bare text
     tp = {"README.md": "# T\nSee " + URL + ".\nAlso " + HFURL + ",\n## Untested\nCould not confirm: x.\n", "ARTIFACTS.md": "# ARTIFACTS\n" + URL + ". " + HFURL + "\n## Untested\nCould not confirm: x.\n"}
     probs_tp = tool.scan_files(tp)[0]
     check("trailing-punct", "trailing-punct:README.md:" + URL + "." in probs_tp and "trailing-punct:README.md:" + HFURL + "," in probs_tp and tool.has_trailing_punct(URL + ".") and tool.has_trailing_punct(URL + ",") and not tool.has_trailing_punct(URL) and "trailing-punct:ARTIFACTS.md:" + URL + "." in probs_tp, probs_tp)
-    # inline fixture: relative-link-targets classification
-    check("relative-link-targets", tool.find_relative_links("[a](docs/page.md) [b](" + URL + ") [c](#sec) [d](mailto:x@example.com) [e](/abs.md) [f](<./sp%20ace.md>) [g]()) == ["docs/page.md", "./sp%20ace.md"] and tool.is_relative_link_target("docs/page.md") and tool.is_relative_link_target("./a.md#top") and not tool.is_relative_link_target(URL) and not tool.is_relative_link_target("#sec") and not tool.is_relative_link_target("/abs.md") and not tool.is_relative_link_target("mailto:a@b.com") and not tool.is_relative_link_target("URL") and not tool.is_relative_link_target(""), tool.find_relative_links("[a](docs/page.md) [b](" + URL + ")"))
-    # inline fixture: missing-local-file - in-memory known files
+    check("relative-link-targets", tool.find_relative_links("[a](docs/page.md) [b](" + URL + ") [c](#sec) [d](mailto:x@example.com) [e](/abs.md) [f](<./sp%20ace.md>) [g]()") == ["docs/page.md", "./sp%20ace.md"] and tool.is_relative_link_target("docs/page.md") and tool.is_relative_link_target("./a.md#top") and not tool.is_relative_link_target(URL) and not tool.is_relative_link_target("#sec") and not tool.is_relative_link_target("/abs.md") and not tool.is_relative_link_target("mailto:a@b.com") and not tool.is_relative_link_target("URL") and not tool.is_relative_link_target(""), tool.find_relative_links("[a](docs/page.md) [b](" + URL + ")"))
     miss = {"README.md": "# T\n" + URL + " " + HFURL + " [ok](other.md) [gone](gone.md) [anch](other.md#part) [ext](" + URL + ")" + TAIL, "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + HFURL + TAIL, "other.md": "# Other\n" + URL + " " + HFURL + TAIL}
     probs_miss = tool.scan_files(miss)[0]
     check("missing-local-file", "missing-local-file:README.md:gone.md" in probs_miss and not any(p.startswith("missing-local-file:README.md:other.md") for p in probs_miss) and not any(p.startswith("missing-local-file:") and p.endswith(":" + URL) for p in probs_miss) and tool.missing_local_files("README.md", "[x](a.md) [y](b.md)", known_files={"a.md"}) == ["missing-local-file:README.md:b.md"] and tool.missing_local_files("README.md", "[x](a.md)") == [], probs_miss)
-    # inline fixture: missing-local-file against real temp dir on disk
     with tempfile.TemporaryDirectory() as td2:
         for fn, body in (("README.md", "# T\n[ok](present.md) [gone](gone.md) [sp](my%20file.md) [anch](present.md#s) [code](#x) ` [no](in-code.md) `\n" + URL + " " + HFURL + TAIL), ("present.md", "# P\n" + URL + " " + HFURL + TAIL), ("my file.md", "# S\n" + URL + " " + HFURL + TAIL), ("ARTIFACTS.md", "# ARTIFACTS\n" + URL + " " + HFURL + TAIL)):
             with open(os.path.join(td2, fn), "w", encoding="utf-8") as fh:
