@@ -10,6 +10,15 @@ EMPTY_LINK_RE = re.compile(r"\[\]\(([^)\s]+)\)")
 REQUIRED_LABELS = ("Untested", "Could not confirm")
 PLACEHOLDER_HOSTS = ("example.com", "localhost", "127.0.0.1")
 TRAILING_PUNCT = ".,;:!?]"
+PLACEHOLDER_URL = "URL"
+FENCED_CODE_RE = re.compile(r"(?ms)^(?:```|~~~).*?(?:^```|^~~~|\Z)")
+INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
+
+def strip_code_examples(text):
+    """Remove fenced and inline code examples from Markdown text."""
+    text = text or ""
+    text = FENCED_CODE_RE.sub("", text)
+    return INLINE_CODE_RE.sub("", text)
 
 def extract_urls(text):
     return URL_RE.findall(text or "")
@@ -77,8 +86,13 @@ def find_unbalanced_paren_links(text):
     return found
 
 def find_empty_link_text(text):
-    """URLs used in markdown links with empty text, e.g. [](https://...)."""
-    return EMPTY_LINK_RE.findall(text or "")
+    """URLs used in markdown links with empty text, e.g. [](https://...).
+
+    Fenced/inline code examples are stripped first, and the literal
+    placeholder target 'URL' (as in prose examples like [](URL))
+    is skipped."""
+    cleaned = strip_code_examples(text or "")
+    return [u for u in EMPTY_LINK_RE.findall(cleaned) if u != PLACEHOLDER_URL]
 
 def is_empty_link_text(text):
     return bool(find_empty_link_text(text))
