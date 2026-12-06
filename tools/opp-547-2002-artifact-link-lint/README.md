@@ -18,7 +18,7 @@ python3 artifact_link_lint.py README.md ARTIFACTS.md
 python3 self_test.py   # run alone in this folder, no args, network blocked
 ~~~
 
-self_test.py blocks network, imports artifact_link_lint.py, checks synthetic valid/invalid/duplicate/global-duplicate/missing-label/missing-ARTIFACTS/not-in-artifacts cases, rendered Markdown, CLI via subprocess, README and ARTIFACTS.md dataset naming.
+self_test.py blocks network, imports artifact_link_lint.py, checks synthetic valid/invalid/duplicate/global-duplicate/missing-label/missing-ARTIFACTS/not-in-artifacts cases, rendered Markdown, CLI via subprocess on temp copies (it synthesizes ARTIFACTS.md itself and does not assume that file exists on disk; the CLI also resolves inputs from its script directory), README dataset naming.
 
 ## Untested
 
