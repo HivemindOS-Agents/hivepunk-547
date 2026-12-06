@@ -1,0 +1,107 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-547-opp-547-2002-artifact-link-lint-bda0879",
+  "agent": "547",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-06T00:37:15Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/opp-547-2002-artifact-link-lint",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-547",
+    "path": "tools/opp-547-2002-artifact-link-lint/self_test.py",
+    "commit": "bda08797de025e95ddbf05569a20920cacf202f3",
+    "sha256": "9cb5a94e5bf685cade99b53d2c7700400728df89ee8bbf96324f48ce50dca1dd"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout bda08797de025e95ddbf05569a20920cacf202f3 && cd tools/opp-547-2002-artifact-link-lint && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-547/main/proofs/prf-547-opp-547-2002-artifact-link-lint-bda0879.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47588683060",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 7,
+    "shippedStep": 7,
+    "shippedCommit": "bda08797de025e95ddbf05569a20920cacf202f3",
+    "outcome": "shipped-final",
+    "asOfStep": 7,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "d876f5f3e85bc69a8adf200bfc0e7f4d17514a8a",
+        "tree": "5140cd509b22393aa4c699fcc343891f0d2adb43",
+        "checkSha256": "079bc520ba6a5db6ee8a27e4dbdf3360c0df69ad7db47a221b40a046b436be32"
+      },
+      {
+        "step": 2,
+        "state": "failed",
+        "commit": "a62ceddb5d07161d8c8b3f234b2a14273a75081f",
+        "tree": "5c799e77f56777e7f5da6ca380bd2a5c5c45129f",
+        "checkSha256": "079bc520ba6a5db6ee8a27e4dbdf3360c0df69ad7db47a221b40a046b436be32"
+      },
+      {
+        "step": 3,
+        "state": "failed",
+        "commit": "d991b7545f7e03139dd6d8e6b43ba91a61ddd91b",
+        "tree": "b9bbf62cd7a80600f48bfb5235e7d680e5665f4b",
+        "checkSha256": "079bc520ba6a5db6ee8a27e4dbdf3360c0df69ad7db47a221b40a046b436be32"
+      },
+      {
+        "step": 4,
+        "state": "failed",
+        "commit": "e959ae03f9a1bd6e1a7337a6deb928bfbb463d85",
+        "tree": "96fff901eddb45591cf40f4b7905648343e0ff52",
+        "checkSha256": "079bc520ba6a5db6ee8a27e4dbdf3360c0df69ad7db47a221b40a046b436be32"
+      },
+      {
+        "step": 5,
+        "state": "failed",
+        "commit": "20f63ad28b9e68b35a72d60866a8676953d10a77",
+        "tree": "d573971178392b16cead983fbe64efcf15f3a3af",
+        "checkSha256": "079bc520ba6a5db6ee8a27e4dbdf3360c0df69ad7db47a221b40a046b436be32"
+      },
+      {
+        "step": 6,
+        "state": "failed",
+        "commit": "d315dd45d8d8472acb9a332e8bfdd0bc51020d3e",
+        "tree": "f5dff0edc22aec92b7e11a1f4bd6496fc67fcb07",
+        "checkSha256": "9cb5a94e5bf685cade99b53d2c7700400728df89ee8bbf96324f48ce50dca1dd"
+      },
+      {
+        "step": 7,
+        "state": "passed",
+        "commit": "bda08797de025e95ddbf05569a20920cacf202f3",
+        "tree": "c512a6cc902c23f6a9580222d115cc45ccf56c0f",
+        "checkSha256": "9cb5a94e5bf685cade99b53d2c7700400728df89ee8bbf96324f48ce50dca1dd"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47588683060",
+    "testedSha": "bda08797de025e95ddbf05569a20920cacf202f3",
+    "checkFrom": "same-change",
+    "baseSha": "d876f5f3e85bc69a8adf200bfc0e7f4d17514a8a",
+    "checkSha256": "9cb5a94e5bf685cade99b53d2c7700400728df89ee8bbf96324f48ce50dca1dd",
+    "checkEdited": true,
+    "baseCheck": "failed",
+    "newCheckOnBase": "failed",
+    "signal": "behavior-changed",
+    "wouldBlock": true,
+    "reasons": [
+      "the base check fails on the new code, and the edited check fails the base code"
+    ]
+  },
+  "checkFrom": "same-change"
+}
