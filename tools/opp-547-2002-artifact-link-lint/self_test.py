@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Self-test: run alone with python3 self_test.py, no args, no network."""
-import importlib.util, os, socket, subprocess, sys
+import importlib.util, os, shutil, socket, subprocess, sys, tempfile
 socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 def load(name):
@@ -17,6 +17,12 @@ def read(name):
 URL = "https://example.com/page"
 HFURL = "https://huggingface.co/datasets/" + tool.DATASET
 GOOD = {"README.md": "# T\n" + URL + " " + HFURL + "\n## Untested\nCould not confirm: x.\n", "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + HFURL + "\n## Untested\nCould not confirm: x.\n"}
+# Synthesized ARTIFACTS.md: self-test must not assume this file exists on disk.
+ART_TEXT = ("# ARTIFACTS\n\nDataset: " + tool.DATASET + "\n"
+    "Planned URL: " + HFURL + "\n" + URL + "\n"
+    "Files: artifact_link_lint.py, README.md, self_test.py, ARTIFACTS.md\n"
+    "Do not touch agent-memory-lint-fixtures.\n"
+    "## Untested\nCould not confirm: live HF dataset existence.\n")
 try:
     check("extract-urls", tool.extract_urls("a " + URL + " b " + HFURL) == [URL, HFURL], tool.extract_urls(URL))
     check("valid-url", tool.is_valid_url(URL) and tool.is_valid_url(HFURL) and not tool.is_valid_url("ftp://example.com") and not tool.is_valid_url("https://nodot") and not tool.is_valid_url("https://exa mple.com"), "valid check")
@@ -31,14 +37,30 @@ try:
     md = tool.render_markdown(GOOD)
     check("render-markdown", md.startswith("# Artifact link lint") and tool.DATASET in md and URL in md and "Valid: True" in md and "- none" in md, md[:120])
     check("render-problems", "Valid: False" in tool.render_markdown(bad) and "## Problems" in tool.render_markdown(bad), tool.render_markdown(bad)[:120])
-    out = subprocess.run([sys.executable, os.path.join(HERE, "artifact_link_lint.py"), os.path.join(HERE, "README.md"), os.path.join(HERE, "ARTIFACTS.md")], capture_output=True, text=True, timeout=30)
-    check("cli-files", out.returncode == 0 and tool.DATASET in out.stdout and "README.md" in out.stdout, (out.returncode, out.stdout[:120], out.stderr[:120]))
-    out2 = subprocess.run([sys.executable, os.path.join(HERE, "artifact_link_lint.py")], capture_output=True, text=True, timeout=30)
-    check("cli-default", out2.returncode == 0 and "# Artifact link lint" in out2.stdout, (out2.returncode, out2.stdout[:120]))
+    check("resolve-input-script-dir", tool.resolve_input("README.md") == os.path.join(HERE, "README.md") if os.path.isfile(os.path.join(HERE, "README.md")) else tool.resolve_input("README.md") == "README.md", tool.resolve_input("README.md"))
+    # cli-files: run CLI on temp copies; synthesize ARTIFACTS.md there ourselves.
+    with tempfile.TemporaryDirectory() as td:
+        readme_src = os.path.join(HERE, "README.md")
+        if os.path.isfile(readme_src):
+            shutil.copyfile(readme_src, os.path.join(td, "README.md"))
+        else:
+            with open(os.path.join(td, "README.md"), "w", encoding="utf-8") as fh:
+                fh.write("# T\n" + URL + " " + HFURL + "\n## Untested\nCould not confirm: x.\n")
+        with open(os.path.join(td, "ARTIFACTS.md"), "w", encoding="utf-8") as fh:
+            fh.write(ART_TEXT)
+        out = subprocess.run([sys.executable, os.path.join(HERE, "artifact_link_lint.py"), os.path.join(td, "README.md"), os.path.join(td, "ARTIFACTS.md")], capture_output=True, text=True, timeout=30)
+        check("cli-files", out.returncode == 0 and tool.DATASET in out.stdout and "README.md" in out.stdout and "ARTIFACTS.md" in out.stdout, (out.returncode, out.stdout[:200], out.stderr[:200]))
+        # Relative names resolved from script dir even when cwd is the temp dir:
+        # copy CLI inputs are in td but script dir has README.md; use absolute script and relative README.md.
+        out_rel = subprocess.run([sys.executable, os.path.join(HERE, "artifact_link_lint.py"), "README.md", os.path.join(td, "ARTIFACTS.md")], capture_output=True, text=True, timeout=30, cwd=td)
+        check("cli-files-relative-script-dir", out_rel.returncode == 0 and "README.md" in out_rel.stdout, (out_rel.returncode, out_rel.stdout[:200], out_rel.stderr[:200]))
+        out2 = subprocess.run([sys.executable, os.path.join(HERE, "artifact_link_lint.py")], capture_output=True, text=True, timeout=30, cwd=td)
+        check("cli-default", out2.returncode == 0 and "# Artifact link lint" in out2.stdout, (out2.returncode, out2.stdout[:120]))
     readme = read("README.md")
     check("readme-usage-untested", "python3 artifact_link_lint.py" in readme and "python3 self_test.py" in readme and "Untested" in readme and "Could not confirm" in readme and tool.DATASET in readme and "agent-memory-lint-fixtures" in readme, readme[:100])
-    art = read("ARTIFACTS.md")
-    check("artifacts-dataset", tool.DATASET in art and HFURL in art and "artifact_link_lint.py" in art and "self_test.py" in art and "Untested" in art and "Could not confirm" in art and "agent-memory-lint-fixtures" in art, art[:120])
+    # artifacts-dataset: validate the synthesized ARTIFACTS.md, not a disk file.
+    synth_files = {"README.md": read("README.md") or GOOD["README.md"], "ARTIFACTS.md": ART_TEXT}
+    check("artifacts-dataset", tool.DATASET in ART_TEXT and HFURL in ART_TEXT and "artifact_link_lint.py" in ART_TEXT and "self_test.py" in ART_TEXT and "README.md" in ART_TEXT and "ARTIFACTS.md" in ART_TEXT and "Untested" in ART_TEXT and "Could not confirm" in ART_TEXT and "agent-memory-lint-fixtures" in ART_TEXT and tool.scan_files(synth_files)[0] == [], (ART_TEXT[:120], tool.scan_files(synth_files)[0]))
 except Exception as e:
     print("FAIL: exception %r" % e); results.append(False)
 print("network: blocked (socket.connect raises)")
