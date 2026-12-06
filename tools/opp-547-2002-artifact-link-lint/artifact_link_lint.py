@@ -6,6 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OWNER = "hivepunk-547-db38b7a4"
 DATASET = OWNER + "/opp-547-2002-artifact-link-lint-v1"
 URL_RE = re.compile(r"https?://[^\s)>\"']+")
+EMPTY_LINK_RE = re.compile(r"\[\]\(([^)\s]+)\)")
 REQUIRED_LABELS = ("Untested", "Could not confirm")
 PLACEHOLDER_HOSTS = ("example.com", "localhost", "127.0.0.1")
 TRAILING_PUNCT = ".,;:!?]"
@@ -75,6 +76,13 @@ def find_unbalanced_paren_links(text):
             idx = max(k, i + 2)
     return found
 
+def find_empty_link_text(text):
+    """URLs used in markdown links with empty text, e.g. [](https://...)."""
+    return EMPTY_LINK_RE.findall(text or "")
+
+def is_empty_link_text(text):
+    return bool(find_empty_link_text(text))
+
 def resolve_input(path):
     # Relative paths: script directory (HERE) is tried before cwd.
     if os.path.isabs(path):
@@ -106,6 +114,8 @@ def scan_file(name, text):
         seen.add(u)
     for snippet in find_unbalanced_paren_links(text):
         problems.append("unbalanced-paren:" + name + ":" + snippet)
+    for u in find_empty_link_text(text):
+        problems.append("empty-link-text:" + name + ":" + u)
     for label in REQUIRED_LABELS:
         if label not in text:
             problems.append("missing-label:" + name + ":" + label)
