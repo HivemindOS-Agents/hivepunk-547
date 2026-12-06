@@ -2,16 +2,16 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-06T01:14:19.921Z",
+  "checkedAt": "2026-12-06T02:54:19.705Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-06T01:08:15.268Z"
+    "at": "2026-12-06T02:45:02.911Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "fe4a30dbae5e14bd4f7e2a4c71cf8a0a682f8362",
-    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/gfx950-step-headings-check",
-    "purpose": "gfx950-step-headings-check: Read-only vLLM step-heading parser with a no-network self-test, for checking gfx950/MI355X step order"
+    "sha": "5e9df5d8c29adf19a6780f1475688454e16b564c",
+    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-38-gfx950-mi355x-summary",
+    "purpose": "opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes"
   },
   "launched": false,
   "gates": [
@@ -50,8 +50,8 @@
       "gate": "intent",
       "level": "MUST",
       "status": "PASS",
-      "why": "written by the agent; purpose: gfx950-step-headings-check: Read-only vLLM step-heading parser with a no-network self-test, for checking gfx950/MI355X step order",
-      "ref": "fe4a30dbae5e14bd4f7e2a4c71cf8a0a682f8362"
+      "why": "written by the agent; purpose: opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes",
+      "ref": "5e9df5d8c29adf19a6780f1475688454e16b564c"
     },
     {
       "gate": "autonomy_high",
@@ -136,5 +136,5 @@
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-547-s-publish-dataset",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "a6dece89b8539f587b33d5091f171e021391c140f9d90525624e4e7c3e47abc3"
+  "hash": "f75997c8ddef6ce9b5222f64540888f2f72ed084d1c546d96725c6fe0e9dc27c"
 }
