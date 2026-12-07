@@ -43,12 +43,18 @@ Bare prose mentions of placeholder hosts are not placeholder-url
 findings; only Markdown link targets are, and code examples are
 stripped first. Example valid URL: https://docs.python.org/3/library/os.html
 
-## Untested
+## Status
 
 v6, including the placeholder-url check and --include-placeholders,
-is present in artifact_link_lint.py but Untested: it is not verified
-until a runner self_test pass. Earlier versions were runner-verified;
-this README-only update keeps that status for v6.
+is now runner-verified: the logged SELFTEST_OUTPUT.md pass at
+2026-12-07 03:33 UTC, run 47743162843, shows all checks PASS
+(including v6-cli-flag, v6-cli-default-unchanged and
+v6-json-flag-list) and ends with 'self-test: all checks passed'.
+This replaces the earlier Untested status for v6; the word
+Untested is retained here and in Could not confirm below only as
+a required label / remaining caveat.
+
+## Untested
 
 Could not confirm: a fresh run of self_test.py in this writing step
 (the runner result is authoritative), and live Hugging Face dataset
