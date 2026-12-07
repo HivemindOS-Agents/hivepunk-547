@@ -54,6 +54,19 @@ This replaces the earlier Untested status for v6; the word
 Untested is retained here and in Could not confirm below only as
 a required label / remaining caveat.
 
+Extended malformed-link fixtures (data/malformed_bare_urls.md,
+data/malformed_duplicate_links.md,
+data/malformed_broken_relative_links.md) are runner-verified on
+the logged evidence for this folder only: SELFTEST_OUTPUT.md pass
+at 2026-12-07 15:26 UTC, run 47853995581,
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47853995581
+shows fixture checks PASS including fixture-bare-invalid,
+fixture-duplicate-url, fixture-broken-gone, fixture-broken-nested,
+fixture-broken-good-relative-ok and fixture-broken-anchor-ignored,
+and ends with 'self-test: all checks passed' with network blocked.
+SELFTEST_OUTPUT.md was not hand-written; only that runner output
+is authoritative for this marker.
+
 ## Untested
 
 Could not confirm: a fresh run of self_test.py in this writing step
