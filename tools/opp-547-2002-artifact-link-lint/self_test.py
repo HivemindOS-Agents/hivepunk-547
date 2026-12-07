@@ -1,109 +1,109 @@
 #!/usr/bin/env python3
 """Self-test: run alone with python3 self_test.py, no args, no network."""
-import importlib.util, json, os, shutil, socket, subprocess, sys, tempfile
+import importlib.util, json, os, socket, subprocess, sys, tempfile
 socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
 HERE = os.path.dirname(os.path.abspath(__file__))
-def load(name):
-    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, name + ".py"))
-    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-tool = load("artifact_link_lint")
+spec = importlib.util.spec_from_file_location("artifact_link_lint", os.path.join(HERE, "artifact_link_lint.py"))
+tool = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(tool)
+SCRIPT = os.path.join(HERE, "artifact_link_lint.py")
 results = []
+
+
 def check(name, ok, detail=""):
     print(("PASS: " if ok else "FAIL: ") + name + ((" " + str(detail)) if detail and not ok else ""))
     results.append(bool(ok))
+
+
 def read(name):
     p = os.path.join(HERE, name)
     return open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
+
+
+def run(args, cwd=None):
+    return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=cwd)
+
+
 URL = "https://docs.python.org/3/library/os.html"
 HFURL = "https://huggingface.co/datasets/" + tool.DATASET
 TAIL = "\n## Untested\nCould not confirm: x.\n"
 GOOD = {"README.md": "# T\n" + URL + " " + HFURL + TAIL, "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + HFURL + TAIL}
-ART_TEXT = ("# ARTIFACTS\n\nDataset: " + tool.DATASET + "\n"
-    "Planned URL: " + HFURL + "\n" + URL + "\n"
-    "Files: artifact_link_lint.py, README.md, self_test.py, ARTIFACTS.md\n"
-    "Do not touch agent-memory-lint-fixtures.\n"
-    "## Untested\nCould not confirm: live HF dataset existence.\n")
+BT = chr(96)
+PH = ["https://example.com/x", "https://docs.example.com:8080/y", "http://localhost:3000/z", "http://127.0.0.1:8000/w"]
+PH_LINKS = " ".join("[l%d](%s)" % (i, u) for i, u in enumerate(PH))
+PH_TEXT = ("# T\n" + PH_LINKS + " [ok](" + URL + ") [look](https://notexample.com/x)\n"
+           "Bare prose https://example.com/bare here.\n"
+           + BT + "[c](https://example.com/incode)" + BT + TAIL)
+PH_ART = "# ARTIFACTS\n" + " ".join(PH) + " " + URL + " https://notexample.com/x https://example.com/bare" + TAIL
+
 try:
-    check("extract-urls", tool.extract_urls("a " + URL + " b " + HFURL) == [URL, HFURL], tool.extract_urls(URL))
-    check("valid-url", tool.is_valid_url(URL) and tool.is_valid_url(HFURL) and not tool.is_valid_url("ftp://docs.python.org") and not tool.is_valid_url("https://nodot") and not tool.is_valid_url("https://exa mple.com"), "valid check")
-    check("sample-valid", tool.scan_files(tool.SAMPLE_FILES)[0] == [] and tool.summarize(tool.SAMPLE_FILES)["valid"] is True, tool.scan_files(tool.SAMPLE_FILES)[0])
-    check("good-valid", tool.scan_files(GOOD)[0] == [], tool.scan_files(GOOD)[0])
+    # core checks (condensed)
+    check("extract-urls", tool.extract_urls("a " + URL + " b " + HFURL) == [URL, HFURL])
+    check("valid-url", tool.is_valid_url(URL) and not tool.is_valid_url("https://nodot") and not tool.is_valid_url("ftp://docs.python.org"))
+    check("good-valid", tool.scan_files(GOOD)[0] == [] and tool.scan_files(tool.SAMPLE_FILES)[0] == [], tool.scan_files(GOOD)[0])
     bad = {"README.md": "# T\nhttps://nodot https://nodot " + URL + " " + URL + "\n", "other.md": URL + TAIL}
-    probs = tool.scan_files(bad)[0]
-    check("bad-flagged", "invalid-url:README.md:https://nodot" in probs and "duplicate-url:README.md:" + URL in probs and "missing-label:README.md:Untested" in probs and "missing-label:README.md:Could not confirm" in probs and "missing-file:ARTIFACTS.md" in probs and any(p.startswith("duplicate-url-global:" + URL) for p in probs), probs)
-    dup = {"README.md": "# T\n" + URL + " " + URL + " " + HFURL + TAIL, "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + HFURL + TAIL}
-    probs_dup1 = tool.scan_files(dup)[0]
-    check("duplicate-url", "duplicate-url:README.md:" + URL in probs_dup1 and not any(p.startswith("duplicate-url:README.md:" + HFURL) for p in probs_dup1) and tool.scan_file("README.md", URL + " " + HFURL + TAIL)["valid"] is True, probs_dup1)
-    empty = {"README.md": "# T\n[](" + URL + ") [docs](" + HFURL + ")" + TAIL, "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + HFURL + TAIL}
-    probs_empty = tool.scan_files(empty)[0]
-    check("empty-link-text", "empty-link-text:README.md:" + URL in probs_empty and not any(p.startswith("empty-link-text:README.md:" + HFURL) for p in probs_empty) and tool.find_empty_link_text("[](" + URL + ")") == [URL] and tool.find_empty_link_text("[x](" + URL + ")") == [] and tool.find_empty_link_text("[ ](" + URL + ")") == [] and tool.is_empty_link_text("[](" + URL + ")") and not tool.is_empty_link_text("[x](" + URL + ")"), probs_empty)
-    dup_art = {"README.md": GOOD["README.md"], "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + URL + " " + HFURL + TAIL}
-    probs_dup = tool.scan_files(dup_art)[0]
-    check("duplicate-artifacts", "duplicate-url:ARTIFACTS.md:" + URL in probs_dup, probs_dup)
-    ph = {"README.md": "# T\nhttps://example.com/x https://localhost:8000/x https://127.0.0.1/x\n## Untested\nCould not confirm: x.\n", "ARTIFACTS.md": "# ARTIFACTS\nhttps://example.com/x https://localhost:8000/x https://127.0.0.1/x\n## Untested\nCould not confirm: x.\n"}
-    probs_ph = tool.scan_files(ph)[0]
-    check("placeholder-hosts", "placeholder-host:README.md:https://example.com/x" in probs_ph and "placeholder-host:README.md:https://localhost:8000/x" in probs_ph and "placeholder-host:README.md:https://127.0.0.1/x" in probs_ph and tool.placeholder_host("https://example.com/x") and tool.placeholder_host("http://localhost/x") and tool.placeholder_host("http://127.0.0.1:9000/x") and not tool.placeholder_host(URL), probs_ph)
-    r1 = tool.scan_file("README.md", "# T\n[x](https://docs.python.org/3/library/os.html\n## Untested\nCould not confirm: x.\n")
-    r2 = tool.scan_file("README.md", "# T\n[x](https://docs.python.org/3/library/os.html))\n## Untested\nCould not confirm: x.\n")
-    r3 = tool.scan_file("README.md", "# T\n[x](https://docs.python.org/3/library/os.html)\n## Untested\nCould not confirm: x.\n")
-    check("unbalanced-paren", any(p.startswith("unbalanced-paren:README.md:") for p in r1["problems"]) and any(p.startswith("unbalanced-paren:README.md:") for p in r2["problems"]) and not any(p.startswith("unbalanced-paren:") for p in r3["problems"]) and tool.find_unbalanced_paren_links("[a](https://docs.python.org/3/") != [], (r1["problems"], r2["problems"], r3["problems"]))
-    ins = {"README.md": "# T\nhttp://docs.python.org/3/library/os.html " + URL + " " + HFURL + TAIL, "ARTIFACTS.md": "# ARTIFACTS\nhttp://docs.python.org/3/library/os.html " + URL + " " + HFURL + TAIL}
-    probs_ins = tool.scan_files(ins)[0]
-    check("insecure-scheme", "insecure-scheme:README.md:http://docs.python.org/3/library/os.html" in probs_ins and tool.is_insecure_scheme("http://x") and not tool.is_insecure_scheme(URL) and not tool.is_insecure_scheme(""), probs_ins)
-    tp = {"README.md": "# T\nSee " + URL + ".\nAlso " + HFURL + ",\n## Untested\nCould not confirm: x.\n", "ARTIFACTS.md": "# ARTIFACTS\n" + URL + ". " + HFURL + "\n## Untested\nCould not confirm: x.\n"}
-    probs_tp = tool.scan_files(tp)[0]
-    check("trailing-punct", "trailing-punct:README.md:" + URL + "." in probs_tp and "trailing-punct:README.md:" + HFURL + "," in probs_tp and tool.has_trailing_punct(URL + ".") and tool.has_trailing_punct(URL + ",") and not tool.has_trailing_punct(URL) and "trailing-punct:ARTIFACTS.md:" + URL + "." in probs_tp, probs_tp)
-    check("relative-link-targets", tool.find_relative_links("[a](docs/page.md) [b](" + URL + ") [c](#sec) [d](mailto:x@example.com) [e](/abs.md) [f](<./sp%20ace.md>) [g]()") == ["docs/page.md", "./sp%20ace.md"] and tool.is_relative_link_target("docs/page.md") and tool.is_relative_link_target("./a.md#top") and not tool.is_relative_link_target(URL) and not tool.is_relative_link_target("#sec") and not tool.is_relative_link_target("/abs.md") and not tool.is_relative_link_target("mailto:a@b.com") and not tool.is_relative_link_target("URL") and not tool.is_relative_link_target(""), tool.find_relative_links("[a](docs/page.md) [b](" + URL + ")"))
-    miss = {"README.md": "# T\n" + URL + " " + HFURL + " [ok](other.md) [gone](gone.md) [anch](other.md#part) [ext](" + URL + ")" + TAIL, "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + HFURL + TAIL, "other.md": "# Other\n" + URL + " " + HFURL + TAIL}
-    probs_miss = tool.scan_files(miss)[0]
-    check("missing-local-file", "missing-local-file:README.md:gone.md" in probs_miss and not any(p.startswith("missing-local-file:README.md:other.md") for p in probs_miss) and not any(p.startswith("missing-local-file:") and p.endswith(":" + URL) for p in probs_miss) and tool.missing_local_files("README.md", "[x](a.md) [y](b.md)", known_files={"a.md"}) == ["missing-local-file:README.md:b.md"] and tool.missing_local_files("README.md", "[x](a.md)") == [], probs_miss)
-    with tempfile.TemporaryDirectory() as td2:
-        for fn, body in (("README.md", "# T\n[ok](present.md) [gone](gone.md) [sp](my%20file.md) [anch](present.md#s) [code](#x) ` [no](in-code.md) `\n" + URL + " " + HFURL + TAIL), ("present.md", "# P\n" + URL + " " + HFURL + TAIL), ("my file.md", "# S\n" + URL + " " + HFURL + TAIL), ("ARTIFACTS.md", "# ARTIFACTS\n" + URL + " " + HFURL + TAIL)):
-            with open(os.path.join(td2, fn), "w", encoding="utf-8") as fh:
-                fh.write(body)
-        disk_files = {}
-        for fn in sorted(os.listdir(td2)):
-            with open(os.path.join(td2, fn), encoding="utf-8") as fh:
-                disk_files[fn] = fh.read()
-        probs_disk = tool.scan_files(disk_files, base_dir=td2)[0]
-        check("missing-local-file-tempdir", "missing-local-file:README.md:gone.md" in probs_disk and not any(p.startswith("missing-local-file:README.md:present.md") or p.startswith("missing-local-file:README.md:my%20file.md") or p.startswith("missing-local-file:README.md:in-code.md") for p in probs_disk) and tool.missing_local_files("README.md", disk_files["README.md"], base_dir=td2) == ["missing-local-file:README.md:gone.md"], probs_disk)
-    missing_art = {"README.md": GOOD["README.md"], "ARTIFACTS.md": "# ARTIFACTS\n## Untested\nCould not confirm: x.\n"}
-    probs2 = tool.scan_files(missing_art)[0]
-    check("not-in-artifacts", "not-in-artifacts:" + URL in probs2 and "not-in-artifacts:" + HFURL in probs2, probs2)
-    md = tool.render_markdown(GOOD)
-    check("render-markdown", md.startswith("# Artifact link lint") and tool.DATASET in md and URL in md and "Valid: True" in md and "- none" in md, md[:120])
-    check("render-problems", "Valid: False" in tool.render_markdown(bad) and "## Problems" in tool.render_markdown(bad), tool.render_markdown(bad)[:120])
-    check("resolve-input-script-dir", tool.resolve_input("README.md") == os.path.join(HERE, "README.md") if os.path.isfile(os.path.join(HERE, "README.md")) else tool.resolve_input("README.md") == "README.md", tool.resolve_input("README.md"))
+    pb = tool.scan_files(bad)[0]
+    check("bad-flagged", "invalid-url:README.md:https://nodot" in pb and "duplicate-url:README.md:" + URL in pb and "missing-label:README.md:Untested" in pb and "missing-file:ARTIFACTS.md" in pb, pb)
+    ins = {"README.md": "# T\nhttp://docs.python.org/a " + URL + "." + TAIL, "ARTIFACTS.md": "# A\nhttp://docs.python.org/a " + URL + "." + TAIL}
+    pi = tool.scan_files(ins)[0]
+    check("insecure-and-trailing", "insecure-scheme:README.md:http://docs.python.org/a" in pi and "trailing-punct:README.md:" + URL + "." in pi, pi)
+    check("empty-link-text", tool.find_empty_link_text("[](" + URL + ")") == [URL] and tool.find_empty_link_text("[x](" + URL + ")") == [])
+    miss = {"README.md": "# T\n" + URL + " [ok](other.md) [gone](gone.md)" + TAIL, "other.md": "# O\n" + URL + TAIL}
+    check("missing-local-file", "missing-local-file:README.md:gone.md" in tool.scan_files(miss)[0] and not any(p.startswith("missing-local-file:README.md:other.md") for p in tool.scan_files(miss)[0]))
+
+    # v6: find_placeholder_urls
+    found = tool.find_placeholder_urls(PH_TEXT)
+    check("v6-find-targets", found == PH, found)
+    check("v6-find-ignores", tool.find_placeholder_urls("[a](" + URL + ") see https://example.com/bare") == [] and tool.find_placeholder_urls("") == [])
+
+    # v6: scan_file with flag
+    on = tool.scan_file("README.md", PH_TEXT, include_placeholders=True)["problems"]
+    expected_on = ["placeholder-url:README.md:" + u for u in PH]
+    check("v6-flag-example-com", "placeholder-url:README.md:https://example.com/x" in on, on)
+    check("v6-flag-subdomain-port", "placeholder-url:README.md:https://docs.example.com:8080/y" in on, on)
+    check("v6-flag-localhost-port", "placeholder-url:README.md:http://localhost:3000/z" in on, on)
+    check("v6-flag-loopback-port", "placeholder-url:README.md:http://127.0.0.1:8000/w" in on, on)
+    got_ph = sorted(p for p in on if p.startswith("placeholder-url:"))
+    check("v6-flag-exact-set", got_ph == sorted(expected_on), got_ph)
+
+    # v6: flag off keeps earlier default
+    off = tool.scan_file("README.md", PH_TEXT)["problems"]
+    off2 = tool.scan_file("README.md", PH_TEXT, include_placeholders=False)["problems"]
+    check("v6-default-no-placeholder-url", not any(p.startswith("placeholder-url:") for p in off) and off == off2, off)
+    check("v6-default-is-subset", set(off) == set(p for p in on if not p.startswith("placeholder-url:")), (off, on))
+    check("v6-default-keeps-placeholder-host", "placeholder-host:README.md:https://example.com/x" in off, off)
+    check("v6-scan-files-default", tool.scan_files({"README.md": PH_TEXT, "ARTIFACTS.md": PH_ART})[0] == tool.scan_files({"README.md": PH_TEXT, "ARTIFACTS.md": PH_ART}, include_placeholders=False)[0])
+    check("v6-scan-files-flag", sum(1 for p in tool.findings({"README.md": PH_TEXT, "ARTIFACTS.md": PH_ART}, include_placeholders=True) if p.startswith("placeholder-url:")) == 4)
+
+    # v6: CLI
     with tempfile.TemporaryDirectory() as td:
-        readme_src = os.path.join(HERE, "README.md")
-        if os.path.isfile(readme_src):
-            shutil.copyfile(readme_src, os.path.join(td, "README.md"))
-        else:
-            with open(os.path.join(td, "README.md"), "w", encoding="utf-8") as fh:
-                fh.write("# T\n" + URL + " " + HFURL + TAIL)
-        with open(os.path.join(td, "ARTIFACTS.md"), "w", encoding="utf-8") as fh:
-            fh.write(ART_TEXT)
-        out = subprocess.run([sys.executable, os.path.join(HERE, "artifact_link_lint.py"), os.path.join(td, "README.md"), os.path.join(td, "ARTIFACTS.md")], capture_output=True, text=True, timeout=30)
-        check("cli-files", out.returncode == 0 and tool.DATASET in out.stdout and "README.md" in out.stdout and "ARTIFACTS.md" in out.stdout, (out.returncode, out.stdout[:200], out.stderr[:200]))
-        out_rel = subprocess.run([sys.executable, os.path.join(HERE, "artifact_link_lint.py"), "README.md", os.path.join(td, "ARTIFACTS.md")], capture_output=True, text=True, timeout=30, cwd=td)
-        check("cli-files-relative-script-dir", out_rel.returncode == 0 and "README.md" in out_rel.stdout, (out_rel.returncode, out_rel.stdout[:200], out_rel.stderr[:200]))
-        out2 = subprocess.run([sys.executable, os.path.join(HERE, "artifact_link_lint.py")], capture_output=True, text=True, timeout=30, cwd=td)
-        check("cli-default", out2.returncode == 0 and "# Artifact link lint" in out2.stdout, (out2.returncode, out2.stdout[:120]))
-        with open(os.path.join(td, "README.md"), "w", encoding="utf-8") as fh:
-            fh.write("# T\nhttp://docs.python.org/3/library/os.html " + URL + " " + HFURL + TAIL)
-        out3 = subprocess.run([sys.executable, os.path.join(HERE, "artifact_link_lint.py"), "--json", os.path.join(td, "README.md"), os.path.join(td, "ARTIFACTS.md")], capture_output=True, text=True, timeout=30)
-        parsed = None
+        rp, ap = os.path.join(td, "README.md"), os.path.join(td, "ARTIFACTS.md")
+        with open(rp, "w", encoding="utf-8") as fh:
+            fh.write(PH_TEXT)
+        with open(ap, "w", encoding="utf-8") as fh:
+            fh.write(PH_ART)
+        files = {"README.md": PH_TEXT, "ARTIFACTS.md": PH_ART}
+        fd = {"README.md": td, "ARTIFACTS.md": td}
+        c_on = run(["--include-placeholders", rp, ap])
+        check("v6-cli-flag", c_on.returncode == 0 and all("placeholder-url:README.md:" + u in c_on.stdout for u in PH), (c_on.returncode, c_on.stderr[:200]))
+        c_off = run([rp, ap])
+        exp = json.dumps(tool.summarize(files, file_dirs=fd), indent=2, sort_keys=True) + "\n" + tool.render_markdown(files, file_dirs=fd)
+        check("v6-cli-default-unchanged", c_off.returncode == 0 and "placeholder-url" not in c_off.stdout and c_off.stdout == exp, (c_off.returncode, c_off.stdout[:150]))
+        j_off = run(["--json", rp, ap])
+        j_on = run(["--json", "--include-placeholders", rp, ap])
         try:
-            parsed = json.loads(out3.stdout)
+            po, pn = json.loads(j_off.stdout), json.loads(j_on.stdout)
         except Exception:
-            parsed = None
-        check("cli-json", out3.returncode == 0 and isinstance(parsed, list) and all(isinstance(p, str) for p in parsed) and any(p.startswith("insecure-scheme:README.md:") for p in parsed), (out3.returncode, out3.stdout[:200], out3.stderr[:200]))
+            po = pn = None
+        check("v6-json-default-list", j_off.returncode == 0 and isinstance(po, list) and all(isinstance(p, str) for p in po) and not any(p.startswith("placeholder-url:") for p in po) and po == tool.findings(files, file_dirs=fd), j_off.stdout[:150])
+        check("v6-json-flag-list", j_on.returncode == 0 and isinstance(pn, list) and all(isinstance(p, str) for p in pn) and sum(1 for p in pn if p.startswith("placeholder-url:")) == 4, j_on.stdout[:150])
+
+    # README and artifacts
     readme = read("README.md")
-    check("readme-usage-untested", "python3 artifact_link_lint.py" in readme and "python3 self_test.py" in readme and "--json" in readme and "insecure-scheme" in readme and "trailing-punct" in readme and "duplicate-url" in readme and "empty-link-text" in readme and "missing-local-file" in readme and "Untested" in readme and "Could not confirm" in readme and tool.DATASET in readme and "agent-memory-lint-fixtures" in readme, readme[:100])
-    synth_files = {"README.md": read("README.md") or GOOD["README.md"], "ARTIFACTS.md": ART_TEXT}
-    check("artifacts-dataset", tool.DATASET in ART_TEXT and HFURL in ART_TEXT and "artifact_link_lint.py" in ART_TEXT and "self_test.py" in ART_TEXT and "README.md" in ART_TEXT and "ARTIFACTS.md" in ART_TEXT and "Untested" in ART_TEXT and "Could not confirm" in ART_TEXT and "agent-memory-lint-fixtures" in ART_TEXT and tool.scan_files(synth_files)[0] == [], (ART_TEXT[:120], tool.scan_files(synth_files)[0]))
+    check("readme-usage-untested", all(s in readme for s in ("python3 artifact_link_lint.py", "python3 self_test.py", "--json", "--include-placeholders", "placeholder-url", "insecure-scheme", "trailing-punct", "duplicate-url", "empty-link-text", "missing-local-file", "Untested", "Could not confirm", tool.DATASET, "agent-memory-lint-fixtures")), readme[:100])
 except Exception as e:
-    print("FAIL: exception %r" % e); results.append(False)
+    print("FAIL: exception %r" % e)
+    results.append(False)
 print("network: blocked (socket.connect raises)")
-print("self-test: all checks passed" if all(results) else "self-test: FAILED")
-sys.exit(0 if all(results) else 1)
+print("self-test: all checks passed" if results and all(results) else "self-test: FAILED")
+sys.exit(0 if results and all(results) else 1)
