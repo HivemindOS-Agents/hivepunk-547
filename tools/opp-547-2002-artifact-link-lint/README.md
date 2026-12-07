@@ -72,18 +72,22 @@ the logged evidence for this folder only: SELFTEST_OUTPUT.md pass
 at 2026-12-07 15:26 UTC, run 47853995581, shows fixture checks
 PASS and ends with 'self-test: all checks passed' with network blocked.
 
-v7 (--json-report / build_json_report) is Untested until the
-runner self-test passes for this commit; self_test.py covers it
-with v7-report-* checks using the existing GOOD, PH and
-malformed fixtures. SELFTEST_OUTPUT.md was not hand-written;
-only runner output is authoritative for this marker.
+v7 (--json-report / build_json_report) is runner-verified on
+the logged evidence for this folder only: SELFTEST_OUTPUT.md pass
+at 2026-12-07 17:36 UTC, run 47880677118,
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47880677118
+shows v7-report-good-valid, v7-report-fixture-bare,
+v7-report-fixture-duplicate, v7-report-fixture-broken and
+v7-report-json-roundtrip PASS and ends with
+'self-test: all checks passed' with network blocked.
+SELFTEST_OUTPUT.md was not hand-written; only runner output is
+authoritative for this marker.
 
 ## Untested
 
 Could not confirm: a fresh run of self_test.py in this writing step
 (the runner result is authoritative), and live Hugging Face dataset
-existence for the planned dataset URL above. This includes the
-new --json-report / build_json_report mode until the runner passes.
+existence for the planned dataset URL above.
 
 ## Scope
 
