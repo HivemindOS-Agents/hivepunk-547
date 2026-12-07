@@ -84,7 +84,6 @@ def scan_file(name, text, include_placeholders=False, known_files=None, file_dir
         exists = False
         if known_files is not None:
             exists = path in known_files or os.path.basename(path) in known_files or path in (known_files or {})
-            # known_files may be dict name->text or set of names; also check joined with file dir name
             if not exists and file_dir:
                 exists = os.path.isfile(os.path.join(file_dir, path))
         elif file_dir:
@@ -117,7 +116,6 @@ def scan_files(files, include_placeholders=False, file_dirs=None):
             for u in extract_urls(files[name]):
                 if u not in art_urls:
                     problems.append("not-in-artifacts:%s:%s" % (name, u))
-    # duplicate-url-global: same url in >1 file and not covered by ARTIFACTS.md
     from collections import defaultdict
     where = defaultdict(set)
     for name in sorted(files):
@@ -150,8 +148,6 @@ def render_markdown(files, include_placeholders=False, file_dirs=None):
     return "\n".join(lines)
 
 def build_json_report(files, include_placeholders=False, file_dirs=None):
-    """Offline JSON report (a dict, not the --json list) for existing findings.
-    Deterministic: sorted checks/files, no timestamp, no network."""
     files = files or {}
     problems, details = scan_files(files, include_placeholders=include_placeholders, file_dirs=file_dirs)
     check_counts = {}
