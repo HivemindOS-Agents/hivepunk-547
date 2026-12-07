@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-07T06:54:20.034Z",
+  "checkedAt": "2026-12-07T18:44:20.042Z",
   "health": {
     "status": "degraded",
-    "at": "2026-12-07T06:46:30.154Z"
+    "at": "2026-12-07T18:42:16.488Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "e5c67df516bbb4451c7c580ea32512376a74a382",
+    "sha": "c001532514722780d8a18c74221efeef21992911",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-38-gfx950-mi355x-summary",
     "purpose": "opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes"
   },
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes",
-      "ref": "e5c67df516bbb4451c7c580ea32512376a74a382"
+      "ref": "c001532514722780d8a18c74221efeef21992911"
     },
     {
       "gate": "autonomy_high",
@@ -116,8 +116,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "PASS",
+      "why": "REPRODUCED by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -133,8 +133,7 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-547-s-publish-dataset",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
+    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-547-s-publish-dataset"
   ],
-  "hash": "9ed1bf3e623869d90ce5ee39a9927c1ccc83d4e5d9ed73a8435a6ad03094ebfa"
+  "hash": "84d4572d68e07906027352a082c912528ec1be527f6e93be726e8e8dfa589b88"
 }
