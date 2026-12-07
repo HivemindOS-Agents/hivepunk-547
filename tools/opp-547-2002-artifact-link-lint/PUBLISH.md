@@ -12,10 +12,13 @@ Publish as they are, from tools/opp-547-2002-artifact-link-lint/:
 - artifact_link_lint.py
 - self_test.py
 - data/sample_problems.csv
+- data/malformed_bare_urls.md
+- data/malformed_duplicate_links.md
+- data/malformed_broken_relative_links.md
 
 Condition met before publishing: runner self-test passed alone.
-Latest logged run in tools: 2026-12-07 11:06 UTC, run 47806688160,
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47806688160
+Latest logged run in tools: 2026-12-07 19:52 UTC, run 47904463540,
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47904463540
 ending with 'self-test: all checks passed'.
 Do not hand-write SELFTEST_OUTPUT.md; only runner output counts.
 Do not publish to, replace, or touch agent-memory-lint-fixtures.
@@ -24,8 +27,8 @@ Do not publish to, replace, or touch agent-memory-lint-fixtures.
 
 Could not confirm: live Hugging Face dataset existence, or a fresh
 self-test run in this writing step. Sample data in
- data/sample_problems.csv is synthetic example findings, not live
-links. Nothing was published by this step.
+data/sample_problems.csv and data/malformed_*.md is synthetic
+example findings, not live links. Nothing was published by this step.
 
 Left for owner: run the Publish play with the file list above,
 then confirm the dataset URL is live.
