@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2026-12-06T00:03:24.521Z",
+  "at": "2026-12-07T00:11:33.499Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -51,16 +51,14 @@
       "firstSeen": "2026-11-30T00:09:39.875Z"
     },
     {
-      "id": "wd-547-D8-prf-547-opp-547-1233-nomad-release-checker-1a5cd97",
-      "check": "D8",
-      "name": "proof_unsynced",
-      "severity": "report",
-      "subject": "proofs/prf-547-opp-547-1233-nomad-release-checker-1a5cd97.json",
-      "detail": "Its bundle reads pending while the runner holds a rescore for it.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/proofs/prf-547-opp-547-1233-nomad-release-checker-1a5cd97.json"
-      ],
-      "firstSeen": "2026-12-06T00:03:24.521Z"
+      "id": "wd-547-D2-repair:publish-dataset",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "publish-dataset",
+      "detail": "Its health reads ok while its repair of publish-dataset is ESCALATED and nothing closed it.",
+      "evidence": [],
+      "firstSeen": "2026-12-07T00:11:33.499Z"
     },
     {
       "id": "wd-547-D18-artifacts",
@@ -80,25 +78,25 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "44 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check runner self-test, then Publish play if desired\".",
+      "detail": "47 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: runner run of self_test\".",
       "evidence": [
-        "step 2026-12-05T23:31Z",
-        "step 2026-12-05T21:50Z",
-        "step 2026-12-05T21:17Z",
-        "step 2026-12-05T20:27Z"
+        "step 2026-12-06T23:56Z",
+        "step 2026-12-06T22:52Z",
+        "step 2026-12-06T21:47Z",
+        "step 2026-12-06T20:42Z"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-547-D2-repair:publish-dataset",
-      "check": "D2",
-      "subject": "publish-dataset",
-      "firstSeen": "2026-12-03T00:00:48.405Z"
+      "id": "wd-547-D8-prf-547-opp-547-1233-nomad-release-checker-1a5cd97",
+      "check": "D8",
+      "subject": "proofs/prf-547-opp-547-1233-nomad-release-checker-1a5cd97.json",
+      "firstSeen": "2026-12-06T00:03:24.521Z"
     }
   ],
   "said": "4 found",
-  "requests": 24,
-  "elapsedMs": 3422
+  "requests": 22,
+  "elapsedMs": 3541
 }
