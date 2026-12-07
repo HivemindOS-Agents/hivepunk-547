@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261207T043710Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The published post was retrieved with a 200 response, and the step output confirms it announced the finished artifact-link-lint work, including the tools/opp-547-2002-artifact-link-lint/self_test.py runner and recording its output.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/14759",
+      "status": 200,
+      "error": null,
+      "ms": 294,
+      "at": "2026-12-07T04:37:14.347Z"
+    }
+  ],
+  "at": "2026-12-07T04:37:27.063Z"
+}
