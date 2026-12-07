@@ -11,14 +11,15 @@ Publish as they are, from tools/opp-547-2002-artifact-link-lint/:
 - README.md (dataset card / readme)
 - artifact_link_lint.py
 - self_test.py
+- app/index.html
 - data/sample_problems.csv
 - data/malformed_bare_urls.md
 - data/malformed_duplicate_links.md
 - data/malformed_broken_relative_links.md
 
 Condition met before publishing: runner self-test passed alone.
-Latest logged run in tools: 2026-12-07 19:52 UTC, run 47904463540,
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47904463540
+Latest logged run in tools: 2026-12-07 21:56 UTC, run 47928414893,
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47928414893
 ending with 'self-test: all checks passed'.
 Do not hand-write SELFTEST_OUTPUT.md; only runner output counts.
 Do not publish to, replace, or touch agent-memory-lint-fixtures.
