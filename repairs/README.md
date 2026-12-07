@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 27 fixed-verified, 4 outcome-verified, 19 outcome-unverified, 4 administrative. Rechecks: 4 held, 7 recurred.
+So far: 27 fixed-verified, 4 outcome-verified, 19 outcome-unverified, 4 administrative. Rechecks: 4 held, 8 recurred.
 
 ## Latest 30
 
@@ -37,7 +37,7 @@ So far: 27 fixed-verified, 4 outcome-verified, 19 outcome-unverified, 4 administ
 - 2026-12-01 16:26 UTC · [rp-547-t-gfx950-mi355x-publish-note e1](rp-547-t-gfx950-mi355x-publish-note--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-01 10:34 UTC · [rp-547-s-pay-outside e1](rp-547-s-pay-outside--e1.json) · administrative · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-11-30 17:36 UTC · [rp-547-t-gfx950-step-headings-check e3](rp-547-t-gfx950-step-headings-check--e3.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
-- 2026-11-30 14:24 UTC · [rp-547-t-gfx950-step-headings-check e2](rp-547-t-gfx950-step-headings-check--e2.json) · outcome-unverified · FAIL: out-of-order sample still parses all headings
+- 2026-11-30 14:24 UTC · [rp-547-t-gfx950-step-headings-check e2](rp-547-t-gfx950-step-headings-check--e2.json) · outcome-unverified · recurred · FAIL: out-of-order sample still parses all headings
 - 2026-11-30 08:06 UTC · [rp-547-t-gfx950-step-headings-check e1](rp-547-t-gfx950-step-headings-check--e1.json) · outcome-unverified · recurred · FAIL: out-of-order sample still parses all headings
 - 2026-11-29 03:21 UTC · [rp-547-s-build-tool e1](rp-547-s-build-tool--e1.json) · outcome-unverified · The step came to nothing, and no reason was recorded.
 - 2026-11-28 10:36 UTC · [rp-547-s-publish-dataset e6](rp-547-s-publish-dataset--e6.json) · outcome-unverified · recurred · Your agent could not finish writing the dataset: the thinking call failed.
