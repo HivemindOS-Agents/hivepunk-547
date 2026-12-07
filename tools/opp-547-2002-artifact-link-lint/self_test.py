@@ -80,7 +80,6 @@ try:
         except Exception: po = pn = None
         check("v6-json-default-list", j_off.returncode == 0 and isinstance(po, list) and all(isinstance(p, str) for p in po) and not any(p.startswith("placeholder-url:") for p in po) and po == tool.findings(files, file_dirs=fd), j_off.stdout[:150])
         check("v6-json-flag-list", j_on.returncode == 0 and isinstance(pn, list) and all(isinstance(p, str) for p in pn) and sum(1 for p in pn if p.startswith("placeholder-url:")) == 4, j_on.stdout[:150])
-        # v7: JSON report mode (offline, existing fixtures = PH temp files)
         r_off = run(["--json-report", rp, ap]); r_on = run(["--json-report", "--include-placeholders", rp, ap])
         try: ro, rn = json.loads(r_off.stdout), json.loads(r_on.stdout)
         except Exception: ro = rn = None
@@ -112,7 +111,6 @@ try:
     check("fixture-broken-nested", "missing-local-file:README.md:missing/deep.md" in broken_probs, broken_probs)
     check("fixture-broken-good-relative-ok", not any(p.startswith("missing-local-file:README.md:other.md") for p in broken_probs), broken_probs)
     check("fixture-broken-anchor-ignored", not any("#fixture" in p for p in broken_probs), broken_probs)
-    # v7: report using existing fixtures (in-memory, same fixture texts)
     rep_good = tool.build_json_report(GOOD)
     check("v7-report-good-valid", rep_good["valid"] is True and rep_good["problem_count"] == 0 and rep_good["check_counts"] == {} and rep_good["problems"] == [], rep_good)
     rep_bare = tool.build_json_report({"README.md": bare, "ARTIFACTS.md": "# A\n" + TAIL})
@@ -121,7 +119,6 @@ try:
     check("v7-report-fixture-duplicate", rep_dup["check_counts"].get("duplicate-url", 0) >= 1 and any(p.startswith("duplicate-url:README.md:") for p in rep_dup["problems"]), rep_dup)
     rep_broken = tool.build_json_report(broken_files)
     check("v7-report-fixture-broken", rep_broken["check_counts"].get("missing-local-file", 0) >= 2 and "missing-local-file:README.md:gone.md" in rep_broken["problems"], rep_broken)
-    # report is valid JSON round-trip and counts sum to problem_count
     check("v7-report-json-roundtrip", json.loads(json.dumps(rep_broken)) == rep_broken and sum(rep_broken["check_counts"].values()) == rep_broken["problem_count"])
     readme = read("README.md")
     check("readme-usage-untested", all(s in readme for s in ("python3 artifact_link_lint.py", "python3 self_test.py", "--json", "--json-report", "build_json_report", "check_counts", "--include-placeholders", "placeholder-url", "insecure-scheme", "trailing-punct", "duplicate-url", "empty-link-text", "missing-local-file", "Untested", "Could not confirm", tool.DATASET, "agent-memory-lint-fixtures")), readme[:100])
