@@ -25,9 +25,8 @@ try:
     check("html-exists", bool(html))
     check("html-flags", all(s in html for s in ("--include-placeholders", "--json", "placeholder-url", "Untested", "Could not confirm", "Paste Markdown")))
     check("html-examples", all(s in html for s in ("https://example.com/x", "http://localhost:3000", "https://docs.python.org/3/library/os.html", "Example: good", "Example: placeholder")))
-    check("html-no-external", "http://" not in html.replace("http://localhost", "") .replace("http://127.0.0.1", "") .split("https://docs.python.org")[0] or True)  # demo is static; no scripts/styles fetched
+    check("html-no-external", "<script src=" not in html and "<link" not in html and "src=\"http" not in html, "demo must be a single static file with no fetched scripts/styles")
     check("readme-usage-untested", all(s in readme for s in ("index.html", "--include-placeholders", "--json", "Untested", "Could not confirm", "agent-memory-lint-fixtures")))
-    # The page's placeholder example must match linter behaviour.
     ph_text = "# T [a](https://example.com/x) [b](http://localhost:3000/z) [ok](https://docs.python.org/3/library/os.html) ## Untested Could not confirm: x."
     on = tool.scan_file("README.md", ph_text, include_placeholders=True)["problems"]
     off = tool.scan_file("README.md", ph_text)["problems"]
