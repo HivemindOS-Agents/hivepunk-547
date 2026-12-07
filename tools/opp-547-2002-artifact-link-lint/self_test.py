@@ -20,6 +20,10 @@ def read(name):
     return open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
 
 
+def read_data(name):
+    return read(os.path.join("data", name))
+
+
 def run(args, cwd=None):
     return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=cwd)
 
@@ -97,6 +101,31 @@ try:
             po = pn = None
         check("v6-json-default-list", j_off.returncode == 0 and isinstance(po, list) and all(isinstance(p, str) for p in po) and not any(p.startswith("placeholder-url:") for p in po) and po == tool.findings(files, file_dirs=fd), j_off.stdout[:150])
         check("v6-json-flag-list", j_on.returncode == 0 and isinstance(pn, list) and all(isinstance(p, str) for p in pn) and sum(1 for p in pn if p.startswith("placeholder-url:")) == 4, j_on.stdout[:150])
+
+    # synthetic malformed-link fixtures under data/
+    bare = read_data("malformed_bare_urls.md")
+    dup = read_data("malformed_duplicate_links.md")
+    broken = read_data("malformed_broken_relative_links.md")
+    check("fixture-bare-exists", "SYNTHETIC FIXTURE" in bare and "https://nodot" in bare, bare[:100])
+    check("fixture-duplicate-exists", "SYNTHETIC FIXTURE" in dup and dup.count(URL) >= 2, dup[:100])
+    check("fixture-broken-exists", "SYNTHETIC FIXTURE" in broken and "gone.md" in broken and "missing/deep.md" in broken, broken[:100])
+    bare_urls = tool.extract_urls(bare)
+    check("fixture-bare-extract", URL in bare_urls and "https://nodot" in bare_urls and "http://docs.python.org/a" in bare_urls, bare_urls)
+    bare_probs = tool.scan_file("malformed_bare_urls.md", bare)["problems"]
+    check("fixture-bare-invalid", "invalid-url:malformed_bare_urls.md:https://nodot" in bare_probs, bare_probs)
+    check("fixture-bare-insecure", "insecure-scheme:malformed_bare_urls.md:http://docs.python.org/a" in bare_probs, bare_probs)
+    check("fixture-bare-placeholder-host", "placeholder-host:malformed_bare_urls.md:https://example.com/bare-fixture" in bare_probs, bare_probs)
+    check("fixture-bare-valid-not-invalid", "invalid-url:malformed_bare_urls.md:" + URL not in bare_probs, bare_probs)
+    dup_probs = tool.scan_file("malformed_duplicate_links.md", dup)["problems"]
+    check("fixture-duplicate-url", "duplicate-url:malformed_duplicate_links.md:" + URL in dup_probs, dup_probs)
+    check("fixture-duplicate-unique-clean", "duplicate-url:malformed_duplicate_links.md:https://docs.python.org/3/library/path.html" not in dup_probs, dup_probs)
+    check("fixture-duplicate-extract-count", tool.extract_urls(dup).count(URL) >= 2, tool.extract_urls(dup))
+    broken_files = {"README.md": broken, "other.md": "# O\n" + URL + TAIL}
+    broken_probs = tool.scan_files(broken_files)[0]
+    check("fixture-broken-gone", "missing-local-file:README.md:gone.md" in broken_probs, broken_probs)
+    check("fixture-broken-nested", "missing-local-file:README.md:missing/deep.md" in broken_probs, broken_probs)
+    check("fixture-broken-good-relative-ok", not any(p.startswith("missing-local-file:README.md:other.md") for p in broken_probs), broken_probs)
+    check("fixture-broken-anchor-ignored", not any("#fixture" in p for p in broken_probs), broken_probs)
 
     # README and artifacts
     readme = read("README.md")
