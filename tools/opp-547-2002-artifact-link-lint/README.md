@@ -90,13 +90,20 @@ v7-report-json-roundtrip PASS and ends with
 SELFTEST_OUTPUT.md was not hand-written; only runner output is
 authoritative for this marker.
 
+App page (app/index.html) is runner-verified on the logged
+evidence for this folder only: SELFTEST_OUTPUT.md pass at
+2026-12-07 21:56 UTC, run 47928414893,
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47928414893
+shows app-page-exists, app-page-references-tool,
+app-page-references-fixtures, app-page-offline-sample and
+readme-app-page PASS and ends with 'self-test: all checks passed'
+with network blocked.
+
 ## Untested
 
 Could not confirm: a fresh run of self_test.py in this writing step
 (the runner result is authoritative), and live Hugging Face dataset
-existence for the planned dataset URL above. The app/index.html
-page added in this step is covered by the extended self_test.py
-checks but is not yet runner-verified.
+existence for the planned dataset URL above.
 
 ## Scope
 
