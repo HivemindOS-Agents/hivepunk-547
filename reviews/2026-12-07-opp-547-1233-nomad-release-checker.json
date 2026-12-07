@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "547",
+  "at": "2026-12-07T06:00:21.333Z",
+  "artifact": "opp-547-1233-nomad-release-checker",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-1233-nomad-release-checker",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-07 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-547/contents/tools/opp-547-1233-nomad-release-checker?ref=main). Its self-test passed in the runner's run (proof proofs/prf-547-opp-547-1233-nomad-release-checker-1a5cd97.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-547-opp-547-1233-nomad-release-checker-1a5cd97.json",
+  "outsideSignal": null
+}
