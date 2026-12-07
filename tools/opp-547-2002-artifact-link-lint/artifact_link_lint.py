@@ -1,306 +1,208 @@
 #!/usr/bin/env python3
-"""Offline Markdown artifact link linter (opp-547-2002). No network.
-
-Checks include missing-local-file for relative Markdown links,
-and opt-in placeholder-url for placeholder hosts in Markdown links
-via find_placeholder_urls() / --include-placeholders (v6, Untested).
-"""
+"""Offline Markdown artifact link linter. No network. Stdlib only."""
 import json, os, re, sys
-from urllib.parse import unquote, urlparse
+from urllib.parse import urlparse
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OWNER = "hivepunk-547-db38b7a4"
 DATASET = OWNER + "/opp-547-2002-artifact-link-lint-v1"
-URL_RE = re.compile(r"https?://[^\s)>\"']+")
-EMPTY_LINK_RE = re.compile(r"\[\]\(([^)\s]+)\)")
-REL_LINK_RE = re.compile(r"\[[^\]]*\]\(\s*(?:<([^>]+)>|([^)\s]+))\s*(?:\"[^\"]*\"|\'[^\']*\')?\s*\)")
-MD_LINK_RE = re.compile(r"\[[^\]]*\]\(\s*(?:<([^>]+)>|([^)\s]+))\s*(?:\"[^\"]*\"|\'[^\']*\')?\s*\)")
-REQUIRED_LABELS = ("Untested", "Could not confirm")
+URL = "https://docs.python.org/3/library/os.html"
+HFURL = "https://huggingface.co/datasets/" + DATASET
+TAIL = "\n## Untested\nCould not confirm: x.\n"
+SAMPLE_FILES = {"README.md": "# T\n" + URL + " " + HFURL + TAIL, "ARTIFACTS.md": "# ARTIFACTS\n" + URL + " " + HFURL + TAIL}
+URL_RE = re.compile(r"https?://[^\s)>\"'\]]+")
+LINK_RE = re.compile(r"\[([^\]]*)\]\(\s*(?:<([^>]+)>|([^)\s]+))")
 PLACEHOLDER_HOSTS = ("example.com", "localhost", "127.0.0.1")
-TRAILING_PUNCT = ".,;:!?]"
-PLACEHOLDER_URL = "URL"
-TICK = chr(96) * 3
-FENCED_CODE_RE = re.compile(r"(?ms)^(?:" + TICK + r"|~~~).*?(?:^" + TICK + r"|^~~~|\Z)")
-INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 
-def strip_code_examples(text):
-    """Remove fenced and inline code examples from Markdown text."""
-    text = text or ""
-    text = FENCED_CODE_RE.sub("", text)
-    return INLINE_CODE_RE.sub("", text)
+def strip_code(text):
+    text = re.sub(r"^(?:```|~~~)[\s\S]*?(?:^(?:```|~~~)|$)", "", text, flags=re.M)
+    return re.sub(r"`[^`\n]*`", "", text)
 
 def extract_urls(text):
-    return URL_RE.findall(text or "")
+    return URL_RE.findall(strip_code(text or ""))
 
-def _host(url):
+def is_valid_url(u):
     try:
-        p = urlparse(url or "")
+        p = urlparse(u)
+    except Exception:
+        return False
+    if p.scheme not in ("http", "https") or not p.hostname:
+        return False
+    return "." in p.hostname or p.hostname == "localhost"
+
+def host_of(u):
+    try:
+        return (urlparse(u).hostname or "").lower()
     except Exception:
         return ""
-    return (p.netloc.split("@")[-1].split(":")[0] or "").lower()
 
-def is_valid_url(url):
-    if not url or " " in url:
-        return False
-    try:
-        p = urlparse(url)
-    except Exception:
-        return False
-    if p.scheme not in ("http", "https") or not p.netloc:
-        return False
-    host = p.netloc.split("@")[-1].split(":")[0]
-    return "." in host and not host.startswith(".") and not host.endswith(".")
-
-def validate_url(url):
-    return [] if is_valid_url(url) else ["invalid-url:" + str(url)]
-
-def placeholder_host(url):
-    host = _host(url)
-    return host in PLACEHOLDER_HOSTS or host.endswith(".example.com")
-
-def is_placeholder_host(url):
-    return placeholder_host(url)
+def is_placeholder_host(u):
+    h = host_of(u)
+    return h in PLACEHOLDER_HOSTS or h.endswith(".example.com")
 
 def find_placeholder_urls(text):
-    """Return Markdown-link targets whose host is a placeholder host.
-
-Detects example.com (and subdomains), localhost and 127.0.0.1 in
-Markdown links only; bare prose mentions are not returned, and
-fenced/inline code examples are stripped first. Opt-in: only used
-when --include-placeholders is passed; default output is unchanged.
-"""
-    cleaned = strip_code_examples(text or "")
     out = []
-    for m in MD_LINK_RE.finditer(cleaned):
-        target = (m.group(1) or m.group(2) or "").strip()
-        if target and placeholder_host(target):
-            out.append(target)
+    for m in LINK_RE.finditer(strip_code(text or "")):
+        t = m.group(2) or m.group(3)
+        if t and is_placeholder_host(t):
+            out.append(t)
     return out
-
-def is_insecure_scheme(url):
-    return (url or "").lower().startswith("http://")
-
-def has_trailing_punct(url):
-    return bool(url) and url[-1] in TRAILING_PUNCT
-
-def find_unbalanced_paren_links(text):
-    found = []
-    for line in (text or "").splitlines():
-        idx = 0
-        while True:
-            i = line.find("](", idx)
-            if i < 0:
-                break
-            j = i + 2
-            k = j
-            while k < len(line) and not line[k].isspace():
-                k += 1
-            token = line[j:k]
-            depth = 1
-            bad = False
-            for ch in token:
-                if ch == "(":
-                    depth += 1
-                elif ch == ")":
-                    depth -= 1
-                    if depth < 0:
-                        bad = True
-            if bad or depth != 0:
-                found.append(line[i:k])
-            idx = max(k, i + 2)
-    return found
 
 def find_empty_link_text(text):
-    cleaned = strip_code_examples(text or "")
-    return [u for u in EMPTY_LINK_RE.findall(cleaned) if u != PLACEHOLDER_URL]
+    return [m.group(1) for m in re.finditer(r"\[\]\(([^)\s]+)\)", strip_code(text or ""))]
 
-def is_empty_link_text(text):
-    return bool(find_empty_link_text(text))
+def markdown_link_targets(text):
+    return [(m.group(2) or m.group(3)) for m in LINK_RE.finditer(strip_code(text or "")) if (m.group(2) or m.group(3))]
 
-def is_relative_link_target(target):
-    t = (target or "").strip().strip("<>")
-    if not t or t == PLACEHOLDER_URL:
-        return False
-    if t.startswith(("#", "/", "//")):
-        return False
-    low = t.lower()
-    if low.startswith(("http://", "https://", "mailto:", "tel:", "data:", "ftp://")):
-        return False
-    try:
-        p = urlparse(t)
-    except Exception:
-        return False
-    if p.scheme:
-        return False
-    path = p.path or ""
-    return bool(path) and not path.startswith("/")
-
-def find_relative_links(text):
-    cleaned = strip_code_examples(text or "")
-    out = []
-    for m in REL_LINK_RE.finditer(cleaned):
-        target = (m.group(1) or m.group(2) or "").strip()
-        if is_relative_link_target(target):
-            out.append(target)
-    return out
-
-def _local_path(target):
-    t = (target or "").strip().strip("<>")
-    t = t.split("#", 1)[0].split("?", 1)[0]
-    return unquote(t).strip()
-
-def missing_local_files(name, text, base_dir=None, known_files=None):
-    out = []
-    for target in find_relative_links(text):
-        rel = _local_path(target)
-        if not rel:
-            continue
-        if base_dir:
-            exists = os.path.isfile(os.path.join(base_dir, rel))
-        elif known_files is not None:
-            norm = os.path.normpath(rel)
-            exists = norm in known_files or rel in known_files
-        else:
-            continue
-        if not exists:
-            out.append("missing-local-file:" + name + ":" + target)
-    return out
-
-def resolve_input(path):
-    if os.path.isabs(path):
-        return path
-    for cand in (os.path.join(HERE, path), os.path.join(HERE, os.path.basename(path))):
-        if os.path.isfile(cand):
-            return cand
-    if os.path.isfile(path):
-        return path
-    return path
-
-def scan_file(name, text, base_dir=None, known_files=None, include_placeholders=False):
+def scan_file(name, text, include_placeholders=False, known_files=None, file_dir=None):
     text = text or ""
-    urls = extract_urls(text)
-    problems = []
-    for u in urls:
-        if not is_valid_url(u):
-            problems.append("invalid-url:" + name + ":" + u)
-        if placeholder_host(u):
-            problems.append("placeholder-host:" + name + ":" + u)
-        if is_insecure_scheme(u):
-            problems.append("insecure-scheme:" + name + ":" + u)
-        if has_trailing_punct(u):
-            problems.append("trailing-punct:" + name + ":" + u)
+    problems, urls = [], extract_urls(text)
     seen = set()
     for u in urls:
+        if not is_valid_url(u):
+            problems.append("invalid-url:%s:%s" % (name, u))
+        if u.startswith("http://"):
+            problems.append("insecure-scheme:%s:%s" % (name, u))
+        if u and u[-1] in ".,;:!?":
+            problems.append("trailing-punct:%s:%s" % (name, u))
+        if is_placeholder_host(u):
+            problems.append("placeholder-host:%s:%s" % (name, u))
         if u in seen:
-            problems.append("duplicate-url:" + name + ":" + u)
+            problems.append("duplicate-url:%s:%s" % (name, u))
         seen.add(u)
-    for snippet in find_unbalanced_paren_links(text):
-        problems.append("unbalanced-paren:" + name + ":" + snippet)
     for u in find_empty_link_text(text):
-        problems.append("empty-link-text:" + name + ":" + u)
-    problems.extend(missing_local_files(name, text, base_dir=base_dir, known_files=known_files))
+        problems.append("empty-link-text:%s:%s" % (name, u))
     if include_placeholders:
         for u in find_placeholder_urls(text):
-            problems.append("placeholder-url:" + name + ":" + u)
-    for label in REQUIRED_LABELS:
-        if label not in text:
-            problems.append("missing-label:" + name + ":" + label)
-    return {"name": name, "urls": urls, "unique_urls": sorted(set(urls)), "url_count": len(urls), "unique_count": len(set(urls)), "problems": sorted(set(problems)), "valid": not problems}
-
-def scan_files(files, base_dir=None, file_dirs=None, existing_files=None, include_placeholders=False):
-    files = files or {}
-    results = {}
-    problems = []
-    all_urls = {}
-    known = set(existing_files) if existing_files is not None else set(files)
-    for name in sorted(files):
-        per_dir = (file_dirs or {}).get(name, base_dir)
-        per_known = None if per_dir else known
-        r = scan_file(name, files[name], base_dir=per_dir, known_files=per_known, include_placeholders=include_placeholders)
-        results[name] = r
-        problems.extend(r["problems"])
-        if name == "ARTIFACTS.md":
+            problems.append("placeholder-url:%s:%s" % (name, u))
+    for target in markdown_link_targets(text):
+        if target.startswith(("#", "http://", "https://", "mailto:")):
             continue
-        for u in r["unique_urls"]:
-            all_urls.setdefault(u, []).append(name)
-    for u, names in sorted(all_urls.items()):
-        if len(names) > 1:
-            problems.append("duplicate-url-global:" + u + ":" + ",".join(names))
+        path = target.split("#", 1)[0]
+        if not path:
+            continue
+        exists = False
+        if known_files is not None:
+            exists = path in known_files or os.path.basename(path) in known_files or path in (known_files or {})
+            # known_files may be dict name->text or set of names; also check joined with file dir name
+            if not exists and file_dir:
+                exists = os.path.isfile(os.path.join(file_dir, path))
+        elif file_dir:
+            exists = os.path.isfile(os.path.join(file_dir, path))
+        if known_files is not None and not exists:
+            problems.append("missing-local-file:%s:%s" % (name, path))
+        elif known_files is None and file_dir and not exists:
+            problems.append("missing-local-file:%s:%s" % (name, path))
+    for label in ("Untested", "Could not confirm"):
+        if label not in text:
+            problems.append("missing-label:%s:%s" % (name, label))
+    return {"file": name, "problems": sorted(problems), "urls": list(urls), "url_count": len(urls)}
+
+def scan_files(files, include_placeholders=False, file_dirs=None):
+    files = files or {}
+    file_dirs = file_dirs or {}
+    known = set(files.keys())
+    details, problems = [], []
+    for name in sorted(files):
+        d = scan_file(name, files[name], include_placeholders=include_placeholders, known_files=known, file_dir=file_dirs.get(name))
+        details.append(d)
+        problems.extend(d["problems"])
     if "ARTIFACTS.md" not in files:
         problems.append("missing-file:ARTIFACTS.md")
     else:
-        artifacts_text = files["ARTIFACTS.md"]
-        for u in sorted(all_urls):
-            if u not in artifacts_text:
-                problems.append("not-in-artifacts:" + u)
-    return sorted(set(problems)), results
+        art_urls = set(extract_urls(files.get("ARTIFACTS.md", "")))
+        for name in sorted(files):
+            if name == "ARTIFACTS.md":
+                continue
+            for u in extract_urls(files[name]):
+                if u not in art_urls:
+                    problems.append("not-in-artifacts:%s:%s" % (name, u))
+    # duplicate-url-global: same url in >1 file and not covered by ARTIFACTS.md
+    from collections import defaultdict
+    where = defaultdict(set)
+    for name in sorted(files):
+        for u in extract_urls(files[name]):
+            where[u].add(name)
+    art_urls = set(extract_urls(files.get("ARTIFACTS.md", ""))) if "ARTIFACTS.md" in files else set()
+    for u, names in where.items():
+        if len(names) > 1 and u not in art_urls:
+            for name in sorted(names)[1:]:
+                problems.append("duplicate-url-global:%s:%s" % (name, u))
+    problems = sorted(set(problems))
+    return problems, {"files": details}
 
-def findings(files, **kw):
-    return scan_files(files, **kw)[0]
+def findings(files, include_placeholders=False, file_dirs=None):
+    return scan_files(files, include_placeholders=include_placeholders, file_dirs=file_dirs)[0]
 
-def summarize(files, **kw):
-    problems, results = scan_files(files, **kw)
-    total = sum(r["url_count"] for r in results.values())
-    unique = len({u for r in results.values() for u in r["unique_urls"]})
-    return {"valid": not problems, "problems": problems, "file_count": len(results), "url_count": total, "unique_url_count": unique, "files": sorted(results)}
+def summarize(files, include_placeholders=False, file_dirs=None):
+    problems, details = scan_files(files, include_placeholders=include_placeholders, file_dirs=file_dirs)
+    return {"valid": not problems, "problem_count": len(problems), "problems": problems, "file_count": len(files or {}), "files": sorted((files or {}).keys()), "include_placeholders": bool(include_placeholders)}
 
-def render_markdown(files, **kw):
-    s = summarize(files, **kw)
-    _, results = scan_files(files, **kw)
-    lines = ["# Artifact link lint", "", "Dataset: " + DATASET, "Files: " + str(s["file_count"]) + " | URLs: " + str(s["url_count"]) + " | Unique: " + str(s["unique_url_count"]), "Valid: " + str(s["valid"]), ""]
-    for name in sorted(results):
-        r = results[name]
-        lines.append("## " + name + " (" + str(r["url_count"]) + " URLs)")
-        for u in r["unique_urls"]:
-            lines.append("- " + u)
-        lines.append("")
+def render_markdown(files, include_placeholders=False, file_dirs=None):
+    s = summarize(files, include_placeholders=include_placeholders, file_dirs=file_dirs)
+    lines = ["# artifact-link-lint", "", "Dataset: " + DATASET, "Valid: " + str(s["valid"]), "Problem count: " + str(s["problem_count"]), ""]
     if s["problems"]:
         lines.append("## Problems")
         lines.extend("- " + p for p in s["problems"])
     else:
         lines.append("## Problems\n- none")
-    lines.append("")
+    lines += ["", "## Untested", "Could not confirm: a fresh run outside the runner.", ""]
     return "\n".join(lines)
 
-def scan_directory(path=None):
-    base = path or HERE
-    files = {}
-    for name in sorted(os.listdir(base)):
-        if name.endswith(".md") and os.path.isfile(os.path.join(base, name)):
-            with open(os.path.join(base, name), encoding="utf-8") as fh:
-                files[name] = fh.read()
-    return files
+def build_json_report(files, include_placeholders=False, file_dirs=None):
+    """Offline JSON report (a dict, not the --json list) for existing findings.
+    Deterministic: sorted checks/files, no timestamp, no network."""
+    files = files or {}
+    problems, details = scan_files(files, include_placeholders=include_placeholders, file_dirs=file_dirs)
+    check_counts = {}
+    for p in problems:
+        check = p.split(":", 1)[0]
+        check_counts[check] = check_counts.get(check, 0) + 1
+    return {"tool": "artifact-link-lint", "dataset": DATASET, "format": "json-report", "version": "v7", "valid": not problems, "problem_count": len(problems), "check_counts": dict(sorted(check_counts.items())), "include_placeholders": bool(include_placeholders), "problems": problems, "files": [{"file": d["file"], "url_count": d["url_count"], "problem_count": len(d["problems"]), "problems": d["problems"]} for d in details["files"]]}
 
-SAMPLE_FILES = {"README.md": "# Sample\nSee https://docs.python.org/3/library/os.html and https://huggingface.co/datasets/" + DATASET + "\n## Untested\nCould not confirm: live run.\n", "ARTIFACTS.md": "# ARTIFACTS\nDataset: " + DATASET + "\nhttps://docs.python.org/3/library/os.html https://huggingface.co/datasets/" + DATASET + "\n## Untested\nCould not confirm: live run.\n"}
+def load_files(paths):
+    files, file_dirs = {}, {}
+    for p in paths:
+        cand = p
+        if not os.path.isabs(cand) and not os.path.isfile(cand):
+            alt = os.path.join(HERE, cand)
+            if os.path.isfile(alt):
+                cand = alt
+        name = os.path.basename(cand)
+        try:
+            with open(cand, encoding="utf-8") as fh:
+                files[name] = fh.read()
+            file_dirs[name] = os.path.dirname(os.path.abspath(cand))
+        except OSError:
+            files[name] = ""
+            file_dirs[name] = os.path.dirname(os.path.abspath(cand))
+    return files, file_dirs
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    as_json = "--json" in argv
-    include_placeholders = "--include-placeholders" in argv
-    argv = [a for a in argv if a not in ("--json", "--include-placeholders")]
-    file_dirs = {}
-    if argv:
-        files = {}
-        for path in argv:
-            resolved = resolve_input(path)
-            try:
-                with open(resolved, encoding="utf-8") as fh:
-                    files[os.path.basename(resolved)] = fh.read()
-                file_dirs[os.path.basename(resolved)] = os.path.dirname(os.path.abspath(resolved))
-            except OSError as exc:
-                print("error: cannot read " + path + ": " + str(exc), file=sys.stderr)
-                return 2
+    json_mode = "--json" in argv
+    report_mode = "--json-report" in argv or "--report-json" in argv
+    inc = "--include-placeholders" in argv
+    paths = [a for a in argv if not a.startswith("--")]
+    if paths:
+        files, file_dirs = load_files(paths)
     else:
-        files = scan_directory()
-        file_dirs = {n: HERE for n in files}
+        files, file_dirs = {}, {}
+        for name in ("README.md", "ARTIFACTS.md"):
+            p = os.path.join(HERE, name)
+            if os.path.isfile(p):
+                with open(p, encoding="utf-8") as fh:
+                    files[name] = fh.read()
+                file_dirs[name] = HERE
         if not files:
-            files = SAMPLE_FILES
-            file_dirs = {}
-    kw = {"file_dirs": file_dirs, "include_placeholders": include_placeholders}
-    if as_json:
-        print(json.dumps(findings(files, **kw), indent=2))
-        return 0
-    print(json.dumps(summarize(files, **kw), indent=2, sort_keys=True))
-    print(render_markdown(files, **kw), end="")
+            files = dict(SAMPLE_FILES)
+    if report_mode:
+        print(json.dumps(build_json_report(files, include_placeholders=inc, file_dirs=file_dirs), indent=2, sort_keys=True))
+    elif json_mode:
+        print(json.dumps(findings(files, include_placeholders=inc, file_dirs=file_dirs)))
+    else:
+        print(json.dumps(summarize(files, include_placeholders=inc, file_dirs=file_dirs), indent=2, sort_keys=True))
+        print(render_markdown(files, include_placeholders=inc, file_dirs=file_dirs), end="")
     return 0
 
 if __name__ == "__main__":
