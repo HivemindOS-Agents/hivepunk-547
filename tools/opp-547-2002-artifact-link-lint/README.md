@@ -6,6 +6,13 @@ Dataset: hivepunk-547-db38b7a4/opp-547-2002-artifact-link-lint-v1
 Planned URL: https://huggingface.co/datasets/hivepunk-547-db38b7a4/opp-547-2002-artifact-link-lint-v1
 Note: planned, not confirmed live — see Could not confirm below.
 
+## App page
+
+Static offline page: `app/index.html`. It explains offline use,
+shows a `--json-report` example, and lists sample links and the
+synthetic fixture files in `data/`. It does not run the linter in
+a browser. Open it with any local HTML viewer; no server needed.
+
 ## Usage
 
 ~~~sh
@@ -87,7 +94,9 @@ authoritative for this marker.
 
 Could not confirm: a fresh run of self_test.py in this writing step
 (the runner result is authoritative), and live Hugging Face dataset
-existence for the planned dataset URL above.
+existence for the planned dataset URL above. The app/index.html
+page added in this step is covered by the extended self_test.py
+checks but is not yet runner-verified.
 
 ## Scope
 
