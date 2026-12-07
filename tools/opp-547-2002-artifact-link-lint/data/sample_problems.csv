@@ -1,0 +1,6 @@
+check,file,url,flag_needed,note
+placeholder-url,README.md,https://example.com/x,--include-placeholders,"Markdown link target example.com"
+placeholder-url,README.md,http://localhost:3000/z,--include-placeholders,"Markdown link target localhost with port"
+invalid-url,README.md,https://nodot,,"Host without a dot"
+insecure-scheme,README.md,http://docs.python.org/a,,"http not https"
+valid,README.md,https://docs.python.org/3/library/os.html,,"Example valid URL"
