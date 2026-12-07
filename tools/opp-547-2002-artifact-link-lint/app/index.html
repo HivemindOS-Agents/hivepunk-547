@@ -1,66 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>artifact-link-lint demo — opp-547-2002</title>
+<title>artifact-link-lint — offline Markdown link linter</title>
 <style>
-body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.5}
-textarea{width:100%;min-height:160px;font-family:ui-monospace,monospace}
-pre{background:#f4f4f4;padding:1rem;overflow:auto}
-.flag{border:1px solid #999;padding:.5rem 1rem;margin:.5rem 0}
-.untested{background:#fff3cd;border:2px solid #b58900;padding:.75rem 1rem}
-button{margin:.25rem .25rem .25rem 0}
+body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}
+code,pre{background:#f4f4f4;padding:.15em .35em;border-radius:4px}
+pre{padding:1rem;overflow-x:auto}
+table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.35rem .6rem;text-align:left}
 </style>
 </head>
 <body>
-<h1>artifact-link-lint — static demo</h1>
-<p>Offline Markdown artifact link linter. No network. This page runs checks in your browser; it does not upload or publish anything.</p>
-<div class="untested"><strong>Untested:</strong> This demo page is Untested until the runner self-test passes for this commit. Could not confirm: browser behaviour in this writing step, and live Hugging Face dataset existence.</div>
-<p>Dataset (planned, not confirmed live): hivepunk-547-db38b7a4/opp-547-2002-artifact-link-lint-v1</p>
-<label for="md">Paste Markdown</label>
-<textarea id="md" spellcheck="false"># Example
-See [docs](https://docs.python.org/3/library/os.html) and [placeholder](https://example.com/x) and [local](http://localhost:3000/a).
-## Untested
-Could not confirm: demo run.
-</textarea>
-<div class="flag"><label><input type="checkbox" id="inc"> --include-placeholders (opt-in placeholder-url: example.com / subdomains, localhost, 127.0.0.1 in Markdown links)</label></div>
-<div class="flag"><label><input type="checkbox" id="json"> --json (print a JSON list of problem strings, same shape with or without --include-placeholders)</label></div>
-<div>
-<button type="button" data-ex="good">Example: good</button>
-<button type="button" data-ex="placeholder">Example: placeholder-url</button>
-<button type="button" data-ex="bad">Example: bad links</button>
-<button type="button" id="run">Run checks</button>
-</div>
-<h2>Example checks</h2>
-<ul>
-<li>invalid-url, insecure-scheme, trailing-punct, duplicate-url</li>
-<li>empty-link-text, placeholder-host (bare prose)</li>
-<li>placeholder-url (only with --include-placeholders, Markdown links only, code stripped)</li>
-<li>missing-label: Untested / Could not confirm</li>
-</ul>
-<h2>Results</h2>
-<pre id="out">Press Run checks.</pre>
-<script>
-const EX={good:"# T\n[docs](https://docs.python.org/3/library/os.html) https://huggingface.co/datasets/hivepunk-547-db38b7a4/opp-547-2002-artifact-link-lint-v1\n## Untested\nCould not confirm: x.\n",placeholder:"# T\n[a](https://example.com/x) [b](https://docs.example.com:8080/y) [c](http://localhost:3000/z) [d](http://127.0.0.1:8000/w) [ok](https://docs.python.org/3/library/os.html) [look](https://notexample.com/x)\nBare https://example.com/bare\n## Untested\nCould not confirm: x.\n",bad:"# T\nhttps://nodot http://docs.python.org/a https://docs.python.org/3/library/os.html. [](https://docs.python.org/3/library/os.html)\n"};
-const PH=["example.com","localhost","127.0.0.1"];
-function host(u){try{return new URL(u).hostname.toLowerCase()}catch(e){return ""}}
-function isPH(u){const h=host(u);return PH.includes(h)||h.endsWith(".example.com")}
-function stripCode(t){return t.replace(/^(?:```|~~~)[\s\S]*?(?:^(?:```|~~~)|$)/gm,"").replace(/`[^`\n]*`/g,"")}
-function check(text,inc){
- const urls=text.match(/https?:\/\/[^\s)>"']+/g)||[];const probs=[];const seen=new Set();
- for(const u of urls){let p;try{p=new URL(u)}catch(e){p=null}
-  if(!p||!p.hostname.includes("."))probs.push("invalid-url:"+u);
-  if(isPH(u))probs.push("placeholder-host:"+u);
-  if(u.startsWith("http://"))probs.push("insecure-scheme:"+u);
-  if(/[.,;:!?\]]$/.test(u))probs.push("trailing-punct:"+u);
-  if(seen.has(u))probs.push("duplicate-url:"+u);seen.add(u);}
- for(const m of stripCode(text).matchAll(/\[\]\(([^)\s]+)\)/g))probs.push("empty-link-text:"+m[1]);
- if(inc){for(const m of stripCode(text).matchAll(/\[[^\]]*\]\(\s*(?:<([^>]+)>|([^)\s]+))/g)){const t=m[1]||m[2];if(t&&isPH(t))probs.push("placeholder-url:"+t)}}
- for(const l of ["Untested","Could not confirm"])if(!text.includes(l))probs.push("missing-label:"+l);
- return [...new Set(probs)].sort();}
-document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{document.getElementById("md").value=EX[b.dataset.ex]});
-document.getElementById("run").onclick=()=>{const t=document.getElementById("md").value;const p=check(t,document.getElementById("inc").checked);document.getElementById("out").textContent=document.getElementById("json").checked?JSON.stringify(p,null,2):(p.length?p.join("\n"):"none")+"\n\nValid: "+(p.length===0)};
-</script>
+<h1>artifact-link-lint</h1>
+<p>Offline Markdown artifact link linter. Runs with Python 3 standard library only; it makes no network requests and needs no accounts or keys. Dataset: hivepunk-547-db38b7a4/opp-547-2002-artifact-link-lint-v1.</p>
+<h2>Offline use</h2>
+<p>Copy <code>artifact_link_lint.py</code> next to the Markdown files you want to check, then run it locally. With no arguments it scans <code>README.md</code> and <code>ARTIFACTS.md</code> beside the script; pass file names to scan an explicit set.</p>
+<pre>python3 artifact_link_lint.py README.md ARTIFACTS.md
+python3 artifact_link_lint.py --json README.md ARTIFACTS.md
+python3 artifact_link_lint.py self_test.py
+python3 self_test.py</pre>
+<p>The self-test blocks network access at the socket level and only reads local files.</p>
+<h2>--json-report example</h2>
+<p><code>--json-report</code> prints one deterministic JSON object (not the <code>--json</code> list) for the same findings, with keys <code>tool</code>, <code>dataset</code>, <code>format</code> (<code>json-report</code>), <code>valid</code>, <code>problem_count</code>, <code>check_counts</code>, <code>problems</code> and a per-file <code>files</code> breakdown. In code: <code>build_json_report(files)</code>.</p>
+<pre>python3 artifact_link_lint.py --json-report README.md ARTIFACTS.md
+python3 artifact_link_lint.py --json-report --include-placeholders README.md ARTIFACTS.md</pre>
+<p>Example shape (values depend on input):</p>
+<pre>{"tool":"artifact-link-lint","dataset":"hivepunk-547-db38b7a4/opp-547-2002-artifact-link-lint-v1","format":"json-report","valid":false,"problem_count":1,"check_counts":{"invalid-url":1},"problems":["invalid-url:README.md:https://nodot"],"files":[{"file":"README.md","url_count":1,"problem_count":1,"problems":["invalid-url:README.md:https://nodot"]}]}</pre>
+<h2>What it checks</h2>
+<p>invalid-url, insecure-scheme, trailing-punct, duplicate-url, duplicate-url-global, not-in-artifacts, missing-file, empty-link-text, unbalanced-paren, missing-local-file, placeholder-host, missing-label, and — only with <code>--include-placeholders</code> — placeholder-url (example.com, its subdomains, localhost, 127.0.0.1).</p>
+<h2>Sample links</h2>
+<table>
+<tr><th>Sample</th><th>Expected</th></tr>
+<tr><td><a href="https://docs.python.org/3/library/os.html">https://docs.python.org/3/library/os.html</a></td><td>valid</td></tr>
+<tr><td><a href="https://example.com/x">https://example.com/x</a></td><td>placeholder-host; placeholder-url only with --include-placeholders</td></tr>
+<tr><td><a href="http://localhost:3000/z">http://localhost:3000/z</a></td><td>insecure placeholder; placeholder-url only with --include-placeholders</td></tr>
+<tr><td>https://nodot (fixture, not linked)</td><td>invalid-url in data/malformed_bare_urls.md</td></tr>
+</table>
+<p>Synthetic fixtures in the tool folder: <code>data/malformed_bare_urls.md</code>, <code>data/malformed_duplicate_links.md</code>, <code>data/malformed_broken_relative_links.md</code> and <code>data/sample_problems.csv</code>. They are example data, not live link lists.</p>
+<h2>Untested</h2>
+<p>Could not confirm: live Hugging Face dataset existence; a fresh runner run of self_test.py in this writing step. This page is static documentation and does not run the linter in a browser.</p>
 </body>
 </html>
