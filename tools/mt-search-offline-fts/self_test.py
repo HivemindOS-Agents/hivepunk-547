@@ -72,7 +72,11 @@ try:
     check("phrase-fixture-unquoted-wider", set(names(tool.search_files(docs, "quick brown"))) == {"adjacent", "split", "reversed", "punct", "twice"})
 
     # v2: no-match cases
-    check("phrase-nomatch-nonadjacent", tool.search_files(PH, '"offline guide"') == [])
+    # Note: "offline guide" IS adjacent in b.md ('search offline guide'),
+    # so the old expectation of no match there was wrong; use a phrase
+    # present in no doc, plus a true non-adjacency case in c.md alone.
+    check("phrase-nomatch-nonadjacent", tool.search_files(PH, '"guide offline"') == [])
+    check("phrase-nomatch-interleaved", tool.search_files({"c.md": PH["c.md"]}, '"offline search"') == [])
     check("phrase-nomatch-fixture", tool.search_files(docs, '"lazy brown"') == [])
     check("phrase-nomatch-absent", tool.search_files(PH, '"absent phrase"') == [])
     check("phrase-empty-quotes", tool.search_files(PH, '""') == [])
