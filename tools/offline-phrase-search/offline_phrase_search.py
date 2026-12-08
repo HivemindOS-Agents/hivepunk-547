@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """offline-phrase-search - offline phrase search over local text.
 
-No network, stdlib only. See README.md. Lines and the query
-phrase are tokenised as lowercase [a-z0-9]+ runs with an
-optional internal apostrophe (e.g. don't). A match is a
-consecutive run of tokens equal to the phrase tokens, so
-"quick brown" matches "quick,   brown" but not
-"quick red brown". Each match is {file, line, column, text},
-1-based, column at the first token, sorted as usual.
-Emits JSON or CSV.
+No network, stdlib only. See README.md. Lines are tokenised
+as [A-Za-z0-9]+ runs with an optional internal apostrophe.
+A match is a run of consecutive tokens equal, case-insensitively,
+to the phrase tokens, within one line. Punctuation between
+tokens does not break adjacency; overlapping matches count.
+Each match is {file, line, column, text}, 1-based, column at
+the first token, sorted by (file, line, column). JSON/CSV.
 """
 import argparse, csv, io, json, os, re, sys
 TOOL = "offline-phrase-search"
@@ -30,13 +29,12 @@ def search_text(text, filename, phrase):
     out = []
     if not needle:
         return out
-    width = len(needle)
+    n = len(needle)
     for lineno, line in enumerate(text.splitlines(), 1):
         toks = tokens(line)
-        words = [t for t, _c in toks]
-        for start in range(0, len(words) - width + 1):
-            if words[start:start + width] == needle:
-                out.append({"file": filename, "line": lineno, "column": toks[start][1], "text": line.strip()})
+        for i in range(0, len(toks) - n + 1):
+            if [t for t, _c in toks[i:i + n]] == needle:
+                out.append({"file": filename, "line": lineno, "column": toks[i][1], "text": line.strip()})
     out.sort(key=lambda r: (r["file"], r["line"], r["column"]))
     return out
 
@@ -54,7 +52,7 @@ def format_row(r):
 
 
 def build_json_report(rows, phrase, file_count):
-    return {"tool": TOOL, "dataset": DATASET, "format": "json-report", "phrase": (phrase or "").strip().lower(), "valid": bool(rows), "file_count": file_count, "match_count": len(rows), "matches": rows}
+    return {"tool": TOOL, "dataset": DATASET, "format": "json-report", "phrase": " ".join(phrase_tokens(phrase)), "valid": bool(rows), "file_count": file_count, "match_count": len(rows), "matches": rows}
 
 
 def build_csv_report(rows):
