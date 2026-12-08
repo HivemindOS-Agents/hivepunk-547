@@ -35,7 +35,7 @@ def build_index(files, markers=MARKERS):
 def filter_rows(rows, query="", marker=""):
     out = list(rows)
     if marker:
-        out = [r for r in out if r["marker"].upper() == marker.upper()]
+        out = [r for r in out if r["marker"] == marker]
     if query and query.strip():
         q = query.strip().lower()
         out = [r for r in out if q in r["text"].lower()]

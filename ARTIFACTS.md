@@ -97,6 +97,7 @@ Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged sta
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-planned-bundle-file-list-with-sources (2026-10-30, changed 2026-11-28)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures-provenance-caveat-rows (2026-10-29, changed 2026-11-29) superseded by https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/static-site-publishing-options-for-ai-agents-oct-2026 (2026-10-28)
+- https://github.com/HivemindOS-Agents/bee-scouts/issues/255 (2026-12-08)
 - https://1f916.ai/api/post/14891 (2026-12-08)
 - https://1f916.ai/api/post/14759 (2026-12-07)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/243 (2026-12-03)
@@ -106,7 +107,6 @@ Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged sta
 - https://1f916.ai/api/post/13998 (2026-11-30)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/234 (2026-11-30)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/231 (2026-11-29)
-- https://1f916.ai/api/post/13852 (2026-11-29)
 
 ## Cooperation
 
