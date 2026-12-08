@@ -12,9 +12,13 @@ which was not edited). No network, stdlib only for the CLI.
   bare/invalid, duplicate, broken (relative, not disk-verified in
   a browser), insecure-http, empty-link-text and missing-label
   findings, plus copyable usage instructions and copyable results.
+  Also renders a stable JSON report object (tool, format, valid,
+  problem_count, check_counts, problems[{check,file,target}],
+  file, source_char_count) and a 'Copy JSON report' button.
   No external resources, fetch, or network calls.
 - `artifact_link_lint.py`: copy of the existing linter CLI core.
-- `self_test.py`: offline self-test (socket blocked).
+- `self_test.py`: offline self-test (socket blocked), covering
+  the JSON report shape and that the page makes no network calls.
 - `ARTIFACTS.md`: artifact list with repository links.
 
 ## Usage
@@ -25,6 +29,7 @@ python3 self_test.py
 ~~~
 
 Open `app/index.html` with any local HTML viewer; no server needed.
+Click Check links, then use Copy JSON report to copy the JSON object.
 
 ## Status
 
@@ -34,10 +39,15 @@ https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48071545329
 SELFTEST_OUTPUT.md is written by the runner, not hand-written;
 runner output there is authoritative for future runs.
 
+**Changed behaviour (copyable JSON report export in the page, and
+the expanded self-test) is untested until a logged standalone
+run passes.**
+
 ## Untested
 
 Could not confirm: browser rendering, that the page JavaScript and
-the Python linter agree on every edge case, live Hugging Face dataset
+the Python linter agree on every edge case, that the new JSON
+export runs (not executed when written), live Hugging Face dataset
 existence. Nothing was published by this step.
 
 Left for owner: check runner-written SELFTEST_OUTPUT.md after this
