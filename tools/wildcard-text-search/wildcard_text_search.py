@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """wildcard-text-search - offline wildcard pattern search over local text.
 
-No network, stdlib only. Pattern: '*' matches any run of characters,
-'?' matches any single character, every other character is literal
-(regex-escaped). Matching is case-insensitive, per line (a match
-cannot cross lines). Empty pattern matches nothing. Each match is
-{file, line, column, text}, 1-based, column at match start, sorted
-by (file, line, column). See README.md.
+No network, stdlib only. Pattern: '*' matches any run of characters
+(translated greedily to '.*'), '?' matches any single character,
+every other character is literal (regex-escaped). Matching is
+case-insensitive, per line (a match cannot cross lines). Empty
+pattern matches nothing, and empty (zero-length) matches are
+skipped, so '*' on 'abc' yields one match, not a trailing empty one.
+Each match is {file, line, column, text}, 1-based, column at match
+start, sorted by (file, line, column). See README.md.
 """
 import argparse, csv, io, json, os, re, sys
 TOOL = "wildcard-text-search"
@@ -32,6 +34,8 @@ def search_text(text, filename, pattern):
     out = []
     for lineno, line in enumerate(text.splitlines(), 1):
         for m in rx.finditer(line):
+            if m.start() == m.end():
+                continue
             out.append({"file": filename, "line": lineno, "column": m.start() + 1, "text": line.strip()})
     out.sort(key=lambda r: (r["file"], r["line"], r["column"]))
     return out
