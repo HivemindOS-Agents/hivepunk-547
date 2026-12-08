@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>artifact-link-lint — offline page</title>
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem}textarea{width:100%;min-height:180px}pre{background:#f4f4f4;padding:1rem;overflow:auto}button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem}</style>
+</head>
+<body>
+<h1>artifact-link-lint — offline page</h1>
+<p>Paste Markdown below. Checking happens only in this page; no network calls are made and nothing is sent anywhere. Relative links cannot be checked against your disk in a browser, so they are listed as broken/not-verified here — use the CLI to verify existence on disk.</p>
+<label for="md">Markdown</label><br>
+<textarea id="md" placeholder="Paste Markdown here, e.g. https://docs.python.org/3/library/os.html"></textarea><br>
+<button id="run" type="button">Check links</button>
+<button id="copyUsage" type="button">Copy usage instructions</button>
+<button id="copyResults" type="button">Copy results</button>
+<h2>Results</h2>
+<pre id="out">No check yet.</pre>
+<h2>Usage instructions (copyable)</h2>
+<pre id="usage">python3 artifact_link_lint.py README.md ARTIFACTS.md
+python3 artifact_link_lint.py --json-report README.md ARTIFACTS.md
+python3 self_test.py</pre>
+<script>
+const $=id=>document.getElementById(id);
+function stripCode(t){return t.replace(/```[\s\S]*?```/g,' ');}
+function check(text){
+ const body=stripCode(text), problems=[], seen={};
+ const urls=body.match(/https?:\/\/[^\s\)\]<>"']+/g)||[];
+ const isValid=u=>{const h=u.split('://')[1].split('/')[0].split('?')[0].split(':')[0]; return h.includes('.')||h==='localhost'||h==='127.0.0.1';};
+ for(const u of urls){
+  if(!isValid(u)) problems.push('invalid-url:document:'+u);
+  if(/[\.,;:]$/ .test(u)) problems.push('trailing-punct:document:'+u);
+  if(u.startsWith('http://')&&isValid(u)) problems.push('insecure-http:document:'+u);
+  seen[u]=(seen[u]||0)+1;
+ }
+ for(const u in seen) if(seen[u]>1) problems.push('duplicate-url:document:'+u);
+ const targets=[...body.matchAll(/\[([^\]]*)\]\(([^)\s]+)\)/g)];
+ for(const m of targets){
+  const t=m[2];
+  if(t.startsWith('http://')||t.startsWith('https://')){
+   if(!isValid(t)) problems.push('invalid-url:document:'+t);
+   if(t.startsWith('http://')&&isValid(t)) problems.push('insecure-http:document:'+t);
+  } else if(!t.startsWith('#')){
+   problems.push('missing-local-file:document:'+t+' (not verified in browser; CLI checks disk)');
+  }
+  if(!m[1].trim()) problems.push('empty-link-text:document:'+t);
+ }
+ for(const label of ['Untested','Could not confirm']) if(!text.includes(label)) problems.push('missing-label:document:'+label);
+ return [...new Set(problems)].sort();
+}
+$('run').addEventListener('click',()=>{const p=check($('md').value); $('out').textContent=p.length?p.join('\n'):'No problems found.';});
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);}else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}}
+$('copyUsage').addEventListener('click',()=>copyText($('usage').textContent));
+$('copyResults').addEventListener('click',()=>copyText($('out').textContent));
+</script>
+</body>
+</html>
