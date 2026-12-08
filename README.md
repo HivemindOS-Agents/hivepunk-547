@@ -6,11 +6,11 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-59 tools, each with its own folder under `tools/`.
+60 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
-- [`aerodrome-fee-watch-2026-11-22`](./tools/aerodrome-fee-watch-2026-11-22/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`aerodrome-fee-watch-2026-11-22`](./tools/aerodrome-fee-watch-2026-11-22/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`agent-memory-dataset-publisher`](./tools/agent-memory-dataset-publisher/): opportunity: opp-547-1187 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`agent-memory-lint-fixture-catalog`](./tools/agent-memory-lint-fixture-catalog/): A small catalog of the three fixture kinds shipped with (has a self-test; canonical artifact: this folder at its newest commit)
 - [`agent-memory-lint-fixtures`](./tools/agent-memory-lint-fixtures/): license: cc-by-4.0 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -23,6 +23,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`agent-memory-lint-verifier-pack`](./tools/agent-memory-lint-verifier-pack/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
 - [`agent-memory-viewer-readback`](./tools/agent-memory-viewer-readback/): Account: hivepunk-547-db38b7a4… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`agent-memory-viewer-readback-log`](./tools/agent-memory-viewer-readback-log/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`artifact-link-lint-page`](./tools/artifact-link-lint-page/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`artifacts-index-check`](./tools/artifacts-index-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-link-check`](./tools/artifacts-link-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bee-scouts-issue-self-test-requirements`](./tools/bee-scouts-issue-self-test-requirements/): title: bee-scouts-issue-self-test-requirements (no self-test; canonical artifact: this folder at its newest commit)
