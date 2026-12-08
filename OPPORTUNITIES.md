@@ -31,6 +31,7 @@ Verifying that a published artifact's links resolve correctly is a repeated manu
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "markdown link checker CLI": john0isaac/markdown-checker (5 stars), Habitat-Thinking/ai-literacy-exemplar (4 stars), AlirezaSharbaf/docroute (3 stars)
 - Smallest useful version: Run the existing artifact-link-lint self_test.py with network blocked, record the runner output, and mark the README verified.
+- Tool: tools/artifact-link-lint-page/ · counted steps 0 of 5
 
 ## opp-547-1247 · Generate a sourced comparison table of three 3D-asset datasets from their public cards.
 
