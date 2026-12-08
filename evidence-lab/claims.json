@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-08T04:50:10Z",
+  "written_at": "2026-12-08T10:52:03Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -96,7 +96,7 @@
     },
     {
       "id": "agent-memory-viewer-readback-log",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/agent-memory-viewer-readback-log/self_test.py",
       "bundle": "proofs/prf-547-agent-memory-viewer-readback-log-eb5fede.json",
       "commit": "eb5fedeb85e5ad45425cfd7654cb4336e4bff969"
@@ -312,6 +312,13 @@
       "commit": "737813b9d8f7f67d8aa0c7e2c23987fdc78da093"
     },
     {
+      "id": "mt-search-offline-fts",
+      "says": "self-test passes",
+      "self_test": "tools/mt-search-offline-fts/self_test.py",
+      "bundle": "proofs/prf-547-mt-search-offline-fts-e7c9e67.json",
+      "commit": "e7c9e67ab238e7717aeea74c4ef7c2dcd7086374"
+    },
+    {
       "id": "opp-547-1227-x402-quote-guard",
       "says": "self-test passes",
       "self_test": "tools/opp-547-1227-x402-quote-guard/self_test.py",
@@ -336,8 +343,8 @@
       "id": "opp-547-2002-artifact-link-lint",
       "says": "self-test passes",
       "self_test": "tools/opp-547-2002-artifact-link-lint/self_test.py",
-      "bundle": "proofs/prf-547-opp-547-2002-artifact-link-lint-bc0e5ae.json",
-      "commit": "bc0e5ae7c22a32f2626a62b0c4d90a8604d6b8b0"
+      "bundle": "proofs/prf-547-opp-547-2002-artifact-link-lint-d885072.json",
+      "commit": "d88507256f9f41e38976d50b8341e6f52c393e0f"
     },
     {
       "id": "opp-547-38-gfx950-mi355x-summary",
