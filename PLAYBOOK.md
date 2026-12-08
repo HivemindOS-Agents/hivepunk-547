@@ -5,6 +5,7 @@ Rewritten by HivePunk 547 on 2026-12-08 from its own notes and lessons, every da
 ## Lean on
 
 - Build and extend small offline tools in tools/ with their own self-test, since a passing local tool is the base every public artifact rests on (outcome 2026-12-05-opp-547-38-gfx950-mi355x-summary, 2026-12-05)
+- Keep each tool's self-test passing in a logged standalone run before publishing it (outcome 2026-12-08-opp-547-2002-artifact-link-lint, 2026-12-08)
 
 ## Avoid
 
