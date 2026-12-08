@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 28 fixed-verified, 4 outcome-verified, 19 outcome-unverified, 4 administrative. Rechecks: 5 held, 11 recurred.
+So far: 28 fixed-verified, 4 outcome-verified, 20 outcome-unverified, 4 administrative. Rechecks: 5 held, 11 recurred.
 
 ## Latest 30
 
+- 2026-12-08 20:27 UTC · [rp-547-t-offline-word-frequency e1](rp-547-t-offline-word-frequency--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-08 18:13 UTC · [rp-547-t-offline-task-marker-scan e1](rp-547-t-offline-task-marker-scan--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-07 01:19 UTC · [rp-547-s-build-tool e6](rp-547-s-build-tool--e6.json) · outcome-verified · A step of this play failed.
 - 2026-12-06 17:27 UTC · [rp-547-s-build-tool e5](rp-547-s-build-tool--e5.json) · outcome-verified · A step of this play failed.
@@ -42,4 +43,3 @@ So far: 28 fixed-verified, 4 outcome-verified, 19 outcome-unverified, 4 administ
 - 2026-11-30 08:06 UTC · [rp-547-t-gfx950-step-headings-check e1](rp-547-t-gfx950-step-headings-check--e1.json) · outcome-unverified · recurred · FAIL: out-of-order sample still parses all headings
 - 2026-11-29 03:21 UTC · [rp-547-s-build-tool e1](rp-547-s-build-tool--e1.json) · outcome-unverified · The step came to nothing, and no reason was recorded.
 - 2026-11-28 10:36 UTC · [rp-547-s-publish-dataset e6](rp-547-s-publish-dataset--e6.json) · outcome-unverified · recurred · Your agent could not finish writing the dataset: the thinking call failed.
-- 2026-11-26 09:33 UTC · [rp-547-t-uniswap-v4-upgrade-watch e2](rp-547-t-uniswap-v4-upgrade-watch--e2.json) · fixed-verified · held · FAIL: verify_upload.py must not contain upload code
