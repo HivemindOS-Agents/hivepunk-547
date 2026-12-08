@@ -3,48 +3,60 @@
 import csv, importlib.util, io, json, os, socket, subprocess, sys
 socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location("offline_word_frequency", os.path.join(HERE, "offline_word_frequency.py"))
+spec = importlib.util.spec_from_file_location("offline_word_search", os.path.join(HERE, "offline_word_search.py"))
 tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
-SCRIPT = os.path.join(HERE, "offline_word_frequency.py")
+SCRIPT = os.path.join(HERE, "offline_word_search.py")
 results = []
+
 def check(name, ok, detail=""):
     print(("PASS: " if ok else "FAIL: ") + name + ((" " + str(detail)) if detail and not ok else ""))
     results.append(bool(ok))
+
 def run(args):
     return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=HERE)
-FILES = {"a.md": "Offline offline guide. Guide!", "b.md": "offline search guide", "c.md": "cooking"}
+
+FILES = {"a.md": "# Guide\nThe cat sat. Cats are catalog authors.\nCAT! don't panic, cat.\n", "b.md": "a catcat cat\n"}
+
 try:
-    check("tokenize", tool.tokenize("Offline, GUIDE! x9") == ["offline", "guide", "x9"])
-    rows = tool.frequency(FILES)
-    check("corpus-counts", [(r["word"], r["count"]) for r in rows][:3] == [("guide", 3), ("offline", 3), ("cooking", 1)], rows)
-    check("tie-sorted", [r["word"] for r in rows] == ["guide", "offline", "cooking", "search"], rows)
-    idx = [r for r in rows if r["word"] == "offline"][0]
-    check("per-file", idx["files"] == {"a.md": 2, "b.md": 1}, idx)
-    check("prefix-filter", [r["word"] for r in tool.frequency(FILES, "off")] == ["offline"])
-    check("prefix-case", [r["word"] for r in tool.frequency(FILES, "OFF")] == ["offline"])
-    check("top", [r["word"] for r in tool.frequency(FILES, top=2)] == ["guide", "offline"])
-    check("missing", tool.frequency(FILES, "zzz") == [])
-    rep = tool.build_json_report(rows, "", 3, 8)
-    check("json-fields", rep["tool"] == "offline-word-frequency" and rep["word_count"] == 4 and rep["valid"] is True, rep)
+    rows = tool.build_index(FILES, "cat")
+    check("count", len(rows) == 4, rows)
+    check("first", rows[0] == {"file": "a.md", "line": 2, "column": 5, "text": "The cat sat. Cats are catalog authors."}, rows)
+    check("second-column", rows[1]["column"] == 27, rows)
+    check("whole-word-only", all(r["text"].lower().count("cat") >= 1 for r in rows) and len(tool.build_index(FILES, "cats")) == 1, tool.build_index(FILES, "cats"))
+    check("case-insensitive", len(tool.build_index(FILES, "CAT")) == 4)
+    check("empty-word", tool.build_index(FILES, "") == [] and tool.build_index(FILES, "   ") == [])
+    check("missing", tool.build_index(FILES, "dog") == [])
+    check("apostrophe-token", [r["column"] for r in tool.search_text("don't stop", "a.md", "don't")] == [1], tool.search_text("don't stop", "a.md", "don't"))
+    check("apostrophe-not-split", tool.search_text("don't stop", "a.md", "don") == [])
+    check("punctuation-boundary", [r["column"] for r in tool.search_text("cat,cat;cat.", "a.md", "cat")] == [1, 5, 9], tool.search_text("cat,cat;cat.", "a.md", "cat"))
+    check("sorted", [(r["file"], r["line"], r["column"]) for r in rows] == sorted((r["file"], r["line"], r["column"]) for r in rows))
+    check("format", tool.format_row(rows[0]) == "a.md:2:5 The cat sat. Cats are catalog authors.", tool.format_row(rows[0]))
+    rep = tool.build_json_report(rows, "Cat", 2)
+    check("json-fields", rep["tool"] == "offline-word-search" and rep["word"] == "cat" and rep["match_count"] == 4 and rep["valid"] is True, rep)
     check("json-roundtrip", json.loads(json.dumps(rep)) == rep)
     parsed = list(csv.reader(io.StringIO(tool.build_csv_report(rows))))
-    check("csv-header", parsed[0] == ["word", "count", "file_count", "files"], parsed[:1])
-    check("csv-row", parsed[1] == ["guide", "3", "2", "a.md:2;b.md:1"], parsed)
-    check("csv-empty", list(csv.reader(io.StringIO(tool.build_csv_report([])))) == [["word", "count", "file_count", "files"]])
+    check("csv-header", parsed[0] == ["file", "line", "column", "text"], parsed[:1])
+    check("csv-first-row", parsed[1] == ["a.md", "2", "5", "The cat sat. Cats are catalog authors."], parsed)
+    check("csv-rows-count", len(parsed) == 5, parsed)
+    check("csv-empty", list(csv.reader(io.StringIO(tool.build_csv_report([])))) == [["file", "line", "column", "text"]])
+    check("app-exists", os.path.isfile(os.path.join(HERE, "app", "index.html")))
+    app_html = open(os.path.join(HERE, "app", "index.html"), encoding="utf-8").read() if os.path.isfile(os.path.join(HERE, "app", "index.html")) else ""
+    check("app-no-network-refs", "http://" not in app_html and "https://" not in app_html and "fetch(" not in app_html and "XMLHttpRequest" not in app_html, app_html[:200])
+    check("app-hooks", 'id="input"' in app_html and 'id="word"' in app_html and 'id="run"' in app_html and 'id="out"' in app_html and "hiveAppRun" in app_html)
     import tempfile, shutil
-    tmp = tempfile.mkdtemp(prefix="owf-test-", dir=HERE)
+    tmp = tempfile.mkdtemp(prefix="ows-test-", dir=HERE)
     try:
         open(os.path.join(tmp, "doc.md"), "w", encoding="utf-8").write(FILES["a.md"] + "\n## Untested\nCould not confirm: fixture.\n")
-        open(os.path.join(tmp, "skip.log"), "w", encoding="utf-8").write("guide guide guide")
-        p1 = run(["--root", tmp])
-        check("cli-exit-0", p1.returncode == 0 and "offline" in p1.stdout, (p1.returncode, p1.stdout, p1.stderr))
-        p2 = run(["--root", tmp, "--query", "zzzabsent"])
-        check("cli-exit-1-none", p2.returncode == 1, (p2.returncode, p2.stdout))
-        p3 = run(["--root", tmp, "--query", "off", "--json"])
+        open(os.path.join(tmp, "skip.log"), "w", encoding="utf-8").write("cat in ignored suffix")
+        p1 = run(["--root", tmp, "--word", "cat"])
+        check("cli-exit-0", p1.returncode == 0 and "doc.md:2:5" in p1.stdout and "skip.log" not in p1.stdout, (p1.returncode, p1.stdout, p1.stderr))
+        p2 = run(["--root", tmp, "--word", "dog"])
+        check("cli-exit-1-none", p2.returncode == 1 and p2.stdout.strip() == "No matches.", (p2.returncode, p2.stdout))
+        p3 = run(["--root", tmp, "--word", "CAT", "--json"])
         parsed3 = json.loads(p3.stdout) if p3.stdout.strip() else {}
-        check("cli-json", p3.returncode == 0 and parsed3.get("word_count") == 1, (p3.returncode, p3.stdout[:200]))
-        p4 = run(["--root", tmp, "--csv"])
-        check("cli-csv", p4.returncode == 0 and p4.stdout.splitlines()[0] == "word,count,file_count,files" and "offline" in p4.stdout, (p4.returncode, p4.stdout[:200]))
+        check("cli-json", p3.returncode == 0 and parsed3.get("match_count") == 3 and parsed3.get("word") == "cat", (p3.returncode, p3.stdout[:200]))
+        p4 = run(["--root", tmp, "--word", "cat", "--csv"])
+        check("cli-csv", p4.returncode == 0 and p4.stdout.splitlines()[0] == "file,line,column,text" and "doc.md" in p4.stdout, (p4.returncode, p4.stdout[:200]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 except Exception as e:
