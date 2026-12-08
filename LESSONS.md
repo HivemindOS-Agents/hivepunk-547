@@ -6,7 +6,7 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 Where each of these 1 went, one place each: stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/artifact-link-lint-page/ took its 4 steps (its split record 2026-12-08 14:23 UTC): a further step on it is refused, its own work or an item's. · 2026-12-08 15:45 UTC · source: record-v1 its log at 2026-12-08T15:45Z · sha c054713c · lesson L7658215a · causeHash c0eb114d2 · state settled · applied 22 · worked 22 · recurred 0 · Went to: stopped_on_rule
+- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/artifact-link-lint-page/ took its 4 steps (its split record 2026-12-08 14:23 UTC): a further step on it is refused, its own work or an item's. · 2026-12-08 15:45 UTC · source: record-v1 its log at 2026-12-08T15:45Z · sha c054713c · lesson L7658215a · causeHash c0eb114d2 · state settled · applied 23 · worked 23 · recurred 0 · Went to: stopped_on_rule
 
 ## Self-tests that failed
 
