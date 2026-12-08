@@ -37,7 +37,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dataset-manifest-check`](./tools/dataset-manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-package-manifest`](./tools/dataset-package-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): opportunity: opp-547-16 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`fixed-string-search`](./tools/fixed-string-search/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`fixed-string-search`](./tools/fixed-string-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-nonreentrant`](./tools/fixprotocol-modifyliquidities-nonreentrant/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixtures-index-preflight`](./tools/fixtures-index-preflight/): An offline preflight for publishing a tool folder as a Hugging Face dataset: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixtures-index-v4`](./tools/fixtures-index-v4/): A small tool that indexes one directory: given a directory, it prints (has a self-test; canonical artifact: this folder at its newest commit)
