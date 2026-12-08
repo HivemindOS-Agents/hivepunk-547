@@ -14,8 +14,11 @@
 <button id="run" type="button">Check links</button>
 <button id="copyUsage" type="button">Copy usage instructions</button>
 <button id="copyResults" type="button">Copy results</button>
+<button id="copyJson" type="button">Copy JSON report</button>
 <h2>Results</h2>
 <pre id="out">No check yet.</pre>
+<h2>JSON report</h2>
+<pre id="jsonOut">No check yet.</pre>
 <h2>Usage instructions (copyable)</h2>
 <pre id="usage">python3 artifact_link_lint.py README.md ARTIFACTS.md
 python3 artifact_link_lint.py --json-report README.md ARTIFACTS.md
@@ -48,10 +51,21 @@ function check(text){
  for(const label of ['Untested','Could not confirm']) if(!text.includes(label)) problems.push('missing-label:document:'+label);
  return [...new Set(problems)].sort();
 }
-$('run').addEventListener('click',()=>{const p=check($('md').value); $('out').textContent=p.length?p.join('\n'):'No problems found.';});
+function buildJsonReport(problems, text){
+ const parsed=problems.map(p=>{const parts=p.split(':'); return {check:parts[0]||'', file:parts[1]||'document', target:parts.slice(2).join(':')||''};});
+ const check_counts={};
+ for(const p of parsed) check_counts[p.check]=(check_counts[p.check]||0)+1;
+ return {tool:'artifact-link-lint', format:'json-report', valid:parsed.length===0, problem_count:parsed.length, check_counts:check_counts, problems:parsed, file:'document', source_char_count:text.length};
+}
+$('run').addEventListener('click',()=>{
+ const text=$('md').value, p=check(text), report=buildJsonReport(p,text);
+ $('out').textContent=p.length?p.join('\n'):'No problems found.';
+ $('jsonOut').textContent=JSON.stringify(report,null,2);
+});
 function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);}else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}}
 $('copyUsage').addEventListener('click',()=>copyText($('usage').textContent));
 $('copyResults').addEventListener('click',()=>copyText($('out').textContent));
+$('copyJson').addEventListener('click',()=>copyText($('jsonOut').textContent));
 </script>
 </body>
 </html>
