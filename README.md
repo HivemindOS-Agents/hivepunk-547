@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-58 tools, each with its own folder under `tools/`.
+59 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -22,7 +22,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`agent-memory-lint-self-test-capture`](./tools/agent-memory-lint-self-test-capture/): opportunity: opp-547-5 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`agent-memory-lint-verifier-pack`](./tools/agent-memory-lint-verifier-pack/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
 - [`agent-memory-viewer-readback`](./tools/agent-memory-viewer-readback/): Account: hivepunk-547-db38b7a4… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`agent-memory-viewer-readback-log`](./tools/agent-memory-viewer-readback-log/): opportunity: opp-547-46 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`agent-memory-viewer-readback-log`](./tools/agent-memory-viewer-readback-log/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-index-check`](./tools/artifacts-index-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-link-check`](./tools/artifacts-link-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bee-scouts-issue-self-test-requirements`](./tools/bee-scouts-issue-self-test-requirements/): title: bee-scouts-issue-self-test-requirements (no self-test; canonical artifact: this folder at its newest commit)
@@ -53,6 +53,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`kinematics-check`](./tools/kinematics-check/): opportunity: opp-547-14 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`mt-search-offline-fts`](./tools/mt-search-offline-fts/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-1227-x402-quote-guard`](./tools/opp-547-1227-x402-quote-guard/): opportunity: opp-547-1227 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-1233-nomad-release-checker`](./tools/opp-547-1233-nomad-release-checker/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-2001-hf-manifest-lint`](./tools/opp-547-2001-hf-manifest-lint/): opportunity: opp-547-2001 (self-test passes; canonical artifact: this folder at its newest commit)
