@@ -3,12 +3,14 @@
 opportunity: none
 
 Offline, stdlib-only search distinct from exact/phrase search:
-patterns use `*` for any run of characters and `?` for any
-single character; every other character is literal (so `.`
-in a pattern matches only a dot). Matching is
-case-insensitive and per line, so a match cannot cross lines.
-One sorted row per match (`file, line, column, text`, 1-based,
-column at match start), plus JSON/CSV. No network.
+patterns use `*` for any run of characters (greedy, as in a
+regular-expression dot-star) and `?` for any single character;
+every other character is literal (so `.` in a pattern matches
+only a dot). Matching is case-insensitive and per line, so a
+match cannot cross lines. Zero-length matches are skipped, so
+a lone `*` on a non-empty line yields one match. One sorted
+row per match (`file, line, column, text`, 1-based, column at
+match start), plus JSON/CSV. No network.
 
 Note on a prior check: the closed `opp-547-2002-artifact-link-lint`
 folder's self_test.py was not available in this step, so its
