@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-offline-word-frequency",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "offline-word-frequency",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48147252974",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: second-column [{'file': 'a.md', 'line': 2, 'column': 5, 'text': 'The cat sat. Cats are catalog authors.'}, {'file': 'a.md', 'line': 3, 'column': 1, 'text': \"CAT! don't panic, cat.\"}, {'file': 'a",
+    "hash": "fail: second-column {file: a.md, line: # column: # text: the cat sat. cats are catalog authors.}, {file: a.md, line: # column: # text: cat! dont panic, cat.}, {",
+    "laterCauses": [],
+    "hashes": [
+      "fail: second-column {file: a.md, line: # column: # text: the cat sat. cats are catalog authors.}, {file: a.md, line: # column: # text: cat! dont panic, cat.}, {"
+    ]
+  },
+  "openedAt": "2026-12-08T19:36:58.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "4ad0f784fd73",
+      "23835040a49a"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48153817962"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48153817962)",
+    "at": "2026-12-08T20:27:03.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-15T20:27:03.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
