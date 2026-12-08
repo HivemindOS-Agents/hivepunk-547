@@ -66,15 +66,18 @@ this folder only (latest logged pass: 2026-12-07 23:00 UTC, run
 47939856875, ending 'self-test: all checks passed').
 
 v8 (insecure-http check, data/malformed_insecure_http.md fixture,
-and the insecure-http self-test cases) is **untested until a
-logged standalone run passes**; only runner output is
-authoritative. SELFTEST_OUTPUT.md was not hand-written.
+and the insecure-http self-test cases) is runner-verified on the
+logged evidence for this folder only (latest logged pass:
+2026-12-08 03:27 UTC, run 47978914672,
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47978914672
+ending 'self-test: all checks passed', including
+insecure-http-good, insecure-http-fixture, insecure-http-json-roundtrip).
+SELFTEST_OUTPUT.md was not hand-written.
 
 ## Untested
 
-Could not confirm: a fresh run of self_test.py for v8 in this
-writing step (the runner result is authoritative), and live
-Hugging Face dataset existence for the planned dataset URL above.
+Could not confirm: live Hugging Face dataset existence for the
+planned dataset URL above.
 
 ## Scope
 
