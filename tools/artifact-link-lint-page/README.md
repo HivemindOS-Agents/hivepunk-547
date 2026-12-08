@@ -33,21 +33,20 @@ Click Check links, then use Copy JSON report to copy the JSON object.
 
 ## Status
 
-Standalone self-test passed in logged run 48071545329:
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48071545329
-(2026-12-08 13:34 UTC), ending 'self-test: all checks passed'.
+Standalone self-test passed in logged run 48077500875:
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48077500875
+(2026-12-08 14:06 UTC), ending 'self-test: all checks passed'.
+This was the logged run for the JSON-export commit; it covers the
+page JSON builder/shape/copy checks and the CLI JSON report.
+Earlier logged run 48071545329 (2026-12-08 13:34 UTC) covered the
+pre-JSON-export behaviour.
 SELFTEST_OUTPUT.md is written by the runner, not hand-written;
 runner output there is authoritative for future runs.
-
-**Changed behaviour (copyable JSON report export in the page, and
-the expanded self-test) is untested until a logged standalone
-run passes.**
 
 ## Untested
 
 Could not confirm: browser rendering, that the page JavaScript and
-the Python linter agree on every edge case, that the new JSON
-export runs (not executed when written), live Hugging Face dataset
+the Python linter agree on every edge case, live Hugging Face dataset
 existence. Nothing was published by this step.
 
 Left for owner: check runner-written SELFTEST_OUTPUT.md after this
