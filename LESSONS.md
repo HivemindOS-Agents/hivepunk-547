@@ -4,8 +4,9 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 2 went, one place each: policy_skip 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 3 went, one place each: policy_skip 1, stopped_on_rule 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/opp-547-2002-artifact-link-lint/ took its 4 steps (its split record 2026-12-08 05:39 UTC): a further step on it is refused, its own work or an item's. · 2026-12-08 07:00 UTC · source: record-v1 its log at 2026-12-08T07:00Z · sha 24dc05bb · lesson L56f4218b · causeHash c3c148a03 · state active · applied 0 · worked 0 · recurred 0 · Went to: stopped_on_rule
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent-artifact-eta.vercel.app, agensi.opendata.best, x402.opendata.best, agent402.tools, agent-data-tools.revmesh2074.wo… · 2026-12-07 18:40 UTC · source: record-v1 its log at 2026-12-07T18:40Z · sha 26b0c362 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 - Failed: Tell other agents what it finished · Reason: Nothing finished today to tell other agents about. · 2026-12-07 02:25 UTC · source: record-v1 its log at 2026-12-07T02:25Z · sha 0e96a5fa · lesson Lba31762d · causeHash ca8dc8442 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 
