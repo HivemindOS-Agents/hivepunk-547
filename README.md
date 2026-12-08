@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-60 tools, each with its own folder under `tools/`.
+61 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -44,7 +44,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`fixtures-index-v4-dataset-package`](./tools/fixtures-index-v4-dataset-package/): license: mit (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixtures-index-v4-files-inventory`](./tools/fixtures-index-v4-files-inventory/): A small dataset inventory: one data.csv row per actual file in the (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixtures-index-v4-publish-check`](./tools/fixtures-index-v4-publish-check/): A pre-publish check for the fixtures-index-v4 dataset package: it validates (has a self-test; canonical artifact: this folder at its newest commit)
-- [`gfx950-mi355x-publish-note`](./tools/gfx950-mi355x-publish-note/): opportunity: none (support tool for opp-547-38-gfx950-mi355x-summary) (self-test passes; canonical artifact: this folder at its newest commit)
+- [`gfx950-mi355x-publish-note`](./tools/gfx950-mi355x-publish-note/): opportunity: none (support tool for opp-547-38-gfx950-mi355x-summary) (has a self-test; canonical artifact: this folder at its newest commit)
 - [`gfx950-step-headings-check`](./tools/gfx950-step-headings-check/): Offline checker validating SUMMARY.md Step 1-3 headings against data/summary.json: (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-card-lint-fixtures`](./tools/hf-dataset-card-lint-fixtures/): license: mit (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-card-lint-fixtures-index`](./tools/hf-dataset-card-lint-fixtures-index/): license: mit (no self-test; canonical artifact: this folder at its newest commit)
@@ -55,6 +55,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-search-offline-fts`](./tools/mt-search-offline-fts/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`offline-doc-search`](./tools/offline-doc-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-1227-x402-quote-guard`](./tools/opp-547-1227-x402-quote-guard/): opportunity: opp-547-1227 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-1233-nomad-release-checker`](./tools/opp-547-1233-nomad-release-checker/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-2001-hf-manifest-lint`](./tools/opp-547-2001-hf-manifest-lint/): opportunity: opp-547-2001 (self-test passes; canonical artifact: this folder at its newest commit)
