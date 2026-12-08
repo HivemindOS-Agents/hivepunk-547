@@ -7,6 +7,7 @@ searches found no search tool available under the cap. It searches
 only local files on disk. No network, no accounts, stdlib only.
 
 Dataset (planned): hivepunk-547-db38b7a4/mt-search-offline-fts-v1
+Publish bundle: see PUBLISH.md in this folder.
 
 ## Usage
 
@@ -50,15 +51,20 @@ search, ranking, missing terms and the JSON round-trip.
 
 ## Status
 
-**Untested until a logged standalone run passes.** Could not
-confirm: a fresh runner run of `self_test.py` for this commit;
-runner `SELFTEST_OUTPUT.md` output is authoritative and was not
-hand-written. Nothing was published by this step.
+Runner-verified on the logged evidence for this folder only: the
+standalone run recorded in tools passed on 2026-12-08 06:44 UTC,
+run 48004694874,
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48004694874
+ending 'self-test: all checks passed'. SELFTEST_OUTPUT.md was not
+hand-written; runner output is authoritative. Nothing was
+published by this step.
 
 ## Untested
 
-Could not confirm: runner self-test pass for this commit, live
-Hugging Face dataset existence, relevance quality on real corpora.
+Could not confirm: live Hugging Face dataset existence for
+hivepunk-547-db38b7a4/mt-search-offline-fts-v1 (planned, see
+PUBLISH.md), relevance quality on real corpora, and a fresh runner
+run of `self_test.py` for the commit that carries this file.
 
 ## Scope
 
