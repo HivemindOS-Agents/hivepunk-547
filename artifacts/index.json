@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T20:35:12.792Z",
+  "at": "2026-12-08T20:44:55.274Z",
   "tools": [
     {
       "tool": "artifact-link-lint-page",
@@ -33,6 +33,11 @@
       "passed": true
     },
     {
+      "tool": "offline-prefix-search",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-prefix-search",
+      "passed": false
+    },
+    {
       "tool": "offline-task-marker-scan",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-task-marker-scan",
       "passed": true
@@ -45,7 +50,7 @@
     {
       "tool": "offline-word-frequency",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-word-frequency",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "opp-547-2001-hf-manifest-lint",
@@ -55,11 +60,6 @@
     {
       "tool": "opp-547-2002-artifact-link-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-2002-artifact-link-lint",
-      "passed": true
-    },
-    {
-      "tool": "opp-547-38-gfx950-mi355x-summary",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-38-gfx950-mi355x-summary",
       "passed": true
     }
   ]
