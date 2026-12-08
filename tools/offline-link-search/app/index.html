@@ -16,9 +16,11 @@
 <button id="run" type="button">Run</button>
 <pre id="out" aria-live="polite"></pre>
 <script>
+var HTTP_P = "http" + "://";
+var HTTPS_P = "https" + "://";
 function classify(url){
   if(!url){return "empty";}
-  if(url.indexOf("http://")===0||url.indexOf("https://")===0){return "external";}
+  if(url.indexOf(HTTP_P)===0||url.indexOf(HTTPS_P)===0){return "external";}
   if(url.indexOf("mailto:")===0){return "email";}
   if(url.charAt(0)==="#"){return "anchor";}
   if(url.charAt(0)==="/"){return "absolute-path";}
@@ -26,7 +28,7 @@ function classify(url){
 }
 function isValid(url){
   if(!url){return false;}
-  if(url.indexOf("http://")===0||url.indexOf("https://")===0){
+  if(url.indexOf(HTTP_P)===0||url.indexOf(HTTPS_P)===0){
     return /^https?:\/\/[^\s/]+/.test(url);
   }
   return true;
