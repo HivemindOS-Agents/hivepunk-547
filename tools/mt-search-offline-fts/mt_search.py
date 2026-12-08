@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""mt-search-offline-fts - offline ranked text search over local files.
+"""mt-search-offline-fts v2 - offline ranked text search over local files.
 
-No network, stdlib only. See README.md. Queries are AND over terms;
-score is the summed occurrence count of the query terms in a file.
+No network, stdlib only. See README.md. Queries are AND over bare terms
+and quoted phrases. A quoted phrase "a b" matches only when the tokens
+are adjacent, in order, in the file's token stream. Score is the summed
+occurrence count of bare terms plus the phrase occurrence counts.
 """
 import argparse, json, os, re, sys
 
@@ -10,10 +12,26 @@ TOOL = "mt-search-offline-fts"
 DATASET = "hivepunk-547-db38b7a4/mt-search-offline-fts-v1"
 TEXT_SUFFIXES = (".md", ".txt", ".csv", ".py", ".json", ".html")
 TOKEN_RE = re.compile(r"[a-z0-9]+")
+PHRASE_RE = re.compile(r'"([^"]*)"')
 
 
 def tokenize(text):
     return TOKEN_RE.findall(text.lower())
+
+
+def parse_query(query):
+    """Return (bare_terms, phrases); each phrase is a non-empty token list."""
+    phrases = [tokenize(m) for m in PHRASE_RE.findall(query)]
+    phrases = [p for p in phrases if p]
+    rest = PHRASE_RE.sub(" ", query)
+    return tokenize(rest), phrases
+
+
+def count_phrase(tokens, phrase):
+    n = len(phrase)
+    if n == 0 or n > len(tokens):
+        return 0
+    return sum(1 for i in range(len(tokens) - n + 1) if tokens[i:i + n] == phrase)
 
 
 def build_index(files):
@@ -35,7 +53,6 @@ def search_index(index, query):
             entry = hits.setdefault(name, {"file": name, "score": 0, "terms": []})
             entry["score"] += count
             entry["terms"].append(term)
-    # AND semantics: keep only files containing every query term.
     full = [e for e in hits.values() if len(set(e["terms"])) == len(set(terms))]
     full.sort(key=lambda e: (-e["score"], e["file"]))
     for e in full:
@@ -43,17 +60,49 @@ def search_index(index, query):
     return full
 
 
+def search_phrases(files, bare, phrases):
+    out = []
+    for name, text in files.items():
+        toks = tokenize(text)
+        score = 0
+        ok = True
+        for term in set(bare):
+            c = toks.count(term)
+            if c == 0:
+                ok = False
+                break
+        if not ok:
+            continue
+        score = sum(toks.count(t) for t in bare if True)
+        for ph in phrases:
+            c = count_phrase(toks, ph)
+            if c == 0:
+                ok = False
+                break
+            score += c
+        if ok:
+            labels = sorted(set(bare)) + sorted(set('"%s"' % " ".join(p) for p in phrases))
+            out.append({"file": name, "score": score, "terms": labels})
+    out.sort(key=lambda e: (-e["score"], e["file"]))
+    return out
+
+
 def search_files(files, query):
-    return search_index(build_index(files), query)
+    bare, phrases = parse_query(query)
+    if not phrases:
+        return search_index(build_index(files), query)
+    return search_phrases(files, bare, phrases)
 
 
 def build_json_report(query, results, file_count):
+    _bare, phrases = parse_query(query)
     return {
         "tool": TOOL,
         "dataset": DATASET,
         "format": "json-report",
         "query": query,
         "terms": tokenize(query),
+        "phrases": [" ".join(p) for p in phrases],
         "file_count": file_count,
         "valid": bool(results),
         "result_count": len(results),
