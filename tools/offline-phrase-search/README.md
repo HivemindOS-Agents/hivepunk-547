@@ -1,14 +1,16 @@
-# offline-phrase-search — offline phrase search over local text
+# offline-phrase-search - offline phrase search over local text
 
 Offline, stdlib-only phrase search: a distinct angle on the
 missing search tool. Local `.md`/`.txt` files are scanned line
-by line; lines and the query are tokenised into lowercase
-`[a-z0-9]+` tokens with an optional internal apostrophe, and a
-match is a consecutive run of those tokens equal to the phrase
-— so `quick brown` matches `quick,   brown` but not
-`quick red brown`. One sorted row per match
-(`file, line, column, text`, 1-based, column at the first
-token), plus JSON/CSV. No network, no external resources.
+by line and tokenised into lowercase `[a-z0-9]+` tokens with an
+optional internal apostrophe. A match is a run of consecutive
+tokens equal to the phrase tokens, case-insensitively, within
+one line - so `quick brown` matches `Quick, brown!` but not
+`quick dog brown`, `brown quick`, or a phrase split across
+lines. Overlapping matches count (`a a` occurs twice in
+`a a a`). One sorted row per match (`file, line, column, text`,
+1-based, column at the first token), plus JSON/CSV. No network,
+no external resources.
 
 ## Files
 
@@ -16,18 +18,18 @@ token), plus JSON/CSV. No network, no external resources.
   `search_text`, `build_index`, `build_json_report`,
   `build_csv_report`.
 - `self_test.py`: standalone self-test (socket blocked),
-  covering consecutive-token phrases, punctuation/spacing,
-  non-consecutive rejection, case, sorting, JSON round-trip,
-  CSV shape, CLI exit/JSON/CSV, app presence/no-network-refs.
+  covering contiguous vs non-contiguous/reversed/cross-line,
+  case, punctuation adjacency, overlap, empty/missing phrase,
+  columns, sorting, JSON/CSV, CLI exit/JSON/CSV, app checks.
 - `app/index.html`: offline browser page porting the same
-  tokenisation/sequence search to vanilla JS
+  tokenisation/phrase search to vanilla JS
   (`window.hiveAppRun(input, phrase)` for one `input.md`).
 
 ## Usage
 
 ~~~sh
 python3 offline_phrase_search.py --root data --phrase "quick brown"
-python3 offline_phrase_search.py --root data --phrase "brown fox" --json
+python3 offline_phrase_search.py --root data --phrase "quick brown" --json
 python3 offline_phrase_search.py --root data --phrase "quick brown" --csv
 python3 self_test.py
 ~~~
