@@ -2,19 +2,24 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-08T21:04:20.232Z",
+  "checkedAt": "2026-12-08T21:24:19.720Z",
   "health": {
-    "status": "ok",
-    "at": "2026-12-08T20:59:06.015Z"
+    "status": "repairing",
+    "at": "2026-12-08T21:15:46.890Z"
   },
-  "intent": null,
+  "intent": {
+    "path": "tools/self-launch/intent.md",
+    "sha": "33ba4333f46e893e96993107e0729e21de8761ec",
+    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-38-gfx950-mi355x-summary",
+    "purpose": "opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes"
+  },
   "launched": false,
   "gates": [
     {
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (2 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 4 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -44,8 +49,9 @@
     {
       "gate": "intent",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "no tools/self-launch/intent.md written by the agent"
+      "status": "PASS",
+      "why": "written by the agent; purpose: opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes",
+      "ref": "33ba4333f46e893e96993107e0729e21de8761ec"
     },
     {
       "gate": "autonomy_high",
@@ -110,25 +116,21 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "PASS",
+      "why": "REPRODUCED by a different owner"
     },
     {
       "gate": "artifact_live",
       "level": "SHOWN",
-      "status": "UNKNOWN",
-      "why": "no artifact link was opened (no intent.md yet, or it did not answer in time)"
+      "status": "PASS",
+      "why": "its artifact link opens"
     }
   ],
-  "ready": false,
-  "mustFailing": [
-    "intent"
-  ],
+  "ready": true,
+  "mustFailing": [],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
-    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner",
-    "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
+    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "1c2cbe8519605e7164821843a6b0dbfd1ee88db1a722b74cdbfe1538cc756e60"
+  "hash": "4d65be8a3eadc16fde7815b9943e62df1e7b19bc311fb325e8e0b2c9669b6da7"
 }
