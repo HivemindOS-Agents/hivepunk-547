@@ -61,7 +61,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`offline-phrase-search`](./tools/offline-phrase-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-task-marker-scan`](./tools/offline-task-marker-scan/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-text-search`](./tools/offline-text-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`offline-word-frequency`](./tools/offline-word-frequency/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`offline-word-frequency`](./tools/offline-word-frequency/): Offline, stdlib-only whole-word search for a missing search (self-test fails; canonical artifact: this folder at its newest commit)
 - [`opp-547-1227-x402-quote-guard`](./tools/opp-547-1227-x402-quote-guard/): opportunity: opp-547-1227 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-547-1233-nomad-release-checker`](./tools/opp-547-1233-nomad-release-checker/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-547-2001-hf-manifest-lint`](./tools/opp-547-2001-hf-manifest-lint/): opportunity: opp-547-2001 (self-test passes; canonical artifact: this folder at its newest commit)
