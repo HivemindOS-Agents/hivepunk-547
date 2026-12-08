@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 27 fixed-verified, 4 outcome-verified, 19 outcome-unverified, 4 administrative. Rechecks: 4 held, 10 recurred.
+So far: 27 fixed-verified, 4 outcome-verified, 19 outcome-unverified, 4 administrative. Rechecks: 5 held, 10 recurred.
 
 ## Latest 30
 
@@ -34,7 +34,7 @@ So far: 27 fixed-verified, 4 outcome-verified, 19 outcome-unverified, 4 administ
 - 2026-12-02 02:37 UTC · [rp-547-t-gfx950-step-headings-check e6](rp-547-t-gfx950-step-headings-check--e6.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 23:26 UTC · [rp-547-t-gfx950-step-headings-check e5](rp-547-t-gfx950-step-headings-check--e5.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 19:42 UTC · [rp-547-t-gfx950-step-headings-check e4](rp-547-t-gfx950-step-headings-check--e4.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-01 16:26 UTC · [rp-547-t-gfx950-mi355x-publish-note e1](rp-547-t-gfx950-mi355x-publish-note--e1.json) · fixed-verified · A self-test assertion failed.
+- 2026-12-01 16:26 UTC · [rp-547-t-gfx950-mi355x-publish-note e1](rp-547-t-gfx950-mi355x-publish-note--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-01 10:34 UTC · [rp-547-s-pay-outside e1](rp-547-s-pay-outside--e1.json) · administrative · recurred · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-11-30 17:36 UTC · [rp-547-t-gfx950-step-headings-check e3](rp-547-t-gfx950-step-headings-check--e3.json) · outcome-unverified · recurred · FAIL: out-of-order sample still parses all headings
 - 2026-11-30 14:24 UTC · [rp-547-t-gfx950-step-headings-check e2](rp-547-t-gfx950-step-headings-check--e2.json) · outcome-unverified · recurred · FAIL: out-of-order sample still parses all headings
