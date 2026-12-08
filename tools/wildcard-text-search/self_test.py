@@ -15,7 +15,11 @@ def run(args):
 FILES = {"a.md": "# Guide\nThe quick brown fox\ncat catalog\n", "b.md": "CATS and dogs\na.b aXb\n"}
 try:
     rows = tool.build_index(FILES, "c*t")
-    check("star-count", len(rows) == 4, rows)  # cat, catalog(cat substring), CATS, CAT in b? per line finditer non-overlap
+    # '*' is greedy ('.*'), finditer is non-overlapping per line:
+    # 'cat catalog' -> one match from first c to last t;
+    # 'CATS and dogs' -> one match. Total 2 (previously miscounted as 4).
+    check("star-count", len(rows) == 2, rows)
+    check("star-positions", [(r["file"],r["line"],r["column"]) for r in rows] == [("a.md",3,1),("b.md",1,1)], rows)
     check("positions-sorted", [(r["file"],r["line"],r["column"]) for r in rows] == sorted((r["file"],r["line"],r["column"]) for r in rows), rows)
     check("question", [r["column"] for r in tool.search_text("a.b axb ab", "a.md", "a?b")] == [1, 5], tool.search_text("a.b axb ab", "a.md", "a?b"))
     check("literal-dot", [r["column"] for r in tool.search_text("a.b axb", "a.md", "a.b")] == [1])
