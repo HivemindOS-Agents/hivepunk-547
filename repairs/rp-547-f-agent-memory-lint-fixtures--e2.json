@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-f-agent-memory-lint-fixtures",
+  "episode": 2,
+  "repairKind": "frozen",
+  "artifact": "agent-memory-lint-fixtures",
+  "source": {
+    "type": "frozen",
+    "ref": null,
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "Its frozen target is not clean yet.",
+    "hash": "its frozen target is not clean yet.",
+    "laterCauses": [],
+    "hashes": [
+      "its frozen target is not clean yet."
+    ]
+  },
+  "openedAt": "2026-12-08T21:15:46.565Z",
+  "states": [
+    "OPEN",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 0,
+    "sameCause": 0,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "a87e587f5934"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "publication-readback",
+    "link": null
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "publication: the frozen gate read its public page back clean",
+    "at": "2026-12-08T21:31:49.718Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-15T21:31:49.718Z",
+  "cause_code": "frozen-not-clean",
+  "cause_class": "defect",
+  "cause_line": "Its frozen target's public page is not clean yet.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
