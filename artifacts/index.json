@@ -1,11 +1,11 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T21:25:07.037Z",
+  "at": "2026-12-08T21:34:48.654Z",
   "tools": [
     {
       "tool": "agent-memory-lint-fixtures",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/agent-memory-lint-fixtures",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "artifact-link-lint-page",
@@ -35,7 +35,7 @@
     {
       "tool": "offline-phrase-search",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-phrase-search",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "offline-prefix-search",
