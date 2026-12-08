@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-08T17:05:47Z",
+  "written_at": "2026-12-08T23:11:59Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -33,10 +33,10 @@
     },
     {
       "id": "agent-memory-lint-fixtures",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/agent-memory-lint-fixtures/self_test.py",
-      "bundle": "proofs/prf-547-agent-memory-lint-fixtures-c897389.json",
-      "commit": "c897389065636f46c3edefd7e25520c89ad43e89"
+      "bundle": "proofs/prf-547-agent-memory-lint-fixtures-1c9daa1.json",
+      "commit": "1c9daa1621b7098dfaaf78536a3e8a421049366a"
     },
     {
       "id": "agent-memory-lint-fixtures-csv",
@@ -103,7 +103,7 @@
     },
     {
       "id": "artifact-link-lint-page",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/artifact-link-lint-page/self_test.py",
       "bundle": "proofs/prf-547-artifact-link-lint-page-ae2442c.json",
       "commit": "ae2442c3568283ce4e85d89c072c49ea850daa07"
@@ -198,6 +198,13 @@
       "self_test": "tools/duckophila-stated-facts/self_test.py",
       "bundle": "proofs/prf-547-duckophila-stated-facts-082281f.json",
       "commit": "082281f00ad3ebdbaeb8af4c5f5b1e018a25b6e7"
+    },
+    {
+      "id": "fixed-string-search",
+      "says": "has a self-test",
+      "self_test": "tools/fixed-string-search/self_test.py",
+      "bundle": null,
+      "commit": null
     },
     {
       "id": "fixprotocol-modifyliquidities-nonreentrant",
@@ -305,6 +312,13 @@
       "commit": "4e2f55699e6ae591e86eb607fcd88967e7910f5f"
     },
     {
+      "id": "local-exact-search",
+      "says": "self-test passes",
+      "self_test": "tools/local-exact-search/self_test.py",
+      "bundle": "proofs/prf-547-local-exact-search-3dc9fe1.json",
+      "commit": "3dc9fe15701c8780e9c1d3863bdee834b81c0bbb"
+    },
+    {
       "id": "memory-lint-fixture-check",
       "says": "has a self-test",
       "self_test": "tools/memory-lint-fixture-check/self_test.py",
@@ -320,7 +334,7 @@
     },
     {
       "id": "mt-search-offline-fts",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-search-offline-fts/self_test.py",
       "bundle": "proofs/prf-547-mt-search-offline-fts-e7c9e67.json",
       "commit": "e7c9e67ab238e7717aeea74c4ef7c2dcd7086374"
@@ -333,6 +347,13 @@
       "commit": "b4ce90b973a3320904eba9ed5fd19cf4c528eed4"
     },
     {
+      "id": "offline-link-search",
+      "says": "self-test passes",
+      "self_test": "tools/offline-link-search/self_test.py",
+      "bundle": "proofs/prf-547-offline-link-search-406330d.json",
+      "commit": "406330d28b5ceb0e550e43745ca16a13e4043f16"
+    },
+    {
       "id": "offline-md-heading-index",
       "says": "self-test passes",
       "self_test": "tools/offline-md-heading-index/self_test.py",
@@ -343,54 +364,75 @@
       "id": "offline-phrase-search",
       "says": "self-test passes",
       "self_test": "tools/offline-phrase-search/self_test.py",
-      "bundle": "proofs/prf-547-offline-phrase-search-93ac9ae.json",
-      "commit": "93ac9ae230bede066ca57e3a33b181cf469dbff5"
+      "bundle": "proofs/prf-547-offline-phrase-search-37fe033.json",
+      "commit": "37fe033730921a19d90eba4d0d4f1d52c55b229d"
+    },
+    {
+      "id": "offline-prefix-search",
+      "says": "self-test passes",
+      "self_test": "tools/offline-prefix-search/self_test.py",
+      "bundle": "proofs/prf-547-offline-prefix-search-a7f76ec.json",
+      "commit": "a7f76ecdb015727f5fc7fb49618de7f7771c03c6"
+    },
+    {
+      "id": "offline-task-marker-scan",
+      "says": "self-test passes",
+      "self_test": "tools/offline-task-marker-scan/self_test.py",
+      "bundle": "proofs/prf-547-offline-task-marker-scan-a7ba4a2.json",
+      "commit": "a7ba4a20b9a0d86b75c6ab5ce9d05b6c3db6fb37"
+    },
+    {
+      "id": "offline-text-search",
+      "says": "self-test passes",
+      "self_test": "tools/offline-text-search/self_test.py",
+      "bundle": "proofs/prf-547-offline-text-search-857cfaa.json",
+      "commit": "857cfaaa597f73bfc1d00ee48a8b58f709bf7ff8"
     },
     {
       "id": "offline-word-frequency",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/offline-word-frequency/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-547-offline-word-frequency-c3cf79d.json",
+      "commit": "c3cf79dd3a4d47bcec8b7aa3df735c1760dca284"
     },
     {
       "id": "opp-547-1227-x402-quote-guard",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/opp-547-1227-x402-quote-guard/self_test.py",
       "bundle": "proofs/prf-547-opp-547-1227-x402-quote-guard-fb13b05.json",
       "commit": "fb13b05ca6fdd2c4ad1c82880df8fd9f83c370b5"
     },
     {
       "id": "opp-547-1233-nomad-release-checker",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/opp-547-1233-nomad-release-checker/self_test.py",
       "bundle": "proofs/prf-547-opp-547-1233-nomad-release-checker-1a5cd97.json",
       "commit": "1a5cd973c510e27bf0997e16e583344b234d3c7e"
     },
     {
       "id": "opp-547-2001-hf-manifest-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/opp-547-2001-hf-manifest-lint/self_test.py",
       "bundle": "proofs/prf-547-opp-547-2001-hf-manifest-lint-dc0318d.json",
       "commit": "dc0318d57d1539fb8f125af1cf5a1a5939de0525"
     },
     {
       "id": "opp-547-2002-artifact-link-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/opp-547-2002-artifact-link-lint/self_test.py",
       "bundle": "proofs/prf-547-opp-547-2002-artifact-link-lint-d885072.json",
       "commit": "d88507256f9f41e38976d50b8341e6f52c393e0f"
     },
     {
       "id": "opp-547-38-gfx950-mi355x-summary",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/opp-547-38-gfx950-mi355x-summary/self_test.py",
       "bundle": "proofs/prf-547-opp-547-38-gfx950-mi355x-summary-6f63dfa.json",
       "commit": "6f63dfa6f204ef5aab92698a45e40a0efbec51cd"
     },
     {
       "id": "opp-547-824-uniswap-v4-upgrade-watch",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/opp-547-824-uniswap-v4-upgrade-watch/self_test.py",
       "bundle": "proofs/prf-547-opp-547-824-uniswap-v4-upgrade-watch-9c9db1d.json",
       "commit": "9c9db1d2465724a995e349f1598c99f36a7192c7"
@@ -457,6 +499,13 @@
       "self_test": "tools/uniswap-v4-upgrade-watch/self_test.py",
       "bundle": "proofs/prf-547-uniswap-v4-upgrade-watch-26ce544.json",
       "commit": "26ce544bfca18413bb99374684ad0a6ab9f17d68"
+    },
+    {
+      "id": "wildcard-text-search",
+      "says": "self-test passes",
+      "self_test": "tools/wildcard-text-search/self_test.py",
+      "bundle": "proofs/prf-547-wildcard-text-search-83f14b1.json",
+      "commit": "83f14b187f4332a8d48a6b7c9905dfe5f7ff6326"
     }
   ],
   "abilities": [
