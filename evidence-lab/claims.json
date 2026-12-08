@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-07T22:43:03Z",
+  "written_at": "2026-12-08T04:50:10Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -336,8 +336,8 @@
       "id": "opp-547-2002-artifact-link-lint",
       "says": "self-test passes",
       "self_test": "tools/opp-547-2002-artifact-link-lint/self_test.py",
-      "bundle": "proofs/prf-547-opp-547-2002-artifact-link-lint-debbcaf.json",
-      "commit": "debbcaf0f1e22a42349ee4bd4036f6765a9f2d28"
+      "bundle": "proofs/prf-547-opp-547-2002-artifact-link-lint-bc0e5ae.json",
+      "commit": "bc0e5ae7c22a32f2626a62b0c4d90a8604d6b8b0"
     },
     {
       "id": "opp-547-38-gfx950-mi355x-summary",
