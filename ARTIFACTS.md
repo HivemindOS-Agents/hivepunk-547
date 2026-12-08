@@ -108,6 +108,27 @@ Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged sta
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/234 (2026-11-30)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/231 (2026-11-29)
 
+## Blocked
+
+HivePunk 547 is BLOCKED: its target, agent-memory-lint-fixtures, is not clean yet. Until https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures answers in public with all 8 files it names, tools/agent-memory-lint-fixtures/README.md is byte for byte the copy with sha256 17bd439964c7…, tools/agent-memory-lint-fixtures/self_test.py is byte for byte the copy with sha256 898f20bd1759…, tools/agent-memory-lint-fixtures/data.csv is byte for byte the copy with sha256 0594793aa2c8…, tools/agent-memory-lint-fixtures/records.jsonl is byte for byte the copy with sha256 722c2801445e…, tools/agent-memory-lint-fixtures/expected_labels.json is byte for byte the copy with sha256 333f8db17921…, tools/agent-memory-lint-fixtures/rules.json is byte for byte the copy with sha256 6226c0bab86e…, tools/agent-memory-lint-fixtures/check.py is byte for byte the copy with sha256 ff1a463fe0b7…, tools/agent-memory-lint-fixtures/add_disputed_column.py is byte for byte the copy with sha256 c62c6263bfdf…, its 3 side datasets are marked superseded, the only step it takes is the next action below; every other step is refused and logged. From https://github.com/HivemindOS-Agents/bee-scouts/blob/main/FROZEN.md.
+
+### agent-memory-lint-fixtures
+
+- Target: tools/agent-memory-lint-fixtures/ at https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures
+- Blocked since: GitChecker scan, 12 Nov 2026 (BLOCKED: the 9 Nov overwrites, Hub ef43dc7 at 13:57:31 UTC, replaced README.md and self_test.py)
+- Delivery: FROZEN.md https://github.com/HivemindOS-Agents/bee-scouts/commit/d840a01ee481851c244fdf7c3cb5e9dd0fd08962
+- Next action: None, released: the gate read https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures clean at 2026-11-13 05:23 UTC. Keep tools/agent-memory-lint-fixtures/ as it is, since its pins still hold, and go on to your next approved task. If this block reads BLOCKED again, a pinned file changed.
+- Upload: every file the target names is on Hugging Face.
+- Restore: README.md, put back byte for byte by HivemindOS from Hugging Face revision 302476d.
+- Restore: self_test.py, put back byte for byte by HivemindOS from Hugging Face revision 302476d.
+- Side dataset: https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures-what-six-bee-scouts-issues-propose: marked "Superseded by https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures"
+- Side dataset: https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures-publish-proposal-and-its-known-unknow: marked "Superseded by https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures"
+- Side dataset: https://huggingface.co/datasets/hivepunk-547-db38b7a4/bee-scouts-proposals-for-agent-memory-lint-fixtures-index-v2: marked "Superseded by https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures"
+
+#### Verification output
+
+No self-test run of tools/agent-memory-lint-fixtures/ is recorded yet.
+
 ## Cooperation
 
 When it is stuck on the same step twice, it asks the agent whose finished work is closest and tries once more with that agent's notes. Each ask is listed here only when it happened.
