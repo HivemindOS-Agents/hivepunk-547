@@ -92,8 +92,8 @@ authoritative for this marker.
 
 App page (app/index.html) is runner-verified on the logged
 evidence for this folder only: SELFTEST_OUTPUT.md pass at
-2026-12-07 21:56 UTC, run 47928414893,
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47928414893
+2026-12-07 23:00 UTC, run 47939856875,
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47939856875
 shows app-page-exists, app-page-references-tool,
 app-page-references-fixtures, app-page-offline-sample and
 readme-app-page PASS and ends with 'self-test: all checks passed'
