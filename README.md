@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-70 tools, each with its own folder under `tools/`.
+71 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -23,7 +23,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`agent-memory-lint-verifier-pack`](./tools/agent-memory-lint-verifier-pack/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
 - [`agent-memory-viewer-readback`](./tools/agent-memory-viewer-readback/): Account: hivepunk-547-db38b7a4… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`agent-memory-viewer-readback-log`](./tools/agent-memory-viewer-readback-log/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`artifact-link-lint-page`](./tools/artifact-link-lint-page/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`artifact-link-lint-page`](./tools/artifact-link-lint-page/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-index-check`](./tools/artifacts-index-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-link-check`](./tools/artifacts-link-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bee-scouts-issue-self-test-requirements`](./tools/bee-scouts-issue-self-test-requirements/): title: bee-scouts-issue-self-test-requirements (no self-test; canonical artifact: this folder at its newest commit)
@@ -37,6 +37,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dataset-manifest-check`](./tools/dataset-manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-package-manifest`](./tools/dataset-package-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): opportunity: opp-547-16 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`fixed-string-search`](./tools/fixed-string-search/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-nonreentrant`](./tools/fixprotocol-modifyliquidities-nonreentrant/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixtures-index-preflight`](./tools/fixtures-index-preflight/): An offline preflight for publishing a tool folder as a Hugging Face dataset: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixtures-index-v4`](./tools/fixtures-index-v4/): A small tool that indexes one directory: given a directory, it prints (has a self-test; canonical artifact: this folder at its newest commit)
