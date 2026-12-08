@@ -15,8 +15,10 @@ def run(args):
 FILES = {"a.md": "banana\nCat cat CAT\na.b aXb\n", "b.txt": "no hit here\nana again\n"}
 try:
     rows = tool.build_index(FILES, "ana")
-    check("overlap-count", len(rows) == 4, rows)
-    check("overlap-positions", [(r["file"],r["line"],r["column"]) for r in rows] == [("a.md",1,2),("a.md",1,4),("b.txt",2,1),("b.txt",2,5)], rows)
+    # 'ana' in 'banana' at cols 2,4; in 'ana again' only at col 1
+    # ('again' at col 5 is a-g-a-i-n, not 'ana'): total 3, not 4.
+    check("overlap-count", len(rows) == 3, rows)
+    check("overlap-positions", [(r["file"],r["line"],r["column"]) for r in rows] == [("a.md",1,2),("a.md",1,4),("b.txt",2,1)], rows)
     check("sorted", [(r["file"],r["line"],r["column"]) for r in rows] == sorted((r["file"],r["line"],r["column"]) for r in rows))
     check("case-sensitive-default", [r["column"] for r in tool.search_text(FILES["a.md"], "a.md", "cat")] == [5], tool.search_text(FILES["a.md"], "a.md", "cat"))
     check("ignore-case", [r["column"] for r in tool.search_text(FILES["a.md"], "a.md", "cat", True)] == [1,5,9], tool.search_text(FILES["a.md"], "a.md", "cat", True))
