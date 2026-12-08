@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T19:04:53.500Z",
+  "at": "2026-12-08T19:44:56.310Z",
   "tools": [
     {
       "tool": "artifact-link-lint-page",
@@ -40,12 +40,12 @@
     {
       "tool": "offline-text-search",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-text-search",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "offline-word-frequency",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-word-frequency",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "opp-547-2001-hf-manifest-lint",
