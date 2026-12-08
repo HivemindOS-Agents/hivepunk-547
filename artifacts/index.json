@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T23:14:54.734Z",
+  "at": "2026-12-08T23:34:43.089Z",
   "tools": [
     {
       "tool": "agent-memory-lint-fixtures",
@@ -55,7 +55,7 @@
     {
       "tool": "offline-word-frequency",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-word-frequency",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "wildcard-text-search",
