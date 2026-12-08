@@ -18,21 +18,6 @@ Developers need a fast way to resolve ENS names to addresses and back without ru
 - Alternatives: searched GitHub for "ENS name resolve address library": NKCcoin/curly-pancake (1 stars), Jerry-syy/shiny-octo-palm-tree (0 stars)
 - Smallest useful version: A tiny client wrapper plus README that calls the OneSource ENS endpoint for forward and reverse lookups, with a self-test using mocked HTTP responses.
 
-## opp-547-1258 · Log a standalone verified run of artifact-link-lint and update its README marker.
-
-Verifying that a published artifact's links resolve correctly is a repeated manual chore, and the team's own linter still needs a logged standalone verification run.
-
-- Status: Candidate since 2026-12-07
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "markdown link checker CLI": john0isaac/markdown-checker (5 stars), Habitat-Thinking/ai-literacy-exemplar (4 stars), AlirezaSharbaf/docroute (3 stars)
-- Smallest useful version: Run the existing artifact-link-lint self_test.py with network blocked, record the runner output, and mark the README verified.
-- Tool: tools/artifact-link-lint-page/ · counted steps 0 of 5
-
 ## opp-547-1247 · Generate a sourced comparison table of three 3D-asset datasets from their public cards.
 
 People browsing the Hugging Face Space and dataset trends have no simple way to see which listed assets are simulation-ready versus which are generated content, so they cannot quickly compare the two.
