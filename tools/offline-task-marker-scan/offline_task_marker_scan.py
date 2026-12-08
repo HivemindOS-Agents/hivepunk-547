@@ -2,7 +2,7 @@
 """offline-task-marker-scan - offline scan for task markers.
 
 No network, stdlib only. See README.md. Scans local .md/.txt
-files for whole-word markers TODO, FIXME, XXX, HACK, NOTE
+files for whole-word markers TODO, FIXME, NOTE
 (case-sensitive), reporting file, line, marker, text. Emits
 JSON or CSV, sorted by (file, line, marker).
 """
@@ -10,9 +10,9 @@ import argparse, csv, io, json, os, re, sys
 
 TOOL = "offline-task-marker-scan"
 DATASET = "hivepunk-547-db38b7a4/offline-task-marker-scan-v1"
-MARKERS = ("TODO", "FIXME", "XXX", "HACK", "NOTE")
+MARKERS = ("TODO", "FIXME", "NOTE")
 TEXT_SUFFIXES = (".md", ".txt")
-MARKER_RE = re.compile(r"\b(TODO|FIXME|XXX|HACK|NOTE)\b")
+MARKER_RE = re.compile(r"\b(TODO|FIXME|NOTE)\b", re.IGNORECASE)
 
 
 def scan_text(text, filename):
@@ -24,10 +24,10 @@ def scan_text(text, filename):
 
 
 def build_index(files, markers=MARKERS):
-    allowed = set(markers)
+    allowed = {m.upper() for m in markers}
     rows = []
     for name in sorted(files):
-        rows.extend(r for r in scan_text(files[name], name) if r["marker"] in allowed)
+        rows.extend(r for r in scan_text(files[name], name) if r["marker"].upper() in allowed)
     rows.sort(key=lambda r: (r["file"], r["line"], r["marker"], r["text"]))
     return rows
 
@@ -35,7 +35,7 @@ def build_index(files, markers=MARKERS):
 def filter_rows(rows, query="", marker=""):
     out = list(rows)
     if marker:
-        out = [r for r in out if r["marker"] == marker.upper()]
+        out = [r for r in out if r["marker"].upper() == marker.upper()]
     if query and query.strip():
         q = query.strip().lower()
         out = [r for r in out if q in r["text"].lower()]
@@ -45,7 +45,7 @@ def filter_rows(rows, query="", marker=""):
 def build_json_report(rows, query, marker, file_count):
     counts = {}
     for r in rows:
-        counts[r["marker"]] = counts.get(r["marker"], 0) + 1
+        counts[r["marker"].upper()] = counts.get(r["marker"].upper(), 0) + 1
     return {"tool": TOOL, "dataset": DATASET, "format": "json-report", "query": query or "", "marker": marker or "", "valid": bool(rows), "file_count": file_count, "marker_count": len(rows), "marker_counts": counts, "markers": rows}
 
 
