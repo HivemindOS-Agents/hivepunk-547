@@ -16,18 +16,18 @@ Publish as they are, from tools/opp-547-2002-artifact-link-lint/:
 - data/malformed_bare_urls.md
 - data/malformed_duplicate_links.md
 - data/malformed_broken_relative_links.md
+- data/malformed_insecure_http.md
 
 Condition met before publishing: runner self-test passed alone.
-Latest logged run in tools: 2026-12-07 23:00 UTC, run 47939856875,
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47939856875
+Latest logged run in tools: 2026-12-08 03:27 UTC, run 47978914672,
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47978914672
 ending with 'self-test: all checks passed'.
 Do not hand-write SELFTEST_OUTPUT.md; only runner output counts.
 Do not publish to, replace, or touch agent-memory-lint-fixtures.
 
 ## Untested
 
-Could not confirm: live Hugging Face dataset existence, or a fresh
-self-test run in this writing step. Sample data in
+Could not confirm: live Hugging Face dataset existence. Sample data in
 data/sample_problems.csv and data/malformed_*.md is synthetic
 example findings, not live links. Nothing was published by this step.
 
