@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-63 tools, each with its own folder under `tools/`.
+64 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -58,6 +58,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`offline-doc-search`](./tools/offline-doc-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-md-heading-index`](./tools/offline-md-heading-index/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-phrase-search`](./tools/offline-phrase-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`offline-word-frequency`](./tools/offline-word-frequency/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-1227-x402-quote-guard`](./tools/opp-547-1227-x402-quote-guard/): opportunity: opp-547-1227 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-1233-nomad-release-checker`](./tools/opp-547-1233-nomad-release-checker/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-2001-hf-manifest-lint`](./tools/opp-547-2001-hf-manifest-lint/): opportunity: opp-547-2001 (self-test passes; canonical artifact: this folder at its newest commit)
@@ -72,7 +73,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`run-line-check`](./tools/run-line-check/): One change: the banned-word self-test in tools/run-line-check scans a fixed (no self-test; canonical artifact: this folder at its newest commit)
 - [`stated-facts-check`](./tools/stated-facts-check/): opportunity: opp-547-15 DuckSpace.org (has a self-test; canonical artifact: this folder at its newest commit)
 - [`stated-issues`](./tools/stated-issues/): One row per public bee-scouts issue page that names a self-test, a folder or an artifact. Each row records only what the named issue page… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (self-test passes; canonical artifact: this folder at its newest commit)
+- [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
 
