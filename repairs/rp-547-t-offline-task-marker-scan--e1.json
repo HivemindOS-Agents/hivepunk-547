@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-offline-task-marker-scan",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "offline-task-marker-scan",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48114297683",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "FAIL: count [{'file': 'a.md', 'line': 2, 'marker': 'TODO', 'text': 'TODO add examples'}, {'file': 'a.md', 'line': 4, 'marker': 'FIXME', 'text': 'FIXME: fix slug'}, {'file': 'b.md', 'line': 2, 'marker'",
+    "hash": "fail: count {file: a.md, line: # marker: todo, text: todo add examples}, {file: a.md, line: # marker: fixme, text: fixme: fix slug}, {file: b.md, line: # marker",
+    "laterCauses": [
+      "FAIL: marker-filter"
+    ],
+    "hashes": [
+      "fail: count {file: a.md, line: # marker: todo, text: todo add examples}, {file: a.md, line: # marker: fixme, text: fixme: fix slug}, {file: b.md, line: # marker",
+      "fail: marker-filter"
+    ]
+  },
+  "openedAt": "2026-12-08T17:07:17.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "22fa21732d73",
+      "372be5a4d311"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48127497851"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48127497851)",
+    "at": "2026-12-08T18:13:12.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-15T18:13:12.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
