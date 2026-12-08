@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-64 tools, each with its own folder under `tools/`.
+65 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -58,13 +58,14 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`offline-doc-search`](./tools/offline-doc-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-md-heading-index`](./tools/offline-md-heading-index/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-phrase-search`](./tools/offline-phrase-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`offline-task-marker-scan`](./tools/offline-task-marker-scan/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`offline-word-frequency`](./tools/offline-word-frequency/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-1227-x402-quote-guard`](./tools/opp-547-1227-x402-quote-guard/): opportunity: opp-547-1227 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-1233-nomad-release-checker`](./tools/opp-547-1233-nomad-release-checker/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-2001-hf-manifest-lint`](./tools/opp-547-2001-hf-manifest-lint/): opportunity: opp-547-2001 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-2002-artifact-link-lint`](./tools/opp-547-2002-artifact-link-lint/): Offline Markdown artifact link linter. No network. Stdlib only. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-547-38-gfx950-mi355x-summary`](./tools/opp-547-38-gfx950-mi355x-summary/): opportunity: opp-547-1227 (self-test passes; canonical artifact: this folder at its newest commit)
-- [`opp-547-824-uniswap-v4-upgrade-watch`](./tools/opp-547-824-uniswap-v4-upgrade-watch/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Coinbase x402 Bazaar. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`opp-547-824-uniswap-v4-upgrade-watch`](./tools/opp-547-824-uniswap-v4-upgrade-watch/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Coinbase x402 Bazaar. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`package-list-check`](./tools/package-list-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`preflight-csv`](./tools/preflight-csv/): A simple, zero-dependency Python 3 tool to check a local CSV file for common structural issues. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-agent-memory-lint-fixtures-index-v2`](./tools/publish-agent-memory-lint-fixtures-index-v2/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
