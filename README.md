@@ -58,7 +58,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`offline-doc-search`](./tools/offline-doc-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-link-search`](./tools/offline-link-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-md-heading-index`](./tools/offline-md-heading-index/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`offline-phrase-search`](./tools/offline-phrase-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`offline-phrase-search`](./tools/offline-phrase-search/): Offline, stdlib-only phrase search: a distinct angle on the (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-task-marker-scan`](./tools/offline-task-marker-scan/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-text-search`](./tools/offline-text-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-word-frequency`](./tools/offline-word-frequency/): Offline, stdlib-only whole-word search for a missing search (self-test fails; canonical artifact: this folder at its newest commit)
