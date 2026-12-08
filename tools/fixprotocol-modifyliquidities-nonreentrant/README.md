@@ -1,4 +1,6 @@
 # fixprotocol-modifyliquidities-nonreentrant
+
+opportunity: opp-547-46
 Offline Solidity checker: modifyLiquidity must be non-reentrant and checks-effects-interactions safe.
 ## Run
 ~~~bash
