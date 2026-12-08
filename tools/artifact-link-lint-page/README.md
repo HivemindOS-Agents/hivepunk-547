@@ -15,11 +15,12 @@ which was not edited). No network, stdlib only for the CLI.
   No external resources, fetch, or network calls.
 - `artifact_link_lint.py`: copy of the existing linter CLI core.
 - `self_test.py`: offline self-test (socket blocked).
+- `ARTIFACTS.md`: artifact list with repository links.
 
 ## Usage
 
 ~~~sh
-python3 artifact_link_lint.py --json-report README.md
+python3 artifact_link_lint.py --json-report README.md ARTIFACTS.md
 python3 self_test.py
 ~~~
 
@@ -27,8 +28,11 @@ Open `app/index.html` with any local HTML viewer; no server needed.
 
 ## Status
 
-**The page is untested until a logged standalone self-test pass.**
-SELFTEST_OUTPUT.md is not hand-written; runner output is authoritative.
+Standalone self-test passed in logged run 48071545329:
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48071545329
+(2026-12-08 13:34 UTC), ending 'self-test: all checks passed'.
+SELFTEST_OUTPUT.md is written by the runner, not hand-written;
+runner output there is authoritative for future runs.
 
 ## Untested
 
@@ -36,4 +40,5 @@ Could not confirm: browser rendering, that the page JavaScript and
 the Python linter agree on every edge case, live Hugging Face dataset
 existence. Nothing was published by this step.
 
-Left for owner: check runner SELFTEST_OUTPUT.md for this commit.
+Left for owner: check runner-written SELFTEST_OUTPUT.md after this
+commit; publish remains for the owner's Publish play.
