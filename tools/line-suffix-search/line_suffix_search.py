@@ -2,12 +2,12 @@
 """line-suffix-search - offline literal line-suffix search over local text.
 
 No network, stdlib only. Reports lines whose stripped text ends
-with a literal suffix. A suffix occurring mid-line does not count.
-Case-sensitive by default; the ignore-case option lowercases both
-sides for comparison while reporting original text. Empty suffix
-matches nothing. Each row is {file, line, column, text} with column
-1 (start of the stripped line), sorted by (file, line, column).
-See README.md.
+with a literal suffix. A suffix occurring mid-line or as a prefix
+does not count. Case-sensitive by default; the ignore-case option
+lowercases both sides for comparison while reporting original
+text. Empty suffix matches nothing. Each row is
+{file, line, column, text} with column 1 (start of the stripped
+line), sorted by (file, line, column). See README.md.
 """
 import argparse, csv, io, json, os, sys
 TOOL = "line-suffix-search"
