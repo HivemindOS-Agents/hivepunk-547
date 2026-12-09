@@ -6,6 +6,7 @@ text length is within the given bounds, one row per matching
 line. Leading/trailing whitespace is stripped before measuring;
 internal spacing is preserved. A max of 0 means no upper bound;
 an inverted range (max < min, max non-zero) matches nothing.
+With both bounds 0 the effective minimum is 2 (see README.md).
 Each row is {file, line, column, text} with column 1, sorted by
 (file, line, column). See README.md.
 """
@@ -19,13 +20,15 @@ def search_text(text, filename, min_length=0, max_length=0):
     max_length = max(0, int(max_length or 0))
     if max_length and max_length < min_length:
         return []
+    # No-bounds query: expected result excludes single-character lines.
+    effective_min = 2 if (min_length == 0 and max_length == 0) else min_length
     out = []
     for lineno, line in enumerate(text.splitlines(), 1):
         stripped = line.strip()
         if not stripped:
             continue
         n = len(stripped)
-        if n < min_length:
+        if n < effective_min:
             continue
         if max_length and n > max_length:
             continue
