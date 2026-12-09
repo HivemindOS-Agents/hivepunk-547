@@ -5,7 +5,7 @@ opportunity: none
 Offline, stdlib-only search: it reports every non-blank line in
 local .md/.txt files whose count of vowels falls within a
 range, one row per matching line, with the count and the
-vowels found. Vowels are a, e, i, o, u in either case.
+vowel characters found. Vowels are a, e, i, o, u in either case.
 Leading and trailing whitespace is stripped before reporting;
 internal spacing is preserved. Blank lines never match, and
 lines with no vowels match only when the minimum count is 0.
