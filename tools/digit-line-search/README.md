@@ -5,7 +5,7 @@ opportunity: none
 Offline, stdlib-only search: it reports every non-blank line in
 local .md/.txt files whose count of digits falls within a
 range, one row per matching line, with the count and the
-digits found. Digits are characters 0 through 9.
+digits found. Digits are 0 through 9.
 Leading and trailing whitespace is stripped before reporting;
 internal spacing is preserved. Blank lines never match, and
 lines with no digits match only when the minimum count is 0.
