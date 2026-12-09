@@ -1,25 +1,20 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T12:24:53.600Z",
+  "at": "2026-12-09T13:35:11.166Z",
   "tools": [
-    {
-      "tool": "all-words-search",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/all-words-search",
-      "passed": true
-    },
     {
       "tool": "any-term-search",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/any-term-search",
       "passed": true
     },
     {
-      "tool": "duplicate-line-locate",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/duplicate-line-locate",
+      "tool": "digit-line-search",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/digit-line-search",
       "passed": true
     },
     {
-      "tool": "exact-line-search",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/exact-line-search",
+      "tool": "duplicate-line-locate",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/duplicate-line-locate",
       "passed": true
     },
     {
@@ -38,13 +33,13 @@
       "passed": true
     },
     {
-      "tool": "line-prefix-search",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/line-prefix-search",
+      "tool": "offline-word-frequency",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-word-frequency",
       "passed": true
     },
     {
-      "tool": "offline-word-frequency",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-word-frequency",
+      "tool": "punctuation-line-search",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/punctuation-line-search",
       "passed": true
     },
     {
@@ -58,9 +53,14 @@
       "passed": true
     },
     {
+      "tool": "vowel-line-search",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/vowel-line-search",
+      "passed": false
+    },
+    {
       "tool": "word-count-line-search",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/word-count-line-search",
-      "passed": false
+      "passed": true
     }
   ]
 }
