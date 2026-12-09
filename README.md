@@ -23,7 +23,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`agent-memory-lint-verifier-pack`](./tools/agent-memory-lint-verifier-pack/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
 - [`agent-memory-viewer-readback`](./tools/agent-memory-viewer-readback/): Account: hivepunk-547-db38b7a4… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`agent-memory-viewer-readback-log`](./tools/agent-memory-viewer-readback-log/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`all-words-search`](./tools/all-words-search/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`all-words-search`](./tools/all-words-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`artifact-link-lint-page`](./tools/artifact-link-lint-page/): opportunity: opp-547-1260 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-index-check`](./tools/artifacts-index-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-link-check`](./tools/artifacts-link-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
