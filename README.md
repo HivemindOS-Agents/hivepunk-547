@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-90 tools, each with its own folder under `tools/`.
+91 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -87,7 +87,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`preflight-csv`](./tools/preflight-csv/): A simple, zero-dependency Python 3 tool to check a local CSV file for common structural issues. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-agent-memory-lint-fixtures-index-v2`](./tools/publish-agent-memory-lint-fixtures-index-v2/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
 - [`punctuation-line-search`](./tools/punctuation-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`regex-line-search`](./tools/regex-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`regex-line-search`](./tools/regex-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`render-entry`](./tools/render-entry/): Render the ARTIFACTS.md row for the planned public dataset (has a self-test; canonical artifact: this folder at its newest commit)
 - [`research-receipt-check`](./tools/research-receipt-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`run-line-check`](./tools/run-line-check/): One change: the banned-word self-test in tools/run-line-check scans a fixed (no self-test; canonical artifact: this folder at its newest commit)
@@ -96,6 +96,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`substring-line-search`](./tools/substring-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`substring-search`](./tools/substring-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (has a self-test; canonical artifact: this folder at its newest commit)
+- [`uppercase-line-search`](./tools/uppercase-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`vowel-line-search`](./tools/vowel-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`whole-word-search`](./tools/whole-word-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wildcard-text-search`](./tools/wildcard-text-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
