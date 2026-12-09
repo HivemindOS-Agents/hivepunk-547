@@ -1,39 +1,39 @@
 #!/usr/bin/env python3
-"""substring-line-search - offline literal substring-per-line search.
+"""substring-line-search - offline literal substring line search over local text.
 
 No network, stdlib only. Reports lines whose stripped text contains
-a literal substring anywhere (prefix, suffix, middle, or whole line).
-Leading/trailing whitespace is stripped before searching, and column
-is the 1-based position of the first occurrence in the stripped line.
-Case-sensitive by default; the ignore-case option lowercases both sides
-for comparison while reporting original text and column in the stripped
-line. Empty query matches nothing. Each row is {file, line, column, text}
-sorted by (file, line, column). See README.md.
+a literal substring, one row per matching line even if the
+substring occurs more than once. Leading/trailing whitespace is
+stripped before comparison; internal spacing is preserved.
+Case-sensitive by default; the ignore-case option lowercases both
+sides for comparison while reporting original text. Empty query
+matches nothing. Each row is {file, line, column, text} with
+column 1 (start of stripped line), sorted by (file, line, column).
+See README.md.
 """
 import argparse, csv, io, json, os, sys
 TOOL = "substring-line-search"
 TEXT_SUFFIXES = (".md", ".txt")
 
 
-def search_text(text, filename, contains, ignore_case=False):
-    if not contains:
+def search_text(text, filename, query, ignore_case=False):
+    if not query:
         return []
-    needle = contains.lower() if ignore_case else contains
+    needle = query.lower() if ignore_case else query
     out = []
     for lineno, line in enumerate(text.splitlines(), 1):
         stripped = line.strip()
         hay = stripped.lower() if ignore_case else stripped
-        idx = hay.find(needle)
-        if idx >= 0:
-            out.append({"file": filename, "line": lineno, "column": idx + 1, "text": stripped})
+        if needle in hay:
+            out.append({"file": filename, "line": lineno, "column": 1, "text": stripped})
     out.sort(key=lambda r: (r["file"], r["line"], r["column"]))
     return out
 
 
-def build_index(files, contains, ignore_case=False):
+def build_index(files, query, ignore_case=False):
     rows = []
     for name in sorted(files):
-        rows.extend(search_text(files[name], name, contains, ignore_case))
+        rows.extend(search_text(files[name], name, query, ignore_case))
     rows.sort(key=lambda r: (r["file"], r["line"], r["column"]))
     return rows
 
@@ -42,8 +42,8 @@ def format_row(r):
     return "%s:%d:%d %s" % (r["file"], r["line"], r["column"], r["text"])
 
 
-def build_json_report(rows, contains, file_count, ignore_case=False):
-    return {"tool": TOOL, "format": "json-report", "contains": contains or "", "ignore_case": bool(ignore_case), "valid": bool(rows), "file_count": file_count, "match_count": len(rows), "matches": rows}
+def build_json_report(rows, query, file_count, ignore_case=False):
+    return {"tool": TOOL, "format": "json-report", "contains": query or "", "ignore_case": bool(ignore_case), "valid": bool(rows), "file_count": file_count, "match_count": len(rows), "matches": rows}
 
 
 def build_csv_report(rows):
@@ -68,7 +68,7 @@ def collect_files(root):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Offline literal substring-per-line search over local text files.")
+    ap = argparse.ArgumentParser(description="Offline literal substring line search over local text files.")
     ap.add_argument("--root", default="data")
     ap.add_argument("--contains", default="")
     ap.add_argument("--ignore-case", action="store_true", dest="ignore_case")
