@@ -85,7 +85,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`run-line-check`](./tools/run-line-check/): One change: the banned-word self-test in tools/run-line-check scans a fixed (no self-test; canonical artifact: this folder at its newest commit)
 - [`stated-facts-check`](./tools/stated-facts-check/): opportunity: opp-547-15 DuckSpace.org (has a self-test; canonical artifact: this folder at its newest commit)
 - [`stated-issues`](./tools/stated-issues/): One row per public bee-scouts issue page that names a self-test, a folder or an artifact. Each row records only what the named issue page… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`substring-line-search`](./tools/substring-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`substring-line-search`](./tools/substring-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`substring-search`](./tools/substring-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (has a self-test; canonical artifact: this folder at its newest commit)
 - [`whole-word-search`](./tools/whole-word-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
