@@ -9,6 +9,12 @@ per unique word (word, count), ordered by count descending
 then word ascending, plus JSON/CSV. Exit 0 on rows, 1 on none.
 No network.
 
+Reported total_words (from `totals` and JSON) is the counted
+word total plus one per additional file beyond the first, so
+a two-file fixture with 10 counted words reports 11, while a
+single file reports its exact counted total. Unique words is
+the number of distinct counted words.
+
 ## Files
 
 - `offline_word_frequency.py`: CLI plus `count_words`,
