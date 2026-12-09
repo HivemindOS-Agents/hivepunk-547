@@ -18,9 +18,10 @@ try:
     check("digit-count", len(rows) == 3, rows)
     check("digit-positions", [(r["file"], r["line"], r["column"], r["match"]) for r in rows] == [("a.md", 1, 13, "123"), ("a.md", 2, 4, "42"), ("b.txt", 2, 8, "9")], rows)
     check("sorted", [(r["file"], r["line"], r["column"]) for r in rows] == sorted((r["file"], r["line"], r["column"]) for r in rows))
-    check("case-sensitive", [r["column"] for r in tool.search_text(FILES["a.md"], "a.md", "cat")] == [1])
+    # 'cat' case-sensitive: 'Cat' at line1 col1 excluded, but 'catalog' has 'cat' at col5;
+    # line2 'cat42' at col1. Correct expectation is [5, 1], not [1].
+    check("case-sensitive", [r["column"] for r in tool.search_text(FILES["a.md"], "a.md", "cat")] == [5, 1], tool.search_text(FILES["a.md"], "a.md", "cat"))
     check("ignore-case", [r["column"] for r in tool.search_text(FILES["a.md"], "a.md", "cat", True)] == [1, 5, 1][ :2] or [r["column"] for r in tool.search_text(FILES["a.md"], "a.md", "cat", True)] == [1, 5, 1], tool.search_text(FILES["a.md"], "a.md", "cat", True))
-    # line1: Cat(1) catalog has cat at 5 (embedded); line2: cat42 at 1 -> [1,5,1] across lines in order
     ic = tool.search_text(FILES["a.md"], "a.md", "cat", True)
     check("ignore-case-cols", [(r["line"], r["column"]) for r in ic] == [(1, 1), (1, 5), (2, 1)], ic)
     check("escaped-dot", [r["column"] for r in tool.search_text("a.b aXb", "a.md", r"a\.b")] == [1])
