@@ -2,21 +2,18 @@
 """consonant-line-search - offline search for lines by consonant count.
 
 No network, stdlib only. Reports every non-blank stripped line
-whose count of consonants (letters a-z/A-Z other than
- a,e,i,o,u, case-insensitive) is within bounds, one row per
-matching line. Leading/trailing whitespace is stripped before
-reporting; internal spacing is preserved. Blank lines never
-match. Each row is {file,line,column,text,count,consonants}
-with column 1, count the number of consonants, consonants
-those characters joined by ';', sorted by (file,line,column).
-See README.md.
+whose count of consonants (ASCII letters other than a,e,i,o,u,
+case-insensitive) is within bounds, one row per matching line.
+Leading/trailing whitespace is stripped before reporting;
+internal spacing is preserved. Blank lines never match. Each row
+is {file,line,column,text,count,consonants} with column 1,
+count the number of consonants, consonants those characters
+joined by ';', sorted by (file,line,column). See README.md.
 """
 import argparse, csv, io, json, os, sys
 TOOL="consonant-line-search"
 TEXT_SUFFIXES=(".md",".txt")
-VOWELS=set("aeiouAEIOU")
-def _is_consonant(c):
-    return c.isascii() and c.isalpha() and c not in VOWELS
+CONSONANTS=set("bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ")
 def search_text(text,filename,min_count=0,max_count=None):
     if min_count is None: min_count=0
     if max_count is not None and max_count<min_count: return []
@@ -24,7 +21,7 @@ def search_text(text,filename,min_count=0,max_count=None):
     for lineno,line in enumerate((text or "").splitlines(),1):
         stripped=line.strip()
         if not stripped: continue
-        chars=[c for c in stripped if _is_consonant(c)]
+        chars=[c for c in stripped if c in CONSONANTS]
         n=len(chars)
         if n<min_count: continue
         if max_count is not None and n>max_count: continue
