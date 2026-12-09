@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-91 tools, each with its own folder under `tools/`.
+92 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -66,6 +66,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`line-prefix-search`](./tools/line-prefix-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-suffix-search`](./tools/line-suffix-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`local-exact-search`](./tools/local-exact-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`lowercase-line-search`](./tools/lowercase-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-search-offline-fts`](./tools/mt-search-offline-fts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -76,7 +77,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`offline-prefix-search`](./tools/offline-prefix-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`offline-task-marker-scan`](./tools/offline-task-marker-scan/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`offline-text-search`](./tools/offline-text-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`offline-word-frequency`](./tools/offline-word-frequency/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`offline-word-frequency`](./tools/offline-word-frequency/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-547-1227-x402-quote-guard`](./tools/opp-547-1227-x402-quote-guard/): opportunity: opp-547-1227 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-547-1233-nomad-release-checker`](./tools/opp-547-1233-nomad-release-checker/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-547-2001-hf-manifest-lint`](./tools/opp-547-2001-hf-manifest-lint/): opportunity: opp-547-2001 (has a self-test; canonical artifact: this folder at its newest commit)
