@@ -1,45 +1,36 @@
 #!/usr/bin/env python3
 """whole-word-search - offline literal whole-word search over local text.
 
-No network, stdlib only. Reports every occurrence of a literal
-word that is bounded by the start/end of the (stripped) line or by
-a non-word character (word characters are letters, digits and
-underscore). Inside-word occurrences such as 'cat' in 'cats',
-'scat', 'my_cat' or 'catcat' do not count. Matching is per line.
-Case-sensitive by default; the ignore-case option lowercases both
-sides while reporting original text. Empty word matches nothing.
-Each row is {file, line, column, text} with column at the first
-character of the match in the stripped line, sorted by
+No network, stdlib only. Reports, per line, the first whole-word
+occurrence of a literal query in the stripped line. A whole word
+means the characters immediately before and after the match (if
+any) are not letters, digits or underscore. Query punctuation is
+literal. Case-sensitive by default; the ignore-case option
+lowercases both sides for comparison while reporting original
+text and column in the stripped line. Empty query matches
+nothing. Each row is {file, line, column, text} sorted by
 (file, line, column). See README.md.
 """
-import argparse, csv, io, json, os, sys
+import argparse, csv, io, json, os, re, sys
 TOOL = "whole-word-search"
 TEXT_SUFFIXES = (".md", ".txt")
 
 
-def _is_word_char(ch):
-    return ch.isalnum() or ch == "_"
+def _pattern(word, ignore_case=False):
+    flags = re.IGNORECASE if ignore_case else 0
+    return re.compile(r"(?<![A-Za-z0-9_])" + re.escape(word) + r"(?![A-Za-z0-9_])", flags)
 
 
 def search_text(text, filename, word, ignore_case=False):
     if not word:
         return []
-    needle = word.lower() if ignore_case else word
+    pat = _pattern(word, ignore_case)
     out = []
     for lineno, line in enumerate(text.splitlines(), 1):
         stripped = line.strip()
-        hay = stripped.lower() if ignore_case else stripped
-        start = 0
-        while True:
-            idx = hay.find(needle, start)
-            if idx < 0:
-                break
-            before_ok = idx == 0 or not _is_word_char(stripped[idx - 1])
-            after = idx + len(needle)
-            after_ok = after >= len(stripped) or not _is_word_char(stripped[after])
-            if before_ok and after_ok:
-                out.append({"file": filename, "line": lineno, "column": idx + 1, "text": stripped})
-            start = idx + 1
+        m = pat.search(stripped)
+        if m:
+            out.append({"file": filename, "line": lineno, "column": m.start() + 1, "text": stripped})
     out.sort(key=lambda r: (r["file"], r["line"], r["column"]))
     return out
 
