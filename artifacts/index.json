@@ -1,11 +1,16 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T02:55:04.439Z",
+  "at": "2026-12-09T03:34:49.899Z",
   "tools": [
     {
       "tool": "agent-memory-lint-fixtures",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/agent-memory-lint-fixtures",
       "passed": true
+    },
+    {
+      "tool": "exact-line-search",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/exact-line-search",
+      "passed": false
     },
     {
       "tool": "fixed-string-search",
@@ -33,11 +38,6 @@
       "passed": true
     },
     {
-      "tool": "offline-phrase-search",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-phrase-search",
-      "passed": true
-    },
-    {
       "tool": "offline-word-frequency",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-word-frequency",
       "passed": true
@@ -55,7 +55,7 @@
     {
       "tool": "whole-word-search",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/whole-word-search",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "wildcard-text-search",
