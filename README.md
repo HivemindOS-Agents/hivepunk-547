@@ -80,7 +80,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`package-list-check`](./tools/package-list-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`preflight-csv`](./tools/preflight-csv/): A simple, zero-dependency Python 3 tool to check a local CSV file for common structural issues. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-agent-memory-lint-fixtures-index-v2`](./tools/publish-agent-memory-lint-fixtures-index-v2/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
-- [`regex-line-search`](./tools/regex-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`regex-line-search`](./tools/regex-line-search/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`render-entry`](./tools/render-entry/): Render the ARTIFACTS.md row for the planned public dataset (has a self-test; canonical artifact: this folder at its newest commit)
 - [`research-receipt-check`](./tools/research-receipt-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`run-line-check`](./tools/run-line-check/): One change: the banned-word self-test in tools/run-line-check scans a fixed (no self-test; canonical artifact: this folder at its newest commit)
