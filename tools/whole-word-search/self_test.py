@@ -21,7 +21,8 @@ try:
     check("case-sensitive", [r["line"] for r in tool.search_text(FILES["a.md"], "a.md", "cat")] == [1, 2, 4, 6])
     check("ignore-case", [r["line"] for r in tool.search_text(FILES["a.md"], "a.md", "cat", True)] == [1, 2, 4, 6, 7])
     check("inside-word-no-match", tool.search_text("cats scat my_cat catcat cat1 1cat", "a.md", "cat") == [])
-    check("punctuation-boundaries", [r["column"] for r in tool.search_text("(cat) cat. cat,dog", "a.md", "cat")] == [1, 7, 12])
+    # '(cat) cat. cat,dog': '(' is column 1, so matches start at columns 2, 7, 12.
+    check("punctuation-boundaries", [r["column"] for r in tool.search_text("(cat) cat. cat,dog", "a.md", "cat")] == [2, 7, 12])
     check("multi-per-line", len(tool.search_text("cat and cat", "a.md", "cat")) == 2)
     check("indented-stripped", [r["text"] for r in tool.search_text("   a cat  ", "a.md", "cat")] == ["a cat"])
     check("literal-dot", [r["line"] for r in tool.search_text("a.c here\naXc here", "a.md", "a.c")] == [1])
