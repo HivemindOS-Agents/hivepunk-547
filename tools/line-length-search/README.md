@@ -7,7 +7,9 @@ stripped text length falls within the requested bounds in local
 text files. Leading/trailing whitespace is stripped before
 measuring (internal spacing is preserved), and blank lines
 never match. A max length of 0 means no upper bound; an
-inverted range (max below min) matches nothing. One sorted
+inverted range (max below min) matches nothing. With both
+bounds 0 the effective minimum is 2, so single-character lines
+are excluded on a no-bounds query. One sorted
 row per matching line (file, line, column, text, column always
 1, the start of the stripped line), plus JSON/CSV. Exit 0 on
 matches, 1 on none. No network.
