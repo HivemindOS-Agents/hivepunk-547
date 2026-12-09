@@ -6,6 +6,10 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 Nothing has come to nothing yet.
 
+## Self-tests that failed
+
+- Failed: self-test of tools/line-suffix-search · Reason: FAIL: suffix-count [{'file': 'a.md', 'line': 1, 'column': 1, 'text': 'the cat'}, {'file': 'a.md', 'line': 5, 'column': 1, 'text': 'dog cat'}, {'file': 'b.txt', 'line': 1, 'column': 1, 'text': 'wildcat · 2026-12-09 02:19 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
