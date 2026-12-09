@@ -2,13 +2,14 @@
 """consonant-line-search - offline search for lines by consonant count.
 
 No network, stdlib only. Reports every non-blank stripped line
-whose count of consonants (ASCII letters other than a,e,i,o,u,
-case-insensitive) is within bounds, one row per matching line.
-Leading/trailing whitespace is stripped before reporting;
-internal spacing is preserved. Blank lines never match. Each row
-is {file,line,column,text,count,consonants} with column 1,
-count the number of consonants, consonants those characters
-joined by ';', sorted by (file,line,column). See README.md.
+whose count of consonants is within bounds, one row per matching
+line. Consonants are ASCII letters that are not vowels: b,c,d,f,g,
+h,j,k,l,m,n,p,q,r,s,t,v,w,x,y,z in either case (y counts as a
+consonant). Leading/trailing whitespace is stripped before
+reporting; internal spacing is preserved. Blank lines never match.
+Each row is {file,line,column,text,count,consonants} with column 1,
+count the number of consonants, consonants those characters joined
+by ';', sorted by (file,line,column). See README.md.
 """
 import argparse, csv, io, json, os, sys
 TOOL="consonant-line-search"
