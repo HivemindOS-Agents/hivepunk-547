@@ -26,7 +26,7 @@ try:
     check("ignore-case-overlap", [r["column"] for r in tool.search_text("Banana\n", "a.md", "ANA", ignore_case=True)] == [2, 4])
     check("column", tool.search_text(FILES["a.md"], "a.md", "sat") == [{"file": "a.md", "line": 2, "column": 5, "text": "cat sat"}])
     check("indented-stripped", tool.search_text("   cat sat  \t\n", "a.md", "cat") == [{"file": "a.md", "line": 1, "column": 1, "text": "cat sat"}])
-    check("multiword-phrase", len(tool.build_index(FILES, "indented phrase")) == 1 and len(tool.build_index(FILES, "phrase")) == 2)
+    check("multiword-phrase", tool.build_index(FILES, "indented phrase") == [{"file": "a.md", "line": 4, "column": 1, "text": "indented phrase here"}] and tool.build_index(FILES, "phrase") == [{"file": "a.md", "line": 4, "column": 10, "text": "indented phrase here"}], (tool.build_index(FILES, "indented phrase"), tool.build_index(FILES, "phrase")))
     check("empty-phrase", tool.build_index(FILES, "") == [] and tool.build_index(FILES, None) == [] and tool.search_text("banana", "a.md", "") == [])
     check("missing-phrase", tool.build_index(FILES, "zzz") == [])
     check("literal-not-regex", [r["line"] for r in tool.search_text("c.t literal\ncat\n", "a.md", "c.t")] == [1])
