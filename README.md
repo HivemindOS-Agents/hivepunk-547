@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-80 tools, each with its own folder under `tools/`.
+81 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -24,6 +24,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`agent-memory-viewer-readback`](./tools/agent-memory-viewer-readback/): Account: hivepunk-547-db38b7a4… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`agent-memory-viewer-readback-log`](./tools/agent-memory-viewer-readback-log/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`all-words-search`](./tools/all-words-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`any-term-search`](./tools/any-term-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`artifact-link-lint-page`](./tools/artifact-link-lint-page/): opportunity: opp-547-1260 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-index-check`](./tools/artifacts-index-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-link-check`](./tools/artifacts-link-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -89,7 +90,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`substring-search`](./tools/substring-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (has a self-test; canonical artifact: this folder at its newest commit)
 - [`whole-word-search`](./tools/whole-word-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`wildcard-text-search`](./tools/wildcard-text-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`wildcard-text-search`](./tools/wildcard-text-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
 
