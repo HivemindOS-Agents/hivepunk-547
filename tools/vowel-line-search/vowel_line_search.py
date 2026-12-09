@@ -2,7 +2,7 @@
 """vowel-line-search - offline search for lines by vowel count.
 
 No network, stdlib only. Reports every non-blank stripped line
-whose count of vowels (a,e,i,o,u, case-insensitive) is within
+whose count of vowels (a,e,i,o,u in either case) is within
 bounds, one row per matching line. Leading/trailing whitespace
 is stripped before reporting; internal spacing is preserved.
 Blank lines never match. Each row is
