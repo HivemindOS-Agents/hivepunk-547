@@ -7,8 +7,11 @@ find at index i the scan advances by one character, so 'ana'
 in 'banana' matches at columns 2 and 4, and 'aa' in 'aaaa'
 matches at columns 1, 2, 3. One row per occurrence.
 Leading/trailing whitespace is stripped before searching;
-internal spacing is preserved. Case-sensitive by default;
-the ignore-case option folds case. Empty needle matches nothing.
+internal spacing is preserved, so a multiword literal phrase
+such as 'indented phrase' is found in a stripped indented
+line with its column counted in the stripped line.
+Case-sensitive by default; the ignore-case option folds case.
+Empty needle matches nothing.
 Each row is {file, line, column, text} with column = 1-based
 start of the occurrence in the stripped line, sorted by
 (file, line, column). See README.md.
