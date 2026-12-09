@@ -10,19 +10,20 @@ results=[]
 def check(name,ok,detail=""):
     print(("PASS: " if ok else "FAIL: ")+name+((" "+str(detail)) if detail and not ok else "")); results.append(bool(ok))
 def run(args): return subprocess.run([sys.executable,SCRIPT]+args,capture_output=True,text=True,timeout=30,cwd=HERE)
-FILES={"a.md":"Cat.\nxyz\n  aei  \n\nHELLO\n","b.txt":"Up\n"}
+FILES={"a.md":"Cat.\nAE waste\n  bcdf  \n\nHELLo\n","b.txt":"Up\n"}
 try:
     rows=tool.build_index(FILES,1,2)
     check("bounds-rows",rows==[{"file":"a.md","line":1,"column":1,"text":"Cat.","count":2,"consonants":"C;t"},{"file":"b.txt","line":1,"column":1,"text":"Up","count":1,"consonants":"p"}],rows)
-    check("min-only",[r["line"] for r in tool.search_text(FILES["a.md"],"a.md",min_count=3)]==[2,5])
+    check("min-only",[r["line"] for r in tool.search_text(FILES["a.md"],"a.md",min_count=3)]==[2,3,5])
     check("exact-count",[r["line"] for r in tool.search_text(FILES["a.md"],"a.md",3,3)]==[2,5])
     check("default-min-0",len(tool.search_text(FILES["a.md"],"a.md"))==4)
-    check("zero-min-includes-consfree",len(tool.search_text(FILES["a.md"],"a.md",0,0))==1)
+    check("zero-min-includes-consonantfree",len(tool.search_text("AEI\n","a.md",0,0))==1)
     check("blank-excluded",tool.search_text("\n\n  \n","a.md",0,None)==[] and tool.build_index({"a.md":""})==[])
-    check("indented-stripped",tool.search_text("   aei  \t\n","a.md")==[{"file":"a.md","line":1,"column":1,"text":"aei","count":0,"consonants":""}])
-    check("vowels-not-counted",tool.search_text("AEIOU\n","a.md",0,0)[0]["count"]==0)
-    check("cons-joined",tool.search_text(FILES["b.txt"],"b.txt",1,1)[0]["consonants"]=="p")
-    check("inverted-bounds-empty",tool.search_text("HELLO\n","a.md",3,1)==[] and tool.build_index(FILES,3,1)==[])
+    check("indented-stripped",tool.search_text("   bcdf  \t\n","a.md")==[{"file":"a.md","line":1,"column":1,"text":"bcdf","count":4,"consonants":"b;c;d;f"}])
+    check("vowels-not-counted",tool.search_text("AEI\n","a.md",0,0)[0]["count"]==0)
+    check("y-is-consonant",tool.search_text("gypsy\n","a.md",0,0)==[] and tool.search_text("gypsy\n","a.md",4,4)[0]["consonants"]=="g;y;p;s")
+    check("consonants-joined",tool.search_text(FILES["a.md"],"a.md",2,2)[0]["consonants"]=="C;t")
+    check("inverted-bounds-empty",tool.search_text("Cat.\n","a.md",3,1)==[] and tool.build_index(FILES,3,1)==[])
     check("none-in-range",tool.build_index(FILES,100,None)==[])
     check("sorted",[(r["file"],r["line"],r["column"]) for r in tool.build_index(FILES,0,None)]==sorted((r["file"],r["line"],r["column"]) for r in tool.build_index(FILES,0,None)))
     check("format",tool.format_row({"file":"a.md","line":1,"column":1,"text":"Cat.","count":2,"consonants":"C;t"})=="a.md:1:1 count=2 C;t Cat.")
@@ -43,9 +44,9 @@ try:
     tmp=tempfile.mkdtemp(prefix="cls-test-",dir=HERE)
     try:
         open(os.path.join(tmp,"doc.md"),"w",encoding="utf-8").write(FILES["a.md"])
-        open(os.path.join(tmp,"skip.log"),"w",encoding="utf-8").write("xyz\n")
+        open(os.path.join(tmp,"skip.log"),"w",encoding="utf-8").write("HELLo\n")
         p1=run(["--root",tmp,"--min-count","1","--max-count","3"])
-        check("cli-exit-0",p1.returncode==0 and "doc.md:1:1 count=2 C;t Cat." in p1.stdout and "doc.md:2:1 count=3 x;y;z xyz" in p1.stdout and "skip.log" not in p1.stdout,(p1.returncode,p1.stdout,p1.stderr))
+        check("cli-exit-0",p1.returncode==0 and "doc.md:1:1 count=2 C;t Cat." in p1.stdout and "doc.md:2:1 count=3 w;s;t AE waste" in p1.stdout and "doc.md:5:1 count=3 H;L;L HELLo" in p1.stdout and "skip.log" not in p1.stdout,(p1.returncode,p1.stdout,p1.stderr))
         p2=run(["--root",tmp,"--min-count","1","--max-count","3","--json"])
         parsed2=json.loads(p2.stdout) if p2.stdout.strip() else {}
         check("cli-json",p2.returncode==0 and parsed2.get("match_count")==3 and parsed2.get("file_count")==1 and parsed2.get("min_count")==1 and parsed2.get("max_count")==3,(p2.returncode,p2.stdout[:300]))
