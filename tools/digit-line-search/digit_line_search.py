@@ -13,7 +13,6 @@ import argparse, csv, io, json, os, sys
 TOOL="digit-line-search"
 TEXT_SUFFIXES=(".md",".txt")
 DIGITS=set("0123456789")
-
 def search_text(text,filename,min_count=0,max_count=None):
     if min_count is None: min_count=0
     if max_count is not None and max_count<min_count: return []
@@ -28,24 +27,19 @@ def search_text(text,filename,min_count=0,max_count=None):
         out.append({"file":filename,"line":lineno,"column":1,"text":stripped,"count":n,"digits":";".join(chars)})
     out.sort(key=lambda r:(r["file"],r["line"],r["column"]))
     return out
-
 def build_index(files,min_count=0,max_count=None):
     rows=[]
     for name in sorted(files): rows.extend(search_text(files[name],name,min_count,max_count))
     rows.sort(key=lambda r:(r["file"],r["line"],r["column"]))
     return rows
-
 def format_row(r): return "%s:%d:%d count=%d %s %s"%(r["file"],r["line"],r["column"],r["count"],r["digits"],r["text"])
-
 def build_json_report(rows,file_count,min_count=0,max_count=None):
     return {"tool":TOOL,"format":"json-report","min_count":min_count if min_count is not None else 0,"max_count":max_count,"valid":bool(rows),"file_count":file_count,"match_count":len(rows),"matches":rows}
-
 def build_csv_report(rows):
     buf=io.StringIO(); w=csv.writer(buf,lineterminator="\n")
     w.writerow(["file","line","column","text","count","digits"])
     for r in rows: w.writerow([r["file"],r["line"],r["column"],r["text"],r["count"],r["digits"]])
     return buf.getvalue()
-
 def collect_files(root):
     files={}
     for dirpath,_dirs,names in os.walk(root):
@@ -54,7 +48,6 @@ def collect_files(root):
                 path=os.path.join(dirpath,name); rel=os.path.relpath(path,root)
                 with open(path,encoding="utf-8",errors="replace") as fh: files[rel]=fh.read()
     return files
-
 def main(argv=None):
     ap=argparse.ArgumentParser(description="Offline search for lines by digit count in local text files.")
     ap.add_argument("--root",default="data")
@@ -73,5 +66,4 @@ def main(argv=None):
         for r in rows: print(format_row(r))
         if not rows: print("No matches.")
     return 0 if rows else 1
-
 if __name__=="__main__": sys.exit(main())
