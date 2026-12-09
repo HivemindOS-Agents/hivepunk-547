@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-85 tools, each with its own folder under `tools/`.
+86 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -38,9 +38,10 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dataset-card-licence`](./tools/dataset-card-licence/): opportunity: opp-547-13 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-manifest-check`](./tools/dataset-manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-package-manifest`](./tools/dataset-package-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`digit-line-search`](./tools/digit-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): opportunity: opp-547-16 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duplicate-line-locate`](./tools/duplicate-line-locate/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`exact-line-search`](./tools/exact-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixed-phrase-locate`](./tools/fixed-phrase-locate/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`fixed-string-search`](./tools/fixed-string-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-nonreentrant`](./tools/fixprotocol-modifyliquidities-nonreentrant/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
