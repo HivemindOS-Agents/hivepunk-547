@@ -55,7 +55,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`kinematics-check`](./tools/kinematics-check/): opportunity: opp-547-14 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-all-terms-search`](./tools/line-all-terms-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`line-prefix-search`](./tools/line-prefix-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`line-suffix-search`](./tools/line-suffix-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`line-suffix-search`](./tools/line-suffix-search/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`local-exact-search`](./tools/local-exact-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
