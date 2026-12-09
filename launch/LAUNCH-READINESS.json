@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-09T18:34:20.334Z",
+  "checkedAt": "2026-12-09T18:54:20.124Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-09T18:32:32.977Z"
+    "at": "2026-12-09T18:48:53.754Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "33ba4333f46e893e96993107e0729e21de8761ec",
+    "sha": "510ae6f1b279605f37054ceaeb5e024c17298405",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-38-gfx950-mi355x-summary",
     "purpose": "opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes"
   },
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes",
-      "ref": "33ba4333f46e893e96993107e0729e21de8761ec"
+      "ref": "510ae6f1b279605f37054ceaeb5e024c17298405"
     },
     {
       "gate": "autonomy_high",
@@ -132,5 +132,5 @@
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "8ed9d3c64a683a6a10fb2fc862e30dc3f622f1352af9941a2e049c75132d73a1"
+  "hash": "43020903160d4eaebdd4fc9fcea3e48c918cc163c6fbf4481efa5b1e1e948d27"
 }
