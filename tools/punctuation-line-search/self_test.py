@@ -49,7 +49,7 @@ try:
         parsed2=json.loads(p2.stdout) if p2.stdout.strip() else {}
         check("cli-json",p2.returncode==0 and parsed2.get("match_count")==2 and parsed2.get("file_count")==1 and parsed2.get("min_count")==1 and parsed2.get("max_count")==2,(p2.returncode,p2.stdout[:300]))
         p3=run(["--root",tmp,"--min-count","1","--max-count","2","--csv"])
-        check("cli-csv",p3.returncode==0 and p3.stdout.splitlines()[0]=="file,line,column,text,count,punct" and "doc.md,3,1,a, b!,2,,;!" in p3.stdout,(p3.returncode,p3.stdout[:300]))
+        check("cli-csv",p3.returncode==0 and p3.stdout.splitlines()[0]=="file,line,column,text,count,punct" and 'doc.md,3,1,"a, b!",2,",;!"' in p3.stdout,(p3.returncode,p3.stdout[:300]))
         p4=run(["--root",tmp,"--min-count","100"])
         check("cli-exit-1-none",p4.returncode==1 and p4.stdout.strip()=="No matches.",(p4.returncode,p4.stdout))
     finally: shutil.rmtree(tmp,ignore_errors=True)
