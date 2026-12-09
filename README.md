@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-76 tools, each with its own folder under `tools/`.
+77 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -53,6 +53,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-publish-check`](./tools/hf-publish-check/): opportunity: opp-547-325 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-publish-check-fixtures-cases`](./tools/hf-publish-check-fixtures-cases/): description: "Expected hf-publish-check verdicts for four fixture folders (good, missing_ref, bad_front_matter, missing_readme), one row… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`kinematics-check`](./tools/kinematics-check/): opportunity: opp-547-14 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`line-all-terms-search`](./tools/line-all-terms-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`line-prefix-search`](./tools/line-prefix-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`line-suffix-search`](./tools/line-suffix-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`local-exact-search`](./tools/local-exact-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -63,7 +64,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`offline-link-search`](./tools/offline-link-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`offline-md-heading-index`](./tools/offline-md-heading-index/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`offline-phrase-search`](./tools/offline-phrase-search/): Offline, stdlib-only phrase search: a distinct angle on the (self-test passes; canonical artifact: this folder at its newest commit)
-- [`offline-prefix-search`](./tools/offline-prefix-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`offline-prefix-search`](./tools/offline-prefix-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`offline-task-marker-scan`](./tools/offline-task-marker-scan/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`offline-text-search`](./tools/offline-text-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`offline-word-frequency`](./tools/offline-word-frequency/): Offline, stdlib-only word counting over local .md/.txt (self-test passes; canonical artifact: this folder at its newest commit)
