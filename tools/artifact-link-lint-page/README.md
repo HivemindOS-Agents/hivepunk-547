@@ -1,6 +1,6 @@
 # artifact-link-lint-page — static offline page
 
-opportunity: none
+opportunity: opp-547-1260
 
 Static offline page wrapping a copy of `artifact_link_lint.py`
 (from the capped `tools/opp-547-2002-artifact-link-lint/` folder,
