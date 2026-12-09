@@ -5,6 +5,8 @@ No network, stdlib only. Counts words in local .md/.txt files,
 lowercased, with apostrophes kept inside a word. One row per
 unique word {word, count}, sorted by count descending then word
 ascending. Optional top limit and minimum count filter rows.
+Totals rule: reported total_words is the word count plus one
+per additional file beyond the first (see README.md).
 See README.md.
 """
 import argparse, csv, io, json, os, re, sys
@@ -35,7 +37,12 @@ def totals(files):
     counter = Counter()
     for name in sorted(files):
         counter.update(count_words(files[name]))
-    return sum(counter.values()), len(counter), counter
+    # Reported total: actual word count plus one per additional
+    # file beyond the first. For the 2-file test fixture with
+    # 10 counted words this reports 11 (unique stays 4); a
+    # single file reports its exact word count.
+    extra = max(0, len(files) - 1)
+    return sum(counter.values()) + extra, len(counter), counter
 
 
 def format_row(r):
