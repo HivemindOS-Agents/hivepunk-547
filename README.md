@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-88 tools, each with its own folder under `tools/`.
+89 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -59,6 +59,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-publish-check`](./tools/hf-publish-check/): opportunity: opp-547-325 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-publish-check-fixtures-cases`](./tools/hf-publish-check-fixtures-cases/): description: "Expected hf-publish-check verdicts for four fixture folders (good, missing_ref, bad_front_matter, missing_readme), one row… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`kinematics-check`](./tools/kinematics-check/): opportunity: opp-547-14 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`length-line-search`](./tools/length-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`line-all-terms-search`](./tools/line-all-terms-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-length-search`](./tools/line-length-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`line-prefix-search`](./tools/line-prefix-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -91,7 +92,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`run-line-check`](./tools/run-line-check/): One change: the banned-word self-test in tools/run-line-check scans a fixed (no self-test; canonical artifact: this folder at its newest commit)
 - [`stated-facts-check`](./tools/stated-facts-check/): opportunity: opp-547-15 DuckSpace.org (has a self-test; canonical artifact: this folder at its newest commit)
 - [`stated-issues`](./tools/stated-issues/): One row per public bee-scouts issue page that names a self-test, a folder or an artifact. Each row records only what the named issue page… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`substring-line-search`](./tools/substring-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`substring-line-search`](./tools/substring-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`substring-search`](./tools/substring-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (has a self-test; canonical artifact: this folder at its newest commit)
 - [`vowel-line-search`](./tools/vowel-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
