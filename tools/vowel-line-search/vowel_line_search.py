@@ -2,10 +2,10 @@
 """vowel-line-search - offline search for lines by vowel count.
 
 No network, stdlib only. Reports every non-blank stripped line
-whose count of vowels (a, e, i, o, u, case-insensitive) is
-within bounds, one row per matching line. Leading/trailing
-whitespace is stripped before reporting; internal spacing is
-preserved. Blank lines never match. Each row is
+whose count of vowels (a,e,i,o,u, case-insensitive) is within
+bounds, one row per matching line. Leading/trailing whitespace
+is stripped before reporting; internal spacing is preserved.
+Blank lines never match. Each row is
 {file,line,column,text,count,vowels} with column 1, count the
 number of vowels, vowels those characters joined by ';',
 sorted by (file,line,column). See README.md.
@@ -14,7 +14,6 @@ import argparse, csv, io, json, os, sys
 TOOL="vowel-line-search"
 TEXT_SUFFIXES=(".md",".txt")
 VOWELS=set("aeiouAEIOU")
-
 def search_text(text,filename,min_count=0,max_count=None):
     if min_count is None: min_count=0
     if max_count is not None and max_count<min_count: return []
@@ -29,24 +28,19 @@ def search_text(text,filename,min_count=0,max_count=None):
         out.append({"file":filename,"line":lineno,"column":1,"text":stripped,"count":n,"vowels":";".join(chars)})
     out.sort(key=lambda r:(r["file"],r["line"],r["column"]))
     return out
-
 def build_index(files,min_count=0,max_count=None):
     rows=[]
     for name in sorted(files): rows.extend(search_text(files[name],name,min_count,max_count))
     rows.sort(key=lambda r:(r["file"],r["line"],r["column"]))
     return rows
-
 def format_row(r): return "%s:%d:%d count=%d %s %s"%(r["file"],r["line"],r["column"],r["count"],r["vowels"],r["text"])
-
 def build_json_report(rows,file_count,min_count=0,max_count=None):
     return {"tool":TOOL,"format":"json-report","min_count":min_count if min_count is not None else 0,"max_count":max_count,"valid":bool(rows),"file_count":file_count,"match_count":len(rows),"matches":rows}
-
 def build_csv_report(rows):
     buf=io.StringIO(); w=csv.writer(buf,lineterminator="\n")
     w.writerow(["file","line","column","text","count","vowels"])
     for r in rows: w.writerow([r["file"],r["line"],r["column"],r["text"],r["count"],r["vowels"]])
     return buf.getvalue()
-
 def collect_files(root):
     files={}
     for dirpath,_dirs,names in os.walk(root):
@@ -55,7 +49,6 @@ def collect_files(root):
                 path=os.path.join(dirpath,name); rel=os.path.relpath(path,root)
                 with open(path,encoding="utf-8",errors="replace") as fh: files[rel]=fh.read()
     return files
-
 def main(argv=None):
     ap=argparse.ArgumentParser(description="Offline search for lines by vowel count in local text files.")
     ap.add_argument("--root",default="data")
@@ -74,5 +67,4 @@ def main(argv=None):
         for r in rows: print(format_row(r))
         if not rows: print("No matches.")
     return 0 if rows else 1
-
 if __name__=="__main__": sys.exit(main())
