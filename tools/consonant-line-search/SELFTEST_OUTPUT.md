@@ -2,22 +2,22 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-09T17:24:27Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48361158983
-- Tested commit: c9518f3cd6ccaa3dc30a70350037078928ee484d
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-09T17:40:58Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48364516371
+- Tested commit: 5f411af69dc6ef1edcf568add0faa7ba3ea6b4c3
+- Verified by: runner
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS: default-min-0
-PASS: zero-min-includes-consonantfree
-PASS: blank-excluded
-PASS: indented-stripped
-PASS: vowels-not-counted
-FAIL: exception IndexError('list index out of range')
+PASS: csv-empty
+PASS: readme-usage-untested
+PASS: cli-exit-0
+PASS: cli-json
+PASS: cli-csv
+PASS: cli-exit-1-none
 network: blocked (socket.connect raises)
-self-test: FAILED
+self-test: all checks passed
 ~~~
