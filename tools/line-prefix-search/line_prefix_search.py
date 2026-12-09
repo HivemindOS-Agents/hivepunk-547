@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""line-prefix-search - offline literal prefix search over local text.
+"""line-prefix-search - offline literal line-prefix search over local text.
 
-No network, stdlib only. Reports lines whose text starts with a
-literal prefix (per line, so a match cannot cross lines).
-Case-sensitive by default; --ignore-case lowercases both line
-and prefix for comparison while reporting original text.
-Empty prefix matches nothing (avoid reporting every line).
-Each row is {file, line, column, text} with column 1, sorted
-by (file, line). See README.md.
+No network, stdlib only. Reports lines whose stripped text starts
+with a literal prefix. A prefix occurring mid-line does not count.
+Case-sensitive by default; the ignore-case option lowercases both
+sides for comparison while reporting original text. Empty prefix
+matches nothing. Each row is {file, line, column, text} with column
+1 (start of the stripped line), sorted by (file, line, column).
+See README.md.
 """
 import argparse, csv, io, json, os, sys
 TOOL = "line-prefix-search"
@@ -20,9 +20,10 @@ def search_text(text, filename, prefix, ignore_case=False):
     needle = prefix.lower() if ignore_case else prefix
     out = []
     for lineno, line in enumerate(text.splitlines(), 1):
-        hay = line.lower() if ignore_case else line
+        stripped = line.strip()
+        hay = stripped.lower() if ignore_case else stripped
         if hay.startswith(needle):
-            out.append({"file": filename, "line": lineno, "column": 1, "text": line.strip()})
+            out.append({"file": filename, "line": lineno, "column": 1, "text": stripped})
     out.sort(key=lambda r: (r["file"], r["line"], r["column"]))
     return out
 
@@ -65,7 +66,7 @@ def collect_files(root):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Offline literal prefix search over local text files.")
+    ap = argparse.ArgumentParser(description="Offline literal line-prefix search over local text files.")
     ap.add_argument("--root", default="data")
     ap.add_argument("--prefix", default="")
     ap.add_argument("--ignore-case", action="store_true", dest="ignore_case")
