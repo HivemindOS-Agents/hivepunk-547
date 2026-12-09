@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T07:24:55.743Z",
+  "at": "2026-12-09T08:04:42.343Z",
   "tools": [
     {
       "tool": "all-words-search",
@@ -30,7 +30,7 @@
     {
       "tool": "line-length-search",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/line-length-search",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "line-prefix-search",
