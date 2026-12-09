@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "547",
+  "repair": "rp-547-t-gfx950-step-headings-check",
+  "episode": 7,
+  "receiptCloseAt": "2026-12-02T06:05:49.000Z",
+  "window": [
+    "2026-12-02T06:05:49.000Z",
+    "2026-12-09T06:05:49.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null
+}
