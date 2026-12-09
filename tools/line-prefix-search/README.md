@@ -3,10 +3,11 @@
 opportunity: none
 
 Offline, stdlib-only search: it reports lines whose stripped
-text starts with a literal prefix in local text files. A prefix
-occurring mid-line or only as a suffix does not count, and
-leading/trailing whitespace is stripped before matching.
-Matching is per line. Empty prefix matches nothing.
+text starts with a literal prefix in local text files.
+Suffix or substring occurrences elsewhere do not count, and
+leading/trailing whitespace is stripped before comparison
+(internal spacing is preserved). Matching is per line.
+Empty prefix matches nothing.
 Case-sensitive by default; use the ignore-case flag for
 case-insensitive comparison (reported text keeps its original
 casing). One sorted row per matching line (file, line, column,
@@ -18,17 +19,18 @@ JSON/CSV. Exit 0 on matches, 1 on none. No network.
 - `line_prefix_search.py`: CLI plus `search_text`, `build_index`,
   `build_json_report`, `build_csv_report`.
 - `self_test.py`: standalone self-test (socket blocked), covering
-  prefix positions and counts, mid-line non-matches, indented
-  lines, literal dot, case and ignore-case, empty/missing prefix,
-  sorting, JSON/CSV, CLI exit/JSON/CSV, and the
-  readme-usage-untested check. Builds its own temp fixtures.
+  prefix positions and counts, suffix/substring non-matches,
+  indented lines, internal spacing, literal dot, case and
+  ignore-case, empty/missing prefix, sorting, JSON/CSV, CLI
+  exit/JSON/CSV, and the readme-usage-untested check. Builds its
+  own temp fixtures.
 
 ## Usage
 
 ~~~sh
-python3 line_prefix_search.py --root data --prefix cat
-python3 line_prefix_search.py --root data --prefix cat --ignore-case --json
-python3 line_prefix_search.py --root data --prefix cat --csv
+python3 line_prefix_search.py --root data --prefix sat
+python3 line_prefix_search.py --root data --prefix sat --ignore-case --json
+python3 line_prefix_search.py --root data --prefix sat --csv
 python3 self_test.py
 ~~~
 
