@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""line-suffix-search - offline literal suffix search over local text.
+"""line-suffix-search - offline literal line-suffix search over local text.
 
 No network, stdlib only. Reports lines whose stripped text ends
-with a literal suffix (per line, so a match cannot cross lines,
-and a suffix occurring mid-line does not count). Case-sensitive
-by default; --ignore-case lowercases both line and suffix for
-comparison while reporting original text. Empty suffix matches
-nothing. Each row is {file, line, column, text} with column at
-the start of the suffix in the stripped line, sorted by
-(file, line, column). See README.md.
+with a literal suffix. A suffix occurring mid-line does not count.
+Case-sensitive by default; the ignore-case option lowercases both
+sides for comparison while reporting original text. Empty suffix
+matches nothing. Each row is {file, line, column, text} with column
+1 (start of the stripped line), sorted by (file, line, column).
+See README.md.
 """
 import argparse, csv, io, json, os, sys
 TOOL = "line-suffix-search"
@@ -24,8 +23,7 @@ def search_text(text, filename, suffix, ignore_case=False):
         stripped = line.strip()
         hay = stripped.lower() if ignore_case else stripped
         if hay.endswith(needle):
-            column = len(stripped) - len(needle) + 1
-            out.append({"file": filename, "line": lineno, "column": column, "text": stripped})
+            out.append({"file": filename, "line": lineno, "column": 1, "text": stripped})
     out.sort(key=lambda r: (r["file"], r["line"], r["column"]))
     return out
 
@@ -68,7 +66,7 @@ def collect_files(root):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Offline literal suffix search over local text files.")
+    ap = argparse.ArgumentParser(description="Offline literal line-suffix search over local text files.")
     ap.add_argument("--root", default="data")
     ap.add_argument("--suffix", default="")
     ap.add_argument("--ignore-case", action="store_true", dest="ignore_case")
