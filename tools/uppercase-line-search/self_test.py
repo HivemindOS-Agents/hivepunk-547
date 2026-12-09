@@ -10,19 +10,19 @@ results=[]
 def check(name,ok,detail=""):
     print(("PASS: " if ok else "FAIL: ")+name+((" "+str(detail)) if detail and not ok else "")); results.append(bool(ok))
 def run(args): return subprocess.run([sys.executable,SCRIPT]+args,capture_output=True,text=True,timeout=30,cwd=HERE)
-FILES={"a.md":"Cat.\nXYZ\n  aei  \n\nCAT\n","b.txt":"Up\n"}
+FILES={"a.md":"Cat.\nxyz\n  AEI  \n\nHELLO\n","b.txt":"Up\n"}
 try:
     rows=tool.build_index(FILES,1,2)
     check("bounds-rows",rows==[{"file":"a.md","line":1,"column":1,"text":"Cat.","count":1,"uppercase":"C"},{"file":"b.txt","line":1,"column":1,"text":"Up","count":1,"uppercase":"U"}],rows)
-    check("min-only",[r["line"] for r in tool.search_text(FILES["a.md"],"a.md",min_count=3)]==[2,5])
-    check("exact-count",[r["line"] for r in tool.search_text(FILES["a.md"],"a.md",3,3)]==[2,5])
+    check("min-only",[r["line"] for r in tool.search_text(FILES["a.md"],"a.md",min_count=3)]==[3,5])
+    check("exact-count",[r["line"] for r in tool.search_text(FILES["a.md"],"a.md",3,3)]==[3])
     check("default-min-0",len(tool.search_text(FILES["a.md"],"a.md"))==4)
-    check("zero-min-includes-uppercasefree",len(tool.search_text(FILES["a.md"],"a.md",0,0))==1)
+    check("zero-min-includes-upperfree",len(tool.search_text(FILES["a.md"],"a.md",0,0))==1)
     check("blank-excluded",tool.search_text("\n\n  \n","a.md",0,None)==[] and tool.build_index({"a.md":""})==[])
-    check("indented-stripped",tool.search_text("   BCD  \t\n","a.md")==[{"file":"a.md","line":1,"column":1,"text":"BCD","count":3,"uppercase":"B;C;D"}])
-    check("lowercase-not-counted",tool.search_text("abc\n","a.md",0,0)[0]["count"]==0)
-    check("uppercase-joined",tool.search_text(FILES["b.txt"],"b.txt",1,1)[0]["uppercase"]=="U")
-    check("inverted-bounds-empty",tool.search_text("XYZ\n","a.md",3,1)==[] and tool.build_index(FILES,3,1)==[])
+    check("indented-stripped",tool.search_text("   AEI  \t\n","a.md")==[{"file":"a.md","line":1,"column":1,"text":"AEI","count":3,"uppercase":"A;E;I"}])
+    check("lower-not-counted",tool.search_text("xyz\n","a.md",0,0)[0]["count"]==0)
+    check("upper-joined",tool.search_text(FILES["a.md"],"a.md",3,3)[0]["uppercase"]=="A;E;I")
+    check("inverted-bounds-empty",tool.search_text("HELLO\n","a.md",3,1)==[] and tool.build_index(FILES,3,1)==[])
     check("none-in-range",tool.build_index(FILES,100,None)==[])
     check("sorted",[(r["file"],r["line"],r["column"]) for r in tool.build_index(FILES,0,None)]==sorted((r["file"],r["line"],r["column"]) for r in tool.build_index(FILES,0,None)))
     check("format",tool.format_row({"file":"a.md","line":1,"column":1,"text":"Cat.","count":1,"uppercase":"C"})=="a.md:1:1 count=1 C Cat.")
@@ -43,12 +43,12 @@ try:
     tmp=tempfile.mkdtemp(prefix="uls-test-",dir=HERE)
     try:
         open(os.path.join(tmp,"doc.md"),"w",encoding="utf-8").write(FILES["a.md"])
-        open(os.path.join(tmp,"skip.log"),"w",encoding="utf-8").write("XYZ\n")
+        open(os.path.join(tmp,"skip.log"),"w",encoding="utf-8").write("HELLO\n")
         p1=run(["--root",tmp,"--min-count","1","--max-count","3"])
-        check("cli-exit-0",p1.returncode==0 and "doc.md:1:1 count=1 C Cat." in p1.stdout and "doc.md:2:1 count=3 X;Y;Z XYZ" in p1.stdout and "skip.log" not in p1.stdout and "aei" not in p1.stdout,(p1.returncode,p1.stdout,p1.stderr))
+        check("cli-exit-0",p1.returncode==0 and "doc.md:1:1 count=1 C Cat." in p1.stdout and "doc.md:3:1 count=3 A;E;I AEI" in p1.stdout and "skip.log" not in p1.stdout and "HELLO" not in p1.stdout,(p1.returncode,p1.stdout,p1.stderr))
         p2=run(["--root",tmp,"--min-count","1","--max-count","3","--json"])
         parsed2=json.loads(p2.stdout) if p2.stdout.strip() else {}
-        check("cli-json",p2.returncode==0 and parsed2.get("match_count")==3 and parsed2.get("file_count")==1 and parsed2.get("min_count")==1 and parsed2.get("max_count")==3,(p2.returncode,p2.stdout[:300]))
+        check("cli-json",p2.returncode==0 and parsed2.get("match_count")==2 and parsed2.get("file_count")==1 and parsed2.get("min_count")==1 and parsed2.get("max_count")==3,(p2.returncode,p2.stdout[:300]))
         p3=run(["--root",tmp,"--min-count","1","--max-count","3","--csv"])
         check("cli-csv",p3.returncode==0 and p3.stdout.splitlines()[0]=="file,line,column,text,count,uppercase" and "doc.md,1,1,Cat.,1,C" in p3.stdout,(p3.returncode,p3.stdout[:300]))
         p4=run(["--root",tmp,"--min-count","100"])
