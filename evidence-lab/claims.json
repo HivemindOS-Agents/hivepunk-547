@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-09T05:24:20Z",
+  "written_at": "2026-12-09T11:33:40Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -33,7 +33,7 @@
     },
     {
       "id": "agent-memory-lint-fixtures",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/agent-memory-lint-fixtures/self_test.py",
       "bundle": "proofs/prf-547-agent-memory-lint-fixtures-1c9daa1.json",
       "commit": "1c9daa1621b7098dfaaf78536a3e8a421049366a"
@@ -100,6 +100,20 @@
       "self_test": "tools/agent-memory-viewer-readback-log/self_test.py",
       "bundle": "proofs/prf-547-agent-memory-viewer-readback-log-eb5fede.json",
       "commit": "eb5fedeb85e5ad45425cfd7654cb4336e4bff969"
+    },
+    {
+      "id": "all-words-search",
+      "says": "self-test passes",
+      "self_test": "tools/all-words-search/self_test.py",
+      "bundle": "proofs/prf-547-all-words-search-5b23980.json",
+      "commit": "5b23980caf2970d4854fd3b743cafdfaefcccb64"
+    },
+    {
+      "id": "any-term-search",
+      "says": "self-test passes",
+      "self_test": "tools/any-term-search/self_test.py",
+      "bundle": "proofs/prf-547-any-term-search-d80503e.json",
+      "commit": "d80503e44fbd544e825ebefc96ef0d79225dd47f"
     },
     {
       "id": "artifact-link-lint-page",
@@ -200,6 +214,13 @@
       "commit": "082281f00ad3ebdbaeb8af4c5f5b1e018a25b6e7"
     },
     {
+      "id": "duplicate-line-locate",
+      "says": "self-test passes",
+      "self_test": "tools/duplicate-line-locate/self_test.py",
+      "bundle": "proofs/prf-547-duplicate-line-locate-faf4539.json",
+      "commit": "faf453979b943be5c4e1db2e8471758feaad48d9"
+    },
+    {
       "id": "exact-line-search",
       "says": "self-test passes",
       "self_test": "tools/exact-line-search/self_test.py",
@@ -207,8 +228,15 @@
       "commit": "813e37081f6d8eb0897e54f53e8d6abe5aaa2b46"
     },
     {
-      "id": "fixed-string-search",
+      "id": "fixed-phrase-locate",
       "says": "self-test passes",
+      "self_test": "tools/fixed-phrase-locate/self_test.py",
+      "bundle": "proofs/prf-547-fixed-phrase-locate-5e4d9a4.json",
+      "commit": "5e4d9a4ceb5b8bc0e534e3c7144e94ae820a9110"
+    },
+    {
+      "id": "fixed-string-search",
+      "says": "has a self-test",
       "self_test": "tools/fixed-string-search/self_test.py",
       "bundle": "proofs/prf-547-fixed-string-search-874b680.json",
       "commit": "874b6803dee16f32161376a5ecef92cfd591b978"
@@ -320,21 +348,28 @@
     },
     {
       "id": "line-all-terms-search",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/line-all-terms-search/self_test.py",
       "bundle": "proofs/prf-547-line-all-terms-search-6b4fa0d.json",
       "commit": "6b4fa0dac465686d7b186370a1ee081b9b94a358"
     },
     {
+      "id": "line-length-search",
+      "says": "self-test passes",
+      "self_test": "tools/line-length-search/self_test.py",
+      "bundle": "proofs/prf-547-line-length-search-c5fa3ff.json",
+      "commit": "c5fa3ffbd2c111978000b24c9909b86fbadc5bf8"
+    },
+    {
       "id": "line-prefix-search",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/line-prefix-search/self_test.py",
-      "bundle": "proofs/prf-547-line-prefix-search-f0e29db.json",
-      "commit": "f0e29dbcdf31f6a9fa37e5783df6d16cec39e2f3"
+      "bundle": "proofs/prf-547-line-prefix-search-9b368ae.json",
+      "commit": "9b368ae410f1d73a8caee25d49ca78365d229690"
     },
     {
       "id": "line-suffix-search",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/line-suffix-search/self_test.py",
       "bundle": "proofs/prf-547-line-suffix-search-cb183c1.json",
       "commit": "cb183c146c227209ae1537e6998ee949ce03dd36"
@@ -420,8 +455,8 @@
       "id": "offline-word-frequency",
       "says": "self-test passes",
       "self_test": "tools/offline-word-frequency/self_test.py",
-      "bundle": "proofs/prf-547-offline-word-frequency-13daeec.json",
-      "commit": "13daeec67d611f5d65f07dcd8ef0968d90d740c7"
+      "bundle": "proofs/prf-547-offline-word-frequency-6f4671c.json",
+      "commit": "6f4671cf7b6dca294dac9f1c7b7f2cee421b6ad1"
     },
     {
       "id": "opp-547-1227-x402-quote-guard",
@@ -490,8 +525,8 @@
       "id": "regex-line-search",
       "says": "self-test passes",
       "self_test": "tools/regex-line-search/self_test.py",
-      "bundle": "proofs/prf-547-regex-line-search-e3faece.json",
-      "commit": "e3faeceac58a5baa4dc7a53c72811b5769328435"
+      "bundle": "proofs/prf-547-regex-line-search-cae62a2.json",
+      "commit": "cae62a253895a3c04cd498b2e3edb868309f1a35"
     },
     {
       "id": "render-entry",
@@ -532,12 +567,12 @@
       "id": "substring-line-search",
       "says": "self-test passes",
       "self_test": "tools/substring-line-search/self_test.py",
-      "bundle": "proofs/prf-547-substring-line-search-3029353.json",
-      "commit": "3029353f622878a280066c0d60b755362dd87d90"
+      "bundle": "proofs/prf-547-substring-line-search-f820561.json",
+      "commit": "f820561669fe829ddfb37dbc60d668e86f0ac76a"
     },
     {
       "id": "substring-search",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/substring-search/self_test.py",
       "bundle": "proofs/prf-547-substring-search-0f4ea55.json",
       "commit": "0f4ea55f353514256cfb000a93c6b46aeaedfbde"
@@ -558,7 +593,7 @@
     },
     {
       "id": "wildcard-text-search",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/wildcard-text-search/self_test.py",
       "bundle": "proofs/prf-547-wildcard-text-search-83f14b1.json",
       "commit": "83f14b187f4332a8d48a6b7c9905dfe5f7ff6326"
