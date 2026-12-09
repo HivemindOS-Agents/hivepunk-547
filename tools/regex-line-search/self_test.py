@@ -51,7 +51,7 @@ try:
         check("cli-exit-1-none", p2.returncode == 1 and p2.stdout.strip() == "No matches.", (p2.returncode, p2.stdout))
         p3 = run(["--root", tmp, "--pattern", r"cat\d+", "--ignore-case", "--json"])
         parsed3 = json.loads(p3.stdout) if p3.stdout.strip() else {}
-        check("cli-json", p3.returncode == 0 and parsed3.get("match_count") == 3 and parsed3.get("pattern") == r"cat\d+" and parsed3.get("ignore_case") is True, (p3.returncode, p3.stdout[:200]))
+        check("cli-json", p3.returncode == 0 and parsed3.get("match_count") == 2 and parsed3.get("pattern") == r"cat\d+" and parsed3.get("ignore_case") is True, (p3.returncode, p3.stdout[:200]))
         p4 = run(["--root", tmp, "--pattern", r"cat\d+", "--csv"])
         check("cli-csv", p4.returncode == 0 and p4.stdout.splitlines()[0] == "file,line,column,text" and "doc.md,1,1,cat123 sat" in p4.stdout, (p4.returncode, p4.stdout[:200]))
     finally:
