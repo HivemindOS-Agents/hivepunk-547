@@ -12,7 +12,8 @@ def check(name, ok, detail=""):
     results.append(bool(ok))
 def run(args):
     return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=HERE)
-FILES = {"a.md": "the cat\ncats tail\nbig CAT\ncatalog\ndog cat \n", "b.txt": "wildcat\ncat here\n"}
+# b.txt: 'wildcat' and 'big cat' end in cat; 'cat here' would not, so it is not used as an expected match.
+FILES = {"a.md": "the cat\ncats tail\nbig CAT\ncatalog\ndog cat \n", "b.txt": "wildcat\nbig cat\n"}
 try:
     rows = tool.build_index(FILES, "cat")
     check("suffix-count", len(rows) == 4, rows)
