@@ -2,12 +2,13 @@
 """line-prefix-search - offline literal line-prefix search over local text.
 
 No network, stdlib only. Reports lines whose stripped text starts
-with a literal prefix. A prefix occurring mid-line or as a suffix
-does not count. Case-sensitive by default; the ignore-case option
+with a literal prefix. Suffix or substring occurrences elsewhere
+do not count. Leading/trailing whitespace is stripped before
+comparison. Case-sensitive by default; the ignore-case option
 lowercases both sides for comparison while reporting original
 text. Empty prefix matches nothing. Each row is
-{file, line, column, text} with column 1 (start of the stripped
-line), sorted by (file, line, column). See README.md.
+{file, line, column, text} with column 1 (start of stripped line),
+sorted by (file, line, column). See README.md.
 """
 import argparse, csv, io, json, os, sys
 TOOL = "line-prefix-search"
