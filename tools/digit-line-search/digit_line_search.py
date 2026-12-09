@@ -1,50 +1,49 @@
 #!/usr/bin/env python3
-"""digit-line-search - offline search for lines containing numbers.
+"""digit-line-search - offline search for lines by digit count.
 
 No network, stdlib only. Reports every non-blank stripped line
-whose count of numeric tokens (maximal digit runs) is within
-bounds, one row per matching line. Leading/trailing whitespace
-is stripped before reporting; internal spacing is preserved.
-Blank lines never match. Each row is
-{file,line,column,text,count,numbers} with column 1, count the
-number of digit runs, numbers those runs joined by ';',
-sorted by (file,line,column). See README.md.
+whose count of digits (0-9) is within bounds, one row per
+matching line. Leading/trailing whitespace is stripped before
+reporting; internal spacing is preserved. Blank lines never
+match. Each row is {file,line,column,text,count,digits} with
+column 1, count the number of digits, digits those characters
+joined by ';', sorted by (file,line,column). See README.md.
 """
-import argparse, csv, io, json, os, re, sys
+import argparse, csv, io, json, os, sys
 TOOL="digit-line-search"
 TEXT_SUFFIXES=(".md",".txt")
-DIGITS=re.compile(r"\d+")
+DIGITS=set("0123456789")
 
-def search_text(text,filename,min_count=1,max_count=None):
-    if min_count is None: min_count=1
+def search_text(text,filename,min_count=0,max_count=None):
+    if min_count is None: min_count=0
     if max_count is not None and max_count<min_count: return []
     out=[]
     for lineno,line in enumerate((text or "").splitlines(),1):
         stripped=line.strip()
         if not stripped: continue
-        nums=DIGITS.findall(stripped)
-        n=len(nums)
+        chars=[c for c in stripped if c in DIGITS]
+        n=len(chars)
         if n<min_count: continue
         if max_count is not None and n>max_count: continue
-        out.append({"file":filename,"line":lineno,"column":1,"text":stripped,"count":n,"numbers":";".join(nums)})
+        out.append({"file":filename,"line":lineno,"column":1,"text":stripped,"count":n,"digits":";".join(chars)})
     out.sort(key=lambda r:(r["file"],r["line"],r["column"]))
     return out
 
-def build_index(files,min_count=1,max_count=None):
+def build_index(files,min_count=0,max_count=None):
     rows=[]
     for name in sorted(files): rows.extend(search_text(files[name],name,min_count,max_count))
     rows.sort(key=lambda r:(r["file"],r["line"],r["column"]))
     return rows
 
-def format_row(r): return "%s:%d:%d count=%d %s %s"%(r["file"],r["line"],r["column"],r["count"],r["numbers"],r["text"])
+def format_row(r): return "%s:%d:%d count=%d %s %s"%(r["file"],r["line"],r["column"],r["count"],r["digits"],r["text"])
 
-def build_json_report(rows,file_count,min_count=1,max_count=None):
-    return {"tool":TOOL,"format":"json-report","min_count":min_count if min_count is not None else 1,"max_count":max_count,"valid":bool(rows),"file_count":file_count,"match_count":len(rows),"matches":rows}
+def build_json_report(rows,file_count,min_count=0,max_count=None):
+    return {"tool":TOOL,"format":"json-report","min_count":min_count if min_count is not None else 0,"max_count":max_count,"valid":bool(rows),"file_count":file_count,"match_count":len(rows),"matches":rows}
 
 def build_csv_report(rows):
     buf=io.StringIO(); w=csv.writer(buf,lineterminator="\n")
-    w.writerow(["file","line","column","text","count","numbers"])
-    for r in rows: w.writerow([r["file"],r["line"],r["column"],r["text"],r["count"],r["numbers"]])
+    w.writerow(["file","line","column","text","count","digits"])
+    for r in rows: w.writerow([r["file"],r["line"],r["column"],r["text"],r["count"],r["digits"]])
     return buf.getvalue()
 
 def collect_files(root):
@@ -57,9 +56,9 @@ def collect_files(root):
     return files
 
 def main(argv=None):
-    ap=argparse.ArgumentParser(description="Offline search for lines containing numbers in local text files.")
+    ap=argparse.ArgumentParser(description="Offline search for lines by digit count in local text files.")
     ap.add_argument("--root",default="data")
-    ap.add_argument("--min-count",type=int,default=1,dest="min_count")
+    ap.add_argument("--min-count",type=int,default=0,dest="min_count")
     ap.add_argument("--max-count",type=int,default=None,dest="max_count")
     ap.add_argument("--json",action="store_true",dest="as_json")
     ap.add_argument("--csv",action="store_true",dest="as_csv")
