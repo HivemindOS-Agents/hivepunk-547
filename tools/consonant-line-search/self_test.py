@@ -21,7 +21,7 @@ try:
     check("blank-excluded",tool.search_text("\n\n  \n","a.md",0,None)==[] and tool.build_index({"a.md":""})==[])
     check("indented-stripped",tool.search_text("   bcdf  \t\n","a.md")==[{"file":"a.md","line":1,"column":1,"text":"bcdf","count":4,"consonants":"b;c;d;f"}])
     check("vowels-not-counted",tool.search_text("AEI\n","a.md",0,0)[0]["count"]==0)
-    check("y-is-consonant",tool.search_text("gypsy\n","a.md",0,0)==[] and tool.search_text("gypsy\n","a.md",4,4)[0]["consonants"]=="g;y;p;s")
+    check("y-is-consonant",tool.search_text("gypsy\n","a.md",0,0)==[] and tool.search_text("gypsy\n","a.md",5,5)[0]["consonants"]=="g;y;p;s;y")
     check("consonants-joined",tool.search_text(FILES["a.md"],"a.md",2,2)[0]["consonants"]=="C;t")
     check("inverted-bounds-empty",tool.search_text("Cat.\n","a.md",3,1)==[] and tool.build_index(FILES,3,1)==[])
     check("none-in-range",tool.build_index(FILES,100,None)==[])
