@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-09T17:39:05Z",
+  "written_at": "2026-12-09T23:45:07Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -159,10 +159,10 @@
     },
     {
       "id": "consonant-line-search",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/consonant-line-search/self_test.py",
-      "bundle": "proofs/prf-547-consonant-line-search-7519585.json",
-      "commit": "751958593fa974e7b35f53ee58eb4921b9e56f7a"
+      "bundle": "proofs/prf-547-consonant-line-search-5f411af.json",
+      "commit": "5f411af69dc6ef1edcf568add0faa7ba3ea6b4c3"
     },
     {
       "id": "csv-files-list",
