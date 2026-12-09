@@ -1,30 +1,30 @@
-# whole-word-search - offline literal whole-word search over local text
+# whole-word-search - offline literal whole-word search
 
 opportunity: none
 
-Offline, stdlib-only search distinct from substring, prefix,
-suffix and regex search: it reports literal words only when
-they are not preceded or followed by a word character, so
-catalog and hotcat do not count for cat, while a word followed
-by a comma or full stop does count. Matching is per line, so
-a match cannot cross lines. Empty word matches nothing.
-Case-sensitive by default; use the ignore-case flag for
-case-insensitive comparison (reported text keeps its original
-casing). One sorted row per match (file, line, column, text,
-column at the first character of the word in the stripped
-line), plus JSON/CSV. Exit 0 on matches, 1 on none. No network.
+Offline, stdlib-only search: it reports literal occurrences
+of a word in local text files that are bounded by the start or
+end of the stripped line or by a non-word character. Word
+characters are letters, digits and underscore, so a word inside
+cats, scat, my_cat or catcat does not count, while punctuation
+boundaries such as (cat) and cat, do. Matching is per line.
+Empty word matches nothing. Case-sensitive by default; use the
+ignore-case flag for case-insensitive comparison (reported text
+keeps its original casing). One sorted row per whole-word
+match (file, line, column, text, column at the match in the
+stripped line), plus JSON/CSV. Exit 0 on matches, 1 on none.
+No network.
 
 ## Files
 
-- `whole_word_search.py`: CLI plus `whole_word_pattern`,
-  `search_text`, `build_index`, `build_json_report`,
-  `build_csv_report`.
+- `whole_word_search.py`: CLI plus `search_text`, `build_index`,
+  `build_json_report`, `build_csv_report`.
 - `self_test.py`: standalone self-test (socket blocked), covering
-  whole-word semantics (not substring), punctuation boundaries,
-  underscore handling, literal dot, case and ignore-case,
-  empty/missing word, cross-line, sorting, JSON/CSV, CLI
-  exit/JSON/CSV, and the readme-usage-untested check. Builds
-  its own temp fixtures.
+  whole-word positions and counts, inside-word non-matches,
+  punctuation boundaries, multiple matches per line, indented
+  lines, literal dot, case and ignore-case, empty/missing word,
+  sorting, JSON/CSV, CLI exit/JSON/CSV, and the
+  readme-usage-untested check. Builds its own temp fixtures.
 
 ## Usage
 
