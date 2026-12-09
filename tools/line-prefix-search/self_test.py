@@ -12,7 +12,7 @@ def check(name, ok, detail=""):
     results.append(bool(ok))
 def run(args):
     return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=HERE)
-FILES = {"a.md": "cat story\ndog tale\nCat again\ncatalog\n", "b.txt": "cathedral\nnope\n"}
+FILES = {"a.md": "cat story\nthe cat sat\nCAT tale\n  catalog\n dog cat\n", "b.txt": "cat here\nscatter\n"}
 try:
     rows = tool.build_index(FILES, "cat")
     check("prefix-count", len(rows) == 3, rows)
@@ -20,11 +20,12 @@ try:
     check("sorted", [(r["file"], r["line"], r["column"]) for r in rows] == sorted((r["file"], r["line"], r["column"]) for r in rows))
     check("case-sensitive", [r["line"] for r in tool.search_text(FILES["a.md"], "a.md", "cat")] == [1, 4])
     check("ignore-case", [r["line"] for r in tool.search_text(FILES["a.md"], "a.md", "cat", True)] == [1, 3, 4], tool.search_text(FILES["a.md"], "a.md", "cat", True))
-    check("not-substring", tool.search_text("xcat cat", "a.md", "cat") == [])
-    check("literal-dot", [r["column"] for r in tool.search_text("a.b rest\naXb", "a.md", "a.b")] == [1])
+    check("midline-no-match", tool.search_text("the cat sat\nscatter", "a.md", "cat") == [])
+    check("indented-stripped", [r["text"] for r in tool.search_text("   cat indented\t", "a.md", "cat")] == ["cat indented"])
+    check("literal-dot", [r["line"] for r in tool.search_text("a.c here\naXc here\nxa.c", "a.md", "a.c")] == [1])
     check("empty-prefix", tool.build_index(FILES, "") == [])
     check("missing", tool.build_index(FILES, "zebra") == [])
-    check("cross-line-no-match", tool.search_text("qui\nck", "a.md", "quick") == [])
+    check("prefix-longer-than-line", tool.search_text("ca", "a.md", "cat") == [])
     check("format", tool.format_row({"file": "a.md", "line": 2, "column": 1, "text": "hi"}) == "a.md:2:1 hi")
     rep = tool.build_json_report(rows, "cat", 2, False)
     check("json-fields", rep["tool"] == "line-prefix-search" and rep["prefix"] == "cat" and rep["ignore_case"] is False and rep["valid"] is True and rep["match_count"] == 3, rep)
@@ -44,14 +45,14 @@ try:
         open(os.path.join(tmp, "doc.md"), "w", encoding="utf-8").write(FILES["a.md"])
         open(os.path.join(tmp, "skip.log"), "w", encoding="utf-8").write("cat in ignored suffix")
         p1 = run(["--root", tmp, "--prefix", "cat"])
-        check("cli-exit-0", p1.returncode == 0 and "doc.md:1:1" in p1.stdout and "doc.md:4:1" in p1.stdout and "skip.log" not in p1.stdout, (p1.returncode, p1.stdout, p1.stderr))
+        check("cli-exit-0", p1.returncode == 0 and "doc.md:1:1" in p1.stdout and "doc.md:4:1" in p1.stdout and "doc.md:2:" not in p1.stdout and "skip.log" not in p1.stdout, (p1.returncode, p1.stdout, p1.stderr))
         p2 = run(["--root", tmp, "--prefix", "zebra"])
         check("cli-exit-1-none", p2.returncode == 1 and p2.stdout.strip() == "No matches.", (p2.returncode, p2.stdout))
         p3 = run(["--root", tmp, "--prefix", "cat", "--ignore-case", "--json"])
         parsed3 = json.loads(p3.stdout) if p3.stdout.strip() else {}
         check("cli-json", p3.returncode == 0 and parsed3.get("match_count") == 3 and parsed3.get("prefix") == "cat" and parsed3.get("ignore_case") is True, (p3.returncode, p3.stdout[:200]))
         p4 = run(["--root", tmp, "--prefix", "cat", "--csv"])
-        check("cli-csv", p4.returncode == 0 and p4.stdout.splitlines()[0] == "file,line,column,text", (p4.returncode, p4.stdout[:200]))
+        check("cli-csv", p4.returncode == 0 and p4.stdout.splitlines()[0] == "file,line,column,text" and "doc.md,1,1,cat story" in p4.stdout, (p4.returncode, p4.stdout[:200]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 except Exception as e:
