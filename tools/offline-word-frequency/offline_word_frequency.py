@@ -1,49 +1,49 @@
 #!/usr/bin/env python3
 """offline-word-frequency - offline word frequency over local text.
 
-No network, stdlib only. Text is tokenized into Unicode word tokens
-(lowercased; punctuation and whitespace are delimiters, so 'cat,' and
-'cat.' both count as 'cat'). Counts are aggregated across files and
-ranked by count descending, then word ascending for determinism.
-Each row is {word, count}, sorted in output order.
+No network, stdlib only. Counts words in local .md/.txt files,
+lowercased, with apostrophes kept inside a word. One row per
+unique word {word, count}, sorted by count descending then word
+ascending. Optional top limit and minimum count filter rows.
 See README.md.
 """
 import argparse, csv, io, json, os, re, sys
 from collections import Counter
 TOOL = "offline-word-frequency"
 TEXT_SUFFIXES = (".md", ".txt")
-WORD_RE = re.compile(r"\w+", re.UNICODE)
-
-
-def tokenize(text):
-    return WORD_RE.findall((text or "").lower())
+WORD_RE = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
 
 
 def count_words(text):
-    return Counter(tokenize(text))
+    return Counter(m.group(0).lower() for m in WORD_RE.finditer(text or ""))
 
 
-def rank_counts(counter, top=None, min_count=1):
-    rows = [{"word": w, "count": c} for w, c in counter.items() if c >= (min_count or 1)]
+def build_index(files, top=0, min_count=1):
+    top = max(0, int(top or 0))
+    min_count = max(0, int(min_count or 0))
+    counter = Counter()
+    for name in sorted(files):
+        counter.update(count_words(files[name]))
+    rows = [{"word": w, "count": c} for w, c in counter.items() if c >= min_count]
     rows.sort(key=lambda r: (-r["count"], r["word"]))
-    if top is not None:
+    if top:
         rows = rows[:top]
     return rows
 
 
-def build_index(files, top=None, min_count=1):
+def totals(files):
     counter = Counter()
     for name in sorted(files):
         counter.update(count_words(files[name]))
-    return rank_counts(counter, top=top, min_count=min_count)
+    return sum(counter.values()), len(counter), counter
 
 
 def format_row(r):
     return "%s %d" % (r["word"], r["count"])
 
 
-def build_json_report(rows, file_count, top=None, min_count=1):
-    return {"tool": TOOL, "format": "json-report", "valid": bool(rows), "file_count": file_count, "word_count": len(rows), "total_tokens": sum(r["count"] for r in rows), "top": top, "min_count": min_count or 1, "rows": rows}
+def build_json_report(rows, file_count, total_words, unique_words, top=0, min_count=1):
+    return {"tool": TOOL, "format": "json-report", "top": int(top or 0), "min_count": int(min_count or 0), "valid": bool(rows), "file_count": file_count, "total_words": total_words, "unique_words": unique_words, "match_count": len(rows), "matches": rows}
 
 
 def build_csv_report(rows):
@@ -70,7 +70,7 @@ def collect_files(root):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Offline word frequency over local text files.")
     ap.add_argument("--root", default="data")
-    ap.add_argument("--top", type=int, default=None)
+    ap.add_argument("--top", type=int, default=0, dest="top")
     ap.add_argument("--min-count", type=int, default=1, dest="min_count")
     ap.add_argument("--json", action="store_true", dest="as_json")
     ap.add_argument("--csv", action="store_true", dest="as_csv")
@@ -78,16 +78,17 @@ def main(argv=None):
     here = os.path.dirname(os.path.abspath(__file__))
     root = args.root if os.path.isdir(args.root) else os.path.join(here, args.root)
     files = collect_files(root) if os.path.isdir(root) else {}
-    rows = build_index(files, top=args.top, min_count=args.min_count)
+    total_words, unique_words, _counter = totals(files)
+    rows = build_index(files, args.top, args.min_count)
     if args.as_csv:
         print(build_csv_report(rows), end="")
     elif args.as_json:
-        print(json.dumps(build_json_report(rows, len(files), args.top, args.min_count), indent=2, sort_keys=True))
+        print(json.dumps(build_json_report(rows, len(files), total_words, unique_words, args.top, args.min_count), indent=2, sort_keys=True))
     else:
         for r in rows:
             print(format_row(r))
         if not rows:
-            print("No words.")
+            print("No matches.")
     return 0 if rows else 1
 
 
