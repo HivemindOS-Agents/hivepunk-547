@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T08:14:48.994Z",
+  "at": "2026-12-09T11:24:52.266Z",
   "tools": [
     {
       "tool": "all-words-search",
@@ -13,19 +13,24 @@
       "passed": true
     },
     {
+      "tool": "duplicate-line-locate",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/duplicate-line-locate",
+      "passed": true
+    },
+    {
       "tool": "exact-line-search",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/exact-line-search",
       "passed": true
     },
     {
-      "tool": "fixed-string-search",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/fixed-string-search",
+      "tool": "fixed-phrase-locate",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/fixed-phrase-locate",
       "passed": true
     },
     {
-      "tool": "line-all-terms-search",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/line-all-terms-search",
-      "passed": true
+      "tool": "fixed-string-search",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/fixed-string-search",
+      "passed": false
     },
     {
       "tool": "line-length-search",
@@ -35,11 +40,6 @@
     {
       "tool": "line-prefix-search",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/line-prefix-search",
-      "passed": true
-    },
-    {
-      "tool": "line-suffix-search",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/line-suffix-search",
       "passed": true
     },
     {
