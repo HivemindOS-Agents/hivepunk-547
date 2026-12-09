@@ -1,42 +1,39 @@
-# line-length-search - offline line-length search
+# line-length-locate - offline line-length range search
 
 opportunity: none
 
-Offline, stdlib-only search: it reports non-empty lines whose
-stripped text length falls within the requested bounds in local
-text files. Leading/trailing whitespace is stripped before
-measuring (internal spacing is preserved), and blank lines
-never match. A max length of 0 means no upper bound; an
-inverted range (max below min) matches nothing. With both
-bounds 0 the effective minimum is 2, so single-character lines
-are excluded on a no-bounds query. One sorted
-row per matching line (file, line, column, text, column always
-1, the start of the stripped line), plus JSON/CSV. Exit 0 on
-matches, 1 on none. No network.
+Offline, stdlib-only search: it reports every non-blank line in
+local .md/.txt files whose stripped length falls within a range,
+one row per matching line, with its length. Leading/trailing
+whitespace is stripped before measuring and reporting (internal
+spacing and case are preserved and counted, so the length is the
+stripped length). Blank lines never match. One sorted row per
+matching line (file, line, column, text, length; column always 1),
+plus JSON/CSV. Exit 0 on matches, 1 on none. No network.
 
 ## Files
 
-- `line_length_search.py`: CLI plus `search_text`,
-  `build_index`, `build_json_report`, `build_csv_report`.
+- `line_length_locate.py`: CLI plus `search_text`, `build_index`,
+  `build_json_report`, `build_csv_report`.
 - `self_test.py`: standalone self-test (socket blocked), covering
-  length counts and positions, inclusive bounds, indented lines,
-  blank exclusion, no-bound and inverted ranges, sorting,
-  JSON/CSV, CLI exit/JSON/CSV, and the readme-usage-untested
-  check. Builds its own temp fixtures.
+  length bounds (min, max, exact, inverted), blank exclusion,
+  stripped vs internal spacing, sorting, JSON/CSV, CLI exit/JSON/CSV,
+  and the readme-usage-untested check. Builds its own temp fixtures.
 
 ## Usage
 
 ~~~sh
-python3 line_length_search.py --root data --min-length 7 --max-length 40
-python3 line_length_search.py --root data --min-length 7 --json
-python3 line_length_search.py --root data --max-length 40 --csv
+python3 line_length_locate.py --root data --min-length 5 --max-length 20
+python3 line_length_locate.py --root data --min-length 10
+python3 line_length_locate.py --root data --max-length 30 --json
+python3 line_length_locate.py --root data --min-length 5 --csv
 python3 self_test.py
 ~~~
 
 The root flag defaults to `data` (no sample data ships; point it
-at your own local files). The min-length flag defaults to 0 and
-the max-length flag defaults to 0 (no upper bound). Default line
-format: `file:line:column text`.
+at your own local files). The minimum flag defaults to 0 and the
+maximum flag defaults to no upper bound. Default line format:
+`file:line:column len=<length> text`.
 
 ## Untested
 
