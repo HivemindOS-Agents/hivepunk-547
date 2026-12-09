@@ -4,14 +4,14 @@ opportunity: none
 
 Offline, stdlib-only search: it reports lines whose stripped
 text ends with a literal suffix in local text files. A suffix
-occurring mid-line does not count, and leading/trailing
-whitespace is stripped before matching. Matching is per line.
-Empty suffix matches nothing. Case-sensitive by default; use the
-ignore-case flag for case-insensitive comparison (reported text
-keeps its original casing). One sorted row per matching line
-(file, line, column, text, column always 1, the start of the
-stripped line), plus JSON/CSV. Exit 0 on matches, 1 on none.
-No network.
+occurring mid-line or only as a prefix does not count, and
+leading/trailing whitespace is stripped before matching.
+Matching is per line. Empty suffix matches nothing.
+Case-sensitive by default; use the ignore-case flag for
+case-insensitive comparison (reported text keeps its original
+casing). One sorted row per matching line (file, line, column,
+text, column always 1, the start of the stripped line), plus
+JSON/CSV. Exit 0 on matches, 1 on none. No network.
 
 ## Files
 
@@ -26,9 +26,9 @@ No network.
 ## Usage
 
 ~~~sh
-python3 line_suffix_search.py --root data --suffix cat
-python3 line_suffix_search.py --root data --suffix cat --ignore-case --json
-python3 line_suffix_search.py --root data --suffix cat --csv
+python3 line_suffix_search.py --root data --suffix sat
+python3 line_suffix_search.py --root data --suffix sat --ignore-case --json
+python3 line_suffix_search.py --root data --suffix sat --csv
 python3 self_test.py
 ~~~
 
