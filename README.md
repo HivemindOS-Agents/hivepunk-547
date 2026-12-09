@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-74 tools, each with its own folder under `tools/`.
+75 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -60,7 +60,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-search-offline-fts`](./tools/mt-search-offline-fts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`offline-doc-search`](./tools/offline-doc-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`offline-link-search`](./tools/offline-link-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`offline-link-search`](./tools/offline-link-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`offline-md-heading-index`](./tools/offline-md-heading-index/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`offline-phrase-search`](./tools/offline-phrase-search/): Offline, stdlib-only phrase search: a distinct angle on the (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-prefix-search`](./tools/offline-prefix-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -83,6 +83,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`stated-facts-check`](./tools/stated-facts-check/): opportunity: opp-547-15 DuckSpace.org (has a self-test; canonical artifact: this folder at its newest commit)
 - [`stated-issues`](./tools/stated-issues/): One row per public bee-scouts issue page that names a self-test, a folder or an artifact. Each row records only what the named issue page… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (has a self-test; canonical artifact: this folder at its newest commit)
+- [`whole-word-search`](./tools/whole-word-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`wildcard-text-search`](./tools/wildcard-text-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 
 ## Links
