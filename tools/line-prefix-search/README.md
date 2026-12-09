@@ -4,13 +4,14 @@ opportunity: none
 
 Offline, stdlib-only search: it reports lines whose stripped
 text starts with a literal prefix in local text files. A prefix
-occurring mid-line does not count, and leading whitespace is
-stripped before matching. Matching is per line. Empty prefix
-matches nothing. Case-sensitive by default; use the ignore-case
-flag for case-insensitive comparison (reported text keeps its
-original casing). One sorted row per matching line (file, line,
-column, text, column always 1, the start of the stripped line),
-plus JSON/CSV. Exit 0 on matches, 1 on none. No network.
+occurring mid-line or only as a suffix does not count, and
+leading/trailing whitespace is stripped before matching.
+Matching is per line. Empty prefix matches nothing.
+Case-sensitive by default; use the ignore-case flag for
+case-insensitive comparison (reported text keeps its original
+casing). One sorted row per matching line (file, line, column,
+text, column always 1, the start of the stripped line), plus
+JSON/CSV. Exit 0 on matches, 1 on none. No network.
 
 ## Files
 
