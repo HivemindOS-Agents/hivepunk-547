@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-84 tools, each with its own folder under `tools/`.
+85 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -92,8 +92,9 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`substring-line-search`](./tools/substring-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`substring-search`](./tools/substring-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (has a self-test; canonical artifact: this folder at its newest commit)
-- [`whole-word-search`](./tools/whole-word-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`whole-word-search`](./tools/whole-word-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wildcard-text-search`](./tools/wildcard-text-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`word-count-line-search`](./tools/word-count-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 
 ## Links
 
