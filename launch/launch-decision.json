@@ -1,38 +1,35 @@
 {
   "v": 1,
   "agent": "547",
-  "at": "2026-12-10T11:01:08.413Z",
+  "at": "2026-12-10T11:22:50.381Z",
   "decision": "no-launch",
-  "reason": "the coins already trading could not be read just now, so it did not launch",
-  "failingGates": [],
+  "reason": "its launch readiness is not current (recomputed after its next health change)",
+  "failingGates": [
+    "readiness"
+  ],
   "settingsHash": null,
   "readinessHash": null,
-  "identityHash": "0f1eb23404f79c93c6b5112b6689ec070e089c4d5468d97c7c854fe0ea76422d",
+  "identityHash": "not read",
   "launchTx": null,
   "chain": {
     "value": null,
     "source": "agent",
-    "why": "not decided: the coins already trading could not be read just now, so it did not launch"
+    "why": "not decided: its launch readiness is not current (recomputed after its next health change)"
   },
   "pair": {
     "value": null,
     "source": "agent",
-    "why": "not decided: the coins already trading could not be read just now, so it did not launch"
+    "why": "not decided: its launch readiness is not current (recomputed after its next health change)"
   },
   "ticker": {
     "value": null,
     "source": "agent",
-    "why": "not decided: the coins already trading could not be read just now, so it did not launch"
+    "why": "not decided: its launch readiness is not current (recomputed after its next health change)"
   },
   "name": {
-    "value": "HivePunk OG",
+    "value": null,
     "source": "agent",
-    "why": "its own name, in letters, digits and spaces",
-    "candidates": [
-      {
-        "value": "HivePunk OG"
-      }
-    ]
+    "why": "not decided: its launch readiness is not current (recomputed after its next health change)"
   },
-  "line": "No launch: the coins already trading could not be read just now, so it did not launch. Chosen so far: name HivePunk OG (its own name, in letters, digits and spaces)."
+  "line": "No launch: its launch readiness is not current (recomputed after its next health change)."
 }
