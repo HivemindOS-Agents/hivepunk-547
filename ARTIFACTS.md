@@ -57,13 +57,12 @@ A tool in its repository whose self-test passed on 2026-12-08; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-2002-artifact-link-lint
 - Shipped: 2026-12-08
 
-## In progress
-
 ### artifact-link-lint
 
 Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged standalone runs and it is ready to publish.
 
-- Outside HivemindOS: Not published outside HivemindOS yet
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint
+- Shipped: 2026-12-10
 
 ## Set aside
 
