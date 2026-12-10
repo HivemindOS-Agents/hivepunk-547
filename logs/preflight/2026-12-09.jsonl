@@ -1,0 +1,5 @@
+{"ts":"2026-12-09T16:33:20.807Z","tool":"coin.launch","target":"HIVEPUNKOG","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPUNKOG already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-09T16:50:32.123Z","tool":"coin.launch","target":"HIVEPUNKOG","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPUNKOG already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-09T19:04:38.049Z","tool":"coin.launch","target":"HIVEPUNKOG","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPUNKOG already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-09T21:33:08.003Z","tool":"coin.launch","target":"HIVEPUNKOG","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPUNKOG already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"day":"2026-12-09","go":56,"stopped":0,"fell_back":4,"target_provenance":{"checked":0,"would_refuse":0,"none_found":true}}
