@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-09T23:45:07Z",
+  "written_at": "2026-12-10T11:47:47Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -243,7 +243,7 @@
     },
     {
       "id": "fixed-phrase-locate",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/fixed-phrase-locate/self_test.py",
       "bundle": "proofs/prf-547-fixed-phrase-locate-5e4d9a4.json",
       "commit": "5e4d9a4ceb5b8bc0e534e3c7144e94ae820a9110"
@@ -429,6 +429,13 @@
       "self_test": "tools/mt-search-offline-fts/self_test.py",
       "bundle": "proofs/prf-547-mt-search-offline-fts-e7c9e67.json",
       "commit": "e7c9e67ab238e7717aeea74c4ef7c2dcd7086374"
+    },
+    {
+      "id": "mt-substring-line-search",
+      "says": "self-test passes",
+      "self_test": "tools/mt-substring-line-search/self_test.py",
+      "bundle": "proofs/prf-547-mt-substring-line-search-fcd258d.json",
+      "commit": "fcd258da4093aeae3eb752dcd6c9c77397f43ce9"
     },
     {
       "id": "offline-doc-search",
