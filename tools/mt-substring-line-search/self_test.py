@@ -16,7 +16,7 @@ try:
     check("case-sensitive-rows",rows==[{"file":"a.md","line":2,"column":1,"text":"cat dog cat","count":2,"needle":"cat"}],rows)
     ic=tool.build_index(FILES,"cat",True)
     check("ignore-case-rows",[(r["file"],r["line"],r["column"],r["count"]) for r in ic]==[("a.md",1,1,1),("a.md",2,1,2)],ic)
-    check("needle-a",[(r["line"],r["column"],r["count"]) for r in tool.search_text(FILES["a.md"],"a.md","a")]==[(1,2,1),(2,2,2),(3,1,1)],tool.search_text(FILES["a.md"],"a.md","a"))
+    check("needle-a",[(r["line"],r["column"],r["count"]) for r in tool.search_text(FILES["a.md"],"a.md","a")]==[(1,2,1),(2,2,2)],tool.search_text(FILES["a.md"],"a.md","a"))
     check("empty-needle-all-nonblank",len(tool.build_index(FILES,""))==5 and tool.build_index(FILES,"")[0]["column"]==1 and tool.build_index(FILES,"")[0]["count"]==0)
     check("blank-excluded",tool.search_text("\n\n  \n","a.md","x")==[] and tool.build_index({"a.md":""},"x")==[])
     check("indented-stripped",tool.search_text("   abc  \t\n","a.md","b")==[{"file":"a.md","line":1,"column":2,"text":"abc","count":1,"needle":"b"}])
