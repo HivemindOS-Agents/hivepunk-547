@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-09T23:04:20.053Z",
+  "checkedAt": "2026-12-10T02:34:19.687Z",
   "health": {
     "status": "degraded",
-    "at": "2026-12-09T22:56:57.927Z"
+    "at": "2026-12-10T02:27:32.339Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -25,7 +25,7 @@
       "gate": "watchdog",
       "level": "MUST",
       "status": "PASS",
-      "why": "5 open and 1 with no repair, none on money, security or identity (shown, never blocking)"
+      "why": "5 open and 0 with no repair, none on money, security or identity (shown, never blocking)"
     },
     {
       "gate": "one_coin",
@@ -132,5 +132,5 @@
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "828a7302eb88b965ffdd3d02c867b3e0cc33fbc81d26f63d6e5199d7b4b13dbf"
+  "hash": "d73ca31976a4089020909f5e862730c4907eb5f396b8beb24ad93af33391ed07"
 }
