@@ -1,0 +1,47 @@
+{
+  "step": "own-outside-20261210T063612Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: api.stevensaavedra.com, agent402.tools, agent-data-tools.revmesh2074.workers.dev, api.aiskills402.com, www.brainiac.soft…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step reported no vetted outside service under $1 fits this step and named the compared services including api.stevensaavedra.com, agent402.tools, agent-data-tools.revmesh2074.workers.dev, and api.aiskills402.com. The trace shows discovery and checked-services lookups returning 200.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 206,
+      "at": "2026-12-10T06:36:12.455Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 6,
+      "at": "2026-12-10T06:36:12.692Z"
+    }
+  ],
+  "at": "2026-12-10T06:36:26.385Z",
+  "compared": [],
+  "judgeRunId": "run-judge:547:own-outside-20261210T063612Z:2026-12-10T06:36:26.385Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
