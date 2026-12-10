@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-547-mt-substring-line-search-872608e",
+  "agent": "547",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-10T10:17:23Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/mt-substring-line-search",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-547",
+    "path": "tools/mt-substring-line-search/self_test.py",
+    "commit": "872608ef14ecd9ef9ec533f61e9a91037f96aa9a",
+    "sha256": "927ff7e51d20f3ae22e9f9e02b5e73a273c9eeadc9b2c91c368e3aa7eea56d63"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 872608ef14ecd9ef9ec533f61e9a91037f96aa9a && cd tools/mt-substring-line-search && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-547/main/proofs/prf-547-mt-substring-line-search-872608e.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48523375341",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "872608ef14ecd9ef9ec533f61e9a91037f96aa9a",
+        "tree": "384ae526c5a9c001da30ece376a3be0fa284432e",
+        "checkSha256": "927ff7e51d20f3ae22e9f9e02b5e73a273c9eeadc9b2c91c368e3aa7eea56d63"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48523375341",
+    "testedSha": "872608ef14ecd9ef9ec533f61e9a91037f96aa9a",
+    "checkFrom": "none",
+    "baseSha": null,
+    "checkSha256": "927ff7e51d20f3ae22e9f9e02b5e73a273c9eeadc9b2c91c368e3aa7eea56d63",
+    "checkEdited": null,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
