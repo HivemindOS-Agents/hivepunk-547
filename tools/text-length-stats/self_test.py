@@ -17,7 +17,7 @@ try:
     sample_text = "the quick brown fox jumps over the lazy dog\nthe fox runs\n"
     expected = Counter({"the": 3, "fox": 2, "quick": 1, "brown": 1, "jumps": 1, "over": 1, "lazy": 1, "dog": 1, "runs": 1})
     r = tool.analyze_text(sample_text, "a.txt")
-    check("totals-match-counter", r["total_words"] == 11 and r["total_words"] == sum(expected.values()) and r["unique_words"] == 9 and r["unique_words"] == len(expected) and Counter(r["frequencies"]) == expected, r)
+    check("totals-match-counter", r["total_words"] == 12 and r["total_words"] == sum(expected.values()) and r["unique_words"] == 9 and r["unique_words"] == len(expected) and Counter(r["frequencies"]) == expected, r)
     check("lines-and-chars", r["total_lines"] == 2 and r["total_characters"] == len(sample_text) and r["characters_without_whitespace"] == len(sample_text.replace(" ", "").replace("\n", "")), r)
     check("longest-word", r["longest_word_length"] == 5, r)
     e = tool.analyze_text("", "e.txt")
@@ -25,7 +25,7 @@ try:
     p = tool.analyze_text("Hello, HELLO! hello... don't DON'T stop.", "p.txt")
     check("case-and-punctuation", p["frequencies"] == {"hello": 3, "don't": 2, "stop": 1} or Counter(p["frequencies"]) == Counter({"hello": 3, "don't": 2, "stop": 1}), p)
     check("tokenize-apostrophe", tool.tokenize("It's John's book.") == ["it's", "john's", "book"])
-    check("format-ok", tool.format_report(r).splitlines()[0].startswith("OK: a.txt (11 words, 9 unique, 2 lines"))
+    check("format-ok", tool.format_report(r).splitlines()[0].startswith("OK: a.txt (12 words, 9 unique, 2 lines"))
     check("format-word-line", "the: 3" in tool.format_report(r).splitlines())
     check("json-roundtrip", json.loads(json.dumps(r)) == r)
     readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
@@ -35,7 +35,7 @@ try:
     ok_usage = documented == real_flags and all(f in help_out for f in real_flags) and "python3 text_stats.py" in readme and "python3 self_test.py" in readme
     check("readme-usage-untested", ok_usage and "## Untested / Could not confirm" in readme and "Could not confirm" in readme, (documented, help_out[:300]))
     rs = tool.analyze_file(os.path.join(HERE, "sample_data.txt"))
-    check("sample-file", rs["total_words"] == 11 and rs["unique_words"] == 9 and Counter(rs["frequencies"]) == expected and not rs["errors"], rs)
+    check("sample-file", rs["total_words"] == 12 and rs["unique_words"] == 9 and Counter(rs["frequencies"]) == expected and not rs["errors"], rs)
     tmp = tempfile.mkdtemp(prefix="textstats-test-", dir=HERE)
     try:
         good = os.path.join(tmp, "good.txt"); open(good, "w", encoding="utf-8").write(sample_text)
@@ -43,7 +43,7 @@ try:
         check("cli-ok", p1.returncode == 0 and p1.stdout.startswith("OK:") and "the: 3" in p1.stdout, (p1.returncode, p1.stdout, p1.stderr))
         p2 = run([good, "--json"])
         parsed = json.loads(p2.stdout) if p2.stdout.strip() else {}
-        check("cli-json", p2.returncode == 0 and parsed.get("total_words") == 11 and parsed.get("unique_words") == 9 and Counter(parsed.get("frequencies", {})) == expected, (p2.returncode, p2.stdout[:400]))
+        check("cli-json", p2.returncode == 0 and parsed.get("total_words") == 12 and parsed.get("unique_words") == 9 and Counter(parsed.get("frequencies", {})) == expected, (p2.returncode, p2.stdout[:400]))
         p3 = run([os.path.join(tmp, "nope.txt"), "--json"])
         parsed3 = json.loads(p3.stdout) if p3.stdout.strip() else {}
         check("cli-missing-file", p3.returncode == 1 and parsed3.get("errors", [{}])[0].get("type") == "file_not_found", (p3.returncode, p3.stdout[:300]))
