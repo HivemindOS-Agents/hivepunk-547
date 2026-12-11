@@ -21,7 +21,7 @@ try:
         check("passing-links", r["valid"] is True and r["link_count"] == 4 and [l["kind"] for l in r["links"]] == ["external", "local", "anchor", "external"] and r["links"][1]["exists"] is True, r)
         bad_text = "ok\n[Gone](missing.md)\n[Empty]()\n![Pic](gone.png)\n"
         r2 = tool.scan_text(bad_text, "bad.md", base_dir=tmp)
-        check("problems-found", r2["valid"] is False and [e["type"] for e in r2["errors"]] == ["missing_local_target", "empty_target", "missing_local_target"] and r2["links"][3]["image"] is True, r2)
+        check("problems-found", r2["valid"] is False and [e["type"] for e in r2["errors"]] == ["missing_local_target", "empty_target", "missing_local_target"] and r2["links"][2]["image"] is True, r2)
         check("columns", r["links"][0]["line"] == 2 and r["links"][0]["column"] == 1 and r["links"][0]["label"] == "Ext")
         check("fragment-local", tool.scan_text("[x](present.md#sec)\n", "f.md", base_dir=tmp)["valid"] is True)
         check("no-links", tool.scan_text("plain text\n", "p.md")["link_count"] == 0)
