@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T10:35:39.071Z",
+  "at": "2026-12-11T10:55:40.707Z",
   "tools": [
     {
       "tool": "artifact-link-lint",
@@ -60,7 +60,7 @@
     {
       "tool": "word-frequency-count",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/word-frequency-count",
-      "passed": false
+      "passed": true
     }
   ]
 }
