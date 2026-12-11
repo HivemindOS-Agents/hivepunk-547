@@ -1,58 +1,55 @@
 #!/usr/bin/env python3
 """Self-test: run alone with python3 self_test.py, no args, no network."""
-import csv, importlib.util, io, json, os, re, shutil, socket, subprocess, sys, tempfile
+import importlib.util, json, os, re, shutil, socket, subprocess, sys, tempfile
 socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location("duplicate_line_locate", os.path.join(HERE, "duplicate_line_locate.py"))
+spec = importlib.util.spec_from_file_location("duplicate_lines", os.path.join(HERE, "duplicate_lines.py"))
 tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
-SCRIPT = os.path.join(HERE, "duplicate_line_locate.py")
+SCRIPT = os.path.join(HERE, "duplicate_lines.py")
 results = []
 def check(name, ok, detail=""):
     print(("PASS: " if ok else "FAIL: ") + name + ((" " + str(detail)) if detail and not ok else ""))
     results.append(bool(ok))
 def run(args):
     return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=HERE)
-FILES = {"a.md": "cat sat\ndog\ncat sat\n\n\nCat sat\n  cat sat  \n", "b.txt": "cat sat\nunique\n"}
 try:
-    rows = tool.build_index(FILES)
-    check("count-rows", rows == [{"file": "a.md", "line": 1, "column": 1, "text": "cat sat", "count": 3}, {"file": "a.md", "line": 3, "column": 1, "text": "cat sat", "count": 3}, {"file": "a.md", "line": 7, "column": 1, "text": "cat sat", "count": 3}], rows)
-    check("per-file-not-global", tool.search_text(FILES["b.txt"], "b.txt") == [])
-    check("case-sensitive", [r["text"] for r in tool.search_text("Cat\ncat\n", "a.md")] == [])
-    check("blank-excluded", tool.search_text("\n\n  \n", "a.md") == [] and tool.build_index({"a.md": ""}) == [])
-    check("indented-stripped", tool.search_text("  cat  \ncat\n", "a.md") == [{"file": "a.md", "line": 1, "column": 1, "text": "cat", "count": 2}, {"file": "a.md", "line": 2, "column": 1, "text": "cat", "count": 2}])
-    check("internal-spacing-kept", tool.search_text("cat  sat\ncat sat\n", "a.md") == [])
-    check("unique-lines", tool.search_text("a\nb\nc\n", "a.md") == [])
-    check("sorted", [(r["file"], r["line"], r["column"]) for r in rows] == sorted((r["file"], r["line"], r["column"]) for r in rows))
-    check("format", tool.format_row({"file": "a.md", "line": 1, "column": 1, "text": "cat sat", "count": 3}) == "a.md:1:1 cat sat x3")
-    rep = tool.build_json_report(rows, 2)
-    check("json-fields", rep["tool"] == "duplicate-line-locate" and rep["valid"] is True and rep["file_count"] == 2 and rep["match_count"] == 3, rep)
-    check("json-roundtrip", json.loads(json.dumps(rep)) == rep)
-    parsed = list(csv.reader(io.StringIO(tool.build_csv_report(rows))))
-    check("csv-header", parsed[0] == ["file", "line", "column", "text", "count"], parsed[:1])
-    check("csv-count", len(parsed) == len(rows) + 1 and parsed[1] == ["a.md", "1", "1", "cat sat", "3"], parsed)
-    check("csv-empty", list(csv.reader(io.StringIO(tool.build_csv_report([])))) == [["file", "line", "column", "text", "count"]])
+    clean = "alpha\nbeta\ngamma\n"
+    r = tool.scan_text(clean, "clean.txt")
+    check("passing-clean", r["valid"] is True and r["finding_count"] == 0 and r["findings"] == [], r)
+    text = "a\nb\na\n\nb\na\n"
+    r2 = tool.scan_text(text, "a.txt")
+    got = [(f["line"], f["first_line"]) for f in r2["findings"]]
+    check("duplicates-found", r2["valid"] is False and r2["finding_count"] == 3 and got == [(3, 1), (5, 2), (6, 1)], r2)
+    check("whitespace-only-ignored", tool.scan_text("\n  \n\n", "w.txt")["finding_count"] == 0)
+    check("stripped-matching", [(f["line"], f["first_line"]) for f in tool.scan_text(" x \nx\n", "s.txt")["findings"]] == [(2, 1)])
+    check("empty-text", tool.scan_text("", "e.txt")["finding_count"] == 0)
+    check("format-ok", tool.format_report(r).splitlines()[0].startswith("OK: clean.txt (0 duplicates)"))
+    check("format-found", tool.format_report(r2).splitlines()[0].startswith("FOUND: a.txt (3 duplicates)") and "a.txt:3 duplicate of line 1" in tool.format_report(r2))
+    check("json-roundtrip", json.loads(json.dumps(r2)) == r2)
     readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
     help_out = run(["--help"]).stdout
     documented = set(re.findall(r"--[a-z][a-z-]*", readme)) - {"--help"}
-    real_flags = {"--root", "--json", "--csv"}
-    ok_usage = documented == real_flags and all(f in help_out for f in real_flags) and "python3 duplicate_line_locate.py --root" in readme and "python3 self_test.py" in readme
-    check("readme-usage-untested", ok_usage and "## Untested" in readme and "Could not confirm" in readme, (documented, help_out[:200]))
-    tmp = tempfile.mkdtemp(prefix="dll-test-", dir=HERE)
+    real_flags = {"--strict", "--json"}
+    ok_usage = documented == real_flags and all(f in help_out for f in real_flags) and "python3 duplicate_lines.py" in readme and "python3 self_test.py" in readme
+    check("readme-usage-untested", ok_usage and "## Untested / Could not confirm" in readme and "Could not confirm" in readme, (documented, help_out[:300]))
+    rs = tool.scan_file(os.path.join(HERE, "sample_data.txt"))
+    check("sample-file", rs["valid"] is True and rs["finding_count"] == 0, rs)
+    tmp = tempfile.mkdtemp(prefix="dup-test-", dir=HERE)
     try:
-        open(os.path.join(tmp, "doc.md"), "w", encoding="utf-8").write(FILES["a.md"])
-        open(os.path.join(tmp, "skip.log"), "w", encoding="utf-8").write("dog\ndog\ndog")
-        p1 = run(["--root", tmp])
-        check("cli-exit-0", p1.returncode == 0 and "doc.md:1:1 cat sat x3" in p1.stdout and "doc.md:7:1 cat sat x3" in p1.stdout and "skip.log" not in p1.stdout, (p1.returncode, p1.stdout, p1.stderr))
-        p2 = run(["--root", tmp, "--json"])
-        parsed2 = json.loads(p2.stdout) if p2.stdout.strip() else {}
-        # p2 is the duplicate case via json flag; exit-1 case uses a clean dir below
-        check("cli-json", p2.returncode == 0 and parsed2.get("match_count") == 3 and parsed2.get("file_count") == 1, (p2.returncode, p2.stdout[:200]))
-        p3 = run(["--root", tmp, "--csv"])
-        check("cli-csv", p3.returncode == 0 and p3.stdout.splitlines()[0] == "file,line,column,text,count" and "doc.md,1,1,cat sat,3" in p3.stdout, (p3.returncode, p3.stdout[:200]))
-        clean = os.path.join(tmp, "clean"); os.mkdir(clean)
-        open(os.path.join(clean, "one.md"), "w", encoding="utf-8").write("a\nb\n")
-        p4 = run(["--root", clean])
-        check("cli-exit-1-none", p4.returncode == 1 and p4.stdout.strip() == "No matches.", (p4.returncode, p4.stdout))
+        good = os.path.join(tmp, "good.txt"); open(good, "w", encoding="utf-8").write(clean)
+        bad = os.path.join(tmp, "bad.txt"); open(bad, "w", encoding="utf-8").write(text)
+        p1 = run([good, "--strict"])
+        check("cli-clean-strict", p1.returncode == 0 and p1.stdout.startswith("OK:"), (p1.returncode, p1.stdout, p1.stderr))
+        p2 = run([bad])
+        check("cli-duplicates-nonstrict-exit0", p2.returncode == 0 and "FOUND:" in p2.stdout and "duplicate of line" in p2.stdout, (p2.returncode, p2.stdout))
+        p3 = run([bad, "--strict", "--json"])
+        parsed = json.loads(p3.stdout) if p3.stdout.strip() else {}
+        check("cli-duplicates-strict-json", p3.returncode == 1 and parsed.get("finding_count") == 3 and parsed.get("strict") is True and parsed.get("findings", [{}])[0].get("first_line") == 1, (p3.returncode, p3.stdout[:400]))
+        p4 = run([os.path.join(tmp, "nope.txt"), "--json"])
+        parsed4 = json.loads(p4.stdout) if p4.stdout.strip() else {}
+        check("cli-missing-file", p4.returncode == 1 and parsed4.get("valid") is False and parsed4.get("errors", [{}])[0].get("type") == "file_not_found", (p4.returncode, p4.stdout[:300]))
+        p5 = run(["sample_data.txt"])
+        check("cli-sample", p5.returncode == 0 and p5.stdout.startswith("OK:"), (p5.returncode, p5.stdout))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 except Exception as e:
