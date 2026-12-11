@@ -12,6 +12,12 @@ passes. With allow_all every run passes. With strict
 exit 1 when a finding is found; without it findings
 are printed but exit stays 0 unless the file is
 missing. The json flag emits the full report dict.
+
+scan_text is stateless: it uses only local variables
+and a fresh findings list per call, with an explicit
+loop (no nested closure capturing run state), so
+repeated scans of the same text return identical
+results.
 """
 import argparse, json, os, sys
 TOOL = "blank-run-lint"
@@ -22,12 +28,10 @@ def scan_text(text, filename="", max_blank=2, allow_all=False, strict=False):
     if max_blank is None:
         max_blank = 2
     max_blank = int(max_blank)
+    allow_all = bool(allow_all)
     lines = text.splitlines()
     run_start = None
     run_len = 0
-    def flush():
-        if run_start is not None and run_len > max_blank and not allow_all:
-            findings.append({"file": filename, "line": run_start, "column": 1, "count": run_len, "kind": "excess_blank_lines", "max_blank": max_blank, "allow_all": bool(allow_all)})
     for lineno, line in enumerate(lines, start=1):
         if line.strip() == "":
             if run_start is None:
@@ -36,11 +40,13 @@ def scan_text(text, filename="", max_blank=2, allow_all=False, strict=False):
             else:
                 run_len += 1
         else:
-            flush()
+            if run_start is not None and run_len > max_blank and not allow_all:
+                findings.append({"file": filename, "line": run_start, "column": 1, "count": run_len, "kind": "excess_blank_lines", "max_blank": max_blank, "allow_all": allow_all})
             run_start = None
             run_len = 0
-    flush()
-    return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": not findings, "allow_all": bool(allow_all), "max_blank": max_blank, "finding_count": len(findings), "findings": findings, "errors": []}
+    if run_start is not None and run_len > max_blank and not allow_all:
+        findings.append({"file": filename, "line": run_start, "column": 1, "count": run_len, "kind": "excess_blank_lines", "max_blank": max_blank, "allow_all": allow_all})
+    return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": not findings, "allow_all": allow_all, "max_blank": max_blank, "finding_count": len(findings), "findings": findings, "errors": []}
 
 def scan_file(path, max_blank=2, allow_all=False, strict=False):
     try:
