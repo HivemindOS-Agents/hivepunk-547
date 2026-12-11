@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T14:05:06.158Z",
+  "at": "2026-12-11T14:25:21.054Z",
   "tools": [
     {
       "tool": "artifact-link-lint",
@@ -18,8 +18,8 @@
       "passed": true
     },
     {
-      "tool": "digit-line-search",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/digit-line-search",
+      "tool": "duplicate-line-locate",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/duplicate-line-locate",
       "passed": true
     },
     {
@@ -48,13 +48,13 @@
       "passed": true
     },
     {
-      "tool": "trailing-whitespace-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/trailing-whitespace-lint",
-      "passed": true
+      "tool": "tab-indent-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/tab-indent-lint",
+      "passed": false
     },
     {
-      "tool": "vowel-line-search",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/vowel-line-search",
+      "tool": "trailing-whitespace-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/trailing-whitespace-lint",
       "passed": true
     },
     {
