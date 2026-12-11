@@ -1,15 +1,20 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T15:55:22.831Z",
+  "at": "2026-12-11T18:05:20.663Z",
   "tools": [
     {
-      "tool": "artifact-link-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint",
+      "tool": "bom-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/bom-lint",
       "passed": true
     },
     {
-      "tool": "csv-required-columns",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/csv-required-columns",
+      "tool": "consecutive-blank-lines-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/consecutive-blank-lines-lint",
+      "passed": true
+    },
+    {
+      "tool": "crlf-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/crlf-lint",
       "passed": true
     },
     {
@@ -23,18 +28,18 @@
       "passed": true
     },
     {
-      "tool": "jsonl-required-keys",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/jsonl-required-keys",
-      "passed": true
-    },
-    {
       "tool": "line-length-search",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/line-length-search",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "markdown-link-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/markdown-link-lint",
+      "passed": true
+    },
+    {
+      "tool": "mixed-indentation-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/mixed-indentation-lint",
       "passed": true
     },
     {
@@ -55,11 +60,6 @@
     {
       "tool": "trailing-whitespace-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/trailing-whitespace-lint",
-      "passed": true
-    },
-    {
-      "tool": "word-frequency-count",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/word-frequency-count",
       "passed": true
     }
   ]
