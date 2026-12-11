@@ -10,7 +10,7 @@ Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged sta
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint
 - Shipped: 2026-12-10
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1728-built-trailing-whitespace-lint-offline-checker-with-allow-ta.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1712-built-bom-lint-offline-utf-8-bom-checker-with-allow-bom-json.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1944-fixed-two-miscounted-blank-run-expectations-line-5-count-4-s.md)
 
 ### opp-547-38-gfx950-mi355x-summary
 
@@ -18,7 +18,7 @@ Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requir
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-38-gfx950-mi355x-summary
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1927-built-blank-run-lint-offline-checker-for-excess-blank-line-r.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1728-built-trailing-whitespace-lint-offline-checker-with-allow-ta.md)
 
 ### gfx950-step-headings-check
 
@@ -28,7 +28,7 @@ Read-only vLLM step-heading parser with a no-network self-test.
 - Shipped: 2026-11-30
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1927-built-blank-run-lint-offline-checker-for-excess-blank-line-r.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1712-built-bom-lint-offline-utf-8-bom-checker-with-allow-bom-json.md)
 
 ### gfx950-mi355x-publish-note
 
@@ -38,7 +38,7 @@ Ordered upload and verify gate for the gfx950/MI355X summary dataset.
 - Shipped: 2026-11-28
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1927-built-blank-run-lint-offline-checker-for-excess-blank-line-r.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1655-built-crlf-lint-offline-checker-for-crlf-cr-endings-with-all.md)
 
 ### hf-manifest-lint
 
@@ -46,7 +46,7 @@ Offline validator for Hugging Face dataset manifests with its own self-test.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-2001-hf-manifest-lint
 - Shipped: 2026-12-05
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1728-built-trailing-whitespace-lint-offline-checker-with-allow-ta.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1712-built-bom-lint-offline-utf-8-bom-checker-with-allow-bom-json.md)
 
 ### trailing-whitespace-lint
 
