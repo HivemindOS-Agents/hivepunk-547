@@ -15,7 +15,7 @@ def run(args):
 TEXT = "The Quick Brown fox\nquick red brown\nbrown quick reversed\nquick  brown double space\na quick brown, again quick brown\n"
 try:
     rows = tool.search_text(TEXT, "quick brown", "a.txt")
-    check("multiword-phrase", [(r["line"], r["column"]) for r in rows] == [(1, 5), (5, 3), (5, 26)], rows)
+    check("multiword-phrase", [(r["line"], r["column"]) for r in rows] == [(1, 5), (5, 3), (5, 22)], rows)
     check("multiword-not-split", tool.search_text("quick red brown\n", "quick brown", "a.txt") == [] and tool.search_text("brown quick\n", "quick brown", "a.txt") == [])
     check("find-columns", tool.find_in_line("x Panch pan panch", "pan") == [3, 9, 13], tool.find_in_line("x Panch pan panch", "pan"))
     check("case-insensitive", len(tool.search_text("QUICK BROWN\n", "quick brown")) == 1)
@@ -24,7 +24,7 @@ try:
     check("literal-punct-phrase", len(tool.search_text("say hello, world! ok\nhello,world\n", "hello, world")) == 1)
     check("empty-phrase", tool.search_text(TEXT, "") == [] and tool.find_in_line("abc", "") == [])
     check("no-match", tool.search_text(TEXT, "missing phrase") == [])
-    check("search-files-sorted", [(r["file"], r["line"]) for r in tool.search_files({"b.txt": "quick brown\n", "a.txt": "x\nquick brown quick brown\n"}, "quick brown")] == [("a.txt", 2), (a if False else "a.txt", 2), ("b.txt", 1)] if False else [(r["file"], r["line"], r["column"]) for r in tool.search_files({"b.txt": "quick brown\n", "a.txt": "x\nquick brown quick brown\n"}, "quick brown")] == [("a.txt", 2, 1), ("a.txt", 2, 13), ("b.txt", 1, 1)], tool.search_files({"b.txt": "quick brown\n", "a.txt": "x\nquick brown quick brown\n"}, "quick brown"))
+    check("search-files-sorted", [(r["file"], r["line"], r["column"]) for r in tool.search_files({"b.txt": "quick brown\n", "a.txt": "x\nquick brown quick brown\n"}, "quick brown")] == [("a.txt", 2, 1), ("a.txt", 2, 13), ("b.txt", 1, 1)], tool.search_files({"b.txt": "quick brown\n", "a.txt": "x\nquick brown quick brown\n"}, "quick brown"))
     check("format", tool.format_row(rows[0]) == "a.txt:1:5 The Quick Brown fox")
     rep = tool.build_json_report(rows, 1, "quick brown")
     check("json-fields", rep["tool"] == "mt-other-fixed-phrase-search" and rep["valid"] is True and rep["match_count"] == 3 and rep["phrase"] == "quick brown", rep)
