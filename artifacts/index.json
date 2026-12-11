@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T11:45:14.314Z",
+  "at": "2026-12-11T12:05:11.975Z",
   "tools": [
     {
       "tool": "artifact-link-lint",
@@ -15,7 +15,7 @@
     {
       "tool": "csv-required-columns",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/csv-required-columns",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "digit-line-search",
@@ -23,9 +23,9 @@
       "passed": true
     },
     {
-      "tool": "length-line-search",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/length-line-search",
-      "passed": true
+      "tool": "jsonl-required-keys",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/jsonl-required-keys",
+      "passed": false
     },
     {
       "tool": "lowercase-line-search",
