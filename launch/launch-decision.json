@@ -1,33 +1,38 @@
 {
   "v": 1,
   "agent": "547",
-  "at": "2026-12-11T18:22:54.226Z",
+  "at": "2026-12-11T18:24:27.478Z",
   "decision": "no-launch",
-  "reason": "HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared.",
+  "reason": "HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared. the coins already trading could not be read just now, so it did not launch",
   "failingGates": [],
   "settingsHash": null,
   "readinessHash": null,
-  "identityHash": "not read",
+  "identityHash": "0f1eb23404f79c93c6b5112b6689ec070e089c4d5468d97c7c854fe0ea76422d",
   "launchTx": null,
   "chain": {
     "value": null,
     "source": "agent",
-    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared. the coins already trading could not be read just now, so it did not launch"
   },
   "pair": {
     "value": null,
     "source": "agent",
-    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared. the coins already trading could not be read just now, so it did not launch"
   },
   "ticker": {
     "value": null,
     "source": "agent",
-    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared. the coins already trading could not be read just now, so it did not launch"
   },
   "name": {
-    "value": null,
+    "value": "HivePunk OG",
     "source": "agent",
-    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+    "why": "its own name, in letters, digits and spaces",
+    "candidates": [
+      {
+        "value": "HivePunk OG"
+      }
+    ]
   },
-  "line": "No launch: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+  "line": "No launch: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared. the coins already trading could not be read just now, so it did not launch. Chosen so far: name HivePunk OG (its own name, in letters, digits and spaces)."
 }
