@@ -18,7 +18,7 @@ try:
     check("passing-clean", r["valid"] is True and r["finding_count"] == 0 and r["findings"] == [], r)
     text = "ok\nbad  \nnext\t\n   \n"
     r2 = tool.scan_text(text, "a.txt")
-    check("findings-found", r2["valid"] is False and r2["finding_count"] == 3 and [(f["line"], f["column"], f["count"]) for f in r2["findings"]] == [(2, 4, 2), (4, 5, 1), (5, 1, 3)], r2)
+    check("findings-found", r2["valid"] is False and r2["finding_count"] == 3 and [(f["line"], f["column"], f["count"]) for f in r2["findings"]] == [(2, 4, 2), (3, 5, 1), (4, 1, 3)], r2)
     check("no-trailing-mid-line", tool.scan_text("a b  x\n", "m.txt")["finding_count"] == 0)
     check("empty-text", tool.scan_text("", "e.txt")["finding_count"] == 0)
     check("format-ok", tool.format_report(r).splitlines()[0].startswith("OK: clean.txt (0 findings)"))
