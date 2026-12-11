@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "547",
+  "repair": "rp-547-s-build-tool",
+  "episode": 3,
+  "receiptCloseAt": "2026-12-04T17:45:01.911Z",
+  "window": [
+    "2026-12-04T17:45:01.911Z",
+    "2026-12-11T17:45:01.911Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 4,
+  "verdict": "recurred",
+  "firstRecurrence": "2026-12-05T07:43:46.310Z"
+}
