@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-106 tools, each with its own folder under `tools/`.
+107 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -31,6 +31,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`artifacts-link-check`](./tools/artifacts-link-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bee-scouts-issue-self-test-requirements`](./tools/bee-scouts-issue-self-test-requirements/): title: bee-scouts-issue-self-test-requirements (no self-test; canonical artifact: this folder at its newest commit)
 - [`bee-scouts-verification-claim-checklist`](./tools/bee-scouts-verification-claim-checklist/): A checklist of what the finished stated-issues package claims and what would (has a self-test; canonical artifact: this folder at its newest commit)
+- [`bom-lint`](./tools/bom-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`card-files-sync`](./tools/card-files-sync/): A small tool that checks a dataset card's Files list against its (has a self-test; canonical artifact: this folder at its newest commit)
 - [`consecutive-blank-lines-lint`](./tools/consecutive-blank-lines-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`consonant-line-search`](./tools/consonant-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -64,7 +65,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-listing-to-text`](./tools/hf-listing-to-text/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-publish-check`](./tools/hf-publish-check/): opportunity: opp-547-325 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-publish-check-fixtures-cases`](./tools/hf-publish-check-fixtures-cases/): description: "Expected hf-publish-check verdicts for four fixture folders (good, missing_ref, bad_front_matter, missing_readme), one row… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`jsonl-required-keys`](./tools/jsonl-required-keys/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`jsonl-required-keys`](./tools/jsonl-required-keys/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`kinematics-check`](./tools/kinematics-check/): opportunity: opp-547-14 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`length-line-search`](./tools/length-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-all-terms-search`](./tools/line-all-terms-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
