@@ -1,15 +1,10 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T14:25:21.054Z",
+  "at": "2026-12-11T15:35:15.258Z",
   "tools": [
     {
       "tool": "artifact-link-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint",
-      "passed": true
-    },
-    {
-      "tool": "consonant-line-search",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/consonant-line-search",
       "passed": true
     },
     {
@@ -23,13 +18,13 @@
       "passed": true
     },
     {
-      "tool": "jsonl-required-keys",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/jsonl-required-keys",
+      "tool": "final-newline-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/final-newline-lint",
       "passed": true
     },
     {
-      "tool": "lowercase-line-search",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/lowercase-line-search",
+      "tool": "jsonl-required-keys",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/jsonl-required-keys",
       "passed": true
     },
     {
@@ -50,12 +45,17 @@
     {
       "tool": "tab-indent-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/tab-indent-lint",
-      "passed": false
+      "passed": true
+    },
+    {
+      "tool": "text-length-stats",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/text-length-stats",
+      "passed": true
     },
     {
       "tool": "trailing-whitespace-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/trailing-whitespace-lint",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "word-frequency-count",
