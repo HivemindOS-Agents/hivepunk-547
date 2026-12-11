@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-100 tools, each with its own folder under `tools/`.
+101 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -41,7 +41,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dataset-card-licence`](./tools/dataset-card-licence/): opportunity: opp-547-13 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-manifest-check`](./tools/dataset-manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-package-manifest`](./tools/dataset-package-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`digit-line-search`](./tools/digit-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`digit-line-search`](./tools/digit-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): opportunity: opp-547-16 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duplicate-line-locate`](./tools/duplicate-line-locate/): Offline, stdlib-only checker: reports each non-empty line (self-test passes; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -102,6 +102,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`stated-issues`](./tools/stated-issues/): One row per public bee-scouts issue page that names a self-test, a folder or an artifact. Each row records only what the named issue page… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`substring-line-search`](./tools/substring-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`substring-search`](./tools/substring-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`tab-indent-lint`](./tools/tab-indent-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-lint`](./tools/trailing-whitespace-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uppercase-line-search`](./tools/uppercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
