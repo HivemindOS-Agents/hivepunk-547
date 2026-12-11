@@ -1,50 +1,47 @@
-# mt-other-fixed-phrase-search - literal fixed-string phrase search
+# mt-other-heading-outline - offline Markdown heading outline checker
 
-opportunity: none
+Offline, stdlib-only checker: lists ATX headings (levels 1-6)
+outside fenced code blocks, and reports empty headings and
+level jumps greater than one, such as a level 1 heading
+followed directly by a level 3 heading. No network.
 
-Offline, stdlib-only search: the phrase is matched literally as
-a single contiguous fixed string, never split into words and
-never treated as a regex, so a multiword phrase matches only
-when its words appear together, in order, on one line. Matching
-is case-insensitive unless --case-sensitive is given. It prints
-one row per occurrence (file, line, column, text), sorted by
-file then line then column, plus JSON/CSV. Exit 0 when at least
-one match is found, else 1. An empty phrase matches nothing.
-No network.
+Exit behaviour: a missing file or a file with no headings
+exits 1. With the strict flag, outline problems also exit 1;
+without it, problems are printed but the exit code stays 0.
 
 ## Files
 
-- `fixed_phrase_search.py`: CLI plus `find_in_line`,
-  `search_text`, `search_files`, `build_json_report`,
-  `build_csv_report`.
+- `heading_outline.py`: CLI plus `scan_text`, `scan_file`,
+  `format_report`. JSON report fields: tool, file, strict,
+  valid, heading_count, headings (each: line, level, text),
+  errors (each: file, line, type, message).
+- `sample_data.md`: small passing example (Title, Section,
+  Subsection, Another section).
 - `self_test.py`: standalone self-test (socket blocked),
-  covering multiword-phrase contiguity, literal punctuation/
-  regex characters, case handling, columns, empty phrase,
-  sorting, JSON/CSV, CLI exits, and the readme usage check.
-  Builds its own temp fixtures.
+  covering passing, fenced-code ignoring, skipped level,
+  empty heading, empty file, strict and JSON modes, CLI
+  exits, the sample file, and the readme usage check.
 
 ## Usage
 
 ~~~sh
-python3 fixed_phrase_search.py --root data --phrase "quick brown"
-python3 fixed_phrase_search.py --root data --phrase "quick brown" --case-sensitive
-python3 fixed_phrase_search.py --root data --phrase "quick brown" --json
-python3 fixed_phrase_search.py --root data --phrase "quick brown" --csv
+python3 heading_outline.py sample_data.md
+python3 heading_outline.py sample_data.md --strict
+python3 heading_outline.py sample_data.md --json
 python3 self_test.py
 ~~~
 
-The root flag defaults to `data` (no sample data ships; point it
-at your own local .md/.txt files). Default line format:
-`file:line:column text`.
+Default text output starts with OK or PROBLEMS, then one
+line per heading, then one ERROR line per problem.
 
 ## Untested / Could not confirm
 
 Untested until a logged standalone self-test pass by the
 runner: code in this commit has not been executed here.
-Could not confirm: standalone execution outside the runner,
-phrases spanning multiple lines (by design each line is searched
-separately), binary files, overlapping occurrences (columns are
-non-overlapping), or any browser rendering (none ships).
-Nothing published by this step.
+Could not confirm: Setext (underline-style) headings, which
+are not recognised; headings indented four or more spaces;
+encodings other than UTF-8; very large files; unclosed
+fences (headings after one are ignored); or any browser
+rendering (none ships). Nothing published by this step.
 
 Left for owner: check runner SELFTEST_OUTPUT.md after commit.
