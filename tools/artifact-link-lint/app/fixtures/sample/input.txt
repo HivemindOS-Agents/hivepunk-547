@@ -1,0 +1,6 @@
+{
+  "a.md": "[ok](b.txt) [miss](no.md) [ext](https://example.com/x) [anch](#top) [mail](mailto:a@b.c)\n![img](pic.png) [dir](sub) [frag](b.txt#s) [q](b.txt?v=1) [up](../too-far.md)\n",
+  "b.txt": "hi\n",
+  "pic.png": "x",
+  "sub/c.md": "[back](../b.txt) [self](c.md)\n"
+}
