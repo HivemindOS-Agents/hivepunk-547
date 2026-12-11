@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 31 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 5 administrative. Rechecks: 14 held, 13 recurred.
+So far: 31 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 6 administrative. Rechecks: 14 held, 13 recurred.
 
 ## Latest 30
 
+- 2026-12-11 18:00 UTC · [rp-547-l-artifact-link-lint e1](rp-547-l-artifact-link-lint--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-10 11:38 UTC · [rp-547-f-agent-memory-lint-fixtures e3](rp-547-f-agent-memory-lint-fixtures--e3.json) · fixed-verified · Its frozen target's public page is not clean yet.
 - 2026-12-10 10:17 UTC · [rp-547-s-build-tool e7](rp-547-s-build-tool--e7.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-09 07:39 UTC · [rp-547-t-line-length-search e1](rp-547-t-line-length-search--e1.json) · fixed-verified · A self-test assertion failed.
@@ -42,4 +43,3 @@ So far: 31 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 5 administ
 - 2026-12-01 23:26 UTC · [rp-547-t-gfx950-step-headings-check e5](rp-547-t-gfx950-step-headings-check--e5.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 19:42 UTC · [rp-547-t-gfx950-step-headings-check e4](rp-547-t-gfx950-step-headings-check--e4.json) · outcome-unverified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 16:26 UTC · [rp-547-t-gfx950-mi355x-publish-note e1](rp-547-t-gfx950-mi355x-publish-note--e1.json) · fixed-verified · held · A self-test assertion failed.
-- 2026-12-01 10:34 UTC · [rp-547-s-pay-outside e1](rp-547-s-pay-outside--e1.json) · administrative · recurred · The host's record gave no reason for this failure; the gap is the host's.
