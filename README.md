@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-104 tools, each with its own folder under `tools/`.
+105 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -75,6 +75,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`markdown-link-lint`](./tools/markdown-link-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`mixed-indentation-lint`](./tools/mixed-indentation-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-other-fixed-phrase-search`](./tools/mt-other-fixed-phrase-search/): Offline, stdlib-only scanner: finds whole-word TODO, FIXME (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-search-offline-fts`](./tools/mt-search-offline-fts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-substring-line-search`](./tools/mt-substring-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -113,7 +114,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`whole-word-search`](./tools/whole-word-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wildcard-text-search`](./tools/wildcard-text-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`word-count-line-search`](./tools/word-count-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`word-frequency-count`](./tools/word-frequency-count/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`word-frequency-count`](./tools/word-frequency-count/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
 
