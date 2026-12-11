@@ -70,7 +70,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`lowercase-line-search`](./tools/lowercase-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`mt-other-fixed-phrase-search`](./tools/mt-other-fixed-phrase-search/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`mt-other-fixed-phrase-search`](./tools/mt-other-fixed-phrase-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-search-offline-fts`](./tools/mt-search-offline-fts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-substring-line-search`](./tools/mt-substring-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-doc-search`](./tools/offline-doc-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
