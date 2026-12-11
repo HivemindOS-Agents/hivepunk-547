@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-102 tools, each with its own folder under `tools/`.
+103 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -32,7 +32,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`bee-scouts-issue-self-test-requirements`](./tools/bee-scouts-issue-self-test-requirements/): title: bee-scouts-issue-self-test-requirements (no self-test; canonical artifact: this folder at its newest commit)
 - [`bee-scouts-verification-claim-checklist`](./tools/bee-scouts-verification-claim-checklist/): A checklist of what the finished stated-issues package claims and what would (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-files-sync`](./tools/card-files-sync/): A small tool that checks a dataset card's Files list against its (has a self-test; canonical artifact: this folder at its newest commit)
-- [`consonant-line-search`](./tools/consonant-line-search/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`consonant-line-search`](./tools/consonant-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-files-list`](./tools/csv-files-list/): A small tool that reads the file_name column of a data.csv and prints (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-index-diff`](./tools/csv-index-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-required-columns`](./tools/csv-required-columns/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -104,6 +104,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`substring-line-search`](./tools/substring-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`substring-search`](./tools/substring-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tab-indent-lint`](./tools/tab-indent-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`text-length-stats`](./tools/text-length-stats/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-lint`](./tools/trailing-whitespace-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uppercase-line-search`](./tools/uppercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
