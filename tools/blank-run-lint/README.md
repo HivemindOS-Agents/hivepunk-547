@@ -9,7 +9,9 @@ line in the run, column 1, count of blank lines in
 the run, and kind excess_blank_lines. A blank line
 is empty or whitespace-only. Runs at or under the
 limit pass, including at the start of a file. Empty
-text passes. No network.
+text passes. No network. Scans are stateless:
+repeated scans of the same text give identical
+results.
 
 Exit behaviour: a missing file exits 1. With the strict
 flag, findings also exit 1; without it, findings are
