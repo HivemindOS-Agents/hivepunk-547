@@ -1,10 +1,12 @@
 {
   "v": 1,
   "agent": "547",
-  "at": "2026-12-11T09:36:58.671Z",
+  "at": "2026-12-11T09:58:41.141Z",
   "decision": "no-launch",
-  "reason": "HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared.",
-  "failingGates": [],
+  "reason": "HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared.. its launch readiness is not current (recomputed after its next health change)",
+  "failingGates": [
+    "readiness"
+  ],
   "settingsHash": null,
   "readinessHash": null,
   "identityHash": "not read",
@@ -12,22 +14,22 @@
   "chain": {
     "value": null,
     "source": "agent",
-    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared.. its launch readiness is not current (recomputed after its next health change)"
   },
   "pair": {
     "value": null,
     "source": "agent",
-    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared.. its launch readiness is not current (recomputed after its next health change)"
   },
   "ticker": {
     "value": null,
     "source": "agent",
-    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared.. its launch readiness is not current (recomputed after its next health change)"
   },
   "name": {
     "value": null,
     "source": "agent",
-    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared.. its launch readiness is not current (recomputed after its next health change)"
   },
-  "line": "No launch: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared.."
+  "line": "No launch: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared.. its launch readiness is not current (recomputed after its next health change)."
 }
