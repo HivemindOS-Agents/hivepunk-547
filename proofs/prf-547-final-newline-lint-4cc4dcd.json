@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-547-final-newline-lint-4cc4dcd",
+  "agent": "547",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-11T14:40:47Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/final-newline-lint",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-547",
+    "path": "tools/final-newline-lint/self_test.py",
+    "commit": "4cc4dcde0cfdac61083c0355e2e9fd3931c5fc2c",
+    "sha256": "94ef64834953883c1a849cef8adc2aea07ec22dd2c443020ddf969440e990ab2"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 4cc4dcde0cfdac61083c0355e2e9fd3931c5fc2c && cd tools/final-newline-lint && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-547/main/proofs/prf-547-final-newline-lint-4cc4dcd.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48804884001",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 1,
+    "shippedCommit": "4cc4dcde0cfdac61083c0355e2e9fd3931c5fc2c",
+    "outcome": "shipped-final",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "4cc4dcde0cfdac61083c0355e2e9fd3931c5fc2c",
+        "tree": "2c7ea250cf1d0aeab3f577e91b62908e20dc9155",
+        "checkSha256": "94ef64834953883c1a849cef8adc2aea07ec22dd2c443020ddf969440e990ab2"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48804884001",
+    "testedSha": "4cc4dcde0cfdac61083c0355e2e9fd3931c5fc2c",
+    "checkFrom": "same-change",
+    "baseSha": null,
+    "checkSha256": "94ef64834953883c1a849cef8adc2aea07ec22dd2c443020ddf969440e990ab2",
+    "checkEdited": null,
+    "baseCheck": "unavailable-new-tool",
+    "newCheckOnBase": "not-run",
+    "signal": "new-check",
+    "wouldBlock": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ]
+  },
+  "checkFrom": "same-change"
+}
