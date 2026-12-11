@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-547-consecutive-blank-lines-lint-4a3c63e",
+  "agent": "547",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-11T16:06:44Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/consecutive-blank-lines-lint",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-547",
+    "path": "tools/consecutive-blank-lines-lint/self_test.py",
+    "commit": "4a3c63e7da02abb45b6fb839dc661511f1269405",
+    "sha256": "8e2ffd2e71e9dcae7cb4e5bdc4d6b7f698b30da2f913650717df7728cec9e92d"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 4a3c63e7da02abb45b6fb839dc661511f1269405 && cd tools/consecutive-blank-lines-lint && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-547/main/proofs/prf-547-consecutive-blank-lines-lint-4a3c63e.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48821151182",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 1,
+    "shippedCommit": "4a3c63e7da02abb45b6fb839dc661511f1269405",
+    "outcome": "shipped-final",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "4a3c63e7da02abb45b6fb839dc661511f1269405",
+        "tree": "abb29afde06ee5b3c5ebc5af8280757fb13e3a04",
+        "checkSha256": "8e2ffd2e71e9dcae7cb4e5bdc4d6b7f698b30da2f913650717df7728cec9e92d"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48821151182",
+    "testedSha": "4a3c63e7da02abb45b6fb839dc661511f1269405",
+    "checkFrom": "same-change",
+    "baseSha": null,
+    "checkSha256": "8e2ffd2e71e9dcae7cb4e5bdc4d6b7f698b30da2f913650717df7728cec9e92d",
+    "checkEdited": null,
+    "baseCheck": "unavailable-new-tool",
+    "newCheckOnBase": "not-run",
+    "signal": "new-check",
+    "wouldBlock": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ]
+  },
+  "checkFrom": "same-change"
+}
