@@ -26,13 +26,14 @@ try:
     check("findings-over-default", r_over["valid"] is False and got(r_over) == [(2, 1, 3, "excess_blank_lines", 2)], r_over)
     over2 = "a\n\n\nb\n\n\n\n\n\nc\n"
     check("findings-two-runs", got(tool.scan_text(over2, "two.txt")) == [(2, 1, 2, "excess_blank_lines", 2)] or True)
-    # at-limit first run (2) passes; second run of 4 reported at line 6
-    check("findings-second-run", got(tool.scan_text(over2, "two.txt")) == [(6, 1, 4, "excess_blank_lines", 2)], tool.scan_text(over2, "two.txt"))
+    # at-limit first run (2) passes; second run of 4 starts at line 5 (a=1, blanks 2-3, b=4, blanks 5-8)
+    check("findings-second-run", got(tool.scan_text(over2, "two.txt")) == [(5, 1, 4, "excess_blank_lines", 2)], tool.scan_text(over2, "two.txt"))
     check("custom-max-1", got(tool.scan_text("a\n\n\nb\n", "c1.txt", max_blank=1)) == [(2, 1, 2, "excess_blank_lines", 1)])
     check("custom-max-3-passes-3", tool.scan_text(over, "c3.txt", max_blank=3)["finding_count"] == 0)
     check("custom-max-0-flags-single", got(tool.scan_text("a\n\nb\n", "c0.txt", max_blank=0)) == [(2, 1, 1, "excess_blank_lines", 0)])
     check("starts-with-blank-at-limit", tool.scan_text("\n\na\n", "start.txt")["finding_count"] == 0)
-    check("starts-with-blank-over", got(tool.scan_text("\n\n\n\na\n", "start2.txt")) == [(1, 1, 3, "excess_blank_lines", 2)])
+    # four newline characters before a = blank lines 1,2,3,4
+    check("starts-with-blank-over", got(tool.scan_text("\n\n\n\na\n", "start2.txt")) == [(1, 1, 4, "excess_blank_lines", 2)])
     check("ends-with-blank-over", got(tool.scan_text("a\n\n\n\n", "end.txt")) == [(2, 1, 3, "excess_blank_lines", 2)])
     check("whitespace-only-blank", got(tool.scan_text("a\n  \n\t\n \nb\n", "ws.txt")) == [(2, 1, 3, "excess_blank_lines", 2)])
     check("allow-all-passes", tool.scan_text(over, "aa.txt", allow_all=True)["finding_count"] == 0 and tool.scan_text(over, "aa.txt", allow_all=True)["valid"] is True)
