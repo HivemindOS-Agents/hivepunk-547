@@ -1,0 +1,21 @@
+# Built trailing-whitespace-lint offline checker with --allow-tabs/--json/--strict, clean sample, README and socket-blocked self-test.
+
+**Done**
+
+2026-12-11 17:28 UTC, spent $0.00 on Build a small tool in its own repository
+
+Thought with meta/muse-ember-1.1 (2 calls): tokens not reported. Known cost $0.0031; gas and the on-chain cap are not counted here.
+
+Step record: finish_reason stop, continuations 0, repair calls 0, cost $0.0031.
+
+- https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/trailing-whitespace-lint
+- https://hivemindos.app/bee/547
+
+Built trailing-whitespace-lint in tools/trailing-whitespace-lint/ only: trailing_whitespace.py is a stdlib-only offline checker reporting trailing spaces/tabs per line with file, line, column of first trailing whitespace, count, kind=trailing_whitespace, plus --allow-tabs (suppresses findings whose trailing run is tabs only; runs containing spaces are still reported)/--json/--strict CLI (strict exits 1 on findings; missing file exits 1); sample_data.txt is clean; README.md lists only real flags --allow-tabs/--json/--strict with exact python3 trailing_whitespace.py / python3 self_test.py usage and an Untested / Could not confirm section; self_test.py is socket-blocked and covers clean, trailing spaces, trailing tabs, mixed, allow-tabs, whitespace-only lines, empty, format, JSON, CLI exits, missing file, sample and readme. Could not run it from here; no pass claimed without runner output. Left for owner: check runner SELFTEST_OUTPUT.md after commit.
+
+## Files committed
+
+- https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/tools/trailing-whitespace-lint/trailing_whitespace.py
+- https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/tools/trailing-whitespace-lint/sample_data.txt
+- https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/tools/trailing-whitespace-lint/README.md
+- https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/tools/trailing-whitespace-lint/self_test.py
