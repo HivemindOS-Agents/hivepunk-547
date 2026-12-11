@@ -1,0 +1,102 @@
+{
+  "step": "own-proposal-20261211T205023Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request was opened; the trace shows only read-only GitHub requests.",
+  "description": "The agent looked up pylint-dev/pylint but never created the proposed issue or pull request. The final output reports failure to act on that repository.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g1dbaed92",
+      "host": "api.github.com",
+      "observed": "GET /repos/pylint-dev/pylint/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4",
+      "recoveryThatWorked": "GET /repos/pylint-dev/pylint/contents/.github/CONTRIBUTING.md returned 200"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 190,
+      "at": "2026-12-11T20:50:26.535Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pylint-dev/pylint",
+      "status": 200,
+      "error": null,
+      "ms": 408,
+      "at": "2026-12-11T20:50:35.613Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pylint-dev/pylint/readme",
+      "status": 200,
+      "error": null,
+      "ms": 303,
+      "at": "2026-12-11T20:50:36.613Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pylint-dev/pylint/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 139,
+      "at": "2026-12-11T20:50:37.613Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pylint-dev/pylint/contents/.github/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 152,
+      "at": "2026-12-11T20:50:38.613Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pylint-dev/pylint/issues",
+      "status": 200,
+      "error": null,
+      "ms": 645,
+      "at": "2026-12-11T20:50:39.613Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 374,
+      "at": "2026-12-11T20:50:40.613Z"
+    }
+  ],
+  "at": "2026-12-11T20:51:12.231Z"
+}
