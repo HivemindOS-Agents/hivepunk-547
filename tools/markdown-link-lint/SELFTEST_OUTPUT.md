@@ -2,18 +2,23 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-11T12:59:12Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48787485149
-- Tested commit: b28a3b85621272259be8d4d21f6da65c43607faf
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-11T13:15:39Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48790159017
+- Tested commit: cf54465e17e2286585b87ca3c259e86dbd82eb83
+- Verified by: runner
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check also passes the code from before the change, so it may have been loosened. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS: passing-links
-FAIL: exception IndexError('list index out of range')
+PASS: sample-file
+PASS: cli-clean-strict
+PASS: cli-problems-nonstrict-exit0
+PASS: cli-problems-strict-json
+PASS: cli-missing-file
+PASS: cli-sample
 network: blocked (socket.connect raises)
-self-test: FAILED
+self-test: all checks passed
 ~~~
