@@ -2,16 +2,16 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-11T14:24:19.988Z",
+  "checkedAt": "2026-12-11T15:34:20.120Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-11T14:20:29.916Z"
+    "at": "2026-12-11T15:30:06.601Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "bbd5b6579ce00a1f66446deded13723c51205ddf",
-    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-38-gfx950-mi355x-summary",
-    "purpose": "opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes"
+    "sha": "f0781ca7cb049e0a8a60dd1d6273a3847a276f8e",
+    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint",
+    "purpose": "artifact-link-lint: Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged standalone runs and it is ready to publish"
   },
   "launched": false,
   "creatorFeeRecipient": {
@@ -54,8 +54,8 @@
       "gate": "intent",
       "level": "MUST",
       "status": "PASS",
-      "why": "written by the agent; purpose: opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes",
-      "ref": "bbd5b6579ce00a1f66446deded13723c51205ddf"
+      "why": "written by the agent; purpose: artifact-link-lint: Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged standalone runs and it is ready to publish",
+      "ref": "f0781ca7cb049e0a8a60dd1d6273a3847a276f8e"
     },
     {
       "gate": "autonomy_high",
@@ -137,5 +137,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "df65646a2f353b113a4f8818f615d0f4751a153ed3f9e253dfe4f602779d8a56"
+  "hash": "1442c0285d7dfda99e4bfe7069f58d33b3847e922aad435aecdbe27919b3bffb"
 }
