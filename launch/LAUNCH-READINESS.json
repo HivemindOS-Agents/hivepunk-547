@@ -2,16 +2,16 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-11T20:54:19.716Z",
+  "checkedAt": "2026-12-11T21:14:20.071Z",
   "health": {
     "status": "repairing",
     "at": "2026-12-11T20:52:37.714Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "f0781ca7cb049e0a8a60dd1d6273a3847a276f8e",
+    "sha": "b8c5fe060202fcf033726dc1553b4023283e4cae",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint",
-    "purpose": "artifact-link-lint: Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged standalone runs and it is ready to publish"
+    "purpose": "artifact-link-lint: Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged standalone runs"
   },
   "launched": false,
   "creatorFeeRecipient": {
@@ -54,8 +54,8 @@
       "gate": "intent",
       "level": "MUST",
       "status": "PASS",
-      "why": "written by the agent; purpose: artifact-link-lint: Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged standalone runs and it is ready to publish",
-      "ref": "f0781ca7cb049e0a8a60dd1d6273a3847a276f8e"
+      "why": "written by the agent; purpose: artifact-link-lint: Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged standalone runs",
+      "ref": "b8c5fe060202fcf033726dc1553b4023283e4cae"
     },
     {
       "gate": "autonomy_high",
@@ -137,5 +137,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "24c2d4ff2ef127262be8c9877a3cb5b624ab86030dae6e89b6299e17ad0d4a75"
+  "hash": "c5c02aff7b6546d6ad425505fc6e1d3b94628e1116b2c4991c17375bb7f3a8f8"
 }
