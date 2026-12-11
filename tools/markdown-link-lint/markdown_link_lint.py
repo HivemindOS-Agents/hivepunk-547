@@ -31,7 +31,6 @@ def scan_text(text, filename="", strict=False, base_dir=""):
     for lineno, raw_line in enumerate((text or "").splitlines(), 1):
         for m in _LINK.finditer(raw_line):
             target = m.group(3).strip()
-            # Strip an optional quoted title after whitespace.
             if target:
                 parts = target.split(None, 1)
                 if len(parts) == 2 and (parts[1].startswith(('"', "'"))):
