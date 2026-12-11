@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-11T06:00:19.746Z",
+  "checkedAt": "2026-12-11T06:14:20.139Z",
   "health": {
     "status": "repairing",
     "at": "2026-12-11T06:00:19.746Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "15d9bd21baba64bddef26bb7ad488e7d81d25edd",
+    "sha": "bbd5b6579ce00a1f66446deded13723c51205ddf",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-38-gfx950-mi355x-summary",
     "purpose": "opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes"
   },
@@ -55,7 +55,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: opp-547-38-gfx950-mi355x-summary: Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requirements, for a public dataset once its self-test passes",
-      "ref": "15d9bd21baba64bddef26bb7ad488e7d81d25edd"
+      "ref": "bbd5b6579ce00a1f66446deded13723c51205ddf"
     },
     {
       "gate": "autonomy_high",
@@ -137,5 +137,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "73b6c8adadab6f5cadef01b4df01e57e1605d25728044d136c1901d544461779"
+  "hash": "056942d5dbe70f8e269f05991a23a18b9d7975a902140e4c0815ccbc6a9a5aa0"
 }
