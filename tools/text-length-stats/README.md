@@ -23,7 +23,7 @@ Exit behaviour: a missing file exits 1; otherwise 0.
   longest_word_length, reading_time_minutes, frequencies,
   errors (each: file, line, type, message).
 - `sample_data.txt`: small example text (the fox appears
-  most often; 11 words, 9 unique).
+  most often; 12 words, 9 unique).
 - `self_test.py`: standalone self-test (socket blocked),
   covering empty text, punctuation, apostrophes, case
   folding, totals against a Counter, format output, JSON
