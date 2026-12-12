@@ -1,86 +1,86 @@
 #!/usr/bin/env python3
-"""checkbox-space-lint - offline task-list checkbox space checker.
+"""checkbox-space-lint - offline Markdown checkbox spacing linter.
 
-No network, stdlib only. Reports each line starting
-at column 1 with '- ' or '* ' followed by '[',
-one of space/x/X, ']', whose following character
-is not a space, tab, or end of line, once per line,
-with file, 1-based line, column of that character,
-count 1, and kind checkbox_no_space. Indented lines,
-blank lines, bare checkboxes, non-checkbox lines and
-properly spaced lines pass. With allow_no_space such
-lines pass. With strict exit 1 when a finding is
-found; without it findings are printed but exit
-stays 0 unless file missing. The json flag emits
-the full report dict.
-
-scan_text is stateless: only local variables and a
-fresh findings list per call, so repeated scans of
-the same text return identical results.
+No network, stdlib only. Finds checkbox markers
+[ ], [x] or [X]. A well-formed marker is preceded
+by a list marker (-, * or +) plus exactly one space
+(including after any leading indentation) and is
+followed by end-of-line or exactly one space
+before following text. One checkbox_space finding
+is reported per malformed marker, with file,
+1-based line, column (1-based position of '['),
+count 1, marker, and message. Lines without a
+checkbox marker are ignored. Scans are stateless.
+A missing file exits 1. Without strict, findings
+are printed but exit is 0; with strict, findings
+exit 1.
 """
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 TOOL = "checkbox-space-lint"
+MARKER_RE = re.compile(r"\[([ xX])\]")
+LIST_PREFIX_RE = re.compile(r"^(\s*[-*+] )(\[.*)$")
 
-def _checkbox_end(line):
-    """Return index after ']' for a column-1 checkbox, or None."""
-    if len(line) < 4:
-        return None
-    if line[0] not in "-*" or line[1] != " ":
-        return None
-    if line[2] != "[" or line[3] not in " xX":
-        return None
-    if len(line) < 5 or line[4] != "]":
-        return None
-    return 5
-
-def scan_text(text, filename="", allow_no_space=False, strict=False):
-    findings = []
+def count_text(text, filename="", strict=False):
     text = text or ""
-    allow_no_space = bool(allow_no_space)
-    if not allow_no_space:
-        for lineno, line in enumerate(text.splitlines(), start=1):
-            end = _checkbox_end(line)
-            if end is None:
-                continue
-            rest = line[end:]
-            if rest.endswith("\r"):
-                rest = rest[:-1]
+    findings = []
+    lines = text.splitlines()
+    for lineno, line in enumerate(lines, start=1):
+        for m in MARKER_RE.finditer(line):
+            start = m.start()
+            marker = m.group(0)
+            problems = []
+            prefix = line[:start]
+            stripped = prefix.lstrip()
+            indent = prefix[:len(prefix)-len(stripped)]
+            list_marker = ""
+            if stripped[:1] in ("-", "*", "+"):
+                list_marker = stripped[0]
+            expected_prefix = indent + list_marker + " " if list_marker else None
+            if expected_prefix is None or prefix != expected_prefix:
+                problems.append("marker must follow a list marker and one space")
+            rest = line[m.end():]
             if rest == "":
-                continue
-            if rest[0] in (" ", "\t"):
-                continue
-            findings.append({"file": filename, "line": lineno, "column": end + 1, "count": 1, "kind": "checkbox_no_space", "allow_no_space": allow_no_space})
-    return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": not findings, "allow_no_space": allow_no_space, "finding_count": len(findings), "findings": findings, "errors": []}
+                pass
+            elif rest.startswith(" ") and not rest.startswith("  ") and rest.strip() != "":
+                pass
+            elif rest.strip() == "":
+                problems.append("trailing space after marker")
+            else:
+                problems.append("marker must be followed by exactly one space before text")
+            if problems:
+                findings.append({"file": filename, "line": lineno, "column": start+1, "count": 1, "kind": "checkbox_space", "marker": marker, "message": "; ".join(problems)})
+    return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": not findings, "total_lines": len(lines), "finding_count": len(findings), "findings": findings, "errors": []}
 
-scan = scan_text
+scan_text = count_text
 
-def scan_file(path, allow_no_space=False, strict=False):
+def scan_file(path, strict=False):
     try:
         with open(path, newline="", encoding="utf-8") as fh:
             text = fh.read()
     except FileNotFoundError:
-        return {"tool": TOOL, "file": str(path), "strict": bool(strict), "valid": False, "allow_no_space": bool(allow_no_space), "finding_count": 0, "findings": [], "errors": [{"file": str(path), "line": 0, "type": "file_not_found", "message": "file not found: %s" % path}]}
-    return scan_text(text, filename=str(path), allow_no_space=allow_no_space, strict=strict)
+        return {"tool": TOOL, "file": str(path), "strict": bool(strict), "valid": False, "total_lines": 0, "finding_count": 0, "findings": [], "errors": [{"file": str(path), "line": 0, "type": "file_not_found", "message": "file not found: %s" % path}]}
+    return count_text(text, filename=str(path), strict=strict)
+
+scan = scan_file
 
 def format_report(report):
     status = "PROBLEMS" if report["errors"] else ("FOUND" if report["finding_count"] else "OK")
-    lines = ["%s: %s (%d findings)" % (status, report["file"], report["finding_count"])]
+    lines = ["%s: %s (%d lines, %d findings)" % (status, report["file"], report["total_lines"], report["finding_count"])]
     for f in report["findings"]:
-        lines.append("%s:%d:%d %s x%d" % (f.get("file") or report["file"], f["line"], f["column"], f["kind"], f["count"]))
+        lines.append("%s:%d:%d %s x%d (%s: %s)" % (f.get("file") or report["file"], f["line"], f["column"], f["kind"], f["count"], f["marker"], f["message"]))
     for e in report["errors"]:
         lines.append("ERROR: %s:%d: %s: %s" % (e.get("file") or report["file"], e.get("line", 0), e.get("type", "error"), e.get("message", "")))
     return "\n".join(lines)
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Offline checkbox space checker: report task-list checkboxes with no space after the bracket.")
-    ap.add_argument("path", nargs="?", default="sample_data.txt", help="Text file to check (default: sample_data.txt)")
-    ap.add_argument("--allow-no-space", action="store_true", dest="allow_no_space", help="Allow checkboxes with no space after the bracket")
-    ap.add_argument("--strict", action="store_true", help="Exit 1 when a checkbox_no_space finding is found")
+    ap = argparse.ArgumentParser(description="Offline checkbox spacing linter: report malformed Markdown checkbox markers.")
+    ap.add_argument("path", nargs="?", default="sample_data.md", help="Markdown file to check (default: sample_data.md)")
+    ap.add_argument("--strict", action="store_true", help="Exit 1 when a checkbox_space finding is found")
     ap.add_argument("--json", action="store_true", dest="as_json")
     args = ap.parse_args(argv)
     here = os.path.dirname(os.path.abspath(__file__))
     path = args.path if os.path.exists(args.path) else os.path.join(here, args.path)
-    report = scan_file(path, allow_no_space=args.allow_no_space, strict=args.strict)
+    report = scan_file(path, strict=args.strict)
     report["file"] = args.path
     for f in report["findings"]:
         f["file"] = args.path
