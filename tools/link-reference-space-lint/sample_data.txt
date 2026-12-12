@@ -1,5 +1,5 @@
 [foo]: https://example.com/foo
-[bar]:\tTabbed destination here
+[bar]:	Tabbed destination here
 [baz]:
 [empty label]: destination
 
