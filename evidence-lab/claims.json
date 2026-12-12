@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-12T06:16:33Z",
+  "written_at": "2026-12-12T12:16:55Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -159,14 +159,21 @@
     },
     {
       "id": "blank-run-lint",
-      "says": "self-test passes",
+      "says": "self-test fails",
       "self_test": "tools/blank-run-lint/self_test.py",
-      "bundle": "proofs/prf-547-blank-run-lint-4de75bf.json",
-      "commit": "4de75bfd97462fbdb0f014a6c189ddb4ef36cf37"
+      "bundle": "proofs/prf-547-blank-run-lint-4a3b6a6.json",
+      "commit": "4a3b6a618a1b278bca5e59e1fea1fcf782c21d4b"
+    },
+    {
+      "id": "blockquote-space-lint",
+      "says": "self-test passes",
+      "self_test": "tools/blockquote-space-lint/self_test.py",
+      "bundle": "proofs/prf-547-blockquote-space-lint-d964f2c.json",
+      "commit": "d964f2c49684c82aaf694853b9128be9be4aff23"
     },
     {
       "id": "bom-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/bom-lint/self_test.py",
       "bundle": "proofs/prf-547-bom-lint-ad8bd33.json",
       "commit": "ad8bd330e703f9fe7e7e333bded4f7d8ff252c63"
@@ -264,10 +271,10 @@
     },
     {
       "id": "double-space-lint",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/double-space-lint/self_test.py",
-      "bundle": "proofs/prf-547-double-space-lint-74a012f.json",
-      "commit": "74a012feee4cf59d837be7a1934e2d9ef1c4dc5e"
+      "bundle": "proofs/prf-547-double-space-lint-cfcbb33.json",
+      "commit": "cfcbb33d2551af30dd4137038074234516701f33"
     },
     {
       "id": "duckophila-stated-facts",
@@ -278,7 +285,7 @@
     },
     {
       "id": "duplicate-line-locate",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/duplicate-line-locate/self_test.py",
       "bundle": "proofs/prf-547-duplicate-line-locate-8b37f8a.json",
       "commit": "8b37f8aee549391a675dac04448efe064310ecb7"
@@ -292,7 +299,7 @@
     },
     {
       "id": "final-newline-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/final-newline-lint/self_test.py",
       "bundle": "proofs/prf-547-final-newline-lint-adb4f2a.json",
       "commit": "adb4f2a86bc99fae4217555f08e8623b6ebb3342"
@@ -378,8 +385,8 @@
       "id": "heading-space-lint",
       "says": "self-test passes",
       "self_test": "tools/heading-space-lint/self_test.py",
-      "bundle": "proofs/prf-547-heading-space-lint-fff69ff.json",
-      "commit": "fff69ffd2369b273f0939f8831c29ea27b22a6ee"
+      "bundle": "proofs/prf-547-heading-space-lint-a2b6bf7.json",
+      "commit": "a2b6bf71f442edb96897c1bfedb7132c1e5e2b4c"
     },
     {
       "id": "hf-dataset-card-lint-fixtures",
@@ -415,6 +422,13 @@
       "self_test": "tools/hf-publish-check-fixtures-cases/self_test.py",
       "bundle": "proofs/prf-547-hf-publish-check-fixtures-cases-ef464ca.json",
       "commit": "ef464cad3c35658b5ef416e3cff3b9bbf24d0a04"
+    },
+    {
+      "id": "hr-space-lint",
+      "says": "self-test passes",
+      "self_test": "tools/hr-space-lint/self_test.py",
+      "bundle": "proofs/prf-547-hr-space-lint-ca698d4.json",
+      "commit": "ca698d40b539517d83632d24222cec9e13ef5297"
     },
     {
       "id": "jsonl-required-keys",
@@ -466,11 +480,25 @@
       "commit": "cb183c146c227209ae1537e6998ee949ce03dd36"
     },
     {
+      "id": "link-reference-space-lint",
+      "says": "self-test passes",
+      "self_test": "tools/link-reference-space-lint/self_test.py",
+      "bundle": "proofs/prf-547-link-reference-space-lint-c9f99f5.json",
+      "commit": "c9f99f512a4ca1f9d16773718bb5033c79b17e71"
+    },
+    {
       "id": "list-marker-space-lint",
       "says": "self-test passes",
       "self_test": "tools/list-marker-space-lint/self_test.py",
-      "bundle": "proofs/prf-547-list-marker-space-lint-2cb93a8.json",
-      "commit": "2cb93a8217a9321a4c8bd4df7872e0d7d387a9eb"
+      "bundle": "proofs/prf-547-list-marker-space-lint-8267678.json",
+      "commit": "8267678aa4af4a5cbdb92104d4de87d3b18a7f34"
+    },
+    {
+      "id": "list-space-lint",
+      "says": "self-test passes",
+      "self_test": "tools/list-space-lint/self_test.py",
+      "bundle": "proofs/prf-547-list-space-lint-60b3960.json",
+      "commit": "60b3960a166aca04396fd5ba92423ac5ea468d0a"
     },
     {
       "id": "local-exact-search",
@@ -634,6 +662,13 @@
       "commit": "9c9db1d2465724a995e349f1598c99f36a7192c7"
     },
     {
+      "id": "ordered-list-space-lint",
+      "says": "self-test passes",
+      "self_test": "tools/ordered-list-space-lint/self_test.py",
+      "bundle": "proofs/prf-547-ordered-list-space-lint-88e824f.json",
+      "commit": "88e824f447f8a3cf25ede881e31cdc677d3b0038"
+    },
+    {
       "id": "package-list-check",
       "says": "has a self-test",
       "self_test": "tools/package-list-check/self_test.py",
@@ -656,7 +691,7 @@
     },
     {
       "id": "punct-space-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/punct-space-lint/self_test.py",
       "bundle": "proofs/prf-547-punct-space-lint-e70def1.json",
       "commit": "e70def13dd5f2b6759254da9a7c35b1a55d4bdfe"
@@ -670,7 +705,7 @@
     },
     {
       "id": "quote-balance-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/quote-balance-lint/self_test.py",
       "bundle": "proofs/prf-547-quote-balance-lint-aa568a9.json",
       "commit": "aa568a989a569d246194734c0cdfa97e4f1730e2"
@@ -739,6 +774,13 @@
       "commit": "2f7033e315a1495917bb76d03d2f7be2a3b2716a"
     },
     {
+      "id": "task-list-space-lint",
+      "says": "self-test passes",
+      "self_test": "tools/task-list-space-lint/self_test.py",
+      "bundle": "proofs/prf-547-task-list-space-lint-f87430a.json",
+      "commit": "f87430ac1d8c3eeced3799529254987770556290"
+    },
+    {
       "id": "text-length-stats",
       "says": "has a self-test",
       "self_test": "tools/text-length-stats/self_test.py",
@@ -747,7 +789,7 @@
     },
     {
       "id": "trailing-whitespace-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/trailing-whitespace-lint/self_test.py",
       "bundle": "proofs/prf-547-trailing-whitespace-lint-5e60831.json",
       "commit": "5e60831f8d25155789d0947fc8d1b35e535eb032"
