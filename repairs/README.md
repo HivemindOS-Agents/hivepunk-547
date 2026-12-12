@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 31 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 7 administrative. Rechecks: 14 held, 14 recurred.
+So far: 31 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 7 administrative. Rechecks: 14 held, 16 recurred.
 
 ## Latest 30
 
@@ -28,8 +28,8 @@ So far: 31 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 7 administ
 - 2026-12-06 03:18 UTC · [rp-547-l-opp-547-2002-artifact-link-lint e1](rp-547-l-opp-547-2002-artifact-link-lint--e1.json) · administrative · An outside service did not answer; it is tried again later.
 - 2026-12-05 22:23 UTC · [rp-547-t-opp-547-1233-nomad-release-checker e3](rp-547-t-opp-547-1233-nomad-release-checker--e3.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-05 14:25 UTC · [rp-547-t-opp-547-38-gfx950-mi355x-summary e1](rp-547-t-opp-547-38-gfx950-mi355x-summary--e1.json) · fixed-verified · A self-test could not find a file or input it needs.
-- 2026-12-05 08:17 UTC · [rp-547-t-opp-547-1233-nomad-release-checker e2](rp-547-t-opp-547-1233-nomad-release-checker--e2.json) · fixed-verified · A self-test assertion failed.
-- 2026-12-05 08:16 UTC · [rp-547-s-build-tool e4](rp-547-s-build-tool--e4.json) · outcome-verified · A step of this play failed.
+- 2026-12-05 08:17 UTC · [rp-547-t-opp-547-1233-nomad-release-checker e2](rp-547-t-opp-547-1233-nomad-release-checker--e2.json) · fixed-verified · recurred · A self-test assertion failed.
+- 2026-12-05 08:16 UTC · [rp-547-s-build-tool e4](rp-547-s-build-tool--e4.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-05 06:22 UTC · [rp-547-t-opp-547-1233-nomad-release-checker e1](rp-547-t-opp-547-1233-nomad-release-checker--e1.json) · fixed-verified · recurred · A self-test assertion failed.
 - 2026-12-04 17:45 UTC · [rp-547-s-build-tool e3](rp-547-s-build-tool--e3.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-03 09:02 UTC · [rp-547-s-build-tool e2](rp-547-s-build-tool--e2.json) · outcome-unverified · recurred · A step of this play failed.
