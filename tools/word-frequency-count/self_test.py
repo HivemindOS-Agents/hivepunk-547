@@ -17,7 +17,7 @@ try:
     text = "The cat sat. The CAT sat, dog! dog's toy?"
     r = tool.count_text(text, "t.txt")
     expected = Counter(["the", "cat", "sat", "the", "cat", "sat", "dog", "dog's", "toy"])
-    check("totals", r["total"] == 9 and r["distinct"] == 5 and r["counts"] == dict(expected) and r["total"] == sum(expected.values()) and r["distinct"] == len(expected), r)
+    check("totals", r["total"] == 9 and r["distinct"] == 6 and r["counts"] == dict(expected) and r["total"] == sum(expected.values()) and r["distinct"] == len(expected), r)
     check("words-order", r["words"][:3] == [{"word": "cat", "count": 2}, {"word": "sat", "count": 2}, {"word": "the", "count": 2}], r["words"])
     e = tool.count_text("", "e.txt")
     check("empty-text", e["total"] == 0 and e["distinct"] == 0 and e["counts"] == {} and e["words"] == [], e)
@@ -26,9 +26,9 @@ try:
     check("case-sensitive", cs["total"] == 3 and cs["distinct"] == 3 and cs["counts"] == {"The": 1, "the": 1, "THE": 1}, cs)
     check("case-insensitive", tool.count_text("The the THE", "c.txt")["distinct"] == 1)
     top = tool.count_text(text, "t.txt", top=2)
-    check("top-limit-keeps-totals", len(top["words"]) == 2 and top["total"] == 9 and top["distinct"] == 5 and len(top["counts"]) == 5, top)
+    check("top-limit-keeps-totals", len(top["words"]) == 2 and top["total"] == 9 and top["distinct"] == 6 and len(top["counts"]) == 6, top)
     check("stateless-rescan", tool.count_text(text, "t.txt") == tool.count_text(text, "t.txt") and tool.count_text("", "e.txt")["total"] == 0)
-    check("format-ok", tool.format_report(r).splitlines()[0].startswith("OK: t.txt (9 words, 5 distinct)"))
+    check("format-ok", tool.format_report(r).splitlines()[0].startswith("OK: t.txt (9 words, 6 distinct)"))
     check("format-found", "cat x2" in tool.format_report(r))
     check("json-roundtrip", json.loads(json.dumps(r)) == r)
     readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
@@ -49,7 +49,7 @@ try:
         check("cli-empty", p1e.returncode == 0 and p1e.stdout.startswith("OK:"), (p1e.returncode, p1e.stdout))
         p2 = run([good, "--json", "--top", "2"])
         parsed = json.loads(p2.stdout) if p2.stdout.strip() else {}
-        check("cli-json-top", p2.returncode == 0 and parsed.get("total") == 9 and parsed.get("distinct") == 5 and len(parsed.get("words", [])) == 2, (p2.returncode, p2.stdout[:400]))
+        check("cli-json-top", p2.returncode == 0 and parsed.get("total") == 9 and parsed.get("distinct") == 6 and len(parsed.get("words", [])) == 2, (p2.returncode, p2.stdout[:400]))
         p3 = run([good, "--case-sensitive", "--json"])
         parsed3 = json.loads(p3.stdout) if p3.stdout.strip() else {}
         check("cli-case-sensitive", p3.returncode == 0 and parsed3.get("case_sensitive") is True and parsed3.get("distinct") == 7, (p3.returncode, p3.stdout[:400]))
