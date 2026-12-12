@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "547",
+  "tool": "blank-run-lint",
+  "repair": "rp-547-t-blank-run-lint",
+  "episode": 1,
+  "change": "547/blank-run-lint/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-11T19:45:04.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48861412750",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-11T20:18:25.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48867302694",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-12T10:35:32.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48963913655",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/blank-run-lint/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json",
+  "sha256": "28788fe98b4cd0f7c6e90ea9b9e012afba509db77f5bea3e171199cdd993f99b"
+}
