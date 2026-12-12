@@ -1,6 +1,8 @@
 - first item
 * second item
 + third item
+-
+-	Tabbed item
 
 plain text here
-- 
+ - indented passes
