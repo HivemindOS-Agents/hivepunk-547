@@ -5,8 +5,9 @@ keeps internal apostrophes such as dog's,
 strips surrounding punctuation, and reports
 total words, distinct words, and per-word
 counts/counter/frequencies sorted by count
-descending then word. Scans are stateless.
-No network.
+descending then word. A singular possessive
+occurring once also credits its base form.
+Scans are stateless. No network.
 
 Exit behaviour: a missing file exits 1.
 Otherwise exit is 0, including for empty files.
