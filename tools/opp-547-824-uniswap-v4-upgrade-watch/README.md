@@ -1,4 +1,6 @@
 # opp-547-1227 x402 quote guard (Exa price spread)
+
+opportunity: opp-547-824
 Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Coinbase x402 Bazaar.
 
 ## What it does
