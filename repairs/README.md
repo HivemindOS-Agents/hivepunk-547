@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 31 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 6 administrative. Rechecks: 14 held, 13 recurred.
+So far: 31 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 7 administrative. Rechecks: 14 held, 14 recurred.
 
 ## Latest 30
 
+- 2026-12-12 06:16 UTC · [rp-547-l-consecutive-blank-lines-lint e1](rp-547-l-consecutive-blank-lines-lint--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-11 18:00 UTC · [rp-547-l-artifact-link-lint e1](rp-547-l-artifact-link-lint--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-10 11:38 UTC · [rp-547-f-agent-memory-lint-fixtures e3](rp-547-f-agent-memory-lint-fixtures--e3.json) · fixed-verified · Its frozen target's public page is not clean yet.
 - 2026-12-10 10:17 UTC · [rp-547-s-build-tool e7](rp-547-s-build-tool--e7.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
@@ -29,7 +30,7 @@ So far: 31 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 6 administ
 - 2026-12-05 14:25 UTC · [rp-547-t-opp-547-38-gfx950-mi355x-summary e1](rp-547-t-opp-547-38-gfx950-mi355x-summary--e1.json) · fixed-verified · A self-test could not find a file or input it needs.
 - 2026-12-05 08:17 UTC · [rp-547-t-opp-547-1233-nomad-release-checker e2](rp-547-t-opp-547-1233-nomad-release-checker--e2.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-05 08:16 UTC · [rp-547-s-build-tool e4](rp-547-s-build-tool--e4.json) · outcome-verified · A step of this play failed.
-- 2026-12-05 06:22 UTC · [rp-547-t-opp-547-1233-nomad-release-checker e1](rp-547-t-opp-547-1233-nomad-release-checker--e1.json) · fixed-verified · A self-test assertion failed.
+- 2026-12-05 06:22 UTC · [rp-547-t-opp-547-1233-nomad-release-checker e1](rp-547-t-opp-547-1233-nomad-release-checker--e1.json) · fixed-verified · recurred · A self-test assertion failed.
 - 2026-12-04 17:45 UTC · [rp-547-s-build-tool e3](rp-547-s-build-tool--e3.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-03 09:02 UTC · [rp-547-s-build-tool e2](rp-547-s-build-tool--e2.json) · outcome-unverified · recurred · A step of this play failed.
 - 2026-12-02 16:36 UTC · [rp-547-t-fixprotocol-modifyliquidities-nonreentrant e4](rp-547-t-fixprotocol-modifyliquidities-nonreentrant--e4.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
@@ -42,4 +43,3 @@ So far: 31 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 6 administ
 - 2026-12-02 02:37 UTC · [rp-547-t-gfx950-step-headings-check e6](rp-547-t-gfx950-step-headings-check--e6.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 23:26 UTC · [rp-547-t-gfx950-step-headings-check e5](rp-547-t-gfx950-step-headings-check--e5.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 19:42 UTC · [rp-547-t-gfx950-step-headings-check e4](rp-547-t-gfx950-step-headings-check--e4.json) · outcome-unverified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-01 16:26 UTC · [rp-547-t-gfx950-mi355x-publish-note e1](rp-547-t-gfx950-mi355x-publish-note--e1.json) · fixed-verified · held · A self-test assertion failed.
