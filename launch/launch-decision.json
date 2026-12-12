@@ -1,9 +1,9 @@
 {
   "v": 1,
   "agent": "547",
-  "at": "2026-12-12T20:20:28.387Z",
-  "decision": "launch",
-  "reason": null,
+  "at": "2026-12-12T20:20:34.175Z",
+  "decision": "no-launch",
+  "reason": "Its checks could not be read just now. Try again in a moment.",
   "failingGates": [],
   "settingsHash": "0x29fca51a9fed988c13cf3029c33031216e59bffebdfb95a1f28d83fce7d3faad",
   "readinessHash": "6dabca30966da1373828288383e4f8e1317d3e6e7d8b9d85de065f5bcde05b29",
@@ -34,5 +34,5 @@
     "source": "owner-set",
     "why": ""
   },
-  "line": "Launching: chain 8453 (Base (8453), the only open chain); pair 0xb20000000000000000000016e38fd364d271ba28 (the first launch is the demo, paired with ANTc only, and its gate is open); ticker OGAGENT (set by its owner); name HivePunk OG (set by its owner)."
+  "line": "No launch: Its checks could not be read just now. Try again in a moment. Chosen so far: chain 8453 (Base (8453), the only open chain); pair 0xb20000000000000000000016e38fd364d271ba28 (the first launch is the demo, paired with ANTc only, and its gate is open); ticker OGAGENT (set by its owner); name HivePunk OG (set by its owner)."
 }
