@@ -3,9 +3,9 @@
 import importlib.util, json, os, re, shutil, socket, subprocess, sys, tempfile
 socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location("list_marker", os.path.join(HERE, "list_marker.py"))
+spec = importlib.util.spec_from_file_location("list_marker_space", os.path.join(HERE, "list_marker_space.py"))
 tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
-SCRIPT = os.path.join(HERE, "list_marker.py")
+SCRIPT = os.path.join(HERE, "list_marker_space.py")
 results = []
 def check(name, ok, detail=""):
     print(("PASS: " if ok else "FAIL: ") + name + ((" " + str(detail)) if detail and not ok else ""))
@@ -13,15 +13,15 @@ def check(name, ok, detail=""):
 def run(args):
     return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=HERE)
 try:
-    clean = "- item\n* item\n+ item\n-\n*\n-\ttabbed\n - indented\nplain\n"
+    clean = "- Item\n* Item\n+ Item\n-\n-\tTabbed\n - indented\nplain\n\n"
     r = tool.scan_text(clean, "clean.txt")
     check("passing-clean", r["valid"] is True and r["finding_count"] == 0 and r["findings"] == [], r)
     check("empty-text", tool.scan_text("", "e.txt")["finding_count"] == 0 and tool.scan_text("", "e.txt")["valid"] is True)
-    check("blank-and-bare", tool.scan_text("a\n\n-\n*\n+\n", "b.txt")["finding_count"] == 0)
+    check("blank-and-bare", tool.scan_text("a\n\n-\n* \n+\n\n", "b.txt")["finding_count"] == 0)
     check("tab-after-marker-passes", tool.scan_text("-\tTabbed\n", "t.txt")["finding_count"] == 0)
-    bad = tool.scan_text("hello\n-NoSpace\n * indented ok\n+Worst\n*Bad\n", "bad.txt")
+    bad = tool.scan_text("hello\n-NoSpace\n - indented ok\n*Bad again\n+AlsoBad\n- ok\nplain-No\n", "bad.txt")
     got = [(f["line"], f["column"], f["count"], f["kind"]) for f in bad["findings"]]
-    check("findings-marker", bad["valid"] is False and bad["finding_count"] == 3 and got == [(2, 2, 1, "list_marker_no_space"), (4, 2, 1, "list_marker_no_space"), (5, 2, 1, "list_marker_no_space")], bad)
+    check("findings-markers", bad["valid"] is False and bad["finding_count"] == 3 and got == [(2, 2, 1, "list_marker_no_space"), (4, 2, 1, "list_marker_no_space"), (5, 2, 1, "list_marker_no_space")], bad)
     check("allow-no-space", tool.scan_text("-No\n", "aa.txt", allow_no_space=True)["finding_count"] == 0)
     check("stateless-rescan", tool.scan_text("-No\n", "bad.txt") == tool.scan_text("-No\n", "bad.txt") and tool.scan_text(clean, "clean.txt")["finding_count"] == 0 and tool.scan_text("-No\n", "bad.txt")["finding_count"] == 1)
     check("format-ok", tool.format_report(r).splitlines()[0].startswith("OK: clean.txt (0 findings)"))
@@ -31,11 +31,11 @@ try:
     help_out = run(["--help"]).stdout
     documented = set(re.findall(r"--[a-z][a-z-]*", readme)) - {"--help"}
     real_flags = {"--allow-no-space", "--strict", "--json"}
-    ok_usage = documented == real_flags and all(f in help_out for f in real_flags) and "python3 list_marker.py" in readme and "python3 self_test.py" in readme
+    ok_usage = documented == real_flags and all(f in help_out for f in real_flags) and "python3 list_marker_space.py" in readme and "python3 self_test.py" in readme
     check("readme-usage-untested", ok_usage and "## Untested / Could not confirm" in readme and "Could not confirm" in readme, (documented, help_out[:400]))
     rs = tool.scan_file(os.path.join(HERE, "sample_data.txt"))
     check("sample-file", rs["valid"] is True and rs["finding_count"] == 0, rs)
-    tmp = tempfile.mkdtemp(prefix="marker-test-", dir=HERE)
+    tmp = tempfile.mkdtemp(prefix="list-marker-test-", dir=HERE)
     try:
         good = os.path.join(tmp, "good.txt"); open(good, "w", encoding="utf-8", newline="").write(clean)
         badf = os.path.join(tmp, "bad.txt"); open(badf, "w", encoding="utf-8", newline="").write("-NoSpace\n")
