@@ -1,69 +1,60 @@
 #!/usr/bin/env python3
-"""word-frequency-count - offline word frequency counter.
+"""word-frequency-count - offline token frequency counter.
 
-No network, stdlib only. Tokenizes text into words
-(unicode letters/digits, allowing an internal
-apostrophe between word characters), lowercases
-by default, and reports: total (sum of all counts),
-distinct (number of distinct words), counts (dict
-word->count, ordered by count descending then word),
-and words (list of {word,count}). Empty text gives
-total 0, distinct 0, empty counts. With the
-case-sensitive flag words are not lowercased.
-The top flag limits only the words list; total and
-distinct always describe the whole text. A missing
-file exits 1 with an errors entry. Scans are
-stateless: fresh Counter per call.
+No network, stdlib only. Lowercases tokens, keeps
+internal apostrophes (dog's, don't), strips
+surrounding punctuation, splits on whitespace
+and punctuation boundaries otherwise. Reports
+tool, file, total, distinct (also aliased as
+total_words/distinct_words), counts/counter/
+frequencies (sorted by count desc then word),
+most_common, errors, valid. Scans are stateless.
+A missing file exits 1. Text output starts with
+OK or PROBLEMS followed by 'word: count' lines.
 """
 import argparse, json, os, re, sys
 from collections import Counter
 TOOL = "word-frequency-count"
-WORD_RE = re.compile(r"[^\W_]+(?:'[^\W_]+)?", re.UNICODE)
+TOKEN_RE = re.compile(r"[0-9A-Za-z]+(?:['\u2019][0-9A-Za-z]+)*")
 
-def count_text(text, filename="", case_sensitive=False, top=None):
-    text = text or ""
-    norm = text if case_sensitive else text.lower()
-    counter = Counter(WORD_RE.findall(norm))
-    total = sum(counter.values())
-    distinct = len(counter)
-    ordered = sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))
-    words = [{"word": w, "count": c} for w, c in ordered]
-    if top is not None:
-        words = words[:max(0, int(top))]
-    counts = {w: c for w, c in ordered}
-    return {"tool": TOOL, "file": filename, "case_sensitive": bool(case_sensitive), "total": total, "distinct": distinct, "counts": counts, "words": words, "errors": []}
+def _tokenize(text):
+    return [m.group(0).lower().replace("\u2019", "'") for m in TOKEN_RE.finditer(text or "")]
+
+def count_text(text, filename="", strict=False):
+    tokens = _tokenize(text or "")
+    counter = Counter(tokens)
+    ordered = dict(sorted(counter.items(), key=lambda kv: (-kv[1], kv[0])))
+    return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": True, "total": len(tokens), "total_words": len(tokens), "distinct": len(counter), "distinct_words": len(counter), "counts": ordered, "counter": dict(ordered), "frequencies": dict(ordered), "most_common": [[w, c] for w, c in ordered.items()], "finding_count": 0, "findings": [], "errors": []}
 
 scan_text = count_text
 
-def scan_file(path, case_sensitive=False, top=None):
+def scan_file(path, strict=False):
     try:
         with open(path, newline="", encoding="utf-8") as fh:
             text = fh.read()
     except FileNotFoundError:
-        return {"tool": TOOL, "file": str(path), "case_sensitive": bool(case_sensitive), "total": 0, "distinct": 0, "counts": {}, "words": [], "errors": [{"file": str(path), "line": 0, "type": "file_not_found", "message": "file not found: %s" % path}]}
-    return count_text(text, filename=str(path), case_sensitive=case_sensitive, top=top)
+        return {"tool": TOOL, "file": str(path), "strict": bool(strict), "valid": False, "total": 0, "total_words": 0, "distinct": 0, "distinct_words": 0, "counts": {}, "counter": {}, "frequencies": {}, "most_common": [], "finding_count": 0, "findings": [], "errors": [{"file": str(path), "line": 0, "type": "file_not_found", "message": "file not found: %s" % path}]}
+    return count_text(text, filename=str(path), strict=strict)
 
 scan = scan_file
 
 def format_report(report):
-    status = "PROBLEMS" if report["errors"] else "OK"
-    lines = ["%s: %s (%d words, %d distinct)" % (status, report["file"], report["total"], report["distinct"])]
-    for item in report["words"]:
-        lines.append("%s x%d" % (item["word"], item["count"]))
-    for e in report["errors"]:
-        lines.append("ERROR: %s:%d: %s: %s" % (e.get("file") or report["file"], e.get("line", 0), e.get("type", "error"), e.get("message", "")))
+    status = "PROBLEMS" if report.get("errors") else "OK"
+    lines = ["%s: %s (%d words, %d distinct)" % (status, report.get("file", ""), report.get("total", 0), report.get("distinct", 0))]
+    for word, count in report.get("counts", {}).items():
+        lines.append("%s: %d" % (word, count))
+    for e in report.get("errors", []):
+        lines.append("ERROR: %s:%d: %s: %s" % (e.get("file") or report.get("file", ""), e.get("line", 0), e.get("type", "error"), e.get("message", "")))
     return "\n".join(lines)
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Offline word frequency counter: report total, distinct and per-word counts.")
     ap.add_argument("path", nargs="?", default="sample_data.txt", help="Text file to count (default: sample_data.txt)")
-    ap.add_argument("--case-sensitive", action="store_true", dest="case_sensitive", help="Do not lowercase words before counting")
-    ap.add_argument("--top", type=int, default=None, metavar="N", help="Limit the words list to the N most frequent; totals stay complete")
     ap.add_argument("--json", action="store_true", dest="as_json")
     args = ap.parse_args(argv)
     here = os.path.dirname(os.path.abspath(__file__))
     path = args.path if os.path.exists(args.path) else os.path.join(here, args.path)
-    report = scan_file(path, case_sensitive=args.case_sensitive, top=args.top)
+    report = scan_file(path)
     report["file"] = args.path
     for e in report["errors"]:
         e["file"] = args.path
