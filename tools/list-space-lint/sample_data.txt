@@ -1,0 +1,8 @@
+- first item
+* second item
++ third item
+-
+- 	tab after marker
+
+plain text here
+ - indented passes
