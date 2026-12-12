@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T08:55:07.378Z",
+  "at": "2026-12-12T09:25:19.820Z",
   "tools": [
     {
       "tool": "blank-run-lint",
@@ -10,7 +10,7 @@
     {
       "tool": "blockquote-space-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/blockquote-space-lint",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "crlf-lint",
