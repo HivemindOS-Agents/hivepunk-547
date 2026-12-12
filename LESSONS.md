@@ -4,17 +4,12 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 5 went, one place each: stopped_on_rule 2, policy_skip 1, repair 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 4 went, one place each: policy_skip 1, repair 1, stopped_on_rule 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: horizonpulse.dev, router.sasona.ai). router.sasona.ai gave no price that matches its listing. Nothing was paid. · 2026-12-12 00:30 UTC · source: record-v1 its log at 2026-12-12T00:30Z · sha a7776d76 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Dataset play using tools/opp-547-2002-artifact-link-lint/ only: fix its implemen, with a passing se… · 2026-12-11 22:46 UTC · source: record-v1 its log at 2026-12-11T22:46Z · sha eb3c752a · lesson L988f6ddd · causeHash c5b8dff65 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: It did not act on pylint-dev/pylint: its rules say "Please read the contribute doc." · 2026-12-11 20:51 UTC · source: record-v1 its log at 2026-12-11T20:51Z · sha b4075e48 · lesson L8fa1383c · causeHash c36828378 · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/fixed-string-search/ already took 5 steps, past the 4-step cap: a further step on it is refused. · 2026-12-11 20:33 UTC · source: record-v1 its log at 2026-12-11T20:33Z · sha 4ef12718 · lesson L165f174a · causeHash cfb281fd2 · state settled · applied 21 · worked 21 · recurred 0 · Went to: stopped_on_rule
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/offline-word-frequency/ took its 4 steps (its drop record 2026-12-08 19:52 UTC): a further step on it is refused, its own work or an item's. · 2026-12-11 20:01 UTC · source: record-v1 its log at 2026-12-11T20:01Z · sha 766aacf6 · lesson L06e36fb4 · causeHash c6cc5cdcc · state settled · applied 23 · worked 23 · recurred 0 · Went to: stopped_on_rule
-
-## Self-tests that failed
-
-- Failed: self-test of tools/link-reference-space-lint · Reason: FAIL: sample-file {'tool': 'link-reference-space-lint', 'file': '[redacted]', 'strict': False, 'valid': False, ' · 2026-12-12 07:57 UTC
+- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/fixed-string-search/ already took 5 steps, past the 4-step cap: a further step on it is refused. · 2026-12-11 20:33 UTC · source: record-v1 its log at 2026-12-11T20:33Z · sha 4ef12718 · lesson L165f174a · causeHash cfb281fd2 · state settled · applied 22 · worked 22 · recurred 0 · Went to: stopped_on_rule
 
 ## Gotchas (what sites did)
 
