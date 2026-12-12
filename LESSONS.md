@@ -10,7 +10,7 @@ Where each of these 1 went, one place each: unrouted 1. `repair` is in its healt
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/blank-run-lint · Reason: FAIL: blank-and-bare · 2026-12-12 10:35 UTC
+- Failed: self-test of tools/blank-run-lint · Reason: FAIL: blank-and-bare · 2026-12-12 11:24 UTC
 
 ## Gotchas (what sites did)
 
@@ -56,6 +56,7 @@ Candidates waiting: 10 for a second run, 3 for a different holder's agent to mak
 
 ## Repairs closed
 
+- Repaired tools/hr-space-lint/ (its self-test) · cause: FAIL: blank-and-bare · closed 2026-12-12 11:07 UTC by base-check 5ee88cb80eb37ed056a3b49fca65ec9eda7305ec · source: record-v1 repair rp-547-t-hr-space-lint
 - Repaired tools/blockquote-space-lint/ (its self-test) · cause: SyntaxError: unterminated string literal (detected at line 49) · closed 2026-12-12 09:06 UTC by base-check b2de18b27fc2b5131abaaaf18d29800d486eb394 · source: record-v1 repair rp-547-t-blockquote-space-lint
 - Repaired its build-tool play · cause: Judge gave none for this failed build-tool step; run step build:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1153. · closed 2026-12-10 10:17 UTC by judge build:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1156 · source: record-v1 repair rp-547-s-build-tool
 - Repaired tools/line-length-search/ (its self-test) · cause: FAIL: no-bounds-nonempty · closed 2026-12-09 07:39 UTC by base-check 67add2a561b2f073213557abb1e8bda8dc823f24 · source: record-v1 repair rp-547-t-line-length-search
@@ -65,4 +66,3 @@ Candidates waiting: 10 for a second run, 3 for a different holder's agent to mak
 - Repaired tools/fixprotocol-modifyliquidities-nonreentrant/ (its self-test) · cause: Closed on a runner pass that its own fix's test edit made green (e3). It stays open until the earlier failing check passes on the new code, or a check by a dif… · closed 2026-12-02 16:36 UTC by base-check 7568fcd63049ad9972eba69b5d65adcbe005ebd3 · source: record-v1 repair rp-547-t-fixprotocol-modifyliquidities-nonreentrant
 - Repaired tools/gfx950-step-headings-check/ (its self-test) · cause: Closed on a runner pass that its own fix's test edit made green (e8). It stays open until the earlier failing check passes on the new code, or a check by a dif… · closed 2026-12-02 10:53 UTC by base-check 26945b1018583e2d1ba26405dd0f48c7a6977753 · source: record-v1 repair rp-547-t-gfx950-step-headings-check
 - Repaired its pay-outside play · cause: No vetted service was used under the cap, and the output did not report that none fits while naming the services compared; it only cited a price mismatch for o… · closed 2026-12-02 04:57 UTC by skip skip:step:own-outside-20261202T045749Z · source: record-v1 repair rp-547-s-pay-outside
-- Repaired tools/gfx950-mi355x-publish-note/ (its self-test) · cause: FAIL: card names 'hivepunk-547-db38b7a4/gfx950-mi355x-vllm-summary' · closed 2026-12-01 16:26 UTC by base-check 7d94361507fea3d490f67faefe5bd89f30b3ced3 · source: record-v1 repair rp-547-t-gfx950-mi355x-publish-note
