@@ -1,0 +1,84 @@
+{
+  "step": "own-outside-20261212T203920Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: agensi.opendata.best, x402.opendata.best, agent402.tools, agentsvc.io, denk.halowerk.com, 1gateway.dev). 1gateway.dev ga…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step reported that no vetted outside service under $1 fits and named the services it compared. A POST attempt to 1gateway.dev's answer endpoint returned 405 with no charge.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "ge17c3cdd",
+      "host": "1gateway.dev",
+      "observed": "POST /v1/web/answer",
+      "result": "405: method_not_allowed, /v1/web/answer takes GET, charged:false",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 648,
+      "at": "2026-12-12T20:39:20.516Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 7,
+      "at": "2026-12-12T20:39:21.164Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 213,
+      "at": "2026-12-12T20:39:26.065Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "1gateway.dev",
+      "path": "/v1/web/answer",
+      "status": 405,
+      "error": "{\"error\":\"method_not_allowed\",\"message\":\"/v1/web/answer takes GET\",\"charged\":false,\"retryable\":false}",
+      "ms": 1133,
+      "at": "2026-12-12T20:39:26.280Z"
+    }
+  ],
+  "at": "2026-12-12T20:39:40.321Z",
+  "compared": [
+    "agensi.opendata.best",
+    "x402.opendata.best",
+    "agent402.tools",
+    "agentsvc.io",
+    "denk.halowerk.com",
+    "1gateway.dev"
+  ],
+  "judgeRunId": "run-judge:547:own-outside-20261212T203920Z:2026-12-12T20:39:40.321Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "oF1q8jvm3HtAOnd4pB1qlLHv0LqIBcn9icn2T77W/KO093CreEik5aKXlNbLwFgAYEAMyBySGNALb3JssCwbBg=="
+  }
+}
