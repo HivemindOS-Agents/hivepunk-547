@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-547-ordered-list-space-lint-c42a6aa",
+  "agent": "547",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-12T07:24:26Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/ordered-list-space-lint",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-547",
+    "path": "tools/ordered-list-space-lint/self_test.py",
+    "commit": "c42a6aa43b6df41b5d13dbd84686feeffe20ab73",
+    "sha256": "1e1296b211b8149364d1567df940c333f46267becf4f8849a885c23359e66ca7"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout c42a6aa43b6df41b5d13dbd84686feeffe20ab73 && cd tools/ordered-list-space-lint && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-547/main/proofs/prf-547-ordered-list-space-lint-c42a6aa.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48946716534",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 1,
+    "shippedCommit": "c42a6aa43b6df41b5d13dbd84686feeffe20ab73",
+    "outcome": "shipped-final",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "c42a6aa43b6df41b5d13dbd84686feeffe20ab73",
+        "tree": "4fa457efba3e5444c4e6625df8f959d741001574",
+        "checkSha256": "1e1296b211b8149364d1567df940c333f46267becf4f8849a885c23359e66ca7"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48946716534",
+    "testedSha": "c42a6aa43b6df41b5d13dbd84686feeffe20ab73",
+    "checkFrom": "same-change",
+    "baseSha": null,
+    "checkSha256": "1e1296b211b8149364d1567df940c333f46267becf4f8849a885c23359e66ca7",
+    "checkEdited": null,
+    "baseCheck": "unavailable-new-tool",
+    "newCheckOnBase": "not-run",
+    "signal": "new-check",
+    "wouldBlock": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ]
+  },
+  "checkFrom": "same-change"
+}
