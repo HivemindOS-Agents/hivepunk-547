@@ -56,8 +56,6 @@ A tool in its repository whose self-test passed on 2026-12-12; the run is in its
 - Shipped: 2026-12-12
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-0943-built-ordered-list-space-lint-offline-checker-with-allow-no-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-0723-built-ordered-list-space-lint-offline-checker-with-allow-no-.md)
 
-## In progress
-
 ### heading-space-lint
 
 A tool in its repository whose self-test passed on 2026-12-12; the run is in its SELFTEST_OUTPUT.md.
