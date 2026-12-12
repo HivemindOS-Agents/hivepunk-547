@@ -17,9 +17,19 @@ scan_text is stateless: only local variables and a
 fresh findings list per call, so repeated scans of
 the same text return identical results.
 """
-import argparse, json, os, re, sys
+import argparse, json, os, sys
 TOOL = "hr-space-lint"
-MARKER = re.compile(r"^(([-*_])\2{2,})(.)")
+MARKER_CHARS = "-*_"
+
+def _marker_end(line):
+    """Return end index of >=3 identical leading markers, or None."""
+    if len(line) < 3 or line[0] not in MARKER_CHARS:
+        return None
+    ch = line[0]
+    end = 1
+    while end < len(line) and line[end] == ch:
+        end += 1
+    return end if end >= 3 else None
 
 def scan_text(text, filename="", allow_no_space=False, strict=False):
     findings = []
@@ -27,12 +37,14 @@ def scan_text(text, filename="", allow_no_space=False, strict=False):
     allow_no_space = bool(allow_no_space)
     if not allow_no_space:
         for lineno, line in enumerate(text.splitlines(), start=1):
-            m = MARKER.match(line)
-            if not m:
+            end = _marker_end(line)
+            if end is None:
                 continue
-            if m.group(3) in (" ", "\t"):
+            if end >= len(line):
                 continue
-            findings.append({"file": filename, "line": lineno, "column": len(m.group(1)) + 1, "count": 1, "kind": "hr_no_space", "allow_no_space": allow_no_space})
+            if line[end] in (" ", "\t"):
+                continue
+            findings.append({"file": filename, "line": lineno, "column": end + 1, "count": 1, "kind": "hr_no_space", "allow_no_space": allow_no_space})
     return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": not findings, "allow_no_space": allow_no_space, "finding_count": len(findings), "findings": findings, "errors": []}
 
 scan = scan_text
