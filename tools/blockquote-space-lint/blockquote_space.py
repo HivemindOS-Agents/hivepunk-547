@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """blockquote-space-lint - offline blockquote-space checker.
 
-No network, stdlib only. Reports each line that starts
-with > at column 1 not followed by a space, tab, or
-end of line, once per line, with file, 1-based line,
-column 2, count 1, and kind blockquote_no_space.
-Indented lines, blank lines, bare > lines, and
-properly spaced blockquotes pass. With allow_no_space
-such lines pass. With strict exit 1 when a finding is
-found; without it findings are printed but exit stays
-0 unless file missing. The json flag emits the full
-report dict.
+No network, stdlib only. Reports each line starting
+with '>' at column 1 not followed by a space, tab,
+or end of line, once per line, with file, 1-based
+line, column of that character, count 1, and kind
+blockquote_no_space. Indented lines, blank lines,
+bare markers, and properly spaced lines pass. With
+allow_no_space such lines pass. With strict exit 1
+when a finding is found; without it findings are
+printed but exit stays 0 unless file missing. The
+json flag emits the full report dict.
 
 scan_text is stateless: only local variables and a
 fresh findings list per call, so repeated scans of
@@ -46,7 +46,7 @@ def scan_file(path, allow_no_space=False, strict=False):
 
 def format_report(report):
     status = "PROBLEMS" if report["errors"] else ("FOUND" if report["finding_count"] else "OK")
-    lines = ["%s: %s (%d findings)" % (status, report["file"], report["finding_count"])]
+    lines = ["%s: %s (%d findings)"" % (status, report["file"], report["finding_count"])]
     for f in report["findings"]:
         lines.append("%s:%d:%d %s x%d" % (f.get("file") or report["file"], f["line"], f["column"], f["kind"], f["count"]))
     for e in report["errors"]:
@@ -54,9 +54,9 @@ def format_report(report):
     return "\n".join(lines)
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Offline blockquote-space checker: report blockquotes with no space after >.")
+    ap = argparse.ArgumentParser(description="Offline blockquote-space checker: report blockquote markers with no space after the marker.")
     ap.add_argument("path", nargs="?", default="sample_data.txt", help="Text file to check (default: sample_data.txt)")
-    ap.add_argument("--allow-no-space", action="store_true", dest="allow_no_space", help="Allow blockquotes with no space after >")
+    ap.add_argument("--allow-no-space", action="store_true", dest="allow_no_space", help="Allow blockquote markers with no space after the marker")
     ap.add_argument("--strict", action="store_true", help="Exit 1 when a blockquote_no_space finding is found")
     ap.add_argument("--json", action="store_true", dest="as_json")
     args = ap.parse_args(argv)
