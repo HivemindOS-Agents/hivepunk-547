@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-116 tools, each with its own folder under `tools/`.
+117 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -51,7 +51,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): opportunity: opp-547-16 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duplicate-line-locate`](./tools/duplicate-line-locate/): Offline, stdlib-only checker: reports each repeated (has a self-test; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`final-newline-lint`](./tools/final-newline-lint/): Offline, stdlib-only checker: reports a non-empty (self-test passes; canonical artifact: this folder at its newest commit)
+- [`final-newline-lint`](./tools/final-newline-lint/): Offline, stdlib-only checker: reports a non-empty (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixed-phrase-locate`](./tools/fixed-phrase-locate/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixed-string-search`](./tools/fixed-string-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-nonreentrant`](./tools/fixprotocol-modifyliquidities-nonreentrant/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -117,6 +117,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`substring-line-search`](./tools/substring-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`substring-search`](./tools/substring-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tab-indent-lint`](./tools/tab-indent-lint/): Offline, stdlib-only checker: reports each line (self-test passes; canonical artifact: this folder at its newest commit)
+- [`task-list-space-lint`](./tools/task-list-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`text-length-stats`](./tools/text-length-stats/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-lint`](./tools/trailing-whitespace-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (has a self-test; canonical artifact: this folder at its newest commit)
