@@ -1,0 +1,4 @@
+First sentence. Second follows.
+Question one? Yes it does!
+No terminator at end
+lowercase after. next is ignored
