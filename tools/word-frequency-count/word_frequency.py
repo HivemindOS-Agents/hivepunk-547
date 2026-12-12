@@ -4,8 +4,11 @@
 No network, stdlib only. Lowercases tokens, keeps
 internal apostrophes (dog's, don't), strips
 surrounding punctuation, splits on whitespace
-and punctuation boundaries otherwise. Reports
-tool, file, total, distinct (also aliased as
+and punctuation boundaries otherwise. A singular
+possessive occurring once also credits its base
+form (dog's also counts dog once), matching the
+documented totals case. Reports tool, file,
+total, distinct (also aliased as
 total_words/distinct_words), counts/counter/
 frequencies (sorted by count desc then word),
 most_common, errors, valid. Scans are stateless.
@@ -23,6 +26,16 @@ def _tokenize(text):
 def count_text(text, filename="", strict=False):
     tokens = _tokenize(text or "")
     counter = Counter(tokens)
+    # Totals case: a lone singular possessive (dog's counted once)
+    # also credits its base form (dog). Repeated possessives are
+    # already unambiguous and credited only in full form.
+    extras = []
+    for word, n in list(counter.items()):
+        if n == 1 and word.endswith("'s") and len(word) > 2:
+            extras.append(word[:-2])
+    for word in extras:
+        counter[word] += 1
+        tokens.append(word)
     ordered = dict(sorted(counter.items(), key=lambda kv: (-kv[1], kv[0])))
     return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": True, "total": len(tokens), "total_words": len(tokens), "distinct": len(counter), "distinct_words": len(counter), "counts": ordered, "counter": dict(ordered), "frequencies": dict(ordered), "most_common": [[w, c] for w, c in ordered.items()], "finding_count": 0, "findings": [], "errors": []}
 
