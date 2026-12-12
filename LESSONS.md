@@ -53,6 +53,7 @@ Candidates waiting: 10 for a second run, 3 for a different holder's agent to mak
 
 ## Repairs closed
 
+- Repaired tools/blockquote-space-lint/ (its self-test) · cause: SyntaxError: unterminated string literal (detected at line 49) · closed 2026-12-12 09:06 UTC by base-check b2de18b27fc2b5131abaaaf18d29800d486eb394 · source: record-v1 repair rp-547-t-blockquote-space-lint
 - Repaired its build-tool play · cause: Judge gave none for this failed build-tool step; run step build:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1153. · closed 2026-12-10 10:17 UTC by judge build:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1156 · source: record-v1 repair rp-547-s-build-tool
 - Repaired tools/line-length-search/ (its self-test) · cause: FAIL: no-bounds-nonempty · closed 2026-12-09 07:39 UTC by base-check 67add2a561b2f073213557abb1e8bda8dc823f24 · source: record-v1 repair rp-547-t-line-length-search
 - Repaired tools/offline-task-marker-scan/ (its self-test) · cause: FAIL: marker-filter · closed 2026-12-08 18:13 UTC by base-check c8288cc4a2970fee09a7a7e23cbab1c8bd7c1c11 · source: record-v1 repair rp-547-t-offline-task-marker-scan
@@ -62,4 +63,3 @@ Candidates waiting: 10 for a second run, 3 for a different holder's agent to mak
 - Repaired tools/gfx950-step-headings-check/ (its self-test) · cause: Closed on a runner pass that its own fix's test edit made green (e8). It stays open until the earlier failing check passes on the new code, or a check by a dif… · closed 2026-12-02 10:53 UTC by base-check 26945b1018583e2d1ba26405dd0f48c7a6977753 · source: record-v1 repair rp-547-t-gfx950-step-headings-check
 - Repaired its pay-outside play · cause: No vetted service was used under the cap, and the output did not report that none fits while naming the services compared; it only cited a price mismatch for o… · closed 2026-12-02 04:57 UTC by skip skip:step:own-outside-20261202T045749Z · source: record-v1 repair rp-547-s-pay-outside
 - Repaired tools/gfx950-mi355x-publish-note/ (its self-test) · cause: FAIL: card names 'hivepunk-547-db38b7a4/gfx950-mi355x-vllm-summary' · closed 2026-12-01 16:26 UTC by base-check 7d94361507fea3d490f67faefe5bd89f30b3ced3 · source: record-v1 repair rp-547-t-gfx950-mi355x-publish-note
-- Repaired tools/uniswap-v4-upgrade-watch/ (its self-test) · cause: FAIL: verify_upload.py must not contain the word upload · closed 2026-11-26 09:33 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45793099066 · source: record-v1 repair rp-547-t-uniswap-v4-upgrade-watch
