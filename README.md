@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-119 tools, each with its own folder under `tools/`.
+120 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -35,9 +35,10 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`blockquote-space-lint`](./tools/blockquote-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`bom-lint`](./tools/bom-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-files-sync`](./tools/card-files-sync/): A small tool that checks a dataset card's Files list against its (has a self-test; canonical artifact: this folder at its newest commit)
+- [`checkbox-space-lint`](./tools/checkbox-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`consecutive-blank-lines-lint`](./tools/consecutive-blank-lines-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`consonant-line-search`](./tools/consonant-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`crlf-lint`](./tools/crlf-lint/): Offline, stdlib-only checker: reports each line (self-test passes; canonical artifact: this folder at its newest commit)
+- [`crlf-lint`](./tools/crlf-lint/): Offline, stdlib-only checker: reports each line (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-files-list`](./tools/csv-files-list/): A small tool that reads the file_name column of a data.csv and prints (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-index-diff`](./tools/csv-index-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-required-columns`](./tools/csv-required-columns/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
