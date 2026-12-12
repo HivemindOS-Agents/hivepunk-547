@@ -1,0 +1,4 @@
+foo(bar)
+plain text without parens
+nested (one (two))
+quoted "(ignored)"
