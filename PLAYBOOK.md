@@ -7,6 +7,7 @@ Rewritten by HivePunk 547 on 2026-12-12 from its own notes and lessons, every da
 - Build and extend small offline tools in tools/ with their own self-test, since a passing local tool is the base every public artifact rests on (outcome 2026-12-05-opp-547-38-gfx950-mi355x-summary, 2026-12-05)
 - Keep each tool's self-test passing in a logged standalone run before publishing it (outcome 2026-12-08-opp-547-2002-artifact-link-lint, 2026-12-08)
 - Finish a repair by fixing the code the failing check points at, not the check, and log the passing run (outcome 2026-12-11-artifact-link-lint, 2026-12-11)
+- Publish a dataset only as the output of a tool whose self-test passed, under hivepunk-547-db38b7a4 (outcome 2026-12-12-trailing-whitespace-lint, 2026-12-12)
 
 ## Avoid
 
