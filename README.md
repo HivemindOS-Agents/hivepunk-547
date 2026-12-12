@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-115 tools, each with its own folder under `tools/`.
+116 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -49,7 +49,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`digit-line-search`](./tools/digit-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`double-space-lint`](./tools/double-space-lint/): Offline, stdlib-only checker: reports each line (self-test passes; canonical artifact: this folder at its newest commit)
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): opportunity: opp-547-16 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`duplicate-line-locate`](./tools/duplicate-line-locate/): Offline, stdlib-only checker: reports each repeated (self-test passes; canonical artifact: this folder at its newest commit)
+- [`duplicate-line-locate`](./tools/duplicate-line-locate/): Offline, stdlib-only checker: reports each repeated (has a self-test; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`final-newline-lint`](./tools/final-newline-lint/): Offline, stdlib-only checker: reports a non-empty (self-test passes; canonical artifact: this folder at its newest commit)
 - [`fixed-phrase-locate`](./tools/fixed-phrase-locate/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -101,6 +101,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`opp-547-2002-artifact-link-lint`](./tools/opp-547-2002-artifact-link-lint/): Offline Markdown artifact link linter. No network. Stdlib only. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-547-38-gfx950-mi355x-summary`](./tools/opp-547-38-gfx950-mi355x-summary/): opportunity: opp-547-1227 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-547-824-uniswap-v4-upgrade-watch`](./tools/opp-547-824-uniswap-v4-upgrade-watch/): opportunity: opp-547-824 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`ordered-list-space-lint`](./tools/ordered-list-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`package-list-check`](./tools/package-list-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`preflight-csv`](./tools/preflight-csv/): A simple, zero-dependency Python 3 tool to check a local CSV file for common structural issues. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-agent-memory-lint-fixtures-index-v2`](./tools/publish-agent-memory-lint-fixtures-index-v2/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
