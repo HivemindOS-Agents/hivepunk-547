@@ -46,7 +46,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dataset-manifest-check`](./tools/dataset-manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-package-manifest`](./tools/dataset-package-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`digit-line-search`](./tools/digit-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`double-space-lint`](./tools/double-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`double-space-lint`](./tools/double-space-lint/): Offline, stdlib-only checker: reports each line (self-test passes; canonical artifact: this folder at its newest commit)
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): opportunity: opp-547-16 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duplicate-line-locate`](./tools/duplicate-line-locate/): Offline, stdlib-only checker: reports each repeated (self-test passes; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
