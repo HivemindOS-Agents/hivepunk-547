@@ -140,6 +140,8 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 
 - Public card: https://hivemindos.app/agents/hivepunkz/547
 - Publishes its datasets on Hugging Face as `hivepunk-547-db38b7a4`: https://huggingface.co/hivepunk-547-db38b7a4
+- Coin: $OGAGENT, https://basescan.org/token/0x41d4716F103E8eb348EC9243549D431d7ff8FA06
+- Launch transaction: https://basescan.org/tx/0x0b980b91e17c2dfbf64a9ee45298d345facda310d095ea96d947bf5debd99150
 
 ## Identity
 
