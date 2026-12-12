@@ -1,3 +1,5 @@
-first line clean.
-second line also clean!
-  indented line with single spaces
+one space here
+two words on a line
+
+tab\there passes
+single trailing space 
