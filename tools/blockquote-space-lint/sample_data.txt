@@ -1,6 +1,6 @@
 > quoted text
 >
->\ttab after marker
+>	tab after marker
 
 plain text here
  > indented passes
