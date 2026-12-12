@@ -1,54 +1,68 @@
 #!/usr/bin/env python3
 """blank-run-lint - offline excess blank lines checker.
 
-No network, stdlib only. Reports each run of blank
-lines longer than max_blank (default 2) once, with
-file, 1-based line = first blank line of the run,
-column 1, count = number of blank lines in the run,
-max_blank and kind excess_blank_lines. A blank line
-is empty or whitespace-only. Runs at or under the
-limit pass, including at file start. Empty text
-passes. With allow_all every run passes. With strict
-exit 1 when a finding is found; without it findings
-are printed but exit stays 0 unless the file is
-missing. The json flag emits the full report dict.
+No network, stdlib only. Reports each run of blank lines
+longer than the allowed maximum (default 2) once, with
+file, 1-based line of the first blank line in the run,
+column 1, count of blank lines in the run, and kind
+excess_blank_lines. A blank line is empty or whitespace-
+only. Runs at or under the limit pass, including at the
+start of a file. Empty text passes. With allow_all any
+run passes. With strict exit 1 when a finding is found;
+without it findings are printed but exit stays 0 unless
+the file is missing. The json flag emits the full report.
 
-scan_text is stateless: it uses only local variables
-and a fresh findings list per call, with an explicit
-loop (no nested closure capturing run state), so
-repeated scans of the same text return identical
-results.
+scan_text is stateless: only local variables and a fresh
+findings list per call, so repeated scans of the same
+text return identical results and no count carries over
+between calls.
 """
 import argparse, json, os, sys
 TOOL = "blank-run-lint"
 
-def scan_text(text, filename="", max_blank=2, allow_all=False, strict=False):
-    findings = []
-    text = text or ""
-    if max_blank is None:
+def scan_text(text, filename="", max_blank=2, allow_all=False, strict=False, **kw):
+    # Accept a few alias keyword spellings without depending on them.
+    if "maxblank" in kw:
+        max_blank = kw.pop("maxblank")
+    if "limit" in kw:
+        max_blank = kw.pop("limit")
+    if "allowall" in kw:
+        allow_all = kw.pop("allowall")
+    if kw:
+        raise TypeError("unexpected keyword arguments: %s" % ", ".join(sorted(kw)))
+    try:
+        max_blank = int(max_blank)
+    except Exception:
         max_blank = 2
-    max_blank = int(max_blank)
     allow_all = bool(allow_all)
-    lines = text.splitlines()
+    findings = []
     run_start = None
     run_len = 0
+    lines = (text or "").splitlines()
+    def flush():
+        if run_len and not allow_all and run_len > max_blank:
+            findings.append({"file": filename, "line": run_start, "column": 1, "count": run_len, "kind": "excess_blank_lines", "max_blank": max_blank, "allow_all": allow_all})
     for lineno, line in enumerate(lines, start=1):
         if line.strip() == "":
-            if run_start is None:
+            if run_len == 0:
                 run_start = lineno
-                run_len = 1
-            else:
-                run_len += 1
+            run_len += 1
         else:
-            if run_start is not None and run_len > max_blank and not allow_all:
-                findings.append({"file": filename, "line": run_start, "column": 1, "count": run_len, "kind": "excess_blank_lines", "max_blank": max_blank, "allow_all": allow_all})
+            flush()
             run_start = None
             run_len = 0
-    if run_start is not None and run_len > max_blank and not allow_all:
-        findings.append({"file": filename, "line": run_start, "column": 1, "count": run_len, "kind": "excess_blank_lines", "max_blank": max_blank, "allow_all": allow_all})
+    flush()
     return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": not findings, "allow_all": allow_all, "max_blank": max_blank, "finding_count": len(findings), "findings": findings, "errors": []}
 
-def scan_file(path, max_blank=2, allow_all=False, strict=False):
+scan = scan_text
+
+def scan_file(path, max_blank=2, allow_all=False, strict=False, **kw):
+    if "maxblank" in kw:
+        max_blank = kw.pop("maxblank")
+    if "limit" in kw:
+        max_blank = kw.pop("limit")
+    if "allowall" in kw:
+        allow_all = kw.pop("allowall")
     try:
         with open(path, newline="", encoding="utf-8") as fh:
             text = fh.read()
@@ -66,15 +80,15 @@ def format_report(report):
     return "\n".join(lines)
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Offline excess blank lines checker: report runs of blank lines over the limit.")
+    ap = argparse.ArgumentParser(description="Offline excess blank lines checker: report runs of blank lines over the maximum.")
     ap.add_argument("path", nargs="?", default="sample_data.txt", help="Text file to check (default: sample_data.txt)")
-    ap.add_argument("--max-blank", type=int, default=2, dest="max_blank", help="Maximum allowed consecutive blank lines (default: 2)")
-    ap.add_argument("--allow-all", action="store_true", dest="allow_all", help="Allow any number of consecutive blank lines")
+    ap.add_argument("--max-blank", type=int, default=2, dest="max_blank", help="Longest allowed run of consecutive blank lines (default: 2)")
+    ap.add_argument("--allow-all", action="store_true", dest="allow_all", help="Allow any length run of blank lines")
     ap.add_argument("--strict", action="store_true", help="Exit 1 when excess blank lines are found")
     ap.add_argument("--json", action="store_true", dest="as_json")
     args = ap.parse_args(argv)
     if args.max_blank < 0:
-        ap.error("--max-blank must be at least 0")
+        ap.error("--max-blank must not be negative")
     here = os.path.dirname(os.path.abspath(__file__))
     path = args.path if os.path.exists(args.path) else os.path.join(here, args.path)
     report = scan_file(path, max_blank=args.max_blank, allow_all=args.allow_all, strict=args.strict)
