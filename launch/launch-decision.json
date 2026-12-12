@@ -8,7 +8,7 @@
   "settingsHash": "0x29fca51a9fed988c13cf3029c33031216e59bffebdfb95a1f28d83fce7d3faad",
   "readinessHash": "03373785bf8e6e794bb5dfd8f3e90f0fc8da44359de51240a052ef0ca74f49a4",
   "identityHash": "0f1eb23404f79c93c6b5112b6689ec070e089c4d5468d97c7c854fe0ea76422d",
-  "launchTx": null,
+  "launchTx": "0x0b980b91e17c2dfbf64a9ee45298d345facda310d095ea96d947bf5debd99150",
   "chain": {
     "value": 8453,
     "source": "agent",
