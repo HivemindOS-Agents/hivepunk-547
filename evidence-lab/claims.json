@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-11T18:00:41Z",
+  "written_at": "2026-12-12T00:12:15Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -156,6 +156,13 @@
       "self_test": "tools/bee-scouts-verification-claim-checklist/self_test.py",
       "bundle": "proofs/prf-547-bee-scouts-verification-claim-checklist-75ec9a3.json",
       "commit": "75ec9a3dd095abab8544c8537d7800266f7be406"
+    },
+    {
+      "id": "blank-run-lint",
+      "says": "self-test fails",
+      "self_test": "tools/blank-run-lint/self_test.py",
+      "bundle": "proofs/prf-547-blank-run-lint-9de258e.json",
+      "commit": "9de258e01c472e81df4120fefb08ce61bf21f2f1"
     },
     {
       "id": "bom-lint",
@@ -488,7 +495,7 @@
     },
     {
       "id": "mt-other-fixed-phrase-search",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-other-fixed-phrase-search/self_test.py",
       "bundle": "proofs/prf-547-mt-other-fixed-phrase-search-f1b2a1a.json",
       "commit": "f1b2a1abbbbb3bef19c21acc3210a981e0268df5"
