@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-122 tools, each with its own folder under `tools/`.
+123 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -107,6 +107,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`opp-547-824-uniswap-v4-upgrade-watch`](./tools/opp-547-824-uniswap-v4-upgrade-watch/): opportunity: opp-547-824 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ordered-list-space-lint`](./tools/ordered-list-space-lint/): Offline, stdlib-only checker: reports each line (self-test passes; canonical artifact: this folder at its newest commit)
 - [`package-list-check`](./tools/package-list-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`paren-balance-check`](./tools/paren-balance-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`preflight-csv`](./tools/preflight-csv/): A simple, zero-dependency Python 3 tool to check a local CSV file for common structural issues. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-agent-memory-lint-fixtures-index-v2`](./tools/publish-agent-memory-lint-fixtures-index-v2/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
 - [`punct-space-lint`](./tools/punct-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -121,7 +122,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`substring-line-search`](./tools/substring-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`substring-search`](./tools/substring-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tab-indent-lint`](./tools/tab-indent-lint/): Offline, stdlib-only checker: reports each line (has a self-test; canonical artifact: this folder at its newest commit)
-- [`task-list-space-lint`](./tools/task-list-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`task-list-space-lint`](./tools/task-list-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`text-length-stats`](./tools/text-length-stats/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-lint`](./tools/trailing-whitespace-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-field-count`](./tools/tsv-field-count/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
