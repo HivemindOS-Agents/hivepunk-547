@@ -1,0 +1,8 @@
+[foo]: https://example.com/foo
+[bar]:\tTabbed destination here
+[baz]:
+[empty label]: destination
+
+plain text with [inline]: link
+ [indented]: passes
+[no colon here] text
