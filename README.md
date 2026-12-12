@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-121 tools, each with its own folder under `tools/`.
+122 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -81,7 +81,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`line-suffix-search`](./tools/line-suffix-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`link-reference-space-lint`](./tools/link-reference-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`list-marker-space-lint`](./tools/list-marker-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`list-space-lint`](./tools/list-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`list-space-lint`](./tools/list-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`local-exact-search`](./tools/local-exact-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`lowercase-line-search`](./tools/lowercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-link-lint`](./tools/markdown-link-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -124,6 +124,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`task-list-space-lint`](./tools/task-list-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`text-length-stats`](./tools/text-length-stats/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-lint`](./tools/trailing-whitespace-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`tsv-field-count`](./tools/tsv-field-count/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uppercase-line-search`](./tools/uppercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`vowel-line-search`](./tools/vowel-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
