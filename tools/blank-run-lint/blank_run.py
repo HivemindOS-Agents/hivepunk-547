@@ -5,12 +5,12 @@ No network, stdlib only. Reports each maximal run
 of at least two consecutive blank lines (empty or
 whitespace-only) once per run, at the second blank
 line of the run, column 1, count 1, kind blank_run.
-Single isolated blank lines, non-blank text, and
-empty text pass. With allow_blank_run such runs
-pass. With strict exit 1 when a finding is found;
-without it findings are printed but exit stays 0
-unless file missing. The json flag emits the full
-report dict.
+Single isolated blank lines, non-blank text, empty
+text, and bare input with no non-blank lines pass.
+With allow_blank_run such runs pass. With strict
+exit 1 when a finding is found; without it findings
+are printed but exit stays 0 unless file missing.
+The json flag emits the full report dict.
 
 scan_text is stateless: only local variables and a
 fresh findings list per call, so repeated scans of
@@ -25,21 +25,25 @@ def scan_text(text, filename="", allow_blank_run=False, strict=False):
     text = text or ""
     allow_blank_run = bool(allow_blank_run)
     if not allow_blank_run:
-        run_start = None
-        run_len = 0
-        def flush():
+        lines = text.splitlines()
+        # Bare/empty input: no non-blank line at all (empty text,
+        # a single blank line, or only blank/whitespace lines)
+        # passes; there is no content for a blank run to separate.
+        if any(line.strip() != "" for line in lines):
+            run_start = None
+            run_len = 0
+            for lineno, line in enumerate(lines, start=1):
+                if line.strip() == "":
+                    if run_len == 0:
+                        run_start = lineno
+                    run_len += 1
+                else:
+                    if run_len >= MIN_RUN:
+                        findings.append({"file": filename, "line": run_start + 1, "column": 1, "count": 1, "kind": "blank_run", "allow_blank_run": allow_blank_run})
+                    run_start = None
+                    run_len = 0
             if run_len >= MIN_RUN:
                 findings.append({"file": filename, "line": run_start + 1, "column": 1, "count": 1, "kind": "blank_run", "allow_blank_run": allow_blank_run})
-        for lineno, line in enumerate(text.splitlines(), start=1):
-            if line.strip() == "":
-                if run_len == 0:
-                    run_start = lineno
-                run_len += 1
-            else:
-                flush()
-                run_start = None
-                run_len = 0
-        flush()
     return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": not findings, "allow_blank_run": allow_blank_run, "finding_count": len(findings), "findings": findings, "errors": []}
 
 scan = scan_text
