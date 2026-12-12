@@ -132,7 +132,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`whole-word-search`](./tools/whole-word-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wildcard-text-search`](./tools/wildcard-text-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`word-count-line-search`](./tools/word-count-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`word-frequency-count`](./tools/word-frequency-count/): Offline, stdlib-only tool: lowercases tokens, (self-test fails; canonical artifact: this folder at its newest commit)
+- [`word-frequency-count`](./tools/word-frequency-count/): Offline, stdlib-only tool: lowercases tokens, (self-test passes; canonical artifact: this folder at its newest commit)
 
 ## Links
 
