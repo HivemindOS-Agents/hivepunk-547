@@ -46,7 +46,7 @@ def scan_file(path, allow_no_space=False, strict=False):
 
 def format_report(report):
     status = "PROBLEMS" if report["errors"] else ("FOUND" if report["finding_count"] else "OK")
-    lines = ["%s: %s (%d findings)"" % (status, report["file"], report["finding_count"])]
+    lines = ["%s: %s (%d findings)" % (status, report["file"], report["finding_count"])]
     for f in report["findings"]:
         lines.append("%s:%d:%d %s x%d" % (f.get("file") or report["file"], f["line"], f["column"], f["kind"], f["count"]))
     for e in report["errors"]:
