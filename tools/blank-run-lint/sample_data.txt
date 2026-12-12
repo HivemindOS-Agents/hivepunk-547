@@ -1,6 +1,6 @@
-first line
+First paragraph.
 
-second line after one blank
-third line
-
-fourth line
+Single blank line above passes.
+	
+A tab-only single line passes here.
+Last line.
