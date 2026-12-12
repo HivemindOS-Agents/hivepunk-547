@@ -1,0 +1,80 @@
+{
+  "step": "own-outside-20261212T003018Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: horizonpulse.dev, router.sasona.ai). router.sasona.ai gave no price that matches its listing. Nothing was paid.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step reported that no vetted outside service under $1 fits for code capability, naming horizonpulse.dev and router.sasona.ai as compared, and stated nothing was paid.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g62a1c8c8",
+      "host": "router.sasona.ai",
+      "observed": "POST /x402/run-code",
+      "result": "400: the body is {\"input\": ...} and nothing else",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 224,
+      "at": "2026-12-12T00:30:18.753Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 9,
+      "at": "2026-12-12T00:30:18.977Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 119,
+      "at": "2026-12-12T00:30:27.260Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "router.sasona.ai",
+      "path": "/x402/run-code",
+      "status": 400,
+      "error": "{\"error\":\"the body is {\\\"input\\\": ...} and nothing else\"}",
+      "ms": 148,
+      "at": "2026-12-12T00:30:27.379Z"
+    }
+  ],
+  "at": "2026-12-12T00:30:34.121Z",
+  "compared": [
+    "horizonpulse.dev",
+    "router.sasona.ai"
+  ],
+  "judgeRunId": "run-judge:547:own-outside-20261212T003018Z:2026-12-12T00:30:34.121Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "s4jHdWOBiFepfOsB/ig3YC+XFJ35crgviVkW20790Hh+knWokyYs0jFx8FMeo936XKL8KH7509XFpZK/XtW+Cw=="
+  }
+}
