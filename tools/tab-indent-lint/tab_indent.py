@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""tab-indent-lint - offline tab indentation checker.
+"""tab-indent-lint - offline tab-indentation checker.
 
-No network, stdlib only. Reports each non-blank line
-whose leading whitespace contains a tab, once per
-line, with file, 1-based line, column of the first
-tab in the leading whitespace, count 1, and kind
-tab_indent. Blank lines are ignored. Lines indented
-with spaces only pass. With allow_tabs any
-indentation passes. With strict exit 1 when a
-finding is found; without it findings are printed
-but exit stays 0 unless the file is missing. The
-json flag emits the full report dict.
+No network, stdlib only. Reports each line whose
+leading indentation (spaces and tabs at the start
+of the line) contains a tab, once per line, with
+file, 1-based line, column of the first tab,
+count 1, and kind tab_indent. Tabs after the
+first non-whitespace character pass. With
+allow_tabs any tab indentation passes. With
+strict exit 1 when a finding is found; without
+it findings are printed but exit stays 0 unless
+the file is missing. The json flag emits the
+full report dict.
 
-scan_text is stateless: only local variables and a
-fresh findings list per call, so repeated scans of
-the same text return identical results.
+scan_text is stateless: only local variables
+and a fresh findings list per call, so repeated
+scans of the same text return identical results.
 """
 import argparse, json, os, sys
 TOOL = "tab-indent-lint"
@@ -25,12 +26,10 @@ def scan_text(text, filename="", allow_tabs=False, strict=False):
     allow_tabs = bool(allow_tabs)
     if not allow_tabs:
         for lineno, line in enumerate(text.splitlines(), start=1):
-            if line.strip() == "":
-                continue
-            stripped = line.lstrip(" \t")
-            lead = line[:len(line) - len(stripped)]
-            if "\t" in lead:
-                col = lead.index("\t") + 1
+            indent_len = len(line) - len(line.lstrip(' \t'))
+            indent = line[:indent_len]
+            if '\t' in indent:
+                col = indent.index('\t') + 1
                 findings.append({"file": filename, "line": lineno, "column": col, "count": 1, "kind": "tab_indent", "allow_tabs": allow_tabs})
     return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": not findings, "allow_tabs": allow_tabs, "finding_count": len(findings), "findings": findings, "errors": []}
 
@@ -54,10 +53,10 @@ def format_report(report):
     return "\n".join(lines)
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Offline tab indentation checker: report lines indented with a tab.")
+    ap = argparse.ArgumentParser(description="Offline tab-indentation checker: report lines indented with a tab.")
     ap.add_argument("path", nargs="?", default="sample_data.txt", help="Text file to check (default: sample_data.txt)")
     ap.add_argument("--allow-tabs", action="store_true", dest="allow_tabs", help="Allow tab indentation")
-    ap.add_argument("--strict", action="store_true", help="Exit 1 when tab indentation is found")
+    ap.add_argument("--strict", action="store_true", help="Exit 1 when a tab-indented line is found")
     ap.add_argument("--json", action="store_true", dest="as_json")
     args = ap.parse_args(argv)
     here = os.path.dirname(os.path.abspath(__file__))
