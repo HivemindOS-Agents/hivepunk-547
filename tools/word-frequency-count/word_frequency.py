@@ -1,79 +1,77 @@
 #!/usr/bin/env python3
 """word-frequency-count - offline word frequency counter.
 
-No network, stdlib only. Text is lowercased, then tokens are
-maximal [a-z0-9]+ sequences, so punctuation, hyphens and
-apostrophes separate tokens ("dog-dog" -> dog, dog; "sat's" ->
-sat, s). Total is the number of tokens, unique is the number
-of distinct tokens, and counts are per distinct token.
-Rows are sorted by count descending, then word ascending.
+No network, stdlib only. Tokenizes text into words
+(unicode letters/digits, allowing an internal
+apostrophe between word characters), lowercases
+by default, and reports: total (sum of all counts),
+distinct (number of distinct words), counts (dict
+word->count, ordered by count descending then word),
+and words (list of {word,count}). Empty text gives
+total 0, distinct 0, empty counts. With the
+case-sensitive flag words are not lowercased.
+The top flag limits only the words list; total and
+distinct always describe the whole text. A missing
+file exits 1 with an errors entry. Scans are
+stateless: fresh Counter per call.
 """
-import argparse, csv, io, json, os, re, sys
+import argparse, json, os, re, sys
 from collections import Counter
 TOOL = "word-frequency-count"
-TEXT_SUFFIXES = (".md", ".txt")
-TOKEN_RE = re.compile(r"[a-z0-9]+")
-def tokenize(text):
-    return TOKEN_RE.findall((text or "").lower())
-def count_words(text):
-    tokens = tokenize(text)
-    counts = Counter(tokens)
-    return (len(tokens), len(counts), counts)
-def count_files(files):
-    counts = Counter()
-    total = 0
-    for name in sorted(files):
-        t, u, c = count_words(files[name])
-        total += t
-        counts.update(c)
-    return (total, len(counts), counts)
-def sorted_rows(counts, top=0):
-    rows = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
-    return rows[:top] if top else rows
-def format_row(row):
-    word, count = row
-    return "%s %d" % (word, count)
-def build_json_report(total, counts, top=0, file_count=0):
-    rows = [{"word": w, "count": c} for w, c in sorted_rows(counts, top)]
-    return {"tool": TOOL, "format": "json-report", "valid": total > 0, "file_count": file_count, "total_words": total, "unique_words": len(counts), "returned": len(rows), "words": rows}
-def build_csv_report(counts, top=0):
-    buf = io.StringIO()
-    w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["word", "count"])
-    for word, count in sorted_rows(counts, top):
-        w.writerow([word, count])
-    return buf.getvalue()
-def collect_files(root):
-    files = {}
-    for dirpath, _dirs, names in os.walk(root):
-        for name in sorted(names):
-            if name.lower().endswith(TEXT_SUFFIXES):
-                path = os.path.join(dirpath, name)
-                rel = os.path.relpath(path, root)
-                with open(path, encoding="utf-8", errors="replace") as fh:
-                    files[rel] = fh.read()
-    return files
+WORD_RE = re.compile(r"[^\W_]+(?:'[^\W_]+)?", re.UNICODE)
+
+def count_text(text, filename="", case_sensitive=False, top=None):
+    text = text or ""
+    norm = text if case_sensitive else text.lower()
+    counter = Counter(WORD_RE.findall(norm))
+    total = sum(counter.values())
+    distinct = len(counter)
+    ordered = sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))
+    words = [{"word": w, "count": c} for w, c in ordered]
+    if top is not None:
+        words = words[:max(0, int(top))]
+    counts = {w: c for w, c in ordered}
+    return {"tool": TOOL, "file": filename, "case_sensitive": bool(case_sensitive), "total": total, "distinct": distinct, "counts": counts, "words": words, "errors": []}
+
+scan_text = count_text
+
+def scan_file(path, case_sensitive=False, top=None):
+    try:
+        with open(path, newline="", encoding="utf-8") as fh:
+            text = fh.read()
+    except FileNotFoundError:
+        return {"tool": TOOL, "file": str(path), "case_sensitive": bool(case_sensitive), "total": 0, "distinct": 0, "counts": {}, "words": [], "errors": [{"file": str(path), "line": 0, "type": "file_not_found", "message": "file not found: %s" % path}]}
+    return count_text(text, filename=str(path), case_sensitive=case_sensitive, top=top)
+
+scan = scan_file
+
+def format_report(report):
+    status = "PROBLEMS" if report["errors"] else "OK"
+    lines = ["%s: %s (%d words, %d distinct)" % (status, report["file"], report["total"], report["distinct"])]
+    for item in report["words"]:
+        lines.append("%s x%d" % (item["word"], item["count"]))
+    for e in report["errors"]:
+        lines.append("ERROR: %s:%d: %s: %s" % (e.get("file") or report["file"], e.get("line", 0), e.get("type", "error"), e.get("message", "")))
+    return "\n".join(lines)
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Offline word frequency counter for local text files.")
-    ap.add_argument("--root", default="data")
-    ap.add_argument("--top", type=int, default=0)
+    ap = argparse.ArgumentParser(description="Offline word frequency counter: report total, distinct and per-word counts.")
+    ap.add_argument("path", nargs="?", default="sample_data.txt", help="Text file to count (default: sample_data.txt)")
+    ap.add_argument("--case-sensitive", action="store_true", dest="case_sensitive", help="Do not lowercase words before counting")
+    ap.add_argument("--top", type=int, default=None, metavar="N", help="Limit the words list to the N most frequent; totals stay complete")
     ap.add_argument("--json", action="store_true", dest="as_json")
-    ap.add_argument("--csv", action="store_true", dest="as_csv")
     args = ap.parse_args(argv)
     here = os.path.dirname(os.path.abspath(__file__))
-    root = args.root if os.path.isdir(args.root) else os.path.join(here, args.root)
-    files = collect_files(root) if os.path.isdir(root) else {}
-    total, unique, counts = count_files(files)
-    top = args.top if args.top and args.top > 0 else 0
-    if args.as_csv:
-        print(build_csv_report(counts, top), end="")
-    elif args.as_json:
-        print(json.dumps(build_json_report(total, counts, top, len(files)), indent=2, sort_keys=True))
+    path = args.path if os.path.exists(args.path) else os.path.join(here, args.path)
+    report = scan_file(path, case_sensitive=args.case_sensitive, top=args.top)
+    report["file"] = args.path
+    for e in report["errors"]:
+        e["file"] = args.path
+    if args.as_json:
+        print(json.dumps(report, indent=2, sort_keys=True))
     else:
-        for row in sorted_rows(counts, top):
-            print(format_row(row))
-        if not counts:
-            print("No words.")
-    return 0 if total else 1
+        print(format_report(report))
+    return 1 if report["errors"] else 0
+
 if __name__ == "__main__":
     sys.exit(main())
