@@ -1,8 +1,8 @@
-1. first item
-2) second item
-10. tenth item
-1.
-1.	tab after marker
+1. First item
+2) Second item
+12.
+3.	Tabbed item
 
 plain text here
  1. indented passes
+1 . not a marker
