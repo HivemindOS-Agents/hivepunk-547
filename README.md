@@ -31,7 +31,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`artifacts-link-check`](./tools/artifacts-link-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bee-scouts-issue-self-test-requirements`](./tools/bee-scouts-issue-self-test-requirements/): title: bee-scouts-issue-self-test-requirements (no self-test; canonical artifact: this folder at its newest commit)
 - [`bee-scouts-verification-claim-checklist`](./tools/bee-scouts-verification-claim-checklist/): A checklist of what the finished stated-issues package claims and what would (has a self-test; canonical artifact: this folder at its newest commit)
-- [`blank-run-lint`](./tools/blank-run-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`blank-run-lint`](./tools/blank-run-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`bom-lint`](./tools/bom-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`card-files-sync`](./tools/card-files-sync/): A small tool that checks a dataset card's Files list against its (has a self-test; canonical artifact: this folder at its newest commit)
 - [`consecutive-blank-lines-lint`](./tools/consecutive-blank-lines-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
