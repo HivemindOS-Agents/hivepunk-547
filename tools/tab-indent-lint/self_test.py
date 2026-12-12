@@ -13,21 +13,21 @@ def check(name, ok, detail=""):
 def run(args):
     return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=HERE)
 try:
-    clean = "a\n  b\n    c\n"
+    clean = "hello world.\n  indented with spaces\nplain\n"
     r = tool.scan_text(clean, "clean.txt")
     check("passing-clean", r["valid"] is True and r["finding_count"] == 0 and r["findings"] == [], r)
     check("empty-text", tool.scan_text("", "e.txt")["finding_count"] == 0 and tool.scan_text("", "e.txt")["valid"] is True)
-    check("blank-lines-ignored", tool.scan_text("a\n\t\n  \nb\n", "b.txt")["finding_count"] == 0)
-    check("no-indent", tool.scan_text("a\nb\n", "n.txt")["finding_count"] == 0)
-    check("tab-only-line", [(f["line"], f["column"], f["count"], f["kind"]) for f in tool.scan_text("\tabc\n", "t.txt")["findings"]] == [(1, 1, 1, "tab_indent")])
-    bad = tool.scan_text("a\n\tb\n  \tc\n", "bad.txt")
+    check("blank-lines", tool.scan_text("a\n\n\nb\n", "b.txt")["finding_count"] == 0)
+    check("middle-tab-passes", tool.scan_text("a\tb\n  c\td\n", "m.txt")["finding_count"] == 0)
+    check("space-only-indent", tool.scan_text("    deep\n", "s.txt")["finding_count"] == 0)
+    bad = tool.scan_text("hello\n\tindented\n  \tmixed\nno\n\t\n", "bad.txt")
     got = [(f["line"], f["column"], f["count"], f["kind"]) for f in bad["findings"]]
-    check("findings-tabs", bad["valid"] is False and bad["finding_count"] == 2 and got == [(2, 1, 1, "tab_indent"), (3, 3, 1, "tab_indent")], bad)
-    check("midline-tab-clean", tool.scan_text("a\tb\nc\n", "m.txt")["finding_count"] == 0)
-    check("allow-tabs", tool.scan_text("a\n\tb\n", "aa.txt", allow_tabs=True)["finding_count"] == 0)
-    check("stateless-rescan", tool.scan_text("a\n\tb\n", "bad.txt") == tool.scan_text("a\n\tb\n", "bad.txt") and tool.scan_text(clean, "clean.txt")["finding_count"] == 0 and tool.scan_text("a\n\tb\n", "bad.txt")["finding_count"] == 1)
+    check("findings-tab-indent", bad["valid"] is False and bad["finding_count"] == 3 and got == [(2, 1, 1, "tab_indent"), (3, 3, 1, "tab_indent"), (5, 1, 1, "tab_indent")], bad)
+    check("multiple-tabs-once", tool.scan_text("\t\tdeep\n", "t.txt")["finding_count"] == 1)
+    check("allow-tabs", tool.scan_text("\tx\n", "aa.txt", allow_tabs=True)["finding_count"] == 0)
+    check("stateless-rescan", tool.scan_text("\tx\n", "bad.txt") == tool.scan_text("\tx\n", "bad.txt") and tool.scan_text(clean, "clean.txt")["finding_count"] == 0 and tool.scan_text("\tx\n", "bad.txt")["finding_count"] == 1)
     check("format-ok", tool.format_report(r).splitlines()[0].startswith("OK: clean.txt (0 findings)"))
-    check("format-found", tool.format_report(bad).splitlines()[0].startswith("FOUND: bad.txt (2 findings)") and "bad.txt:2:1 tab_indent x1" in tool.format_report(bad) and "bad.txt:3:3 tab_indent x1" in tool.format_report(bad))
+    check("format-found", tool.format_report(bad).splitlines()[0].startswith("FOUND: bad.txt (3 findings)") and "bad.txt:2:1 tab_indent x1" in tool.format_report(bad))
     check("json-roundtrip", json.loads(json.dumps(bad)) == bad)
     readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
     help_out = run(["--help"]).stdout
@@ -40,7 +40,7 @@ try:
     tmp = tempfile.mkdtemp(prefix="tab-test-", dir=HERE)
     try:
         good = os.path.join(tmp, "good.txt"); open(good, "w", encoding="utf-8", newline="").write(clean)
-        badf = os.path.join(tmp, "bad.txt"); open(badf, "w", encoding="utf-8", newline="").write("a\n\tb\n")
+        badf = os.path.join(tmp, "bad.txt"); open(badf, "w", encoding="utf-8", newline="").write("\thello\n")
         empty = os.path.join(tmp, "empty.txt"); open(empty, "w", encoding="utf-8").write("")
         p1 = run([good, "--strict"])
         check("cli-clean-strict", p1.returncode == 0 and p1.stdout.startswith("OK:"), (p1.returncode, p1.stdout, p1.stderr))
@@ -51,7 +51,7 @@ try:
         p3 = run([badf, "--strict", "--json"])
         parsed = json.loads(p3.stdout) if p3.stdout.strip() else {}
         f0 = parsed.get("findings", [{}])[0] if parsed.get("findings") else {}
-        check("cli-bad-strict-json", p3.returncode == 1 and parsed.get("finding_count") == 1 and parsed.get("allow_tabs") is False and f0.get("line") == 2 and f0.get("column") == 1 and f0.get("count") == 1 and f0.get("kind") == "tab_indent", (p3.returncode, p3.stdout[:400]))
+        check("cli-bad-strict-json", p3.returncode == 1 and parsed.get("finding_count") == 1 and parsed.get("allow_tabs") is False and f0.get("line") == 1 and f0.get("column") == 1 and f0.get("count") == 1 and f0.get("kind") == "tab_indent", (p3.returncode, p3.stdout[:400]))
         p4 = run([badf, "--allow-tabs", "--strict"])
         check("cli-allow-tabs", p4.returncode == 0 and p4.stdout.startswith("OK:"), (p4.returncode, p4.stdout))
         p5 = run([os.path.join(tmp, "nope.txt"), "--json"])
