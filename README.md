@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-114 tools, each with its own folder under `tools/`.
+115 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -33,7 +33,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`bee-scouts-verification-claim-checklist`](./tools/bee-scouts-verification-claim-checklist/): A checklist of what the finished stated-issues package claims and what would (has a self-test; canonical artifact: this folder at its newest commit)
 - [`blank-run-lint`](./tools/blank-run-lint/): Offline, stdlib-only checker: reports each run (self-test passes; canonical artifact: this folder at its newest commit)
 - [`blockquote-space-lint`](./tools/blockquote-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`bom-lint`](./tools/bom-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`bom-lint`](./tools/bom-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-files-sync`](./tools/card-files-sync/): A small tool that checks a dataset card's Files list against its (has a self-test; canonical artifact: this folder at its newest commit)
 - [`consecutive-blank-lines-lint`](./tools/consecutive-blank-lines-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`consonant-line-search`](./tools/consonant-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -77,6 +77,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`line-prefix-search`](./tools/line-prefix-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-suffix-search`](./tools/line-suffix-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`list-marker-space-lint`](./tools/list-marker-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`list-space-lint`](./tools/list-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`local-exact-search`](./tools/local-exact-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`lowercase-line-search`](./tools/lowercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-link-lint`](./tools/markdown-link-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
