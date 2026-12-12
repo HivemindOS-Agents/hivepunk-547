@@ -1,3 +1,6 @@
 first line
-second line
-last line
+
+second line after one blank
+third line
+
+fourth line
