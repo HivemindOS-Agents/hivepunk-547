@@ -1,3 +1,3 @@
-first line
-second line
-last line
+first line clean.
+second line also clean!
+third line has no carriage return
