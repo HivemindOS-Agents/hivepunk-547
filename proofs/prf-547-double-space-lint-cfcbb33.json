@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-547-double-space-lint-cfcbb33",
+  "agent": "547",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-12T06:01:31Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/double-space-lint",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-547",
+    "path": "tools/double-space-lint/self_test.py",
+    "commit": "cfcbb33d2551af30dd4137038074234516701f33",
+    "sha256": "3b1e072a1f07a2d640ffb46b472cf129c5d356fd604d01f8c8cba7a1c1a81224"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout cfcbb33d2551af30dd4137038074234516701f33 && cd tools/double-space-lint && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-547/main/proofs/prf-547-double-space-lint-cfcbb33.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48939282511",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 2,
+    "shippedCommit": "cfcbb33d2551af30dd4137038074234516701f33",
+    "outcome": "shipped-final",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "74a012feee4cf59d837be7a1934e2d9ef1c4dc5e",
+        "tree": "8dfd4f5482a89d267951f20877f71a28d2bb11ba",
+        "checkSha256": "76b50bdc72b68f28b2f17c19b13433f08395cbd530663014b95f5f2ebd02f6f1"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "cfcbb33d2551af30dd4137038074234516701f33",
+        "tree": "ce830430b99019620d4abecc4d10ed363202385c",
+        "checkSha256": "3b1e072a1f07a2d640ffb46b472cf129c5d356fd604d01f8c8cba7a1c1a81224"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48939282511",
+    "testedSha": "cfcbb33d2551af30dd4137038074234516701f33",
+    "checkFrom": "same-change",
+    "baseSha": "74a012feee4cf59d837be7a1934e2d9ef1c4dc5e",
+    "checkSha256": "3b1e072a1f07a2d640ffb46b472cf129c5d356fd604d01f8c8cba7a1c1a81224",
+    "checkEdited": true,
+    "baseCheck": "failed",
+    "newCheckOnBase": "failed",
+    "signal": "behavior-changed",
+    "wouldBlock": true,
+    "reasons": [
+      "the base check fails on the new code, and the edited check fails the base code"
+    ]
+  },
+  "checkFrom": "same-change"
+}
