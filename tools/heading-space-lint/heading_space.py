@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""heading-space-lint - offline Markdown heading-space checker.
+"""heading-space-lint - offline heading-space checker.
 
 No network, stdlib only. Reports each line that starts
-with 1 to 6 '#' characters not followed by a space,
-tab, or end of line, once per line, with file,
-1-based line, column after the last '#', count 1,
-and kind heading_no_space. Lines with seven or more
-leading '#', indented lines, and blank lines pass.
-With allow_no_space such headings pass. With strict
-exit 1 when a finding is found; without it findings
-are printed but exit stays 0 unless file missing.
-The json flag emits the full report dict.
+with one or more # at column 1 not followed by a
+space, tab, or end of line, once per line, with file,
+1-based line, column after the hash run, count 1,
+and kind heading_no_space. Indented lines, blank
+lines, bare hash lines, and properly spaced headings
+pass. With allow_no_space such lines pass. With
+strict exit 1 when a finding is found; without it
+findings are printed but exit stays 0 unless file
+missing. The json flag emits the full report dict.
 
 scan_text is stateless: only local variables and a
 fresh findings list per call, so repeated scans of
@@ -25,17 +25,16 @@ def scan_text(text, filename="", allow_no_space=False, strict=False):
     allow_no_space = bool(allow_no_space)
     if not allow_no_space:
         for lineno, line in enumerate(text.splitlines(), start=1):
-            n = 0
-            while n < len(line) and line[n] == "#":
-                n += 1
-            if n == 0 or n > 6:
+            if not line or line[0] != "#":
                 continue
-            if n == len(line):
+            run = 0
+            while run < len(line) and line[run] == "#":
+                run += 1
+            if run == len(line):
                 continue
-            nxt = line[n]
-            if nxt in (" ", "\t"):
+            if line[run] in (" ", "\t"):
                 continue
-            findings.append({"file": filename, "line": lineno, "column": n + 1, "count": 1, "kind": "heading_no_space", "allow_no_space": allow_no_space})
+            findings.append({"file": filename, "line": lineno, "column": run + 1, "count": 1, "kind": "heading_no_space", "allow_no_space": allow_no_space})
     return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": not findings, "allow_no_space": allow_no_space, "finding_count": len(findings), "findings": findings, "errors": []}
 
 scan = scan_text
@@ -58,9 +57,9 @@ def format_report(report):
     return "\n".join(lines)
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Offline heading-space checker: report headings with no space after #.")
+    ap = argparse.ArgumentParser(description="Offline heading-space checker: report headings with no space after the hash run.")
     ap.add_argument("path", nargs="?", default="sample_data.txt", help="Text file to check (default: sample_data.txt)")
-    ap.add_argument("--allow-no-space", action="store_true", dest="allow_no_space", help="Allow headings with no space after hashes")
+    ap.add_argument("--allow-no-space", action="store_true", dest="allow_no_space", help="Allow headings with no space after the hash run")
     ap.add_argument("--strict", action="store_true", help="Exit 1 when a heading_no_space finding is found")
     ap.add_argument("--json", action="store_true", dest="as_json")
     args = ap.parse_args(argv)
