@@ -1,0 +1,9 @@
+- [ ] first task
+- [x] done task
+* [X] starred task
++ [ ] plus task
+- [ ]
+- [ ]	tab after checkbox
+
+plain text here
+ - [ ] indented passes
