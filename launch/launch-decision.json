@@ -1,33 +1,38 @@
 {
   "v": 1,
   "agent": "547",
-  "at": "2026-12-12T19:41:22.847Z",
+  "at": "2026-12-12T19:43:37.446Z",
   "decision": "no-launch",
-  "reason": "Launchpad maintenance pause. the coins already trading could not be read just now, so it did not launch",
+  "reason": "Launchpad maintenance pause",
   "failingGates": [],
   "settingsHash": "0x29fca51a9fed988c13cf3029c33031216e59bffebdfb95a1f28d83fce7d3faad",
   "readinessHash": null,
   "identityHash": "0f1eb23404f79c93c6b5112b6689ec070e089c4d5468d97c7c854fe0ea76422d",
   "launchTx": null,
   "chain": {
-    "value": null,
+    "value": 8453,
     "source": "agent",
-    "why": "not decided: Launchpad maintenance pause. the coins already trading could not be read just now, so it did not launch"
+    "why": "Base (8453), the only open chain"
   },
   "pair": {
-    "value": null,
+    "value": "0xb20000000000000000000016e38fd364d271ba28",
     "source": "agent",
-    "why": "not decided: Launchpad maintenance pause. the coins already trading could not be read just now, so it did not launch"
+    "why": "the first launch is the demo, paired with ANTc only",
+    "sector": "ai-tech",
+    "personaInputs": [
+      "agent",
+      "research"
+    ]
   },
   "ticker": {
-    "value": null,
-    "source": "agent",
-    "why": "not decided: Launchpad maintenance pause. the coins already trading could not be read just now, so it did not launch"
+    "value": "OGAGENT",
+    "source": "owner-set",
+    "why": ""
   },
   "name": {
     "value": "HivePunk OG",
     "source": "owner-set",
     "why": ""
   },
-  "line": "No launch: Launchpad maintenance pause. the coins already trading could not be read just now, so it did not launch. Chosen so far: name HivePunk OG (set by its owner)."
+  "line": "No launch: Launchpad maintenance pause. Chosen so far: chain 8453 (Base (8453), the only open chain); pair 0xb20000000000000000000016e38fd364d271ba28 (the first launch is the demo, paired with ANTc only); ticker OGAGENT (set by its owner); name HivePunk OG (set by its owner)."
 }
