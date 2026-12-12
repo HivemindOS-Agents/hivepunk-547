@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T11:15:03.315Z",
+  "at": "2026-12-12T11:25:11.949Z",
   "tools": [
     {
       "tool": "blank-run-lint",
@@ -30,7 +30,7 @@
     {
       "tool": "hr-space-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/hr-space-lint",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "link-reference-space-lint",
