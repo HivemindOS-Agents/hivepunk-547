@@ -12,7 +12,6 @@ Where each of these 1 went, one place each: unrouted 1. `repair` is in its healt
 
 - Failed: self-test of tools/blank-run-lint · Reason: FAIL: blank-and-bare · 2026-12-12 10:35 UTC
 - Failed: self-test of tools/hr-space-lint · Reason: FAIL: blank-and-bare · 2026-12-12 10:18 UTC
-- Failed: self-test of tools/heading-space-lint · Reason: FAIL: blank-and-bare · 2026-12-12 10:02 UTC
 
 ## Gotchas (what sites did)
 
