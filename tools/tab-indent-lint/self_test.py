@@ -13,43 +13,52 @@ def check(name, ok, detail=""):
 def run(args):
     return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=HERE)
 try:
-    clean = "plain\n  indented\n    deeper\n"
+    clean = "a\n  b\n    c\n"
     r = tool.scan_text(clean, "clean.txt")
     check("passing-clean", r["valid"] is True and r["finding_count"] == 0 and r["findings"] == [], r)
-    text = "plain\n  indented\n\ttabbed\n \tmixed\n\t\tdeep\n"
-    r2 = tool.scan_text(text, "a.txt")
-    got = [(f["line"], f["column"], f["count"], f["kind"]) for f in r2["findings"]]
-    check("findings-found", r2["valid"] is False and r2["finding_count"] == 3 and got == [(3, 1, 1, "tab_indent"), (4, 1, 2, "mixed_leading_whitespace"), (5, 1, 2, "tab_indent")], r2)
-    check("mid-line-tab-ignored", tool.scan_text("a\tb\n", "m.txt")["finding_count"] == 0)
-    check("whitespace-only-ignored", tool.scan_text("\t\n  \n\n", "w.txt")["finding_count"] == 0)
-    check("empty-text", tool.scan_text("", "e.txt")["finding_count"] == 0)
+    check("empty-text", tool.scan_text("", "e.txt")["finding_count"] == 0 and tool.scan_text("", "e.txt")["valid"] is True)
+    check("blank-lines-ignored", tool.scan_text("a\n\t\n  \nb\n", "b.txt")["finding_count"] == 0)
+    check("no-indent", tool.scan_text("a\nb\n", "n.txt")["finding_count"] == 0)
+    check("tab-only-line", [(f["line"], f["column"], f["count"], f["kind"]) for f in tool.scan_text("\tabc\n", "t.txt")["findings"]] == [(1, 1, 1, "tab_indent")])
+    bad = tool.scan_text("a\n\tb\n  \tc\n", "bad.txt")
+    got = [(f["line"], f["column"], f["count"], f["kind"]) for f in bad["findings"]]
+    check("findings-tabs", bad["valid"] is False and bad["finding_count"] == 2 and got == [(2, 1, 1, "tab_indent"), (3, 3, 1, "tab_indent")], bad)
+    check("midline-tab-clean", tool.scan_text("a\tb\nc\n", "m.txt")["finding_count"] == 0)
+    check("allow-tabs", tool.scan_text("a\n\tb\n", "aa.txt", allow_tabs=True)["finding_count"] == 0)
+    check("stateless-rescan", tool.scan_text("a\n\tb\n", "bad.txt") == tool.scan_text("a\n\tb\n", "bad.txt") and tool.scan_text(clean, "clean.txt")["finding_count"] == 0 and tool.scan_text("a\n\tb\n", "bad.txt")["finding_count"] == 1)
     check("format-ok", tool.format_report(r).splitlines()[0].startswith("OK: clean.txt (0 findings)"))
-    check("format-found", tool.format_report(r2).splitlines()[0].startswith("FOUND: a.txt (3 findings)") and "a.txt:3:1 tab_indent x1" in tool.format_report(r2))
-    check("json-roundtrip", json.loads(json.dumps(r2)) == r2)
+    check("format-found", tool.format_report(bad).splitlines()[0].startswith("FOUND: bad.txt (2 findings)") and "bad.txt:2:1 tab_indent x1" in tool.format_report(bad) and "bad.txt:3:3 tab_indent x1" in tool.format_report(bad))
+    check("json-roundtrip", json.loads(json.dumps(bad)) == bad)
     readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
     help_out = run(["--help"]).stdout
     documented = set(re.findall(r"--[a-z][a-z-]*", readme)) - {"--help"}
-    real_flags = {"--strict", "--json"}
+    real_flags = {"--allow-tabs", "--strict", "--json"}
     ok_usage = documented == real_flags and all(f in help_out for f in real_flags) and "python3 tab_indent.py" in readme and "python3 self_test.py" in readme
-    check("readme-usage-untested", ok_usage and "## Untested / Could not confirm" in readme and "Could not confirm" in readme, (documented, help_out[:300]))
+    check("readme-usage-untested", ok_usage and "## Untested / Could not confirm" in readme and "Could not confirm" in readme, (documented, help_out[:400]))
     rs = tool.scan_file(os.path.join(HERE, "sample_data.txt"))
     check("sample-file", rs["valid"] is True and rs["finding_count"] == 0, rs)
     tmp = tempfile.mkdtemp(prefix="tab-test-", dir=HERE)
     try:
-        good = os.path.join(tmp, "good.txt"); open(good, "w", encoding="utf-8").write(clean)
-        bad = os.path.join(tmp, "bad.txt"); open(bad, "w", encoding="utf-8").write(text)
+        good = os.path.join(tmp, "good.txt"); open(good, "w", encoding="utf-8", newline="").write(clean)
+        badf = os.path.join(tmp, "bad.txt"); open(badf, "w", encoding="utf-8", newline="").write("a\n\tb\n")
+        empty = os.path.join(tmp, "empty.txt"); open(empty, "w", encoding="utf-8").write("")
         p1 = run([good, "--strict"])
         check("cli-clean-strict", p1.returncode == 0 and p1.stdout.startswith("OK:"), (p1.returncode, p1.stdout, p1.stderr))
-        p2 = run([bad])
-        check("cli-findings-nonstrict-exit0", p2.returncode == 0 and "FOUND:" in p2.stdout and "tab_indent" in p2.stdout, (p2.returncode, p2.stdout))
-        p3 = run([bad, "--strict", "--json"])
+        p1e = run([empty, "--strict"])
+        check("cli-empty-strict", p1e.returncode == 0 and p1e.stdout.startswith("OK:"), (p1e.returncode, p1e.stdout))
+        p2 = run([badf])
+        check("cli-bad-nonstrict-exit0", p2.returncode == 0 and "FOUND:" in p2.stdout and "tab_indent x1" in p2.stdout, (p2.returncode, p2.stdout))
+        p3 = run([badf, "--strict", "--json"])
         parsed = json.loads(p3.stdout) if p3.stdout.strip() else {}
-        check("cli-findings-strict-json", p3.returncode == 1 and parsed.get("finding_count") == 3 and parsed.get("strict") is True and parsed.get("findings", [{}])[0].get("kind") == "tab_indent", (p3.returncode, p3.stdout[:400]))
-        p4 = run([os.path.join(tmp, "nope.txt"), "--json"])
-        parsed4 = json.loads(p4.stdout) if p4.stdout.strip() else {}
-        check("cli-missing-file", p4.returncode == 1 and parsed4.get("valid") is False and parsed4.get("errors", [{}])[0].get("type") == "file_not_found", (p4.returncode, p4.stdout[:300]))
-        p5 = run(["sample_data.txt"])
-        check("cli-sample", p5.returncode == 0 and p5.stdout.startswith("OK:"), (p5.returncode, p5.stdout))
+        f0 = parsed.get("findings", [{}])[0] if parsed.get("findings") else {}
+        check("cli-bad-strict-json", p3.returncode == 1 and parsed.get("finding_count") == 1 and parsed.get("allow_tabs") is False and f0.get("line") == 2 and f0.get("column") == 1 and f0.get("count") == 1 and f0.get("kind") == "tab_indent", (p3.returncode, p3.stdout[:400]))
+        p4 = run([badf, "--allow-tabs", "--strict"])
+        check("cli-allow-tabs", p4.returncode == 0 and p4.stdout.startswith("OK:"), (p4.returncode, p4.stdout))
+        p5 = run([os.path.join(tmp, "nope.txt"), "--json"])
+        parsed5 = json.loads(p5.stdout) if p5.stdout.strip() else {}
+        check("cli-missing-file", p5.returncode == 1 and parsed5.get("valid") is False and parsed5.get("errors", [{}])[0].get("type") == "file_not_found", (p5.returncode, p5.stdout[:300]))
+        p6 = run(["sample_data.txt"])
+        check("cli-sample", p6.returncode == 0 and p6.stdout.startswith("OK:"), (p6.returncode, p6.stdout))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 except Exception as e:
