@@ -1,9 +1,7 @@
 # Title
-## Sub heading
-###### Six hashes
+## Subtitle
 #
-#	Tab after marker
+#	Tabbed heading
 
 plain text here
  # indented passes
-####### seven hashes passes
