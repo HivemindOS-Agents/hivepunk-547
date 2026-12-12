@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T04:45:11.843Z",
+  "at": "2026-12-12T06:04:41.304Z",
   "tools": [
     {
       "tool": "blank-run-lint",
@@ -13,11 +13,6 @@
       "passed": true
     },
     {
-      "tool": "consecutive-blank-lines-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/consecutive-blank-lines-lint",
-      "passed": true
-    },
-    {
       "tool": "crlf-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/crlf-lint",
       "passed": true
@@ -25,7 +20,7 @@
     {
       "tool": "double-space-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/double-space-lint",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "duplicate-line-locate",
@@ -38,8 +33,13 @@
       "passed": true
     },
     {
-      "tool": "mixed-indentation-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/mixed-indentation-lint",
+      "tool": "heading-space-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/heading-space-lint",
+      "passed": true
+    },
+    {
+      "tool": "list-marker-space-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/list-marker-space-lint",
       "passed": true
     },
     {
@@ -50,7 +50,7 @@
     {
       "tool": "quote-balance-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/quote-balance-lint",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "tab-indent-lint",
