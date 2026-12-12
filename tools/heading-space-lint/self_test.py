@@ -13,15 +13,16 @@ def check(name, ok, detail=""):
 def run(args):
     return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=HERE)
 try:
-    clean = "# Title\n## Section\n#\n#\tTabbed\n # indented\nplain\n"
+    clean = "# Title\n## Sub\n###### Six\n#\n#\tTabbed\n # indented\n####### seven passes\nplain\n\n"
     r = tool.scan_text(clean, "clean.txt")
     check("passing-clean", r["valid"] is True and r["finding_count"] == 0 and r["findings"] == [], r)
     check("empty-text", tool.scan_text("", "e.txt")["finding_count"] == 0 and tool.scan_text("", "e.txt")["valid"] is True)
-    check("blank-and-bare", tool.scan_text("a\n\n##\n", "b.txt")["finding_count"] == 0)
+    check("blank-and-bare", tool.scan_text("a\n\n#\n## \n\n", "b.txt")["finding_count"] == 0)
     check("tab-after-hashes-passes", tool.scan_text("#\tTabbed\n", "t.txt")["finding_count"] == 0)
-    bad = tool.scan_text("hello\n#NoSpace\n # indented ok\n##AlsoBad\n###Bad\n", "bad.txt")
+    check("seven-hashes-passes", tool.scan_text("#######NoSpace\n", "s.txt")["finding_count"] == 0)
+    bad = tool.scan_text("hello\n#NoSpace\n # indented ok\n###Bad\n######Six\n# ok\nplain#No\n", "bad.txt")
     got = [(f["line"], f["column"], f["count"], f["kind"]) for f in bad["findings"]]
-    check("findings-hashes", bad["valid"] is False and bad["finding_count"] == 3 and got == [(2, 2, 1, "heading_no_space"), (4, 3, 1, "heading_no_space"), (5, 4, 1, "heading_no_space")], bad)
+    check("findings-headings", bad["valid"] is False and bad["finding_count"] == 3 and got == [(2, 2, 1, "heading_no_space"), (4, 4, 1, "heading_no_space"), (5, 7, 1, "heading_no_space")], bad)
     check("allow-no-space", tool.scan_text("#No\n", "aa.txt", allow_no_space=True)["finding_count"] == 0)
     check("stateless-rescan", tool.scan_text("#No\n", "bad.txt") == tool.scan_text("#No\n", "bad.txt") and tool.scan_text(clean, "clean.txt")["finding_count"] == 0 and tool.scan_text("#No\n", "bad.txt")["finding_count"] == 1)
     check("format-ok", tool.format_report(r).splitlines()[0].startswith("OK: clean.txt (0 findings)"))
@@ -38,7 +39,7 @@ try:
     tmp = tempfile.mkdtemp(prefix="heading-test-", dir=HERE)
     try:
         good = os.path.join(tmp, "good.txt"); open(good, "w", encoding="utf-8", newline="").write(clean)
-        badf = os.path.join(tmp, "bad.txt"); open(badf, "w", encoding="utf-8", newline="").write("##NoSpace\n")
+        badf = os.path.join(tmp, "bad.txt"); open(badf, "w", encoding="utf-8", newline="").write("#NoSpace\n")
         empty = os.path.join(tmp, "empty.txt"); open(empty, "w", encoding="utf-8").write("")
         p1 = run([good, "--strict"])
         check("cli-clean-strict", p1.returncode == 0 and p1.stdout.startswith("OK:"), (p1.returncode, p1.stdout, p1.stderr))
@@ -49,7 +50,7 @@ try:
         p3 = run([badf, "--strict", "--json"])
         parsed = json.loads(p3.stdout) if p3.stdout.strip() else {}
         f0 = parsed.get("findings", [{}])[0] if parsed.get("findings") else {}
-        check("cli-bad-strict-json", p3.returncode == 1 and parsed.get("finding_count") == 1 and parsed.get("allow_no_space") is False and f0.get("line") == 1 and f0.get("column") == 3 and f0.get("count") == 1 and f0.get("kind") == "heading_no_space", (p3.returncode, p3.stdout[:400]))
+        check("cli-bad-strict-json", p3.returncode == 1 and parsed.get("finding_count") == 1 and parsed.get("allow_no_space") is False and f0.get("line") == 1 and f0.get("column") == 2 and f0.get("count") == 1 and f0.get("kind") == "heading_no_space", (p3.returncode, p3.stdout[:400]))
         p4 = run([badf, "--allow-no-space", "--strict"])
         check("cli-allow-no-space", p4.returncode == 0 and p4.stdout.startswith("OK:"), (p4.returncode, p4.stdout))
         p5 = run([os.path.join(tmp, "nope.txt"), "--json"])
