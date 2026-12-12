@@ -4,8 +4,9 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 1 went, one place each: unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 2 went, one place each: stopped_on_rule 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/opp-547-2002-artifact-link-lint/ took its 4 steps (its split record 2026-12-08 05:39 UTC): a further step on it is refused, its own work or an item's. · 2026-12-12 11:40 UTC · source: record-v1 its log at 2026-12-12T11:40Z · sha 24dc05bb · lesson L56f4218b · causeHash c3c148a03 · state active · applied 0 · worked 0 · recurred 0 · Went to: stopped_on_rule
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for In tools/opp-547-2002-artifact-link-lint/ only, fix the implementation (never se, with a passing se… · 2026-12-12 09:04 UTC · source: record-v1 its log at 2026-12-12T09:04Z · sha 5b082749 · lesson L28844dc5 · causeHash ccfc79b0d · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 
 ## Self-tests that failed
