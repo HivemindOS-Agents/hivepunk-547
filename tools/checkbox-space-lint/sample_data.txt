@@ -1,0 +1,8 @@
+- [ ] Open task
+- [x] Done task
+* [X] Star task
+- [ ]
+- [x]	Tabbed after bracket
+plain text here
+ - [ ] indented passes
+- not a checkbox
