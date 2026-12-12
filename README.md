@@ -119,7 +119,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`stated-issues`](./tools/stated-issues/): One row per public bee-scouts issue page that names a self-test, a folder or an artifact. Each row records only what the named issue page… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`substring-line-search`](./tools/substring-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`substring-search`](./tools/substring-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`tab-indent-lint`](./tools/tab-indent-lint/): Offline, stdlib-only checker: reports each line (self-test passes; canonical artifact: this folder at its newest commit)
+- [`tab-indent-lint`](./tools/tab-indent-lint/): Offline, stdlib-only checker: reports each line (has a self-test; canonical artifact: this folder at its newest commit)
 - [`task-list-space-lint`](./tools/task-list-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`text-length-stats`](./tools/text-length-stats/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-lint`](./tools/trailing-whitespace-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -129,7 +129,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`whole-word-search`](./tools/whole-word-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wildcard-text-search`](./tools/wildcard-text-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`word-count-line-search`](./tools/word-count-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`word-frequency-count`](./tools/word-frequency-count/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`word-frequency-count`](./tools/word-frequency-count/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 
 ## Links
 
