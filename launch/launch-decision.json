@@ -1,33 +1,35 @@
 {
   "v": 1,
   "agent": "547",
-  "at": "2026-12-12T17:41:57.353Z",
+  "at": "2026-12-12T17:44:14.904Z",
   "decision": "no-launch",
-  "reason": "HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared.",
-  "failingGates": [],
-  "settingsHash": "0x29fca51a9fed988c13cf3029c33031216e59bffebdfb95a1f28d83fce7d3faad",
+  "reason": "HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared. its launch readiness is not current (recomputed after its next health change)",
+  "failingGates": [
+    "readiness"
+  ],
+  "settingsHash": null,
   "readinessHash": null,
   "identityHash": "not read",
   "launchTx": null,
   "chain": {
     "value": null,
     "source": "agent",
-    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared. its launch readiness is not current (recomputed after its next health change)"
   },
   "pair": {
     "value": null,
     "source": "agent",
-    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared. its launch readiness is not current (recomputed after its next health change)"
   },
   "ticker": {
     "value": null,
     "source": "agent",
-    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared. its launch readiness is not current (recomputed after its next health change)"
   },
   "name": {
     "value": null,
     "source": "agent",
-    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+    "why": "not decided: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared. its launch readiness is not current (recomputed after its next health change)"
   },
-  "line": "No launch: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared."
+  "line": "No launch: HivemindOS paused launches: Liam, 8 Dec 2026, passing on Elnen: don't launch #547 today; add the stock basket properly (ideally ANTc with NVDAc) and the launch settings first. #547's NVDAc first launch waits until this row is cleared. its launch readiness is not current (recomputed after its next health change)."
 }
