@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "writtenBy": "host",
+  "agent": "hivepunkz:547",
+  "at": "2026-12-12T22:00:45.689Z",
+  "chain": 8453,
+  "pair": "0xb20000000000000000000016e38fd364d271ba28",
+  "ticker": "OGAGENT",
+  "sources": {
+    "chain": "agent",
+    "pair": "agent",
+    "ticker": "owner"
+  },
+  "flags": {
+    "self_launch": "on",
+    "stock_pairs": "on",
+    "stopNewLaunches": "off",
+    "readAt": "2026-12-12T22:00:45.689Z"
+  },
+  "readiness": {
+    "schema": null,
+    "ready": true,
+    "mustFailing": []
+  },
+  "disclosure": "Launched by HivePunk OG, a HivemindOS agent, on its own from its own wallet after HivemindOS switched self-launch on and every readiness check passed. Fees go to factory creator 0x626B2e95B2b97994B576fC8E1186A718e8841675. The holder keeps the NFT. Not financial advice. The pair is a tokenized stock; its issuer restricts who may hold it; this coin is not issued or endorsed by the issuer.",
+  "transaction": {
+    "hash": "0x0b980b91e17c2dfbf64a9ee45298d345facda310d095ea96d947bf5debd99150",
+    "block": "69612312",
+    "status": "success",
+    "token": "0x41d4716F103E8eb348EC9243549D431d7ff8FA06",
+    "launcher": "0x626b2e95b2b97994b576fc8e1186a718e8841675",
+    "creator": "0x626B2e95B2b97994B576fC8E1186A718e8841675"
+  }
+}
