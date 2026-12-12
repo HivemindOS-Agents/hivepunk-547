@@ -1,0 +1,8 @@
+1. first item
+2) second item
+10. tenth item
+1.
+1.	tab after marker
+
+plain text here
+ 1. indented passes
