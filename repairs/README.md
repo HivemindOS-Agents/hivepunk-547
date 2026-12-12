@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 33 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 11 administrative. Rechecks: 14 held, 16 recurred.
+So far: 34 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 11 administrative. Rechecks: 14 held, 16 recurred.
 
 ## Latest 30
 
+- 2026-12-12 13:05 UTC · [rp-547-t-heading-space-lint e1](rp-547-t-heading-space-lint--e1.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-12 12:16 UTC · [rp-547-l-bom-lint e1](rp-547-l-bom-lint--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-12 12:16 UTC · [rp-547-l-duplicate-line-locate e1](rp-547-l-duplicate-line-locate--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-12 12:16 UTC · [rp-547-l-final-newline-lint e1](rp-547-l-final-newline-lint--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -42,4 +43,3 @@ So far: 33 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 11 adminis
 - 2026-12-02 16:36 UTC · [rp-547-t-fixprotocol-modifyliquidities-nonreentrant e4](rp-547-t-fixprotocol-modifyliquidities-nonreentrant--e4.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 13:52 UTC · [rp-547-t-fixprotocol-modifyliquidities-nonreentrant e3](rp-547-t-fixprotocol-modifyliquidities-nonreentrant--e3.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 11:26 UTC · [rp-547-t-fixprotocol-modifyliquidities-nonreentrant e2](rp-547-t-fixprotocol-modifyliquidities-nonreentrant--e2.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-02 10:53 UTC · [rp-547-t-gfx950-step-headings-check e9](rp-547-t-gfx950-step-headings-check--e9.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
