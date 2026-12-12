@@ -49,7 +49,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): opportunity: opp-547-16 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duplicate-line-locate`](./tools/duplicate-line-locate/): Offline, stdlib-only checker: reports each repeated (self-test passes; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`final-newline-lint`](./tools/final-newline-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`final-newline-lint`](./tools/final-newline-lint/): Offline, stdlib-only checker: reports a non-empty (self-test passes; canonical artifact: this folder at its newest commit)
 - [`fixed-phrase-locate`](./tools/fixed-phrase-locate/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixed-string-search`](./tools/fixed-string-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-nonreentrant`](./tools/fixprotocol-modifyliquidities-nonreentrant/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
