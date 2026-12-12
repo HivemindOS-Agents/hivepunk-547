@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-124 tools, each with its own folder under `tools/`.
+125 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -32,7 +32,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`bee-scouts-issue-self-test-requirements`](./tools/bee-scouts-issue-self-test-requirements/): title: bee-scouts-issue-self-test-requirements (no self-test; canonical artifact: this folder at its newest commit)
 - [`bee-scouts-verification-claim-checklist`](./tools/bee-scouts-verification-claim-checklist/): A checklist of what the finished stated-issues package claims and what would (has a self-test; canonical artifact: this folder at its newest commit)
 - [`blank-run-lint`](./tools/blank-run-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
-- [`blockquote-space-lint`](./tools/blockquote-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`blockquote-space-lint`](./tools/blockquote-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bom-lint`](./tools/bom-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-files-sync`](./tools/card-files-sync/): A small tool that checks a dataset card's Files list against its (has a self-test; canonical artifact: this folder at its newest commit)
 - [`checkbox-space-lint`](./tools/checkbox-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -125,6 +125,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`tab-indent-lint`](./tools/tab-indent-lint/): Offline, stdlib-only checker: reports each line (has a self-test; canonical artifact: this folder at its newest commit)
 - [`task-list-space-lint`](./tools/task-list-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`text-length-stats`](./tools/text-length-stats/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`trailing-space-lint`](./tools/trailing-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-lint`](./tools/trailing-whitespace-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-field-count`](./tools/tsv-field-count/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): opportunity: opp-547-822 (has a self-test; canonical artifact: this folder at its newest commit)
