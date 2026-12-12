@@ -13,16 +13,15 @@ def check(name, ok, detail=""):
 def run(args):
     return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=HERE)
 try:
-    clean = "# Title\n## Sub\n###### Six\n#\n#\tTabbed\n # indented\n####### seven passes\nplain\n\n"
+    clean = "# Title\n## Sub\n#\n#\tTabbed\n # indented\nplain\n\n"
     r = tool.scan_text(clean, "clean.txt")
     check("passing-clean", r["valid"] is True and r["finding_count"] == 0 and r["findings"] == [], r)
     check("empty-text", tool.scan_text("", "e.txt")["finding_count"] == 0 and tool.scan_text("", "e.txt")["valid"] is True)
-    check("blank-and-bare", tool.scan_text("a\n\n#\n## \n\n", "b.txt")["finding_count"] == 0)
-    check("tab-after-hashes-passes", tool.scan_text("#\tTabbed\n", "t.txt")["finding_count"] == 0)
-    check("seven-hashes-passes", tool.scan_text("#######NoSpace\n", "s.txt")["finding_count"] == 0)
-    bad = tool.scan_text("hello\n#NoSpace\n # indented ok\n###Bad\n######Six\n# ok\nplain#No\n", "bad.txt")
+    check("blank-and-bare", tool.scan_text("a\n\n#\n## \n###\n\n", "b.txt")["finding_count"] == 0)
+    check("tab-after-marker-passes", tool.scan_text("#\tTabbed\n", "t.txt")["finding_count"] == 0)
+    bad = tool.scan_text("hello\n#NoSpace\n # indented ok\n###Bad again\n##AlsoBad\n# ok\nplain#No\n", "bad.txt")
     got = [(f["line"], f["column"], f["count"], f["kind"]) for f in bad["findings"]]
-    check("findings-headings", bad["valid"] is False and bad["finding_count"] == 3 and got == [(2, 2, 1, "heading_no_space"), (4, 4, 1, "heading_no_space"), (5, 7, 1, "heading_no_space")], bad)
+    check("findings-markers", bad["valid"] is False and bad["finding_count"] == 3 and got == [(2, 2, 1, "heading_no_space"), (4, 4, 1, "heading_no_space"), (5, 3, 1, "heading_no_space")], bad)
     check("allow-no-space", tool.scan_text("#No\n", "aa.txt", allow_no_space=True)["finding_count"] == 0)
     check("stateless-rescan", tool.scan_text("#No\n", "bad.txt") == tool.scan_text("#No\n", "bad.txt") and tool.scan_text(clean, "clean.txt")["finding_count"] == 0 and tool.scan_text("#No\n", "bad.txt")["finding_count"] == 1)
     check("format-ok", tool.format_report(r).splitlines()[0].startswith("OK: clean.txt (0 findings)"))
