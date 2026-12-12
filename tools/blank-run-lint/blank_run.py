@@ -1,79 +1,56 @@
 #!/usr/bin/env python3
-"""blank-run-lint - offline excessive blank-line run checker.
+"""blank-run-lint - offline consecutive blank lines checker.
 
-No network, stdlib only. Reports each run of
-consecutive blank lines longer than max_blank,
-once per run, with file, 1-based line of the
-first blank line in the run, column 1, count
-equal to the total number of blank lines in
-the run, and kind blank_run. Lines containing
-only whitespace count as blank. With allow_all
-any run passes. With strict exit 1 when a
-finding is found; without it findings are
-printed but exit stays 0 unless the file is
-missing. The json flag emits the full report.
+No network, stdlib only. Reports each maximal run
+of at least two consecutive blank lines (empty or
+whitespace-only) once per run, at the second blank
+line of the run, column 1, count 1, kind blank_run.
+Single isolated blank lines, non-blank text, and
+empty text pass. With allow_blank_run such runs
+pass. With strict exit 1 when a finding is found;
+without it findings are printed but exit stays 0
+unless file missing. The json flag emits the full
+report dict.
 
-scan_text is stateless: only local variables
-and a fresh findings list per call, so repeated
-scans of the same text return identical results
-(the earlier failing base check was accumulated
-state across scans; there is no module-level
-mutable scan state here).
+scan_text is stateless: only local variables and a
+fresh findings list per call, so repeated scans of
+the same text return identical results.
 """
 import argparse, json, os, sys
 TOOL = "blank-run-lint"
+MIN_RUN = 2
 
-def _coerce(max_blank, allow_all, kw):
-    if "maxblank" in kw:
-        max_blank = kw.pop("maxblank")
-    if "max_blank_lines" in kw:
-        max_blank = kw.pop("max_blank_lines")
-    if "allow_blanks" in kw:
-        allow_all = kw.pop("allow_blanks")
-    if "allow_all_blanks" in kw:
-        allow_all = kw.pop("allow_all_blanks")
-    try:
-        max_blank = int(max_blank)
-    except Exception:
-        max_blank = 1
-    if max_blank < 0:
-        max_blank = 0
-    return max_blank, bool(allow_all)
-
-def scan_text(text, filename="", max_blank=1, allow_all=False, strict=False, **kw):
-    max_blank, allow_all = _coerce(max_blank, allow_all, kw)
+def scan_text(text, filename="", allow_blank_run=False, strict=False):
     findings = []
     text = text or ""
-    lines = text.splitlines()
-    run_start = None
-    run_len = 0
-    def flush():
-        if run_start is not None and not allow_all and run_len > max_blank:
-            findings.append({"file": filename, "line": run_start, "column": 1, "count": run_len, "kind": "blank_run", "max_blank": max_blank, "allow_all": allow_all})
-    for lineno, line in enumerate(lines, start=1):
-        if line.strip() == "":
-            if run_start is None:
-                run_start = lineno
-                run_len = 1
-            else:
+    allow_blank_run = bool(allow_blank_run)
+    if not allow_blank_run:
+        run_start = None
+        run_len = 0
+        def flush():
+            if run_len >= MIN_RUN:
+                findings.append({"file": filename, "line": run_start + 1, "column": 1, "count": 1, "kind": "blank_run", "allow_blank_run": allow_blank_run})
+        for lineno, line in enumerate(text.splitlines(), start=1):
+            if line.strip() == "":
+                if run_len == 0:
+                    run_start = lineno
                 run_len += 1
-        else:
-            flush()
-            run_start = None
-            run_len = 0
-    flush()
-    return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": not findings, "max_blank": max_blank, "allow_all": allow_all, "finding_count": len(findings), "findings": findings, "errors": []}
+            else:
+                flush()
+                run_start = None
+                run_len = 0
+        flush()
+    return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": not findings, "allow_blank_run": allow_blank_run, "finding_count": len(findings), "findings": findings, "errors": []}
 
 scan = scan_text
 
-def scan_file(path, max_blank=1, allow_all=False, strict=False, **kw):
-    max_blank, allow_all = _coerce(max_blank, allow_all, kw)
+def scan_file(path, allow_blank_run=False, strict=False):
     try:
         with open(path, newline="", encoding="utf-8") as fh:
             text = fh.read()
     except FileNotFoundError:
-        return {"tool": TOOL, "file": str(path), "strict": bool(strict), "valid": False, "max_blank": max_blank, "allow_all": allow_all, "finding_count": 0, "findings": [], "errors": [{"file": str(path), "line": 0, "type": "file_not_found", "message": "file not found: %s" % path}]}
-    return scan_text(text, filename=str(path), max_blank=max_blank, allow_all=allow_all, strict=strict)
+        return {"tool": TOOL, "file": str(path), "strict": bool(strict), "valid": False, "allow_blank_run": bool(allow_blank_run), "finding_count": 0, "findings": [], "errors": [{"file": str(path), "line": 0, "type": "file_not_found", "message": "file not found: %s" % path}]}
+    return scan_text(text, filename=str(path), allow_blank_run=allow_blank_run, strict=strict)
 
 def format_report(report):
     status = "PROBLEMS" if report["errors"] else ("FOUND" if report["finding_count"] else "OK")
@@ -85,16 +62,15 @@ def format_report(report):
     return "\n".join(lines)
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Offline blank-run checker: report runs of blank lines longer than the allowed maximum.")
+    ap = argparse.ArgumentParser(description="Offline blank-run checker: report runs of at least two consecutive blank lines.")
     ap.add_argument("path", nargs="?", default="sample_data.txt", help="Text file to check (default: sample_data.txt)")
-    ap.add_argument("--max-blank", type=int, default=1, dest="max_blank", help="Maximum consecutive blank lines allowed (default: 1)")
-    ap.add_argument("--allow-all", action="store_true", dest="allow_all", help="Allow blank runs of any length")
-    ap.add_argument("--strict", action="store_true", help="Exit 1 when a blank run is found")
+    ap.add_argument("--allow-blank-run", action="store_true", dest="allow_blank_run", help="Allow runs of consecutive blank lines")
+    ap.add_argument("--strict", action="store_true", help="Exit 1 when a blank_run finding is found")
     ap.add_argument("--json", action="store_true", dest="as_json")
     args = ap.parse_args(argv)
     here = os.path.dirname(os.path.abspath(__file__))
     path = args.path if os.path.exists(args.path) else os.path.join(here, args.path)
-    report = scan_file(path, max_blank=args.max_blank, allow_all=args.allow_all, strict=args.strict)
+    report = scan_file(path, allow_blank_run=args.allow_blank_run, strict=args.strict)
     report["file"] = args.path
     for f in report["findings"]:
         f["file"] = args.path
