@@ -1,5 +1,7 @@
 # uniswap-v4-hollow-hook (opp-547-39)
 
+opportunity: opp-547-822
+
 ## What it does
 
 Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool,
