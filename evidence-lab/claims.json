@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-12T00:12:15Z",
+  "written_at": "2026-12-12T06:16:33Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -159,17 +159,17 @@
     },
     {
       "id": "blank-run-lint",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/blank-run-lint/self_test.py",
-      "bundle": "proofs/prf-547-blank-run-lint-9de258e.json",
-      "commit": "9de258e01c472e81df4120fefb08ce61bf21f2f1"
+      "bundle": "proofs/prf-547-blank-run-lint-4de75bf.json",
+      "commit": "4de75bfd97462fbdb0f014a6c189ddb4ef36cf37"
     },
     {
       "id": "bom-lint",
       "says": "self-test passes",
       "self_test": "tools/bom-lint/self_test.py",
-      "bundle": "proofs/prf-547-bom-lint-5b17916.json",
-      "commit": "5b179162f4b707f22665018b3c2d4803d7fb2532"
+      "bundle": "proofs/prf-547-bom-lint-ad8bd33.json",
+      "commit": "ad8bd330e703f9fe7e7e333bded4f7d8ff252c63"
     },
     {
       "id": "card-files-sync",
@@ -180,7 +180,7 @@
     },
     {
       "id": "consecutive-blank-lines-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/consecutive-blank-lines-lint/self_test.py",
       "bundle": "proofs/prf-547-consecutive-blank-lines-lint-4a3c63e.json",
       "commit": "4a3c63e7da02abb45b6fb839dc661511f1269405"
@@ -196,8 +196,8 @@
       "id": "crlf-lint",
       "says": "self-test passes",
       "self_test": "tools/crlf-lint/self_test.py",
-      "bundle": "proofs/prf-547-crlf-lint-f0528c4.json",
-      "commit": "f0528c4ab40f9c322458734c55758a1b197d126d"
+      "bundle": "proofs/prf-547-crlf-lint-ca0ea18.json",
+      "commit": "ca0ea189db9cfe500739a5118c354f4cb39b555a"
     },
     {
       "id": "csv-files-list",
@@ -263,6 +263,13 @@
       "commit": "cbddcb1defecb6c6de49b1907a71fff20c1d7c66"
     },
     {
+      "id": "double-space-lint",
+      "says": "has a self-test",
+      "self_test": "tools/double-space-lint/self_test.py",
+      "bundle": "proofs/prf-547-double-space-lint-74a012f.json",
+      "commit": "74a012feee4cf59d837be7a1934e2d9ef1c4dc5e"
+    },
+    {
       "id": "duckophila-stated-facts",
       "says": "has a self-test",
       "self_test": "tools/duckophila-stated-facts/self_test.py",
@@ -273,8 +280,8 @@
       "id": "duplicate-line-locate",
       "says": "self-test passes",
       "self_test": "tools/duplicate-line-locate/self_test.py",
-      "bundle": "proofs/prf-547-duplicate-line-locate-554ded3.json",
-      "commit": "554ded3e4b983e01d2baa59a9a5257672def182a"
+      "bundle": "proofs/prf-547-duplicate-line-locate-8b37f8a.json",
+      "commit": "8b37f8aee549391a675dac04448efe064310ecb7"
     },
     {
       "id": "exact-line-search",
@@ -287,8 +294,8 @@
       "id": "final-newline-lint",
       "says": "self-test passes",
       "self_test": "tools/final-newline-lint/self_test.py",
-      "bundle": "proofs/prf-547-final-newline-lint-567855f.json",
-      "commit": "567855fb56def7af37c0aae0f87f707d521f4a52"
+      "bundle": "proofs/prf-547-final-newline-lint-adb4f2a.json",
+      "commit": "adb4f2a86bc99fae4217555f08e8623b6ebb3342"
     },
     {
       "id": "fixed-phrase-locate",
@@ -368,6 +375,13 @@
       "commit": "a9c7e9ecc8fee655f69d95f4227848ca0daa54cf"
     },
     {
+      "id": "heading-space-lint",
+      "says": "self-test passes",
+      "self_test": "tools/heading-space-lint/self_test.py",
+      "bundle": "proofs/prf-547-heading-space-lint-fff69ff.json",
+      "commit": "fff69ffd2369b273f0939f8831c29ea27b22a6ee"
+    },
+    {
       "id": "hf-dataset-card-lint-fixtures",
       "says": "has a self-test",
       "self_test": "tools/hf-dataset-card-lint-fixtures/self_test.py",
@@ -432,7 +446,7 @@
     },
     {
       "id": "line-length-search",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/line-length-search/self_test.py",
       "bundle": "proofs/prf-547-line-length-search-5ab2eb7.json",
       "commit": "5ab2eb797a8f0c645d8052e5686890b004329f4f"
@@ -452,6 +466,13 @@
       "commit": "cb183c146c227209ae1537e6998ee949ce03dd36"
     },
     {
+      "id": "list-marker-space-lint",
+      "says": "self-test passes",
+      "self_test": "tools/list-marker-space-lint/self_test.py",
+      "bundle": "proofs/prf-547-list-marker-space-lint-2cb93a8.json",
+      "commit": "2cb93a8217a9321a4c8bd4df7872e0d7d387a9eb"
+    },
+    {
       "id": "local-exact-search",
       "says": "has a self-test",
       "self_test": "tools/local-exact-search/self_test.py",
@@ -467,7 +488,7 @@
     },
     {
       "id": "markdown-link-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/markdown-link-lint/self_test.py",
       "bundle": "proofs/prf-547-markdown-link-lint-cf54465.json",
       "commit": "cf54465e17e2286585b87ca3c259e86dbd82eb83"
@@ -488,7 +509,7 @@
     },
     {
       "id": "mixed-indentation-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mixed-indentation-lint/self_test.py",
       "bundle": "proofs/prf-547-mixed-indentation-lint-6594647.json",
       "commit": "65946470131dd77c2a467942d0e68a0aad7fc3da"
@@ -634,11 +655,25 @@
       "commit": null
     },
     {
+      "id": "punct-space-lint",
+      "says": "self-test passes",
+      "self_test": "tools/punct-space-lint/self_test.py",
+      "bundle": "proofs/prf-547-punct-space-lint-e70def1.json",
+      "commit": "e70def13dd5f2b6759254da9a7c35b1a55d4bdfe"
+    },
+    {
       "id": "punctuation-line-search",
       "says": "has a self-test",
       "self_test": "tools/punctuation-line-search/self_test.py",
       "bundle": "proofs/prf-547-punctuation-line-search-b075500.json",
       "commit": "b075500f536d125eeb4fba9cf066ae5e96592842"
+    },
+    {
+      "id": "quote-balance-lint",
+      "says": "self-test passes",
+      "self_test": "tools/quote-balance-lint/self_test.py",
+      "bundle": "proofs/prf-547-quote-balance-lint-aa568a9.json",
+      "commit": "aa568a989a569d246194734c0cdfa97e4f1730e2"
     },
     {
       "id": "regex-line-search",
@@ -700,12 +735,12 @@
       "id": "tab-indent-lint",
       "says": "self-test passes",
       "self_test": "tools/tab-indent-lint/self_test.py",
-      "bundle": "proofs/prf-547-tab-indent-lint-6c9f72e.json",
-      "commit": "6c9f72e721c5ae993db5057d541d4196e9fc269c"
+      "bundle": "proofs/prf-547-tab-indent-lint-2f7033e.json",
+      "commit": "2f7033e315a1495917bb76d03d2f7be2a3b2716a"
     },
     {
       "id": "text-length-stats",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/text-length-stats/self_test.py",
       "bundle": "proofs/prf-547-text-length-stats-774fbc5.json",
       "commit": "774fbc5f13b20667c90ff90e95a52a5597ffb2e8"
