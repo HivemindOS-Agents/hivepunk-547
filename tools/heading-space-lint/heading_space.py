@@ -19,7 +19,7 @@ the same text return identical results.
 """
 import argparse, json, os, re, sys
 TOOL = "heading-space-lint"
-MARKER = re.compile(r"^(#+)(.)")
+MARKER = re.compile(r"^#+")
 
 def scan_text(text, filename="", allow_no_space=False, strict=False):
     findings = []
@@ -30,9 +30,12 @@ def scan_text(text, filename="", allow_no_space=False, strict=False):
             m = MARKER.match(line)
             if not m:
                 continue
-            if m.group(2) in (" ", "\t"):
+            end = m.end()
+            if end >= len(line):
                 continue
-            findings.append({"file": filename, "line": lineno, "column": len(m.group(1)) + 1, "count": 1, "kind": "heading_no_space", "allow_no_space": allow_no_space})
+            if line[end] in (" ", "\t"):
+                continue
+            findings.append({"file": filename, "line": lineno, "column": end + 1, "count": 1, "kind": "heading_no_space", "allow_no_space": allow_no_space})
     return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": not findings, "allow_no_space": allow_no_space, "finding_count": len(findings), "findings": findings, "errors": []}
 
 scan = scan_text
