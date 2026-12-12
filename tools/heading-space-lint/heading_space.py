@@ -17,9 +17,22 @@ scan_text is stateless: only local variables and a
 fresh findings list per call, so repeated scans of
 the same text return identical results.
 """
-import argparse, json, os, re, sys
+import argparse, json, os, sys
 TOOL = "heading-space-lint"
-MARKER = re.compile(r"^#+")
+
+def _marker_end(line):
+    """Return end index of leading '#' run, or None.
+
+    Manual prefix check (no regex backtracking):
+    count '#' chars from column 1. Bare markers are
+    handled by the caller via end-of-line check.
+    A trailing CR (CRLF input read with newline='')
+    is treated as end-of-line, not a following char.
+    """
+    end = 0
+    while end < len(line) and line[end] == "#":
+        end += 1
+    return end if end >= 1 else None
 
 def scan_text(text, filename="", allow_no_space=False, strict=False):
     findings = []
@@ -27,13 +40,19 @@ def scan_text(text, filename="", allow_no_space=False, strict=False):
     allow_no_space = bool(allow_no_space)
     if not allow_no_space:
         for lineno, line in enumerate(text.splitlines(), start=1):
-            m = MARKER.match(line)
-            if not m:
+            end = _marker_end(line)
+            if end is None:
                 continue
-            end = m.end()
-            if end >= len(line):
+            # Bare marker: end of line right after '#' run passes.
+            # Strip a single trailing CR left by splitlines edge
+            # cases / CRLF content so it is not seen as the
+            # following character.
+            rest = line[end:]
+            if rest.endswith("\r"):
+                rest = rest[:-1]
+            if rest == "":
                 continue
-            if line[end] in (" ", "\t"):
+            if rest[0] in (" ", "\t"):
                 continue
             findings.append({"file": filename, "line": lineno, "column": end + 1, "count": 1, "kind": "heading_no_space", "allow_no_space": allow_no_space})
     return {"tool": TOOL, "file": filename, "strict": bool(strict), "valid": not findings, "allow_no_space": allow_no_space, "finding_count": len(findings), "findings": findings, "errors": []}
