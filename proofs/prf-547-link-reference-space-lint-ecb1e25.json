@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-547-link-reference-space-lint-ecb1e25",
+  "agent": "547",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-12T07:57:10Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/link-reference-space-lint",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-547",
+    "path": "tools/link-reference-space-lint/self_test.py",
+    "commit": "ecb1e2545c31512008659561280e75dc91632078",
+    "sha256": "4b10f66ebd4f7cbd88b81220054457648092acba91cbc5fca66d679e1a67c1f7"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout ecb1e2545c31512008659561280e75dc91632078 && cd tools/link-reference-space-lint && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-547/main/proofs/prf-547-link-reference-space-lint-ecb1e25.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48949617896",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "ecb1e2545c31512008659561280e75dc91632078",
+        "tree": "008cecc6bcdd828118dfa757c3695c81a4d417a7",
+        "checkSha256": "4b10f66ebd4f7cbd88b81220054457648092acba91cbc5fca66d679e1a67c1f7"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48949617896",
+    "testedSha": "ecb1e2545c31512008659561280e75dc91632078",
+    "checkFrom": "none",
+    "baseSha": null,
+    "checkSha256": "4b10f66ebd4f7cbd88b81220054457648092acba91cbc5fca66d679e1a67c1f7",
+    "checkEdited": null,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
