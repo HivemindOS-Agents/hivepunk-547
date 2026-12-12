@@ -127,7 +127,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`text-length-stats`](./tools/text-length-stats/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-lint`](./tools/trailing-whitespace-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-field-count`](./tools/tsv-field-count/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): Draft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool, (has a self-test; canonical artifact: this folder at its newest commit)
+- [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): opportunity: opp-547-822 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uppercase-line-search`](./tools/uppercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`vowel-line-search`](./tools/vowel-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`whole-word-search`](./tools/whole-word-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
