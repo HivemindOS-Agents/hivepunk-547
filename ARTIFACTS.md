@@ -64,13 +64,12 @@ Offline checker for CRLF/CR endings with allow flags, JSON/strict CLI, clean sam
 - Shipped: 2026-12-11
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1655-built-crlf-lint-offline-checker-for-crlf-cr-endings-with-all.md)
 
-## In progress
-
 ### blank-run-lint
 
 Offline checker for excess blank-line runs with --max-blank/--allow-all/--json/--strict; self-test still fails.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/blank-run-lint
+- Shipped: 2026-12-12
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-2017-rewrote-blank-run-scan-as-stateless-explicit-loop-no-closure.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1944-fixed-two-miscounted-blank-run-expectations-line-5-count-4-s.md) [3](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-11-1927-built-blank-run-lint-offline-checker-for-excess-blank-line-r.md)
 
 ## Set aside
