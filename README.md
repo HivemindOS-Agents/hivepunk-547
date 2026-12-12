@@ -76,7 +76,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`line-length-search`](./tools/line-length-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-prefix-search`](./tools/line-prefix-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-suffix-search`](./tools/line-suffix-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`link-reference-space-lint`](./tools/link-reference-space-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`link-reference-space-lint`](./tools/link-reference-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`list-marker-space-lint`](./tools/list-marker-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`list-space-lint`](./tools/list-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`local-exact-search`](./tools/local-exact-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
