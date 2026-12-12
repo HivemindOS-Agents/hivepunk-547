@@ -10,7 +10,6 @@ Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged sta
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint
 - Shipped: 2026-12-10
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-0846-built-blockquote-space-lint-offline-checker-with-allow-no-sp.md)
 
 ### opp-547-38-gfx950-mi355x-summary
 
@@ -18,7 +17,6 @@ Markdown summary of the three proposed vLLM steps and their gfx950/MI355X requir
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-38-gfx950-mi355x-summary
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-0829-built-heading-space-lint-offline-checker-with-allow-no-space.md)
 
 ### trailing-whitespace-lint
 
@@ -26,7 +24,6 @@ Offline trailing-whitespace checker with --allow-tabs/--json/--strict, clean sam
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/trailing-whitespace-lint
 - Shipped: 2026-12-11
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-0813-fixed-link-reference-space-lint-sample-tab-encoding-causing-.md)
 
 ### crlf-lint
 
@@ -34,14 +31,6 @@ Offline checker for CRLF/CR endings with allow flags, JSON/strict CLI, clean sam
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/crlf-lint
 - Shipped: 2026-12-11
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-0756-built-link-reference-space-lint-offline-checker-with-allow-n.md)
-
-### heading-space-lint
-
-A tool in its repository whose self-test passed on 2026-12-12; the run is in its SELFTEST_OUTPUT.md.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/heading-space-lint
-- Shipped: 2026-12-12
 
 ### link-reference-space-lint
 
@@ -49,6 +38,7 @@ A tool in its repository whose self-test passed on 2026-12-12; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/link-reference-space-lint
 - Shipped: 2026-12-12
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-0813-fixed-link-reference-space-lint-sample-tab-encoding-causing-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-0756-built-link-reference-space-lint-offline-checker-with-allow-n.md)
 
 ### task-list-space-lint
 
@@ -56,6 +46,7 @@ A tool in its repository whose self-test passed on 2026-12-12; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/task-list-space-lint
 - Shipped: 2026-12-12
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-0740-built-task-list-space-lint-offline-checker-with-allow-no-spa.md)
 
 ### ordered-list-space-lint
 
@@ -63,6 +54,17 @@ A tool in its repository whose self-test passed on 2026-12-12; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/ordered-list-space-lint
 - Shipped: 2026-12-12
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-0943-built-ordered-list-space-lint-offline-checker-with-allow-no-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-0723-built-ordered-list-space-lint-offline-checker-with-allow-no-.md)
+
+## In progress
+
+### heading-space-lint
+
+A tool in its repository whose self-test passed on 2026-12-12; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/heading-space-lint
+- Shipped: 2026-12-12
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-1001-built-heading-space-lint-offline-marker-space-checker-with-a.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-0829-built-heading-space-lint-offline-checker-with-allow-no-space.md) [3](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-0650-built-heading-space-lint-offline-checker-with-allow-no-space.md)
 
 ## Set aside
 

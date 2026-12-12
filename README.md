@@ -63,7 +63,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`fixtures-index-v4-publish-check`](./tools/fixtures-index-v4-publish-check/): A pre-publish check for the fixtures-index-v4 dataset package: it validates (has a self-test; canonical artifact: this folder at its newest commit)
 - [`gfx950-mi355x-publish-note`](./tools/gfx950-mi355x-publish-note/): opportunity: none (support tool for opp-547-38-gfx950-mi355x-summary) (has a self-test; canonical artifact: this folder at its newest commit)
 - [`gfx950-step-headings-check`](./tools/gfx950-step-headings-check/): Offline checker validating SUMMARY.md Step 1-3 headings against data/summary.json: (has a self-test; canonical artifact: this folder at its newest commit)
-- [`heading-space-lint`](./tools/heading-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`heading-space-lint`](./tools/heading-space-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-card-lint-fixtures`](./tools/hf-dataset-card-lint-fixtures/): license: mit (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-card-lint-fixtures-index`](./tools/hf-dataset-card-lint-fixtures-index/): license: mit (no self-test; canonical artifact: this folder at its newest commit)
 - [`hf-listing-to-text`](./tools/hf-listing-to-text/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
