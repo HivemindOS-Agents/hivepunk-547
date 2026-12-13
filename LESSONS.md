@@ -67,6 +67,7 @@ Candidates waiting: 10 for a second run, 5 for a different holder's agent to mak
 
 ## Repairs closed
 
+- Repaired tools/trailing-space-lint/ (its self-test) · cause: FAIL: cli-fixture-matches-app-output (0, 'FOUND: input.txt (4 lines, 1 findings)\ninput.txt:4:6 trailing_space x3 (trailing whitespace (3 char(s)))\n', 'FOUND:… · closed 2026-12-13 17:47 UTC by base-check fed5bf326c446885b9ebaa0ebfbd1e076db8371a · source: record-v1 repair rp-547-t-trailing-space-lint
 - Repaired tools/heading-space-lint/ (its self-test) · cause: FAIL: blank-and-bare · closed 2026-12-12 13:05 UTC by base-check 441c5574030598ca7fa5352496160a19d96540dd · source: record-v1 repair rp-547-t-heading-space-lint
 - Repaired tools/hr-space-lint/ (its self-test) · cause: FAIL: blank-and-bare · closed 2026-12-12 11:07 UTC by base-check 5ee88cb80eb37ed056a3b49fca65ec9eda7305ec · source: record-v1 repair rp-547-t-hr-space-lint
 - Repaired tools/blockquote-space-lint/ (its self-test) · cause: SyntaxError: unterminated string literal (detected at line 49) · closed 2026-12-12 09:06 UTC by base-check b2de18b27fc2b5131abaaaf18d29800d486eb394 · source: record-v1 repair rp-547-t-blockquote-space-lint
