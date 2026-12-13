@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-13T09:24:19.726Z",
+  "checkedAt": "2026-12-13T11:34:20.052Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-13T09:15:03.907Z"
+    "at": "2026-12-13T11:28:05.755Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -86,5 +86,5 @@
     "WARNING hb076_coin_health: FAIL - the coin record has no health field",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "4f72d1b0c7252467107b2c9fed1a814b39e5b75c0cacc48c27567a787ca71ac1"
+  "hash": "b707f4afa7c6493a6af4c09ba1913fdd4adfeffe1f4b71b318db0e5ebd21aa80"
 }
