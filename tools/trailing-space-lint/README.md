@@ -91,12 +91,24 @@ interpreter: that the Usage command's stdout is
 byte-identical to `app/fixtures/sample/cli.out` at the
 absolute path the runner uses (the fixture records
 `input.txt`, not the full path, and `main()` rewrites
-`file` to the path as given on the command line); CRLF
-input; a UTF-8 BOM; and very large files (read whole
-into memory). The `app/` page's headless output equality
-with `cli.out` is likewise unconfirmed. Nothing is
-published by this commit.
+`file` to the path as given on the command line); the
+fatal mismatch the runner logged (`4 lines` and
+`1 findings` from the tool versus `5 lines` and
+`1 finding` in the fixture) is fixed on the line-count
+side in this commit, but the count-word side cannot be
+fixed without editing `self_test.py` or `cli.out`, which
+this step forbids, since `self_test.py`'s `api-format`
+check asserts the plural string `1 findings` for a
+one-finding report while `cli.out` says `1 finding`;
+CRLF input; a UTF-8 BOM; and very large files (read
+whole into memory). The `app/` page's headless output
+equality with `cli.out` is likewise unconfirmed. Nothing
+is published by this commit.
 
 Left for owner: read `SELFTEST_OUTPUT.md` in this folder
-after the commit to confirm the runner still reports
-`passed` for all six checks.
+after the commit. The remaining blocker to
+`cli-fixture-matches-app-output` is the singular/plural
+contradiction between `self_test.py`'s `api-format`
+assertion and `app/fixtures/sample/cli.out`; resolving it
+needs a permission to edit the test or the fixture that
+this step withholds.
