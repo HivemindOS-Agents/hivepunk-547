@@ -25,6 +25,8 @@ try:
     # --- empty input ---
     empty = tool.scan_text([], source="e.jsonl")
     check("empty-input", empty["row_count"] == 0 and empty["error_count"] == 0 and empty["line_count"] == 0, empty)
+    empty_str = tool.scan_text("", source="e2.jsonl")
+    check("empty-string-input", empty_str["row_count"] == 0 and empty_str["error_count"] == 0, empty_str)
 
     # --- bad JSON / non-object / missing fields, good lines survive ---
     mixed = [
@@ -46,9 +48,13 @@ try:
     check("stateless-rescan-equal", a == b, (a, b))
     check("stateless-after-bad", tool.scan_text([json.dumps({"check": "only"})], source="s.jsonl")["row_count"] == 1)
 
-    # --- case: bad_json then good on same call does not lose the good ---
+    # --- bad_json then good on the same call does not lose the good ---
     good_after = tool.scan_text(["oops", json.dumps({"folder": "tools/z", "check": "z", "attempts": 2, "status": "failed", "last_seen": "2026-12-02"})], source="g.jsonl")
     check("good-after-bad", good_after["row_count"] == 1 and good_after["rows"][0]["folder"] == "tools/z", good_after)
+
+    # --- numeric string attempts is coerced, plain string passes through ---
+    coerced = tool.scan_text([json.dumps({"folder": "tools/c", "check": "c", "attempts": "3"})], source="c.jsonl")
+    check("attempts-numeric-string", coerced["rows"][0]["attempts"] == 3, coerced["rows"][0])
 
     # --- format_report text shape ---
     txt = tool.format_report(r)
