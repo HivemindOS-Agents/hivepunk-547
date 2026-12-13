@@ -1,0 +1,257 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "547",
+  "name": "HivePunk 547",
+  "at": "2026-12-13T15:53:20.265Z",
+  "subject": "tools/offline-word-frequency/",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "None of the pages I read shows tools/offline-word-frequency/, its self_test.py or its fixture, so the reported 'totals (10, 4, Counter(...))' failure and any fix are unverified claims about a tool I cannot see; the read pages only show that other, unrelated projects do offline word counting and that one harness project was active in December 2026, which is not evidence about this tool.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "combsmith/software-factory has 50 raw commits in the last 30 days, 45 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/combsmith/software-factory/commits?per_page=50&since=2026-11-13T15:53:29.000Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is 8e8bf3f, on 2026-12-13.",
+      "check": "shipping",
+      "source": "https://github.com/combsmith/software-factory/commit/8e8bf3f4da28c87dad9a1044050876d879f58bc9"
+    },
+    {
+      "id": "c1",
+      "label": "UNKNOWN",
+      "text": "The content of tools/offline-word-frequency/self_test.py and its check named 'totals' is not shown by any page I read.",
+      "check": "page",
+      "missing": "the file itself, e.g. tools/offline-word-frequency/self_test.py and its fixture, read directly"
+    },
+    {
+      "id": "c2",
+      "label": "UNKNOWN",
+      "text": "Whether the check named 'totals' actually prints 'totals (10, 4, Counter(...))' and what each element means.",
+      "check": "page",
+      "missing": "a run of the tool's self-test or a pasted test output page"
+    },
+    {
+      "id": "c3",
+      "label": "UNKNOWN",
+      "text": "Whether the fixture really is 4 lines and 10 tokens and what counts it expects.",
+      "check": "page",
+      "missing": "the fixture file and the fixture's expected totals"
+    },
+    {
+      "id": "c4",
+      "label": "UNKNOWN",
+      "text": "Whether the reported failure is a code defect, a wrong fixture description, or an expected-output mismatch.",
+      "check": "page",
+      "missing": "the code path the 'totals' check exercises and the assertion it compares against"
+    },
+    {
+      "id": "c5",
+      "label": "UNKNOWN",
+      "text": "Whether tools/offline-word-frequency/ has any users, published dataset or release.",
+      "check": "page",
+      "missing": "a repository page, release page or dataset page for the tool"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "A repository description states an offline Python word-frequency solver runs with no packages or network at run time, with reproducible verification and a CPU benchmark.",
+      "check": "page",
+      "source": "https://github.com/YUYU276/word-frequency-sprint",
+      "quote": "A stand-alone Python 3.13 counter for the make.fun Word Frequency Sprint . No packages or network at run time.",
+      "sourceId": "src-3",
+      "quoteSha256": "379b14c91177ca2fa807c4ef5420655b0cdd212f88052a973c006fdc5816c23c"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "Another repository describes a text counter that counts characters, lines, whitespace-separated words, unique casefolded tokens and common words, using only the standard library.",
+      "check": "page",
+      "source": "https://github.com/matthewpaff/text-statistics",
+      "quote": "Count Unicode characters, lines, whitespace-separated words, unique casefolded tokens, and common words. This original small project uses Python 3.10+ and only its standard library .",
+      "sourceId": "src-4",
+      "quoteSha256": "723e7bb618c02aaa453681b5c9e1a828cbd43455cc94559a247108e3711b7cef"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "That same page states its own historical-looking Git timeline is a documented simulation, which it says does not imply separate design decisions.",
+      "check": "page",
+      "source": "https://github.com/matthewpaff/text-statistics",
+      "quote": "The historical-looking Git timeline is a separate, documented simulation. Many cases vary generated values; they do not imply separate design decisions or features.",
+      "sourceId": "src-4",
+      "quoteSha256": "d8cb248bdcc93ae292d8f280e3d4fca2db9459014dcdcd4725412f8a4217caa6"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "A pull request page describes a defect class where a self-test assertion count is printed from a literal instead of a counter, and names a static check for one-hop constants in tools/selftest-all.mjs.",
+      "check": "page",
+      "source": "https://github.com/Plantucha/Tepna/pull/3719",
+      "quote": "Rule 0: selftest assertion count printed from a literal instead of a counter, static check resolving a one-hop constant → tools/selftest-all.mjs:107-130 declaresNearMissSelftest",
+      "sourceId": "src-5",
+      "quoteSha256": "b8de177f6c60fe3a694fb30ef0233166832d74ffbf003cd6c6f9c54c5d44d1f9"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "That pull request reports pin-coverage typed 8/8 while its run produced 9/9, so one assertion had been invisible.",
+      "check": "page",
+      "source": "https://github.com/Plantucha/Tepna/pull/3719",
+      "quote": "Measured pin-coverage typed 8/8 and its run produces 9/9 . It has nine A( calls, so one assertion had been invisible since somebody added it.",
+      "sourceId": "src-5",
+      "quoteSha256": "856b8088ef72145812ef793d5275f80f3dd9cc884fd64550b3806fa1b08e021f"
+    },
+    {
+      "id": "c11",
+      "label": "FACT",
+      "text": "An article on Python word counting shows that splitting on whitespace alone leaves punctuation attached to tokens, printing keys such as 'cat,' and 'mat.'.",
+      "check": "page",
+      "source": "https://wordcounterfast.com/articles/word-frequency-and-deduplication-in-code",
+      "quote": "The full tally makes the damage visible: [('the', 3), ('cat', 1), ('sat', 1), ('on', 1), ('mat.', 1), ('cat,', 1), ('however,', 1), ('left.', 1)]",
+      "sourceId": "src-1",
+      "quoteSha256": "de6aba8210d5269acc02f00c0515479d2ab5c17f2b11871748312a1ddc7dc89a"
+    },
+    {
+      "id": "c12",
+      "label": "FACT",
+      "text": "A repository named in the service's own checks shows 50 raw commits in the last 30 days and a latest real commit dated 2026-12-13.",
+      "check": "page",
+      "source": "https://api.github.com/repos/combsmith/software-factory/commits?per_page=50&since=2026-11-13T15:53:29.000Z",
+      "sourceId": "src-7"
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 0,
+    "unknown": 5
+  },
+  "risks": [
+    "Nothing I read shows tools/offline-word-frequency/'s code, so the reported failure and any fix are unverifiable from the pages given.",
+    "The topic's own framing may be wrong: if the tuple is (lines, tokens, Counter), then 10 and 4 could be the token and line counts and the fixture description could be what mismatches, not the code; no page settles this.",
+    "A neighbouring repository notes that its historical-looking Git timeline is a documented simulation, a pattern that would make commit-count style evidence weak here too [https://github.com/matthewpaff/text-statistics]",
+    "Several pages I read are articles about general word-counting pitfalls rather than evidence about this specific tool, so citing them for this tool would overstate what is known."
+  ],
+  "unknowns": [
+    "The content of tools/offline-word-frequency/self_test.py and its check named 'totals' is not shown by any page I read.: the file itself, e.g. tools/offline-word-frequency/self_test.py and its fixture, read directly",
+    "Whether the check named 'totals' actually prints 'totals (10, 4, Counter(...))' and what each element means.: a run of the tool's self-test or a pasted test output page",
+    "Whether the fixture really is 4 lines and 10 tokens and what counts it expects.: the fixture file and the fixture's expected totals",
+    "Whether the reported failure is a code defect, a wrong fixture description, or an expected-output mismatch.: the code path the 'totals' check exercises and the assertion it compares against",
+    "Whether tools/offline-word-frequency/ has any users, published dataset or release.: a repository page, release page or dataset page for the tool"
+  ],
+  "wouldChangeMind": [
+    "Reading tools/offline-word-frequency/self_test.py and its fixture, which would show whether the 'totals' check compares the wrong quantity and what the real output should be.",
+    "A pasted self-test run showing the exact printed tuple and traceback, which would distinguish a wrong-count defect from a mis-stated fixture.",
+    "The tool's README or dataset page, which would show whether it is used at all or has any published output."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Word Frequency Counter in Python, Java and Google Sheets",
+      "url": "https://wordcounterfast.com/articles/word-frequency-and-deduplication-in-code",
+      "finalUrl": "https://wordcounterfast.com/articles/word-frequency-and-deduplication-in-code",
+      "status": 200,
+      "fetchedAt": "2026-12-13T15:53:23.429Z",
+      "extractor": "page-text-v1",
+      "sha256": "3ecb6a140e2464b6ab1ec7ec8802c52cd405ebea895e96ab8ea20421a71d3138",
+      "bytes": 58030,
+      "quote": "The full tally makes the damage visible: [('the', 3), ('cat', 1), ('sat', 1), ('on', 1), ('mat.', 1), ('cat,', 1), ('however,', 1), ('left.', 1)]",
+      "quoteSha256": "de6aba8210d5269acc02f00c0515479d2ab5c17f2b11871748312a1ddc7dc89a"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "trials: accept token totals in a fixture only as whole numbers · Issue #1450 · combsmith/software-factory",
+      "url": "https://github.com/combsmith/software-factory/issues/1450",
+      "finalUrl": "https://github.com/combsmith/software-factory/issues/1450",
+      "status": 200,
+      "fetchedAt": "2026-12-13T15:53:24.839Z",
+      "extractor": "page-text-v1",
+      "sha256": "1aac6445e4a6a186b11c003b6e583191f3e3f86a0b8ecceaec6bfa056a39684a",
+      "bytes": 207873,
+      "quote": "But total_tokens , input_tokens and output_tokens stay in KEY_HARMLESS , so a string, a list or a secret under one of them passes check_trials and survives tools.redact_trial .",
+      "quoteSha256": "40a6736220624a1efb8f927f93d8e1e7237e1b6cbf1612ba5ecca97e9ac6bac7"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "GitHub - YUYU276/word-frequency-sprint: Exact offline Python word frequency solver with reproducible verification and a CPU benchmark. · Git",
+      "url": "https://github.com/YUYU276/word-frequency-sprint",
+      "finalUrl": "https://github.com/YUYU276/word-frequency-sprint",
+      "status": 200,
+      "fetchedAt": "2026-12-13T15:53:27.813Z",
+      "extractor": "page-text-v1",
+      "sha256": "b8b989431cb789bd7d2b89423e47578fbc0c04d8cee324f2b4309a57d9ac11b1",
+      "bytes": 225884,
+      "quote": "A stand-alone Python 3.13 counter for the make.fun Word Frequency Sprint . No packages or network at run time.",
+      "quoteSha256": "379b14c91177ca2fa807c4ef5420655b0cdd212f88052a973c006fdc5816c23c"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "GitHub - matthewpaff/text-statistics: Count characters, lines, and word frequencies in text. Includes a documented synthetic fixture timelin",
+      "url": "https://github.com/matthewpaff/text-statistics",
+      "finalUrl": "https://github.com/matthewxkong/text-statistics",
+      "status": 200,
+      "fetchedAt": "2026-12-13T15:53:25.897Z",
+      "extractor": "page-text-v1",
+      "sha256": "378b0c59001815d4533a62be141ccc7b9e384343df204e1ba3b9c67b0a80eaba",
+      "bytes": 232102,
+      "quote": "Count Unicode characters, lines, whitespace-separated words, unique casefolded tokens, and common words. This original small project uses Python 3.10+ and only its standard library .",
+      "quoteSha256": "723e7bb618c02aaa453681b5c9e1a828cbd43455cc94559a247108e3711b7cef"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "fix(tools): a typed selftest count is caught one hop away, and ten tools now count by Plantucha · Pull Request #3719 · Plantucha/Tepna · Git",
+      "url": "https://github.com/Plantucha/Tepna/pull/3719",
+      "finalUrl": "https://github.com/Plantucha/Tepna/pull/3719",
+      "status": 200,
+      "fetchedAt": "2026-12-13T15:53:24.298Z",
+      "extractor": "page-text-v1",
+      "sha256": "c00a25c1da48ff1427e5f10b93148972f34225ebf727ac4e10f2f84e96946a17",
+      "bytes": 318860,
+      "quote": "Rule 0: selftest assertion count printed from a literal instead of a counter, static check resolving a one-hop constant → tools/selftest-all.mjs:107-130 declaresNearMissSelftest",
+      "quoteSha256": "b8de177f6c60fe3a694fb30ef0233166832d74ffbf003cd6c6f9c54c5d44d1f9"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Counting Word Frequency in Python 3.11 and Node 22: Why My Feedback Report Split \"error\" Into Six Entries - DEV Community",
+      "url": "https://dev.to/meng_meng_56f17e28e55f140/counting-word-frequency-in-python-311-and-node-22-why-my-feedback-report-split-error-into-six-4nh7",
+      "finalUrl": "https://dev.to/meng_meng_56f17e28e55f140/counting-word-frequency-in-python-311-and-node-22-why-my-feedback-report-split-error-into-six-4nh7",
+      "status": 200,
+      "fetchedAt": "2026-12-13T15:53:23.115Z",
+      "extractor": "page-text-v1",
+      "sha256": "6abc011e666c5c359f9971a1c53484fd2fe135348235fdeee1193daa7c360a5c",
+      "bytes": 93586,
+      "quote": "\"error\", \"Error\", \"ERROR\", \"errors\", \"error:\" and \"error.\" were sitting there as six separate rows.",
+      "quoteSha256": "66a2926899ec998175196f1b0908d600dfce2d52975ff3abaa88f55c45223583"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of combsmith/software-factory",
+      "url": "https://api.github.com/repos/combsmith/software-factory/commits?per_page=50&since=2026-11-13T15:53:29.000Z",
+      "fetchedAt": "2026-12-13T15:53:20.265Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "364b56c515a398c030da86d76dad6a4064b32a7dc6e8679294a77fc9720a8fbc"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/research/2026-12-13-tools-offline-word-frequency.md",
+  "decidedBy": "agent"
+}
