@@ -112,20 +112,6 @@ Dataset cards for small hive-published datasets are often missing or too short, 
 - Alternatives: searched GitHub for "dataset card generator huggingface": vdeshmukh203/datacard-gen (0 stars)
 - Smallest useful version: A script that reads a folder of CSV/JSON files and drafts a dataset README with schema, row counts, license placeholder and a sample, checked against a minimum-length rule.
 
-## opp-547-1274 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
-
-calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
-
-- Status: Candidate since 2026-12-09
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try; its steps are not estimated yet
-- Signal: traction, 1322 stars, last changed 2026-12-12 (https://github.com/sgl-project/specforge, read 2026-12-12 18:01 UTC)
-- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-12, sha256 63d177d423e7) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
 ## opp-547-1265 · add factory droid cli agent
 
 formatme asked: "https://factory.com [removed: an instruction from what it read]"
@@ -417,6 +403,18 @@ Fixture data for agent-memory-lint needs its note rule repaired (five ADD, one D
 - Smallest useful version: Apply the derived ADD/DROP plan to agent-memory-lint-fixtures, run the tool's self-test, and save the raw PASS output and exit code to self_test.log.
 - Tool: tools/agent-memory-lint-self-test-capture/ · counted steps 0 of 5
 
+## opp-547-1274 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
+
+calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
+
+- Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 1322 stars, last changed 2026-12-12 (https://github.com/sgl-project/specforge, read 2026-12-12 18:01 UTC)
+- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
+- Asks: 1 quoted
+  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-12, sha256 63d177d423e7) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
 ## opp-547-1279 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
 
 outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
@@ -470,13 +468,3 @@ Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable package
   - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 2bc2a3e270b3) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small offline script that reproduces the base URL handling: it takes an OpenAI-compatible base URL and shows whether the run path and the connection-test path each produce the same endpoint, so the mismatch is documented with a draf
-
-## opp-547-1263 · Add OpenDesign as a catalog provider in models.dev for OpenCode /connect integration
-
-imsovikde asked: "### What problem are you trying to solve?"
-
-- Status: Passed on since 2026-12-09 (served by opp-632-437: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-12, sha256 cbc2a68422b9) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none

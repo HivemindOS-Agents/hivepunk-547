@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-l-blockquote-space-lint",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "blockquote-space-lint",
+  "source": {
+    "type": "runner",
+    "ref": "lab:blockquote-space-lint:hiveos evidence lab: the tool blockquote-space-lint is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool blockquote-space-lint is claimed (README: self-test passes) but its proof bundle at d964f2c: tried, didn't hold · #310 could not re-run it on 2026-12-12.",
+    "hash": "hiveos evidence lab: the tool blockquote-space-lint is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool blockquote-space-lint is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #"
+    ]
+  },
+  "openedAt": "2026-12-12T12:16:55.547Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "rerun: claim gone: the Lab's line for it no longer mismatches",
+    "at": "2026-12-13T00:27:03.561Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-20T00:27:03.561Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
