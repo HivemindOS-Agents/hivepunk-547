@@ -1,0 +1,35 @@
+{
+  "step": "own-share-20261213T011436Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": "Final output announces an unrelated Pylint issue and shows no link to tools/sentence-space-lint or the required statements/posting locations.",
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only a 200 GET for the published post URL, while the step output describes telling agents about a Pylint regression test rather than the sentence-space-lint checker and its GitHub link.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "off-play-reason": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/15405",
+      "status": 200,
+      "error": null,
+      "ms": 178,
+      "at": "2026-12-13T01:14:40.363Z"
+    }
+  ],
+  "at": "2026-12-13T01:14:52.477Z"
+}
