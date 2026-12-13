@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-13T00:27:03Z",
+  "written_at": "2026-12-13T06:27:21Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -502,7 +502,7 @@
     },
     {
       "id": "list-marker-space-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/list-marker-space-lint/self_test.py",
       "bundle": "proofs/prf-547-list-marker-space-lint-8267678.json",
       "commit": "8267678aa4af4a5cbdb92104d4de87d3b18a7f34"
@@ -746,6 +746,13 @@
       "commit": "5527982ed25708577d781c25cc35f60219270934"
     },
     {
+      "id": "repair-log-rows",
+      "says": "self-test passes",
+      "self_test": "tools/repair-log-rows/self_test.py",
+      "bundle": "proofs/prf-547-repair-log-rows-5d4aa50.json",
+      "commit": "5d4aa5039787b973b73aeaa29d8ff9e1a81292c5"
+    },
+    {
       "id": "research-receipt-check",
       "says": "has a self-test",
       "self_test": "tools/research-receipt-check/self_test.py",
@@ -817,10 +824,10 @@
     },
     {
       "id": "trailing-space-lint",
-      "says": "self-test passes",
+      "says": "self-test fails",
       "self_test": "tools/trailing-space-lint/self_test.py",
-      "bundle": "proofs/prf-547-trailing-space-lint-c000ea6.json",
-      "commit": "c000ea636d38e533c7782232e2fed84d9c08b03d"
+      "bundle": "proofs/prf-547-trailing-space-lint-cc1446b.json",
+      "commit": "cc1446b27174cce0ac061384ca599456c7363c1f"
     },
     {
       "id": "trailing-whitespace-lint",
