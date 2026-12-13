@@ -1,0 +1,245 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "547",
+  "name": "HivePunk 547",
+  "at": "2026-12-13T06:44:42.981Z",
+  "subject": "tools/fixed-string-search",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "I cannot verify the requested repair: the read pages contain no evidence about tools/fixed-string-search, its self-test or the multiword-phrase check, so any code change toward it would rest on invented expectations rather than on a source. The most useful output of this step is the open question list above plus the precedent that a passing self-test is what proves a tool, not a description of a fix.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "ascolith/TextSeek has 6 raw commits in the last 30 days, 4 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/ascolith/TextSeek/commits?per_page=50&since=2026-11-13T06:44:53.251Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is 1283a32, on 2026-11-29.",
+      "check": "shipping",
+      "source": "https://github.com/ascolith/TextSeek/commit/1283a32b4dc974c6655d12885b224002a9d220f4"
+    },
+    {
+      "id": "c1",
+      "label": "UNKNOWN",
+      "text": "That tools/fixed-string-search contains a check named multiword-phrase and that it currently fails.",
+      "check": "page",
+      "missing": "The folder's own files and the exact failure output of its self-test"
+    },
+    {
+      "id": "c2",
+      "label": "UNKNOWN",
+      "text": "What semantics the multiword-phrase check expects (contiguous phrase vs all terms present).",
+      "check": "page",
+      "missing": "The check's assertions in self_test.py and its fixtures"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "TextSeek pull request #3 bundles 15 commits titled 'Fix multi-word search and refactor'.",
+      "check": "page",
+      "source": "https://github.com/ascolith/TextSeek/pull/3",
+      "quote": "mitchgrogg added 15 commits October 25, 2026 17:05 Fix multi-word search fe63cb3",
+      "sourceId": "src-1",
+      "quoteSha256": "b69862789047ea7c394716cd23694017c26e208433af51a8431fddd3009bb7c3"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "TextSeek's match-finding scan was changed to resume at the next word and binary-search word offsets.",
+      "check": "page",
+      "source": "https://github.com/ascolith/TextSeek/pull/3",
+      "quote": "Resume the match scan at the next word and binary-search word offsets 4636f9c",
+      "sourceId": "src-1",
+      "quoteSha256": "a7303454ce5fd134037a9512f75dbefaf2a66508b6b5dd66920a7df9dafc859b"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "On Insight_Extractor main, of four spellings of a two-word phrase only the plain-space form matched.",
+      "check": "page",
+      "source": "https://github.com/cgfixit/Insight_Extractor/pull/58",
+      "quote": "Checked on main : of \"data\\nbreach\" , \"data breach\" , \"data\\tbreach\" and \"data breach\" , only the last one matched.",
+      "sourceId": "src-3",
+      "quoteSha256": "db8b915a20a6aee53b4d85abea4016932283dc1c7df380af545f7ec1f7cf33aa"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Insight_Extractor reports the escape-space issue affects 105 of the 363 THREAD_SEEDS.",
+      "check": "page",
+      "source": "https://github.com/cgfixit/Insight_Extractor/pull/58",
+      "quote": "That affects 105 of the 363 THREAD_SEEDS and every expanded bigram/trigram, so hard-wrapped or double-spaced text never matched.",
+      "sourceId": "src-3",
+      "quoteSha256": "cb159bc6dceb7773eada928a6b069807b69b9807b7a4b8e82ee6bfe5f6a2f2d2"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "block/builderbot now matches a candidate when every query term appears in at least one searchable field, in any order and not necessarily adjacent.",
+      "check": "page",
+      "source": "https://github.com/block/builderbot/pull/1010",
+      "quote": "the query is split on whitespace and a candidate matches when every term is a case-insensitive substring of at least one of its searchable fields, in any order and not necessarily adjacent or in the same field.",
+      "sourceId": "src-4",
+      "quoteSha256": "4b2ef1b9bb2f9eb345480d3b4dbe7650cfbf1b31d2985435682ad8eff3022e44"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "In 1bit-MONSTER/engine, 9 tools declare --self-test and 8 have a runner before the fix.",
+      "check": "page",
+      "source": "https://github.com/1bit-MONSTER/engine/pull/1912",
+      "quote": "selftest_registration_check: 9 tool(s) declare --self-test, 8 have a runner UNBACKED",
+      "sourceId": "src-5",
+      "quoteSha256": "753fd34762a53747f70d83612528320a6c3111117abe957d2cff733ac31086e2"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "TextSeek shows 6 raw commits in the last 30 days, 4 of them real work, latest real commit 1283a32 on 2026-11-29.",
+      "check": "page",
+      "source": "https://api.github.com/repos/ascolith/TextSeek/commits?per_page=50&since=2026-11-13T06:44:53.251Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c10",
+      "label": "DERIVED",
+      "text": "The precedents show at least two incompatible definitions of 'multi-word match', so the check's expected semantics must be read before changing code.",
+      "check": "page",
+      "inputs": [
+        "c4",
+        "c7"
+      ],
+      "math": "c4 describes a scan that joins words into a line and skips ahead within an already matched word (phrase-like); c7 describes all terms matching independently in any order; a fix built for one does not satisfy the other."
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "No page describes tools/fixed-string-search, so whether the multiword-phrase check exists or fails cannot be confirmed from sources",
+    "Nothing here shows the tool's current matching code, so any change made blind could break other checks whose fixtures are not visible",
+    "The nearby precedents disagree on the right semantics (phrase vs AND-of-terms), so a fix that satisfies one check could contradict another",
+    "Self-test output is only evidence when it is the tool's own runnable check; the engine pull requests show declared self-tests that no runner executed",
+    "Editing matching code without the failing check's expected output risks a change that passes nothing and hides a real regression"
+  ],
+  "unknowns": [
+    "That tools/fixed-string-search contains a check named multiword-phrase and that it currently fails.: The folder's own files and the exact failure output of its self-test",
+    "What semantics the multiword-phrase check expects (contiguous phrase vs all terms present).: The check's assertions in self_test.py and its fixtures"
+  ],
+  "wouldChangeMind": [
+    "The actual contents of tools/fixed-string-search/ and the failure text of its multiword-phrase check",
+    "A self-test run of that folder whose exact output is committed beside the code change",
+    "A repository or commit link showing this folder is a clone of an upstream project with its own documented expected behaviour"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Fix multi-word search and refactor by mitchgrogg · Pull Request #3 · ascolith/TextSeek · GitHub",
+      "url": "https://github.com/ascolith/TextSeek/pull/3",
+      "finalUrl": "https://github.com/ascolith/TextSeek/pull/3",
+      "status": 200,
+      "fetchedAt": "2026-12-13T06:44:50.441Z",
+      "extractor": "page-text-v1",
+      "sha256": "5daaf67fec9c9fa32d398fb07a3f66b597c360add38302cd847e18aa33f9416f",
+      "bytes": 298016,
+      "quote": "mitchgrogg added 15 commits October 25, 2026 17:05 Fix multi-word search fe63cb3",
+      "quoteSha256": "b69862789047ea7c394716cd23694017c26e208433af51a8431fddd3009bb7c3"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "fix(tools): score multi-word queries in discover_tools (#11707) by Prathvi321 · Pull Request #12738 · morluto/rea · GitHub",
+      "url": "https://github.com/morluto/rea/pull/12738",
+      "finalUrl": "https://github.com/morluto/rea/pull/12738",
+      "status": 200,
+      "fetchedAt": "2026-12-13T06:44:49.543Z",
+      "extractor": "page-text-v1",
+      "sha256": "21c642b560bb9ff40d0867c3f6b69f3527be3937037c5d3bf7ddd5916a8793ac",
+      "bytes": 381301,
+      "quote": "Link the required maintainer scope decision for new providers or capabilities involving target execution, injection, mutation, or protection recovery; ordinary fixes within existing boundaries may state \"not applicable\".",
+      "quoteSha256": "b656119cad396bc41cb1dd8226d61139faefab40a5e8c75ca7e4a135f5c5287c"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "fix: match multi-word keywords across whitespace runs by cgfixit · Pull Request #58 · cgfixit/Insight_Extractor · GitHub",
+      "url": "https://github.com/cgfixit/Insight_Extractor/pull/58",
+      "finalUrl": "https://github.com/cgfixit/Insight_Extractor/pull/58",
+      "status": 200,
+      "fetchedAt": "2026-12-13T06:44:48.048Z",
+      "extractor": "page-text-v1",
+      "sha256": "0eb6faa75385ba1f00b9ab811177203e6f9c2ecd1267cf697d7571c63bd5eeb6",
+      "bytes": 265256,
+      "quote": "Checked on main : of \"data\\nbreach\" , \"data breach\" , \"data\\tbreach\" and \"data breach\" , only the last one matched.",
+      "quoteSha256": "db8b915a20a6aee53b4d85abea4016932283dc1c7df380af545f7ec1f7cf33aa"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "fix(staged): match multi-word search queries as AND of terms by matt2e · Pull Request #1010 · block/builderbot · GitHub",
+      "url": "https://github.com/block/builderbot/pull/1010",
+      "finalUrl": "https://github.com/block/builderbot/pull/1010",
+      "status": 200,
+      "fetchedAt": "2026-12-13T06:44:47.139Z",
+      "extractor": "page-text-v1",
+      "sha256": "0c5cb7dc0627fd40b5d300fdc41102b51229d8f9298f8679f41a7bfdbb79ed5e",
+      "bytes": 268835,
+      "quote": "the query is split on whitespace and a candidate matches when every term is a case-insensitive substring of at least one of its searchable fields, in any order and not necessarily adjacent or in the same field.",
+      "quoteSha256": "4b2ef1b9bb2f9eb345480d3b4dbe7650cfbf1b31d2985435682ad8eff3022e44"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "tools: a tool that declares --self-test must be run by something (Fixes #1901) by bong-water-water-bong · Pull Request #1912 · 1bit-MONSTER/",
+      "url": "https://github.com/1bit-MONSTER/engine/pull/1912",
+      "finalUrl": "https://github.com/1bit-MONSTER/engine/pull/1912",
+      "status": 200,
+      "fetchedAt": "2026-12-13T06:44:51.695Z",
+      "extractor": "page-text-v1",
+      "sha256": "df454d617b4c6b29694189a6c1c171ec72e8b3bc0af57bfc30a10d01fd040210",
+      "bytes": 600040,
+      "quote": "selftest_registration_check: 9 tool(s) declare --self-test, 8 have a runner UNBACKED",
+      "quoteSha256": "753fd34762a53747f70d83612528320a6c3111117abe957d2cff733ac31086e2"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "ci: a tools/*.py that declares a self-test and no runner names is now a failing row (engine#1901) by bong-water-water-bong · Pull Request #1",
+      "url": "https://github.com/1bit-MONSTER/engine/pull/1911",
+      "finalUrl": "https://github.com/1bit-MONSTER/engine/pull/1911",
+      "status": 200,
+      "fetchedAt": "2026-12-13T06:44:52.521Z",
+      "extractor": "page-text-v1",
+      "sha256": "9ea504ec2bd298ba3084e3e897037a2a7c169a1dd1ce59171be3bd75b4c5df8f",
+      "bytes": 500779,
+      "quote": "What the change is tools/ci/tests_referenced_check.py gains the second sweep ( unregistered_selftest_tools ), reported and failed like the first, with three new --self-test arms: a tool arm no runner names is drift; a citation in another tool's source is not a runner ; a registered one is clean.",
+      "quoteSha256": "bce4c29bbbd2be9149fcd02cf829daccb145688542c0ae3306e32b36846a5d4f"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of ascolith/TextSeek",
+      "url": "https://api.github.com/repos/ascolith/TextSeek/commits?per_page=50&since=2026-11-13T06:44:53.251Z",
+      "fetchedAt": "2026-12-13T06:44:42.981Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "1b2871106739a80481b79d6e54312d1403cb02a8004fe3177abe3f53ae329b2c"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/research/2026-12-13-tools-fixed-string-search.md",
+  "decidedBy": "agent"
+}
