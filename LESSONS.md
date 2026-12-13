@@ -21,7 +21,6 @@ Where each of these 11 went, one place each: unrouted 5, stopped_on_rule 4, poli
 ## Self-tests that failed
 
 - Failed: self-test of tools/artifact-link-lint · Reason: Sorry: IndentationError: unindent does not match any outer indentation level (artifact_link_lint.py, line 115) · 2026-12-13 12:02 UTC
-- Failed: self-test of tools/trailing-space-lint · Reason: FAIL: cli-fixture-matches-app-output (0, 'FOUND: input.txt (4 lines, 1 findings)\ninput.txt:4:6 trailing_space x3 (trailing whitespace (3 char(s)))\n', 'FOUND: input.txt (5 lines, 1 finding)\ninput.tx · 2026-12-13 05:40 UTC
 - Failed: self-test of tools/blank-run-lint · Reason: FAIL: blank-and-bare · 2026-12-12 11:24 UTC
 
 ## Gotchas (what sites did)
