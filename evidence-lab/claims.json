@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-13T12:32:50Z",
+  "written_at": "2026-12-13T18:35:57Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -824,10 +824,10 @@
     },
     {
       "id": "trailing-space-lint",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/trailing-space-lint/self_test.py",
-      "bundle": "proofs/prf-547-trailing-space-lint-cc1446b.json",
-      "commit": "cc1446b27174cce0ac061384ca599456c7363c1f"
+      "bundle": "proofs/prf-547-trailing-space-lint-cf6b3c5.json",
+      "commit": "cf6b3c59a96c3787fbb9d5789c33693510b2e8be"
     },
     {
       "id": "trailing-whitespace-lint",
