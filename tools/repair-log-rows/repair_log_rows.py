@@ -14,6 +14,10 @@ flagged duplicate. Missing fields default: folder "", check "", attempts 0,
 status "unknown", last_seen None. A missing input file exits 1 with a
 file_not_found error. With --strict, any bad line or duplicate exits 1.
 Scans are stateless: scan_text/scan_file build a fresh report each call.
+
+scan_text(text_or_lines, source="", strict=False) returns the report dict
+(tool, source, strict, line_count, row_count, error_count, rows, errors);
+parse_lines is the internal tuple builder (rows, errors, line_count).
 """
 import argparse, json, os, sys
 
@@ -51,6 +55,7 @@ def _cross_link(rows):
     return rows
 
 def parse_lines(lines, source=""):
+    """Internal builder: returns (rows, errors, line_count)."""
     rows, errors, line_count = [], [], 0
     for lineno, raw in enumerate(lines, start=1):
         line_count += 1
@@ -72,8 +77,21 @@ def parse_lines(lines, source=""):
     _cross_link(rows)
     return rows, errors, line_count
 
-count_text = parse_lines
-scan_text = parse_lines
+def _report(lines, source="", strict=False):
+    rows, errors, line_count = parse_lines(lines, source)
+    return {"tool": TOOL, "source": source, "strict": bool(strict),
+            "line_count": line_count, "row_count": len(rows),
+            "error_count": len(errors), "rows": rows, "errors": errors}
+
+def scan_text(text_or_lines, source="", strict=False):
+    """Stateless scan of a string or an iterable of lines; returns the report dict."""
+    if isinstance(text_or_lines, str):
+        lines = text_or_lines.splitlines()
+    else:
+        lines = list(text_or_lines)
+    return _report(lines, source=source, strict=strict)
+
+count_text = scan_text
 
 def scan_file(path, strict=False):
     path = str(path)
@@ -84,9 +102,7 @@ def scan_file(path, strict=False):
         return {"tool": TOOL, "source": path, "strict": bool(strict), "line_count": 0,
                 "row_count": 0, "error_count": 1, "rows": [],
                 "errors": [{"line": 0, "type": "file_not_found", "message": "file not found: %s" % path}]}
-    rows, errors, line_count = parse_lines(text.splitlines(), source=path)
-    return {"tool": TOOL, "source": path, "strict": bool(strict), "line_count": line_count,
-            "row_count": len(rows), "error_count": len(errors), "rows": rows, "errors": errors}
+    return scan_text(text, source=path, strict=strict)
 
 scan = scan_file
 
