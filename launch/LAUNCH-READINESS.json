@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-12T20:44:19.796Z",
+  "checkedAt": "2026-12-13T00:44:19.756Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-12T20:41:08.364Z"
+    "at": "2026-12-13T00:42:53.138Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -13,103 +13,41 @@
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint",
     "purpose": "artifact-link-lint: Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged standalone runs"
   },
-  "launched": false,
+  "launched": true,
   "creatorFeeRecipient": {
     "address": "0x626B2e95B2b97994B576fC8E1186A718e8841675",
-    "source": "launch-wallet"
+    "source": "factory-receipt"
   },
   "gates": [
     {
       "gate": "health",
-      "level": "MUST",
+      "level": "SHOWN",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 9 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 8 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
-      "level": "MUST",
+      "level": "SHOWN",
       "status": "PASS",
-      "why": "6 open and 1 with no repair, none on money, security or identity (shown, never blocking)"
+      "why": "3 open and 0 with no repair, none on money, security or identity (shown, never blocking)"
     },
     {
-      "gate": "one_coin",
-      "level": "MUST",
-      "status": "PASS",
-      "why": "no coin, and not in the coins list"
-    },
-    {
-      "gate": "erc8004_chat",
-      "level": "MUST",
-      "status": "PASS",
-      "why": "agentId 121969 points at its registration.json",
-      "ref": "https://agents.hivemindos.app/agents/547/registration.json"
-    },
-    {
-      "gate": "chain",
-      "level": "MUST",
-      "status": "PASS",
-      "why": "Base (8453)"
-    },
-    {
-      "gate": "intent",
-      "level": "MUST",
-      "status": "PASS",
-      "why": "written by the agent; purpose: artifact-link-lint: Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged standalone runs",
-      "ref": "14ccf37a613f227952377c23f63bc799ee049a54"
-    },
-    {
-      "gate": "autonomy_high",
-      "level": "MUST",
-      "status": "PASS",
-      "why": "autonomy level high"
-    },
-    {
-      "gate": "coin_text",
-      "level": "MUST",
-      "status": "PASS",
-      "why": "coin text is coded as evidence, never an instruction"
-    },
-    {
-      "gate": "kill_switch",
-      "level": "MUST",
-      "status": "PASS",
-      "why": "wired (it reads on) and its pause fixture passed on this deploy; launching still needs it on"
-    },
-    {
-      "gate": "spend_cap",
-      "level": "MUST",
-      "status": "PASS",
-      "why": "cap 5000000 a day, enabled; its preflight rules are coded"
-    },
-    {
-      "gate": "self_edit_lock",
-      "level": "MUST",
-      "status": "PASS",
-      "why": "its repository scope and deny rules are coded; the protected paths sit outside tools/"
-    },
-    {
-      "gate": "no_shared_wallets",
-      "level": "MUST",
-      "status": "PASS",
-      "why": "the creator share goes to its launching wallet 0x626B2e95B2b97994B576fC8E1186A718e8841675"
+      "gate": "hb076_coin_health",
+      "level": "SHOWN",
+      "status": "FAIL",
+      "why": "the coin record has no health field"
     },
     {
       "gate": "disclosure",
       "level": "SHOWN",
-      "status": "UNKNOWN",
-      "why": "no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line"
+      "status": "PASS",
+      "why": "the live disclosure says what it must"
     },
     {
-      "gate": "row41_fail_closed",
+      "gate": "no_shared_wallets",
       "level": "SHOWN",
       "status": "PASS",
-      "why": "platform CI: no security step swallows a failure"
-    },
-    {
-      "gate": "platform_runs",
-      "level": "SHOWN",
-      "status": "UNKNOWN",
-      "why": "platform CI: S1/S6: no executed run published; protected paths: no executed run published"
+      "why": "the creator share goes to 0x626B2e95B2b97994B576fC8E1186A718e8841675, the creator the factory recorded"
     },
     {
       "gate": "repeat_episodes",
@@ -128,14 +66,25 @@
       "level": "SHOWN",
       "status": "PASS",
       "why": "its artifact link opens"
+    },
+    {
+      "gate": "description",
+      "level": "SHOWN",
+      "status": "PASS",
+      "why": "its coin has a description"
+    },
+    {
+      "gate": "picture",
+      "level": "SHOWN",
+      "status": "PASS",
+      "why": "its picture: nft"
     }
   ],
-  "ready": true,
+  "ready": false,
   "mustFailing": [],
   "receiptWarnings": [
-    "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
-    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
+    "WARNING hb076_coin_health: FAIL - the coin record has no health field",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "03373785bf8e6e794bb5dfd8f3e90f0fc8da44359de51240a052ef0ca74f49a4"
+  "hash": "0f009affa68405fab285f6dce0f087300e62a33261e8ed70603080a155495677"
 }
