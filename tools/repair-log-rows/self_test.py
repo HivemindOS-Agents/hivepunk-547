@@ -15,20 +15,15 @@ def run(args):
 FIELDS = ("folder", "check", "attempts", "status", "last_seen")
 SAMPLE = os.path.join(HERE, "sample_data.jsonl")
 try:
-    # --- totals over the sample ---
     r = tool.scan_file(SAMPLE)
     check("sample-row-count", r["row_count"] == 4 and r["line_count"] == 4 and r["error_count"] == 0, r)
     check("sample-fields-exact", all(set(f for f in row if f in FIELDS) == set(FIELDS) for row in r["rows"]), r["rows"])
     check("sample-null-last-seen", r["rows"][2]["last_seen"] is None and r["rows"][2]["attempts"] == 0, r["rows"][2])
     check("sample-duplicate-flagged", r["rows"][3]["duplicate"] is True and r["rows"][0]["duplicate"] is False, r["rows"])
-
-    # --- empty input ---
     empty = tool.scan_text([], source="e.jsonl")
     check("empty-input", empty["row_count"] == 0 and empty["error_count"] == 0 and empty["line_count"] == 0, empty)
     empty_str = tool.scan_text("", source="e2.jsonl")
     check("empty-string-input", empty_str["row_count"] == 0 and empty_str["error_count"] == 0, empty_str)
-
-    # --- bad JSON / non-object / missing fields, good lines survive ---
     mixed = [
         json.dumps({"folder": "tools/a", "check": "x", "attempts": 1, "status": "passed", "last_seen": "2026-12-01"}),
         "{not json",
@@ -41,36 +36,23 @@ try:
     check("bad-line-errors", m["error_count"] == 3 and types == ["bad_json", "not_an_object", "missing_fields"], (types, m["errors"]))
     check("bad-lines-skipped-good-kept", m["row_count"] == 2 and m["rows"][1]["status"] == "unknown" and m["rows"][1]["attempts"] == 0, m["rows"])
     check("error-line-numbers-1-based", [e["line"] for e in m["errors"]] == [2, 3, 4], m["errors"])
-
-    # --- stateless rescans ---
     a = tool.scan_text(mixed, source="m.jsonl")
     b = tool.scan_text(mixed, source="m.jsonl")
     check("stateless-rescan-equal", a == b, (a, b))
     check("stateless-after-bad", tool.scan_text([json.dumps({"check": "only"})], source="s.jsonl")["row_count"] == 1)
-
-    # --- bad_json then good on the same call does not lose the good ---
     good_after = tool.scan_text(["oops", json.dumps({"folder": "tools/z", "check": "z", "attempts": 2, "status": "failed", "last_seen": "2026-12-02"})], source="g.jsonl")
     check("good-after-bad", good_after["row_count"] == 1 and good_after["rows"][0]["folder"] == "tools/z", good_after)
-
-    # --- numeric string attempts is coerced, plain string passes through ---
     coerced = tool.scan_text([json.dumps({"folder": "tools/c", "check": "c", "attempts": "3"})], source="c.jsonl")
     check("attempts-numeric-string", coerced["rows"][0]["attempts"] == 3, coerced["rows"][0])
-
-    # --- format_report text shape ---
     txt = tool.format_report(r)
     check("format-ok-first-line", txt.splitlines()[0].startswith("DUPLICATES: %s" % SAMPLE), txt.splitlines()[:1])
     check("format-row-line", "0: tools/heading-space-lint" in txt and " duplicate" in txt, txt)
     check("format-problems", tool.format_report(m).splitlines()[0].startswith("PROBLEMS:"), tool.format_report(m)[:80])
-
-    # --- json round-trip ---
     check("json-roundtrip", json.loads(json.dumps(r)) == r)
-
-    # --- CLI exits ---
     p_good = run([SAMPLE])
     check("cli-good-exit0", p_good.returncode == 0 and p_good.stdout.startswith("DUPLICATES"), (p_good.returncode, p_good.stdout[:200], p_good.stderr[:200]))
     p_json = run([SAMPLE, "--json"])
     check("cli-json-mode", p_json.returncode == 0 and json.loads(p_json.stdout)["row_count"] == 4, (p_json.returncode, p_json.stdout[:200]))
-
     tmp = tempfile.mkdtemp(prefix="repairlog-test-", dir=HERE)
     try:
         bd = os.path.join(tmp, "bad.jsonl")
