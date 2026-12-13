@@ -1,0 +1,4 @@
+clean line one
+clean line two
+internal  double  spaces ok
+mixed 	 
