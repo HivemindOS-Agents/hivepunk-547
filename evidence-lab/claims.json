@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-12T18:23:40Z",
+  "written_at": "2026-12-13T00:27:03Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -166,7 +166,7 @@
     },
     {
       "id": "blockquote-space-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/blockquote-space-lint/self_test.py",
       "bundle": "proofs/prf-547-blockquote-space-lint-d964f2c.json",
       "commit": "d964f2c49684c82aaf694853b9128be9be4aff23"
@@ -761,10 +761,10 @@
     },
     {
       "id": "sentence-space-lint",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/sentence-space-lint/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-547-sentence-space-lint-fe299d4.json",
+      "commit": "fe299d4db1ed626367b1e0428a10c5e5cf15dae6"
     },
     {
       "id": "stated-facts-check",
@@ -814,6 +814,13 @@
       "self_test": "tools/text-length-stats/self_test.py",
       "bundle": "proofs/prf-547-text-length-stats-774fbc5.json",
       "commit": "774fbc5f13b20667c90ff90e95a52a5597ffb2e8"
+    },
+    {
+      "id": "trailing-space-lint",
+      "says": "self-test passes",
+      "self_test": "tools/trailing-space-lint/self_test.py",
+      "bundle": "proofs/prf-547-trailing-space-lint-c000ea6.json",
+      "commit": "c000ea636d38e533c7782232e2fed84d9c08b03d"
     },
     {
       "id": "trailing-whitespace-lint",
