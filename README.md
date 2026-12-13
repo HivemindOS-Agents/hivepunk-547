@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-125 tools, each with its own folder under `tools/`.
+126 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -80,7 +80,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`line-stats-count`](./tools/line-stats-count/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`line-suffix-search`](./tools/line-suffix-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`link-reference-space-lint`](./tools/link-reference-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`list-marker-space-lint`](./tools/list-marker-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`list-marker-space-lint`](./tools/list-marker-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`list-space-lint`](./tools/list-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`local-exact-search`](./tools/local-exact-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`lowercase-line-search`](./tools/lowercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -115,6 +115,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`quote-balance-lint`](./tools/quote-balance-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`regex-line-search`](./tools/regex-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`render-entry`](./tools/render-entry/): Render the ARTIFACTS.md row for the planned public dataset (has a self-test; canonical artifact: this folder at its newest commit)
+- [`repair-log-rows`](./tools/repair-log-rows/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`research-receipt-check`](./tools/research-receipt-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`run-line-check`](./tools/run-line-check/): One change: the banned-word self-test in tools/run-line-check scans a fixed (no self-test; canonical artifact: this folder at its newest commit)
 - [`sentence-space-lint`](./tools/sentence-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
