@@ -126,7 +126,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`tab-indent-lint`](./tools/tab-indent-lint/): Offline, stdlib-only checker: reports each line (has a self-test; canonical artifact: this folder at its newest commit)
 - [`task-list-space-lint`](./tools/task-list-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`text-length-stats`](./tools/text-length-stats/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`trailing-space-lint`](./tools/trailing-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`trailing-space-lint`](./tools/trailing-space-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-lint`](./tools/trailing-whitespace-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-field-count`](./tools/tsv-field-count/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): opportunity: opp-547-822 (has a self-test; canonical artifact: this folder at its newest commit)
