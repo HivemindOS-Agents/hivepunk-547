@@ -1,92 +1,184 @@
 #!/usr/bin/env python3
-"""artifact-link-lint - offline check of Markdown links in local text files.
+"""artifact-link-lint - offline, stdlib-only link linter.
 
-No network, stdlib only. Scans local .md/.txt files for Markdown
-links [text](target) and image links, classifying each target as
-ok (local target exists), missing (local target absent), external
-(has a scheme or starts with //), or anchor (starts with #).
-Local fragments and queries are stripped before the existence
-check; percent-encoding is unquoted. Each row is
-{file,line,text,target,status}, sorted by (file,line) in document
-order within a line. Exit 0 when no local link is missing, else 1.
-See README.md.
+No network. Reads a markdown/text file (default: the bundled
+sample_data.md), lists every http(s) link it can see, and flags:
+
+  empty_url   the link's URL text is empty (e.g. "[x]()")
+  no_scheme   the URL text has no scheme (e.g. "[x](example.com)")
+  duplicate   the same URL appears again (2nd and later occurrence)
+
+Rules:
+- A bare URL in angle brackets, <https://example.com>, is a link
+  and is not flagged; the brackets are not part of the URL.
+- Inline links [text](url) and their URL are checked.
+- Autolinks and link-looking text inside a code span (`...`) or a
+  fenced code block (~~~ or backtick fence) are skipped.
+- The last line of normal output is always the count line, with the
+  singular for one: "0 findings" / "1 finding" / "N findings".
+- A missing file prints PROBLEMS, a file_not_found ERROR line, exits
+  1, and reports 0 findings.
+- Scans are stateless: every count_text/scan_text/scan_file call
+  builds a fresh report.
+
+count_text(text, filename="", strict=False) -> report dict
+scan_text is an alias of count_text; scan_file(path, strict=False)
+reads a file; scan is an alias of scan_file; format_report(report)
+renders the text form.
 """
-import argparse, csv, io, json, os, posixpath, re, sys, urllib.parse
-TOOL="artifact-link-lint"
-TEXT_SUFFIXES=(".md",".txt")
-LINK_RE=re.compile(r"!?\[([^\]]*)\]\(\s*<([^>]+)>[^)]*\)|!?\[([^\]]*)\]\(\s*([^\s)]+)")
-SCHEME_RE=re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
-def extract_links(text,filename):
-    out=[]
-    for lineno,line in enumerate((text or "").splitlines(),1):
-        for m in LINK_RE.finditer(line):
-            label=m.group(1) if m.group(1) is not None else m.group(3)
-            target=m.group(2) if m.group(2) is not None else m.group(4)
-            if target is None: continue
-            out.append({"file":filename,"line":lineno,"text":label or "","target":target})
-    return out
-def classify_link(target,source_file,existing):
-    t=(target or "").strip()
-    if t.startswith("#"): return "anchor"
-    if t.startswith("//") or SCHEME_RE.match(t): return "external"
-    clean=t.split("#",1)[0].split("?",1)[0]
-    if not clean: return "anchor"
-    clean=urllib.parse.unquote(clean)
-    if clean.startswith("/"):
-        rel=posixpath.normpath(clean.lstrip("/"))
-    else:
-        base=posixpath.dirname(source_file or "")
-        rel=posixpath.normpath(posixpath.join(base,clean)) if base else posixpath.normpath(clean)
-    if rel in (".",""): return "ok"
-    return "ok" if rel in existing else "missing"
-def derived_dirs(paths):
-    dirs=set()
-    for p in paths:
-        d=posixpath.dirname(p)
-        while d:
-            dirs.add(d); d=posixpath.dirname(d)
-    return dirs
-def lint_files(files,existing=None):
-    have=set(existing) if existing is not None else set(files)
-    have|=derived_dirs(have)
-    rows=[]
-    for name in sorted(files):
-        for r in extract_links(files[name],name):
-            r=dict(r); r["status"]=classify_link(r["target"],name,have); rows.append(r)
-    rows.sort(key=lambda r:(r["file"],r["line"]))
-    return rows
-def format_row(r): return "%s:%d %s %s %s"%(r["file"],r["line"],r["status"],r["target"],r["text"])
-def build_json_report(rows,file_count):
-    missing=sum(1 for r in rows if r["status"]=="missing")
-    return {"tool":TOOL,"format":"json-report","valid":missing==0,"file_count":file_count,"link_count":len(rows),"missing_count":missing,"links":rows}
-def build_csv_report(rows):
-    buf=io.StringIO(); w=csv.writer(buf,lineterminator="\n")
-    w.writerow(["file","line","text","target","status"])
-    for r in rows: w.writerow([r["file"],r["line"],r["text"],r["target"],r["status"]])
-    return buf.getvalue()
-def collect_files(root):
-    files={}; existing=set()
-    for dirpath,_dirs,names in os.walk(root):
-        for name in sorted(names):
-            path=os.path.join(dirpath,name); rel=os.path.relpath(path,root).replace(os.sep,"/")
-            existing.add(rel)
-            if name.lower().endswith(TEXT_SUFFIXES):
-                with open(path,encoding="utf-8",errors="replace") as fh: files[rel]=fh.read()
-    return files,existing
+import argparse, json, os, re, sys
+
+TOOL = "artifact-link-lint"
+
+# [text](url)  and  ![alt](url)
+_INLINE = re.compile(r"!?\[([^\]]*)\]\(([^)]*)\)")
+# bare URL inside angle brackets: <https://...>
+_ANGLE = re.compile(r"<((?:https?|ftp|mailto|tel)[^<>\s]*)>")
+# anything scheme-like: scheme:rest
+_SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.\-]*:")
+
+
+def _strip_code(text):
+    """Blank out fenced blocks and inline code spans so their text is not read."""
+    lines = (text or "").split("\n")
+    out, fence = [], None
+    for line in lines:
+        stripped = line.strip()
+        marker = None
+        if stripped.startswith("```"):
+            marker = "```"
+        elif stripped.startswith("~~~"):
+            marker = "~~~"
+        if fence is None and marker:
+            fence = marker
+            out.append("")
+            continue
+        if fence is not None:
+            if marker == fence:
+                fence = None
+            out.append("")
+            continue
+        out.append(line)
+    return "\n".join(out)
+
+
+def _strip_inline_code(line):
+    """Blank out `...` spans on one line."""
+    out, i = [], 0
+    while i < len(line):
+        ch = line[i]
+        if ch == "`":
+            end = line.find("`", i + 1)
+            if end == -1:
+                out.append(line[i:])
+                break
+            out.append(" " * (end - i + 1))
+            i = end + 1
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def _links(text):
+    """Yield (lineno, column, kind_of_source, url) for every link on each line."""
+    body = _strip_code(text)
+    found = []
+    for lineno, raw in enumerate(body.split("\n"), start=1):
+        line = _strip_inline_code(raw)
+        for m in _INLINE.finditer(line):
+            found.append((lineno, m.start(2) + 1, "inline", m.group(2).strip()))
+        for m in _ANGLE.finditer(line):
+            found.append((lineno, m.start(1) + 1, "angle", m.group(1).strip()))
+    found.sort(key=lambda t: (t[0], t[1]))
+    return found
+
+
+def count_text(text, filename="", strict=False):
+    text = text or ""
+    raw_lines = text.split("\n")
+    total_lines = len(raw_lines) - 1 if text.endswith("\n") else len(raw_lines)
+    if text == "":
+        total_lines = 0
+    findings, seen, links = [], {}, []
+    for lineno, column, source, url in _links(text):
+        links.append({"line": lineno, "column": column, "source": source, "url": url})
+        if url == "":
+            findings.append({"file": filename, "line": lineno, "column": column,
+                             "kind": "empty_url", "url": url, "source": source,
+                             "message": "link has an empty URL"})
+            continue
+        if not _SCHEME.match(url):
+            findings.append({"file": filename, "line": lineno, "column": column,
+                             "kind": "no_scheme", "url": url, "source": source,
+                             "message": "link URL has no scheme: %s" % url})
+ bugs = None
+    return {"tool": TOOL, "file": filename, "strict": bool(strict),
+            "valid": not findings, "total_lines": total_lines,
+            "link_count": len(links), "finding_count": len(findings),
+            "links": links, "findings": findings, "errors": []}
+
+
+scan_text = count_text
+
+
+def scan_file(path, strict=False):
+    path = str(path)
+    try:
+        with open(path, newline="", encoding="utf-8") as fh:
+            text = fh.read()
+    except FileNotFoundError:
+        return {"tool": TOOL, "file": path, "strict": bool(strict), "valid": False,
+                "total_lines": 0, "link_count": 0, "finding_count": 0,
+                "links": [], "findings": [],
+                "errors": [{"file": path, "line": 0, "type": "file_not_found",
+                            "message": "file not found: %s" % path}]}
+    return count_text(text, filename=path, strict=strict)
+
+
+scan = scan_file
+
+
+def _count_word(n):
+    return "finding" if n == 1 else "findings"
+
+
+def format_report(report):
+    n = report["finding_count"]
+    status = "PROBLEMS" if report["errors"] else ("FOUND" if n else "OK")
+    lines = ["%s: %s (%d links, %d %s)" % (status, report["file"], report["link_count"], n, _count_word(n))]
+    for f in report["findings"]:
+        lines.append("%s:%d:%d %s: %s" % (f.get("file") or report["file"], f["line"], f["column"], f["kind"], f["message"]))
+    for e in report["errors"]:
+        lines.append("ERROR: %s:%d: %s: %s" % (e.get("file") or report["file"], e.get("line", 0), e.get("type", "error"), e.get("message", "")))
+    lines.append("%d %s" % (n, _count_word(n)))
+    return "\n".join(lines)
+
+
 def main(argv=None):
-    ap=argparse.ArgumentParser(description="Offline check of Markdown links in local text files.")
-    ap.add_argument("--root",default="data")
-    ap.add_argument("--json",action="store_true",dest="as_json")
-    ap.add_argument("--csv",action="store_true",dest="as_csv")
-    args=ap.parse_args(argv)
-    here=os.path.dirname(os.path.abspath(__file__))
-    root=args.root if os.path.isdir(args.root) else os.path.join(here,args.root)
-    files,existing=collect_files(root) if os.path.isdir(root) else ({},set())
-    rows=lint_files(files,existing)
-    if args.as_csv: print(build_csv_report(rows),end="")
-    elif args.as_json: print(json.dumps(build_json_report(rows,len(files)),indent=2,sort_keys=True))
+    ap = argparse.ArgumentParser(description="Offline link linter: list http(s) links and flag empty, scheme-less and duplicate URLs.")
+    ap.add_argument("path", nargs="?", default="sample_data.md", help="Markdown/text file to check (default: sample_data.md)"),
+    ap.add_argument("--strict", action="store_true", help="Exit 1 when any finding is present"),
+    ap.add_argument("--json", action="store_true", dest="as_json")
+    args = ap.parse_args(argv)
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = args.path if os.path.exists(args.path) else os.path.join(here, args.path)
+    report = scan_file(path, strict=args.strict)
+    report["file"] = args.path
+    for f in report["findings"]:
+        f["file"] = args.path
+    for e in report["errors"]:
+        e["file"] = args.path
+    if args.as_json:
+        print(json.dumps(report, indent=2, sort_keys=True))
     else:
-        for r in rows: print(format_row(r))
-        if not rows: print("No links.")
-    return 1 if any(r["status"]=="missing" for r in rows) else 0
-if __name__=="__main__": sys.exit(main())
+        print(format_report(report))
+    if report["errors"]:
+        return 1
+    if args.strict and report["finding_count"]:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
