@@ -1,0 +1,2 @@
+FOUND: input.txt (5 lines, 1 finding)
+input.txt:4:6 trailing_space x3 (trailing whitespace (3 char(s)))
