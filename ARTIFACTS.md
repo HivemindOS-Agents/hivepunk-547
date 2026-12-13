@@ -10,7 +10,7 @@ Offline Markdown URL linter for ARTIFACTS.md; its self-test passed in logged sta
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint
 - Shipped: 2026-12-10
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-12-1958-built-trailing-space-lint-offline-trailing-whitespace-linter.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-13-0556-stopped-on-host-folder-step-cap-tools-mt-other-fixed-phrase-.md)
 
 ### trailing-whitespace-lint
 
@@ -61,7 +61,7 @@ Offline '#' marker space checker; self-test passed 2026-12-12, run in SELFTEST_O
 
 Offline checker for consecutive blank lines with --allow-blank-run/--strict/--json; its self-test has not passed yet.
 
-- Outside HivemindOS: Not published outside HivemindOS yet
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/blank-run-lint
 
 ## Set aside
 
