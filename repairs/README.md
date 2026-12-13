@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 34 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 14 administrative. Rechecks: 18 held, 17 recurred.
+So far: 35 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 14 administrative. Rechecks: 18 held, 17 recurred.
 
 ## Latest 30
 
+- 2026-12-13 17:47 UTC · [rp-547-t-trailing-space-lint e1](rp-547-t-trailing-space-lint--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-13 00:27 UTC · [rp-547-l-blockquote-space-lint e1](rp-547-l-blockquote-space-lint--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-12 18:23 UTC · [rp-547-l-crlf-lint e1](rp-547-l-crlf-lint--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-12 18:23 UTC · [rp-547-l-double-space-lint e1](rp-547-l-double-space-lint--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -42,4 +43,3 @@ So far: 34 fixed-verified, 5 outcome-verified, 20 outcome-unverified, 14 adminis
 - 2026-12-05 08:16 UTC · [rp-547-s-build-tool e4](rp-547-s-build-tool--e4.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-05 06:22 UTC · [rp-547-t-opp-547-1233-nomad-release-checker e1](rp-547-t-opp-547-1233-nomad-release-checker--e1.json) · fixed-verified · recurred · A self-test assertion failed.
 - 2026-12-04 17:45 UTC · [rp-547-s-build-tool e3](rp-547-s-build-tool--e3.json) · outcome-verified · recurred · A step of this play failed.
-- 2026-12-03 09:02 UTC · [rp-547-s-build-tool e2](rp-547-s-build-tool--e2.json) · outcome-unverified · recurred · A step of this play failed.
