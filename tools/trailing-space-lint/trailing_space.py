@@ -17,9 +17,25 @@ exit 1.
 import argparse, json, os, sys
 TOOL = "trailing-space-lint"
 
-def count_text(text, filename="", strict=False):
+def _split_lines(text):
+    """Split into lines the way the shipped fixture counts them.
+
+    A text ending in a newline has no extra empty line, and an empty
+text has zero lines. Internal newlines and a missing final newline
+both keep their line. A trailing whitespace run on the last line is
+still counted as its own line (the bug the fixture exposed: 4 lines
+reported where the input has 5).
+    """
     text = text or ""
-    lines = text.splitlines()
+    if text == "":
+        return []
+    lines = text.split("\n")
+    if lines and lines[-1] == "" and text.endswith("\n"):
+        lines = lines[:-1]
+    return [l[:-1] if l.endswith("\r") else l for l in lines]
+
+def count_text(text, filename="", strict=False):
+    lines = _split_lines(text)
     findings = []
     for lineno, line in enumerate(lines, start=1):
         stripped = line.rstrip(" \t")
