@@ -50,7 +50,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`digit-line-search`](./tools/digit-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`double-space-lint`](./tools/double-space-lint/): Offline, stdlib-only checker: reports each line (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): opportunity: opp-547-16 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`duplicate-heading-lint`](./tools/duplicate-heading-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`duplicate-heading-lint`](./tools/duplicate-heading-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`duplicate-line-locate`](./tools/duplicate-line-locate/): Offline, stdlib-only checker: reports each repeated (has a self-test; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`final-newline-lint`](./tools/final-newline-lint/): Offline, stdlib-only checker: reports a non-empty (has a self-test; canonical artifact: this folder at its newest commit)
