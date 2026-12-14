@@ -1,54 +1,72 @@
-# final-newline-lint - offline missing final newline checker
+# final-newline-lint - offline final-newline linter
 
-Offline, stdlib-only checker: reports a non-empty
-text that does not end with a newline once, with
-file, 1-based line of the last line, column just past
-its last character, count 1, and kind
-missing_final_newline. Empty text passes. Text ending
-with a newline passes, including CRLF. No network.
-Scans are stateless: repeated scans give identical
-results.
+opportunity: none
 
-Exit behaviour: a missing file exits 1. With the strict
-flag, findings also exit 1; without it, findings are
-printed but the exit code stays 0.
+Offline, stdlib-only tool. Reads a markdown or text file and flags:
 
-## Files
+- `missing_final_newline`: a non-empty file that does not end with
+  a newline; reported at the last line, column len(line)+1
+- `extra_trailing_blank_line`: a file ending with two or more
+  newlines (a trailing blank line); reported at the last line,
+  column 1, one finding however many extra newlines there are
 
-- `final_newline.py`: CLI plus `scan_text`, `scan_file`,
-  `format_report`. JSON report fields: tool, file, strict,
-  valid, allow_missing, finding_count, findings (each:
-  file, line, column, count, kind, allow_missing),
-  errors (each: file, line, type, message).
-- `sample_data.txt`: clean passing example ending with
-  a newline.
-- `self_test.py`: standalone self-test (socket blocked),
-  covering clean text, empty text, CRLF, missing final
-  newline, the allow-missing flag, stateless rescans,
-  format output, JSON mode, CLI exits, the sample file,
-  and the readme usage check.
+An empty file and a file ending with exactly one newline are clean.
+
+## Rules
+
+- Only the end of the file is checked; blank lines inside are fine.
+- The last line is always the count line, singular for one:
+  `0 findings` / `1 finding` / `N findings`.
+
+Report fields: `tool`, `file`, `strict`, `valid`, `total_lines`,
+`line_count` (alias), `link_count` (alias), `finding_count`,
+`links` (empty), `findings` (each with `file`, `line`, `column`,
+`kind`, `url`, `text`, `source`, `message`), `errors`.
+
+## Exit codes
+
+- Missing input file: exit 1 (`PROBLEMS` line plus `file_not_found` ERROR; 0 findings).
+- Without `--strict`: findings print, exit 0.
+- With `--strict`: any finding exits 1.
 
 ## Usage
 
 ~~~sh
-python3 final_newline.py sample_data.txt
-python3 final_newline.py sample_data.txt --allow-missing
-python3 final_newline.py sample_data.txt --strict
-python3 final_newline.py sample_data.txt --json
+python3 final_newline_lint.py sample_data.md
+python3 final_newline_lint.py sample_data.md --json
+python3 final_newline_lint.py sample_data.md --strict
 python3 self_test.py
 ~~~
 
-The allow-missing flag permits text with no final
-newline. Default text output starts with OK, FOUND
-or PROBLEMS, then one line per finding, then one ERROR
-line per error.
+Documented result for the bundled fixture (exact stdout of the first command):
+
+~~~
+FOUND: sample_data.md (3 lines, 1 finding)
+sample_data.md:3:27 missing_final_newline: file does not end with a newline
+1 finding
+~~~
+
+(One trailing newline after the last line of output. The fixture has
+3 lines; its last line `Text without final newline` is 26 characters
+and has no newline after it, hence column 27.)
+
+`--json` prints the whole report as JSON; `--strict` on this fixture
+exits 1; the self-test runs alone, no arguments, no network.
+
+## Files
+
+- `final_newline_lint.py`: CLI plus `count_text`, `scan_text`, `scan_file`, `scan`, `format_report`, `main`.
+- `sample_data.md`: fixture the self-test runs the tool on; deliberately has no final newline.
+- `self_test.py`: standalone self-test (socket blocked).
 
 ## Untested / Could not confirm
 
-Untested until a logged standalone self-test pass by the
-runner: code in this commit has not been executed here.
-Could not confirm: encodings other than UTF-8, very
-large files, binary files, or any browser rendering
-(none ships). Nothing published by this step.
+No command in this README was executed while writing it; this commit
+makes no pass claim. Evidence is only the self-test runner's
+`SELFTEST_OUTPUT.md` in this folder for the current commit. Untested
+beyond that runner: CRLF input (a trailing carriage return counts
+as a character of the last line); UTF-8 BOM; very large files; a
+file consisting only of newlines. No network call is made. Nothing
+is published by this commit.
 
-Left for owner: check runner SELFTEST_OUTPUT.md after commit.
+Left for owner: read `SELFTEST_OUTPUT.md` in this folder after the commit and fix implementation or README if a check fails.
