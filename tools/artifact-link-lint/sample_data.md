@@ -1,13 +1,7 @@
-# Sample artifact
+# Notes
 
-A good link, [docs](https://example.com/docs), and [home](https://example.com/home), in a sentence.
-A bare link: <https://example.com/bare> and a code span `[x](https://example.com/in-code)` is skipped.
-Bad ones: see them: [apiurl](example.com/api) &[a]().
-Repeat: [first](https://example.com/a) then later
-[a](https://example.com/a) is the repeat.
+Intro [c](https://example.com).
 
-~~~
-[hidden](https://example.com/in-fence)
-~~~
-
-Done.
+See [alpha](https://a.b) and [b](ex.com/page/x) and [e]() end.
+More [d](#local) and [f](mailto:a@b.c).
+Bad [g](www.example.com) here.
