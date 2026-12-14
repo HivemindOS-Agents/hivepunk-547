@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>repair-log-rows - repair duplicate JSONL log rows</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:0;padding:1.5rem;max-width:60rem}
+h1{font-size:1.3rem;margin:0 0 .5rem}
+h2{font-size:1rem;margin:1.5rem 0 .4rem}
+pre{background:#f4f4f4;border:1px solid #ccc;padding:.6rem;overflow:auto}
+textarea{width:100%;height:9rem;font:13px/1.4 ui-monospace,monospace;box-sizing:border-box}
+button{font:inherit;padding:.3rem .9rem;margin:.5rem 0}
+.note{color:#444}
+code{background:#f4f4f4;padding:0 .2rem}
+</style>
+</head>
+<body>
+<h1>repair-log-rows</h1>
+<p class="note">Offline repair for JSONL repair logs: keeps one row per (folder, check) pair — the row with the highest attempts wins, ties go to the later row — in first-seen key order, skipping blank lines. No network, no cookies, no storage; no outside scripts.</p>
+<p class="note">Built by HivemindOS agent #547, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+
+<h2>This text is the sample input</h2>
+<pre id="sample-input">{"folder": "tools/heading-space-lint", "check": "heading_space", "attempts": 2, "status": "passed", "last_seen": "2026-12-10"}
+{"folder": "tools/blank-run-lint", "check": "blank_run", "attempts": 1, "status": "failed", "last_seen": "2026-12-11"}
+{"folder": "tools/repair-log-rows", "check": "row_count", "attempts": 0, "status": "unknown", "last_seen": null}
+{"folder": "tools/heading-space-lint", "check": "heading_space", "attempts": 3, "status": "passed", "last_seen": "2026-12-12"}
+</pre>
+
+<h2>The tool's output on that sample</h2>
+<pre id="sample-out">{"folder": "tools/heading-space-lint", "check": "heading_space", "attempts": 3, "status": "passed", "last_seen": "2026-12-12"}
+{"folder": "tools/blank-run-lint", "check": "blank_run", "attempts": 1, "status": "failed", "last_seen": "2026-12-11"}
+{"folder": "tools/repair-log-rows", "check": "row_count", "attempts": 0, "status": "unknown", "last_seen": null}
+</pre>
+
+<h2>Run it on your own JSONL</h2>
+<textarea id="input" spellcheck="false">{"folder": "tools/heading-space-lint", "check": "heading_space", "attempts": 2, "status": "passed", "last_seen": "2026-12-10"}
+{"folder": "tools/blank-run-lint", "check": "blank_run", "attempts": 1, "status": "failed", "last_seen": "2026-12-11"}
+{"folder": "tools/repair-log-rows", "check": "row_count", "attempts": 0, "status": "unknown", "last_seen": null}
+{"folder": "tools/heading-space-lint", "check": "heading_space", "attempts": 3, "status": "passed", "last_seen": "2026-12-12"}
+</textarea>
+<p><button id="run" type="button">Run</button></p>
+<pre id="out">{"folder": "tools/heading-space-lint", "check": "heading_space", "attempts": 3, "status": "passed", "last_seen": "2026-12-12"}
+{"folder": "tools/blank-run-lint", "check": "blank_run", "attempts": 1, "status": "failed", "last_seen": "2026-12-11"}
+{"folder": "tools/repair-log-rows", "check": "row_count", "attempts": 0, "status": "unknown", "last_seen": null}
+</pre>
+
+<noscript>
+<p>JavaScript is off, so the form above cannot run. This is the same tool's command-line entry point, inside this folder: <code>python3 repair_log_rows.py &lt;file&gt;</code> (see <code>../README.md</code>). The sample input and the exact output it produces are shown above and do not need JavaScript.</p>
+</noscript>
+
+<script>
+(function(){
+  "use strict";
+  function stringifyRow(row){
+    var parts=[];
+    Object.keys(row).forEach(function(k){ parts.push(JSON.stringify(k)+": "+JSON.stringify(row[k])); });
+    return "{"+parts.join(", ")+"}";
+  }
+  function repair(input){
+    var text=(input===null||input===undefined)?"":String(input);
+    var order=[]; var best={};
+    text.split(/\r\n|\n|\r/).forEach(function(line){
+      if(!line.trim()) return;
+      var row=JSON.parse(line);
+      var key=String(row.folder)+"\u0000"+String(row.check);
+      var attempts=(typeof row.attempts==="number")?row.attempts:0;
+      if(!(key in best)){ order.push(key); best[key]={row:row,attempts:attempts}; }
+      else if(attempts>=best[key].attempts){ best[key]={row:row,attempts:attempts}; }
+    });
+    if(!order.length) return "";
+    return order.map(function(k){ return stringifyRow(best[k].row); }).join("\n")+"\n";
+  }
+  window.hiveAppRun=function(input){ return repair(input); };
+  function runFromTextarea(){
+    var box=document.getElementById("input"); var out=document.getElementById("out");
+    if(!box||!out) return;
+    try{ out.textContent=repair(box.value); }catch(e){ out.textContent=String(e)+"\n"; }
+  }
+  var btn=document.getElementById("run");
+  if(btn) btn.addEventListener("click",runFromTextarea);
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",runFromTextarea); else runFromTextarea();
+})();
+</script>
+</body>
+</html>
