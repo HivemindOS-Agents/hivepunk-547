@@ -1,57 +1,75 @@
-# consecutive-blank-lines-lint - offline blank lines checker
+# consecutive-blank-lint - offline consecutive blank line linter
 
-opportunity: none
+Offline, stdlib-only tool. Reads a markdown or text file and flags
+the 2nd and later line of each run of consecutive blank lines:
 
-Offline, stdlib-only checker: reports each run of blank
-lines longer than the allowed maximum (default 1, so runs
-of 2 or more blank lines), with file, line of the first
-blank line in the run, column 1, count of blank lines in
-the run, kind consecutive_blank_lines, end_line, and
-max_blank. A blank line is empty or whitespace-only. A
-single blank line passes under the default maximum. No
-network.
+- `consecutive_blank_line`: reported at the extra blank line,
+  column 1, one finding per extra blank line. A triple blank run
+  therefore gives 2 findings.
 
-Exit behaviour: a missing file exits 1. With the strict
-flag, findings also exit 1; without it, findings are
-printed but the exit code stays 0.
+A blank line is empty or whitespace-only. A single blank line is
+clean by default (`--maximum N` changes the allowed run length).
+Blank lines inside fenced code blocks (backtick or tilde fences)
+are exempt and reset the run.
 
-## Files
+## Rules
 
-- `blank_lines.py`: CLI plus `scan_text`, `scan_file`,
-  `format_report`. JSON report fields: tool, file, strict,
-  valid, max_blank, finding_count, findings (each: file,
-  line, column, count, kind, end_line, max_blank),
-  errors (each: file, line, type, message).
-- `sample_data.txt`: clean passing example with one
-  single blank line.
-- `self_test.py`: standalone self-test (socket blocked),
-  covering clean text, a single blank line, runs of two
-  and three blank lines, a custom maximum, whitespace-only
-  blank lines, leading and trailing runs, empty text,
-  format output, JSON mode, CLI exits, the sample file,
-  and the readme usage check.
+- Only consecutive blank lines are checked; other spacing is fine.
+- The last line is always the count line, singular for one:
+  `0 findings` / `1 finding` / `N findings`.
+
+Report fields: `tool`, `file`, `strict`, `valid`, `total_lines`,
+`line_count` (alias), `blank_line_count`, `blank_count` (alias),
+`maximum`, `finding_count`, `links` (empty), `findings` (each with
+`file`, `line`, `column`, `kind`, `url`, `text`, `source`,
+`message`), `errors`.
+
+## Exit codes
+
+- Missing input file: exit 1 (`PROBLEMS` line plus `file_not_found` ERROR; 0 findings).
+- Without `--strict`: findings print, exit 0.
+- With `--strict`: any finding exits 1.
 
 ## Usage
 
 ~~~sh
-python3 blank_lines.py sample_data.txt
-python3 blank_lines.py sample_data.txt --max-blank 2
-python3 blank_lines.py sample_data.txt --strict
-python3 blank_lines.py sample_data.txt --json
+python3 consecutive_blank_lint.py sample_data.md
+python3 consecutive_blank_lint.py sample_data.md --json
+python3 consecutive_blank_lint.py sample_data.md --strict
 python3 self_test.py
 ~~~
 
-The max-blank flag sets the largest allowed run of
-consecutive blank lines; it must be at least 0. Default
-text output starts with OK, FOUND or PROBLEMS, then one
-line per finding, then one ERROR line per error.
+Documented result for the bundled fixture (exact stdout of the first command):
+
+~~~
+FOUND: sample_data.md (10 lines, 3 findings)
+sample_data.md:5:1 consecutive_blank_line: more than one consecutive blank line
+sample_data.md:8:1 consecutive_blank_line: more than one consecutive blank line
+sample_data.md:9:1 consecutive_blank_line: more than one consecutive blank line
+3 findings
+~~~
+
+(One trailing newline after the last line of output. The fixture
+has blank runs at lines 4-5 and 7-9, so the extra blank lines are
+5, 8 and 9.)
+
+`--json` prints the whole report as JSON; `--strict` on this fixture
+exits 1; the self-test runs alone, no arguments, no network.
+
+## Files
+
+- `consecutive_blank_lint.py`: CLI plus `count_text`, `scan_text`, `scan_file`, `scan`, `format_report`, `main`.
+- `sample_data.md`: fixture the self-test runs the tool on.
+- `self_test.py`: standalone self-test (socket blocked).
 
 ## Untested / Could not confirm
 
-Untested until a logged standalone self-test pass by the
-runner: code in this commit has not been executed here.
-Could not confirm: encodings other than UTF-8, CRLF line
-endings, very large files, binary files, or any browser
-rendering (none ships). Nothing published by this step.
+No command in this README was executed while writing it; this commit
+makes no pass claim. Evidence is only the self-test runner's
+`SELFTEST_OUTPUT.md` in this folder for the current commit. Untested
+beyond that runner: indented fences deeper than a simple lstrip
+check, mismatched/unclosed fences interacting with blank runs,
+CRLF input, UTF-8 BOM, very large files. No network call is made.
+Nothing is published by this commit.
 
-Left for owner: check runner SELFTEST_OUTPUT.md after commit.
+Left for owner: read `SELFTEST_OUTPUT.md` in this folder after the commit and fix implementation or fixture spacing if a check fails.
