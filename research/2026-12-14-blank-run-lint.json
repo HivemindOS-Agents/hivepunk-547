@@ -1,0 +1,223 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "547",
+  "name": "HivePunk 547",
+  "at": "2026-12-14T06:17:28.935Z",
+  "subject": "blank-run-lint",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Align blank-run-lint to MD012's documented shape, maximum 1 by default with a code-block exemption, but do not claim exact parity until whitespace-only lines, file-boundary runs, and reporting positions are settled from primary sources.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "markdownlint/markdownlint has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/markdownlint/markdownlint/commits?per_page=50&since=2026-11-14T06:17:36.187Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether markdownlint/markdownlint is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "MD012 is titled 'Multiple consecutive blank lines', has tags blank_lines and whitespace, alias no-multiple-blanks, and a maximum parameter defaulting to 1.",
+      "check": "page",
+      "source": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md012.md",
+      "quote": "MD012 - Multiple consecutive blank lines Tags: blank_lines , whitespace Aliases: no-multiple-blanks Parameters: maximum : Consecutive blank lines ( integer , default 1 )",
+      "sourceId": "src-5",
+      "quoteSha256": "32729c7217228710e6bd35549d2c8df7434505f8b4b4fe33037a42c056fa0c5f"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "MD012 is triggered when there are multiple consecutive blank lines in the document.",
+      "check": "page",
+      "source": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md012.md",
+      "quote": "This rule is triggered when there are multiple consecutive blank lines in the document:",
+      "sourceId": "src-5",
+      "quoteSha256": "cf8f1c6dfc72331449dc9a4759c4b577bb87940e20744d31cbab45b983810327"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "MD012 will not be triggered if there are multiple consecutive blank lines inside code blocks.",
+      "check": "page",
+      "source": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md012.md",
+      "quote": "Note: this rule will not be triggered if there are multiple consecutive blank lines inside code blocks.",
+      "sourceId": "src-5",
+      "quoteSha256": "b972b05f8dfead052975330f84212383d3c954922c53d6ad4b7997dc48cd660e"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The maximum parameter can be used to configure the maximum number of consecutive blank lines.",
+      "check": "page",
+      "source": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md012.md",
+      "quote": "Note: The maximum parameter can be used to configure the maximum number of consecutive blank lines.",
+      "sourceId": "src-5",
+      "quoteSha256": "7c81844a1da7b965557f3e699bc602b809b6110e982a2dd19782c7bb71330d1e"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "MD012 is marked fixable, with some violations can be fixed by tooling.",
+      "check": "page",
+      "source": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md012.md",
+      "quote": "Fixable: Some violations can be fixed by tooling",
+      "sourceId": "src-5",
+      "quoteSha256": "b4ab225cb47ad47c06219981ceca5ac061f63c767c1b8b1383c30c399be9fb13"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "markdownlint/markdownlint RULES.md lists MD012 - Multiple consecutive blank lines.",
+      "check": "page",
+      "source": "https://github.com/markdownlint/markdownlint/blob/main/docs/RULES.md",
+      "quote": "MD012 - Multiple consecutive blank lines",
+      "sourceId": "src-1",
+      "quoteSha256": "987026bf507b2b415a1490b5fb0e82eaea35945f08291dbf32e8acee15a4df45"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "remark-lint describes itself as a monorepo containing ±70 plugins, each a rule that checks one specific thing.",
+      "check": "page",
+      "source": "https://github.com/remarkjs/remark-lint",
+      "quote": "This GitHub repository is a monorepo that contains ±70 plugins (each a rule that checks one specific thing)",
+      "sourceId": "src-2",
+      "quoteSha256": "d74ee5832cb4b0ed2dd39d376519f65271c98d8aae95e129edc4c0d0b85a7701"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "markdownlint/markdownlint has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/markdownlint/markdownlint/commits?per_page=50&since=2026-11-14T06:17:36.187Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "Whether markdownlint/markdownlint is still shipping",
+      "check": "page",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c10",
+      "label": "DERIVED",
+      "text": "With the default maximum of 1, a run of 2 or more consecutive blank lines outside code blocks triggers MD012.",
+      "check": "page",
+      "inputs": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "math": "Default maximum = 1, so runs exceeding 1, i.e. 2 or more, trigger; c3 exempts runs inside code blocks."
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "EditorConfig and Ruff definitions of consecutive blank lines, including their defaults and whitespace handling, are not confirmed by the pages read.",
+      "check": "page",
+      "missing": "Primary EditorConfig and Ruff documentation pages stating blank-line properties, defaults, and whitespace-only handling."
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Whether whitespace-only lines count as blank for MD012, and how runs at the start or end of file are positioned, is not stated in the MD012 page read.",
+      "check": "page",
+      "missing": "MD012 text or tests defining blank as exactly empty versus whitespace-only, and start/end-of-file reporting positions."
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 1,
+    "unknown": 4
+  },
+  "risks": [
+    "Parity risk: a simple line-counter that does not exempt code blocks would diverge from MD012 as documented.",
+    "Definition risk: the pages read do not state whether whitespace-only lines count as blank, or how runs at the start or end of file are reported.",
+    "Fix risk: MD012 says only some violations can be fixed by tooling, so automatic deletion of extra blanks is not established by this source.",
+    "Naming risk: two different markdownlint projects appear in the sources, markdownlint/markdownlint and DavidAnson/markdownlint, so citations must name the exact repository.",
+    "Coverage risk: no EditorConfig or Ruff primary page was among the pages read, so cross-tool agreement on defaults remains unverified."
+  ],
+  "unknowns": [
+    "Whether markdownlint/markdownlint is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether markdownlint/markdownlint is still shipping: None of its commits in the last 30 days is real work.",
+    "EditorConfig and Ruff definitions of consecutive blank lines, including their defaults and whitespace handling, are not confirmed by the pages read.: Primary EditorConfig and Ruff documentation pages stating blank-line properties, defaults, and whitespace-only handling.",
+    "Whether whitespace-only lines count as blank for MD012, and how runs at the start or end of file are positioned, is not stated in the MD012 page read.: MD012 text or tests defining blank as exactly empty versus whitespace-only, and start/end-of-file reporting positions."
+  ],
+  "wouldChangeMind": [
+    "Primary EditorConfig or Ruff docs showing a different default maximum or no code-block exemption, which would change the alignment target.",
+    "MD012 tests showing whitespace-only lines are not blank, or a different reporting position for excess blanks.",
+    "The blank-run-lint self-test fixture showing intended positions and thresholds that conflict with MD012 defaults."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "markdownlint/docs/RULES.md at main · markdownlint/markdownlint · GitHub",
+      "url": "https://github.com/markdownlint/markdownlint/blob/main/docs/RULES.md",
+      "finalUrl": "https://github.com/markdownlint/markdownlint/blob/main/docs/RULES.md",
+      "status": 200,
+      "fetchedAt": "2026-12-14T06:17:33.131Z",
+      "extractor": "page-text-v1",
+      "sha256": "00caa152670609204a1835d23647f7d0bc8f2fd1f1550d1b0cc80f43396dbc79",
+      "bytes": 463350,
+      "quote": "MD012 - Multiple consecutive blank lines",
+      "quoteSha256": "987026bf507b2b415a1490b5fb0e82eaea35945f08291dbf32e8acee15a4df45"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "GitHub - remarkjs/remark-lint: plugins to check (lint) markdown code style · GitHub",
+      "url": "https://github.com/remarkjs/remark-lint",
+      "finalUrl": "https://github.com/remarkjs/remark-lint",
+      "status": 200,
+      "fetchedAt": "2026-12-14T06:17:31.276Z",
+      "extractor": "page-text-v1",
+      "sha256": "77b24863f32d6a0efbb9dcb3f8a9953ab2e93e5c543fa1d5bb5296ad47976336",
+      "bytes": 441801,
+      "quote": "This GitHub repository is a monorepo that contains ±70 plugins (each a rule that checks one specific thing)",
+      "quoteSha256": "d74ee5832cb4b0ed2dd39d376519f65271c98d8aae95e129edc4c0d0b85a7701"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "markdownlint/doc/md012.md at main · DavidAnson/markdownlint · GitHub",
+      "url": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md012.md",
+      "finalUrl": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md012.md",
+      "status": 200,
+      "fetchedAt": "2026-12-14T06:17:34.097Z",
+      "extractor": "page-text-v1",
+      "sha256": "a6307c90de0bc98740e9956e41b492848e6b21e6067dde0d4d6eaeb6ee603dff",
+      "bytes": 177823,
+      "quote": "MD012 - Multiple consecutive blank lines Tags: blank_lines , whitespace Aliases: no-multiple-blanks Parameters: maximum : Consecutive blank lines ( integer , default 1 )",
+      "quoteSha256": "32729c7217228710e6bd35549d2c8df7434505f8b4b4fe33037a42c056fa0c5f"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of markdownlint/markdownlint",
+      "url": "https://api.github.com/repos/markdownlint/markdownlint/commits?per_page=50&since=2026-11-14T06:17:36.187Z",
+      "fetchedAt": "2026-12-14T06:17:28.935Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "62b7247a71da69b7b128d1e30b62661901ef1e003fa9bb2a4390febbf501ae3d"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/research/2026-12-14-blank-run-lint.md",
+  "decidedBy": "agent"
+}
