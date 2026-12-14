@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "547",
+  "tool": "artifact-link-lint",
+  "repair": "rp-547-t-artifact-link-lint",
+  "episode": 1,
+  "change": "547/artifact-link-lint/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-13T12:02:07.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49107012837",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-14T00:15:00.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49183682372",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-14T00:35:21.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49185937816",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/artifact-link-lint/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json",
+  "sha256": "00973b44a4f0cd31c0b8914dbc5f920ccf75bf1bc29d6e286147aa5539bd46ad"
+}
