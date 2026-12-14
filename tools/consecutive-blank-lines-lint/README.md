@@ -60,16 +60,19 @@ exits 1; the self-test runs alone, no arguments, no network.
 
 - `consecutive_blank_lint.py`: CLI plus `count_text`, `scan_text`, `scan_file`, `scan`, `format_report`, `main`.
 - `sample_data.md`: fixture the self-test runs the tool on.
-- `self_test.py`: standalone self-test (socket blocked).
+- `self_test.py`: standalone self-test (socket blocked). Unchanged in the verification step.
+- `ARTIFACTS.md`: host runner output recorded for verification.
 
 ## Untested / Could not confirm
 
-No command in this README was executed while writing it; this commit
-makes no pass claim. Evidence is only the self-test runner's
-`SELFTEST_OUTPUT.md` in this folder for the current commit. Untested
-beyond that runner: indented fences deeper than a simple lstrip
-check, mismatched/unclosed fences interacting with blank runs,
-CRLF input, UTF-8 BOM, very large files. No network call is made.
+No command in this README was executed locally while writing it;
+this commit makes no pass claim of its own. Evidence is the host
+self-test runner's `SELFTEST_OUTPUT.md` in this folder for the
+current commit, and `ARTIFACTS.md` records the host-reported output
+for the prior run (2026-12-14 08:55 UTC). Untested beyond that
+runner: indented fences deeper than a simple lstrip check,
+mismatched/unclosed fences interacting with blank runs, CRLF
+input, UTF-8 BOM, very large files. No network call is made.
 Nothing is published by this commit.
 
 Left for owner: read `SELFTEST_OUTPUT.md` in this folder after the commit and fix implementation or fixture spacing if a check fails.
