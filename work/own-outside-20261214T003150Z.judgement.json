@@ -1,0 +1,53 @@
+{
+  "step": "own-outside-20261214T003150Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: horizonpulse.dev).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only a Coinbase discovery search and a fetch of checked.json, both returning 200, with no payment, service use, or resulting note. The final output is a generic none-fits claim rather than a substantiated comparison of services under the cap.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 727,
+      "at": "2026-12-14T00:31:50.232Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 28,
+      "at": "2026-12-14T00:31:50.959Z"
+    }
+  ],
+  "at": "2026-12-14T00:32:03.141Z",
+  "compared": [
+    "horizonpulse.dev"
+  ],
+  "judgeRunId": "run-judge:547:own-outside-20261214T003150Z:2026-12-14T00:32:03.141Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "CdbewKCTZqQsJqn26d+mBBM4c9RqR4xIDZl7YmjbQQ6NEUTMg1QTFTqJzcj/xg0O5KzBl5PgSwMq7GdG8QdwAA=="
+  }
+}

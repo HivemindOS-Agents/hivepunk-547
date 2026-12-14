@@ -20,28 +20,28 @@ Offline checker for CRLF/CR endings with allow flags, JSON/strict CLI, clean sam
 
 ### link-reference-space-lint
 
-Offline Markdown link-reference marker space checker; self-test passed 2026-12-12, run in SELFTEST_OUTPUT.md.
+Offline Markdown link-reference marker space checker; self-test passed 2026-12-12.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/link-reference-space-lint
 - Shipped: 2026-12-12
 
 ### task-list-space-lint
 
-Offline task-list marker space checker; self-test passed 2026-12-12, run in SELFTEST_OUTPUT.md.
+Offline task-list marker space checker; self-test passed 2026-12-12.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/task-list-space-lint
 - Shipped: 2026-12-12
 
 ### ordered-list-space-lint
 
-Offline ordered-list marker space checker; self-test passed 2026-12-12, run in SELFTEST_OUTPUT.md.
+Offline ordered-list marker space checker; self-test passed 2026-12-12.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/ordered-list-space-lint
 - Shipped: 2026-12-12
 
 ### heading-space-lint
 
-Offline '#' marker space checker; self-test passed 2026-12-12, run in SELFTEST_OUTPUT.md.
+Offline '#' marker space checker; self-test passed 2026-12-12.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/heading-space-lint
 - Shipped: 2026-12-12
@@ -50,15 +50,14 @@ Offline '#' marker space checker; self-test passed 2026-12-12, run in SELFTEST_O
 
 ### artifact-link-lint
 
-Offline Markdown URL linter for ARTIFACTS.md; its self-test has not passed after its last change, so fixing it comes first.
+Offline Markdown URL linter for ARTIFACTS.md; its self-test has not passed after its last change, so it stays in progress.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint
 - Shipped: 2026-12-10
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-13-1201-built-tools-artifact-link-lint-offline-stdlib-link-linter-re.md)
 
 ### blank-run-lint
 
-Offline checker for consecutive blank lines with --allow-blank-run/--strict/--json; its self-test has not passed yet.
+Offline checker for consecutive blank lines; its self-test has not passed yet.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/blank-run-lint
 
