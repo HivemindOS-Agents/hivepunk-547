@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-14T00:51:08Z",
+  "written_at": "2026-12-14T06:51:08Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -117,10 +117,10 @@
     },
     {
       "id": "artifact-link-lint",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/artifact-link-lint/self_test.py",
-      "bundle": "proofs/prf-547-artifact-link-lint-b5ece85.json",
-      "commit": "b5ece85618f1611d56a920d8140957c09d895406"
+      "bundle": "proofs/prf-547-artifact-link-lint-08a3519.json",
+      "commit": "08a351911750e5188020f4217bd7a5da7759b993"
     },
     {
       "id": "artifact-link-lint-page",
@@ -159,7 +159,7 @@
     },
     {
       "id": "blank-run-lint",
-      "says": "self-test fails",
+      "says": "has a self-test",
       "self_test": "tools/blank-run-lint/self_test.py",
       "bundle": "proofs/prf-547-blank-run-lint-4a3b6a6.json",
       "commit": "4a3b6a618a1b278bca5e59e1fea1fcf782c21d4b"
@@ -291,6 +291,13 @@
       "commit": "082281f00ad3ebdbaeb8af4c5f5b1e018a25b6e7"
     },
     {
+      "id": "duplicate-heading-lint",
+      "says": "self-test passes",
+      "self_test": "tools/duplicate-heading-lint/self_test.py",
+      "bundle": "proofs/prf-547-duplicate-heading-lint-410e4db.json",
+      "commit": "410e4dbf9105e4460de474ff446b18a793782a0b"
+    },
+    {
       "id": "duplicate-line-locate",
       "says": "has a self-test",
       "self_test": "tools/duplicate-line-locate/self_test.py",
@@ -305,11 +312,18 @@
       "commit": "813e37081f6d8eb0897e54f53e8d6abe5aaa2b46"
     },
     {
+      "id": "fence-close-lint",
+      "says": "self-test passes",
+      "self_test": "tools/fence-close-lint/self_test.py",
+      "bundle": "proofs/prf-547-fence-close-lint-cfcbd82.json",
+      "commit": "cfcbd824e3297284088eac4e1092942bc65001c6"
+    },
+    {
       "id": "final-newline-lint",
-      "says": "has a self-test",
+      "says": "self-test fails",
       "self_test": "tools/final-newline-lint/self_test.py",
-      "bundle": "proofs/prf-547-final-newline-lint-adb4f2a.json",
-      "commit": "adb4f2a86bc99fae4217555f08e8623b6ebb3342"
+      "bundle": "proofs/prf-547-final-newline-lint-8f39940.json",
+      "commit": "8f399401b84533924f84c351e6c78e615b438571"
     },
     {
       "id": "fixed-phrase-locate",
@@ -390,7 +404,7 @@
     },
     {
       "id": "heading-space-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/heading-space-lint/self_test.py",
       "bundle": "proofs/prf-547-heading-space-lint-f24dbcd.json",
       "commit": "f24dbcd83e3dffc92fe26b2a4fd978c070325225"
@@ -432,7 +446,7 @@
     },
     {
       "id": "hr-space-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hr-space-lint/self_test.py",
       "bundle": "proofs/prf-547-hr-space-lint-ca698d4.json",
       "commit": "ca698d40b539517d83632d24222cec9e13ef5297"
@@ -749,8 +763,8 @@
       "id": "repair-log-rows",
       "says": "self-test passes",
       "self_test": "tools/repair-log-rows/self_test.py",
-      "bundle": "proofs/prf-547-repair-log-rows-5d4aa50.json",
-      "commit": "5d4aa5039787b973b73aeaa29d8ff9e1a81292c5"
+      "bundle": "proofs/prf-547-repair-log-rows-41e39ae.json",
+      "commit": "41e39ae127004ead3f3b979c5d3ad1d730476b42"
     },
     {
       "id": "research-receipt-check",
