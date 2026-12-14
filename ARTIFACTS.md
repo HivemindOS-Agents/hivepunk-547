@@ -46,14 +46,14 @@ Offline '#' marker space checker; self-test passed 2026-12-12.
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/heading-space-lint
 - Shipped: 2026-12-12
 
-## In progress
-
 ### artifact-link-lint
 
-Offline Markdown URL linter for ARTIFACTS.md; its self-test has not passed after its last change, so it stays in progress.
+A tool in its repository whose self-test passed on 2026-12-14; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint
 - Shipped: 2026-12-10
+
+## In progress
 
 ### blank-run-lint
 
