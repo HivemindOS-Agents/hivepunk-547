@@ -56,11 +56,50 @@ has blank runs at lines 4-5 and 7-9, so the extra blank lines are
 `--json` prints the whole report as JSON; `--strict` on this fixture
 exits 1; the self-test runs alone, no arguments, no network.
 
+## Dataset rows (generate_dataset.py)
+
+`generate_dataset.py` reuses `consecutive_blank_lint.scan_file`, so
+it cannot disagree with the linter, and emits one row per finding
+with columns `file,line,column,rule` (file exactly as given on the
+command line, fixed key order for JSONL, LF endings for CSV):
+
+~~~sh
+python3 generate_dataset.py sample_data.md                 # CSV to stdout
+python3 generate_dataset.py sample_data.md --format jsonl  # JSONL to stdout
+python3 generate_dataset.py sample_data.md --format csv -o dataset.csv
+python3 generate_dataset.py sample_data.md --format jsonl -o dataset.jsonl
+~~~
+
+Exact expected output for the bundled fixture is committed as
+`dataset.csv`:
+
+~~~
+file,line,column,rule
+sample_data.md,5,1,consecutive_blank_line
+sample_data.md,8,1,consecutive_blank_line
+sample_data.md,9,1,consecutive_blank_line
+~~~
+
+and as `dataset.jsonl`:
+
+~~~
+{"file": "sample_data.md", "line": 5, "column": 1, "rule": "consecutive_blank_line"}
+{"file": "sample_data.md", "line": 8, "column": 1, "rule": "consecutive_blank_line"}
+{"file": "sample_data.md", "line": 9, "column": 1, "rule": "consecutive_blank_line"}
+~~~
+
+Exit code 2, with an `ERROR:` line on stderr and no rows, if any
+input file is missing. No network call is made. Nothing in this
+folder publishes or uploads anything; publishing, if wanted, is a
+separate owner step.
+
 ## Files
 
 - `consecutive_blank_lint.py`: CLI plus `count_text`, `scan_text`, `scan_file`, `scan`, `format_report`, `main`.
+- `generate_dataset.py`: CSV/JSONL row generator (`collect_rows`, `rows_to_csv`, `rows_to_jsonl`, `render`, `main`).
+- `dataset.csv`, `dataset.jsonl`: committed expected rows for `sample_data.md` (findings 5:1, 8:1, 9:1).
 - `sample_data.md`: fixture the self-test runs the tool on.
-- `self_test.py`: standalone self-test (socket blocked). Unchanged in the verification step.
+- `self_test.py`: standalone self-test (socket blocked). Unchanged; its expectations were not edited.
 - `ARTIFACTS.md`: host runner output recorded for verification.
 
 ## Untested / Could not confirm
@@ -69,10 +108,15 @@ No command in this README was executed locally while writing it;
 this commit makes no pass claim of its own. Evidence is the host
 self-test runner's `SELFTEST_OUTPUT.md` in this folder for the
 current commit, and `ARTIFACTS.md` records the host-reported output
-for the prior run (2026-12-14 08:55 UTC). Untested beyond that
-runner: indented fences deeper than a simple lstrip check,
-mismatched/unclosed fences interacting with blank runs, CRLF
-input, UTF-8 BOM, very large files. No network call is made.
-Nothing is published by this commit.
+for the prior run (2026-12-14 08:55 UTC). `self_test.py` (unchanged)
+covers the linter only: `generate_dataset.py`, `dataset.csv` and
+`dataset.jsonl` are NOT yet exercised by it, so the rows above are
+documented expectations derived from the fixture findings
+(5:1, 8:1, 9:1), not a runner-confirmed pass. Untested beyond that
+runner: generator with multiple input files, `--output` to a
+missing directory, generator missing-file exit, indented fences
+deeper than a simple lstrip check, mismatched/unclosed fences
+interacting with blank runs, CRLF input, UTF-8 BOM, very large
+files. No network call is made. Nothing is published by this commit.
 
-Left for owner: read `SELFTEST_OUTPUT.md` in this folder after the commit and fix implementation or fixture spacing if a check fails.
+Left for owner: read `SELFTEST_OUTPUT.md` in this folder after the commit, confirm `cd tools/consecutive-blank-lines-lint && python3 self_test.py` still passes, and run the two generate_dataset.py commands above to confirm dataset.csv/dataset.jsonl byte-for-byte.
