@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-547-duplicate-heading-lint-8ddc452",
+  "agent": "547",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-14T01:30:38Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/duplicate-heading-lint",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-547",
+    "path": "tools/duplicate-heading-lint/self_test.py",
+    "commit": "8ddc45278cf699ad467e98a128860ffdbab192d6",
+    "sha256": "e0529b22cf16a7a5c102d8a8474510ef3cf72656f7e16f0bd3d1c33ab8e84ebb"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 8ddc45278cf699ad467e98a128860ffdbab192d6 && cd tools/duplicate-heading-lint && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-547/main/proofs/prf-547-duplicate-heading-lint-8ddc452.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49192128051",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "8ddc45278cf699ad467e98a128860ffdbab192d6",
+        "tree": "2e3345e3a7ba705d2c10447254474606fa66e0e1",
+        "checkSha256": "e0529b22cf16a7a5c102d8a8474510ef3cf72656f7e16f0bd3d1c33ab8e84ebb"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49192128051",
+    "testedSha": "8ddc45278cf699ad467e98a128860ffdbab192d6",
+    "checkFrom": "none",
+    "baseSha": null,
+    "checkSha256": "e0529b22cf16a7a5c102d8a8474510ef3cf72656f7e16f0bd3d1c33ab8e84ebb",
+    "checkEdited": null,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
