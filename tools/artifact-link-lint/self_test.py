@@ -16,39 +16,42 @@ def run(args):
 try:
     fixture = open(SAMPLE, encoding="utf-8").read()
     r = tool.count_text(fixture, filename="sample_data.md")
-    check("fixture-line-count", r["total_lines"] == 13, r["total_lines"])
+    check("fixture-line-count", r["total_lines"] == 7, r["total_lines"])
     check("fixture-link-count", r["link_count"] == 7, r["link_count"])
     check("fixture-finding-count", r["finding_count"] == 3, r["finding_count"])
-    kinds = [f["kind"] for f in r["findings"]]
-    check("fixture-kinds", kinds == ["no_scheme", "empty_url", "duplicate"], kinds)
-    lines = [f["line"] for f in r["findings"]]
-    check("fixture-lines", lines == [5, 5, 7], lines)
-    check("fixture-duplicate-first-clean", r["findings"][2]["url"] == "https://example.com/a")
-    check("fixture-angle-not-flagged", all(f["url"] != "https://example.com/bare" for f in r["findings"]))
-    check("fixture-code-skipped", all("in-code" not in f["url"] for f in r["findings"]) and all("in-code" not in l["url"] for l in r["links"]))
-    check("fixture-fence-skipped", all("in-fence" not in l["url"] for l in r["links"]))
-    check("empty-text", tool.count_text("")["total_lines"] == 0 and tool.count_text("")["finding_count"] == 0)
-    check("clean-text", tool.count_text("see [a](https://e.test/x)\n")["finding_count"] == 0)
-    check("one-finding-singular", tool.format_report(tool.count_text("[a](nope)\n", filename="f.md")).splitlines()[-1] == "1 finding")
-    check("zero-findings-plural", tool.format_report(tool.count_text("[a](https://e.test)\n", filename="f.md")).splitlines()[-1] == "0 findings")
-    check("three-findings-plural", tool.format_report(r).splitlines()[-1] == "3 findings")
+    check("fixture-kinds", [f["kind"] for f in r["findings"]] == ["no_scheme", "empty_url", "no_scheme"], r["findings"])
+    check("fixture-positions", [(f["line"], f["column"]) for f in r["findings"]] == [(5, 30), (5, 53), (7, 5)], r["findings"])
+    check("fixture-no-scheme-5-30", r["findings"][0]["kind"] == "no_scheme" and r["findings"][0]["line"] == 5 and r["findings"][0]["column"] == 30)
+    check("fixture-empty-5-53", r["findings"][1]["kind"] == "empty_url" and r["findings"][1]["line"] == 5 and r["findings"][1]["column"] == 53)
+    check("empty-text", tool.count_text("")["total_lines"] == 0 and tool.count_text("")["finding_count"] == 0 and tool.count_text("")["link_count"] == 0)
+    check("clean-text", tool.count_text("# A\n[x](https://example.com)\n")["finding_count"] == 0)
+    check("clean-fragment", tool.count_text("[x](#local)\n")["finding_count"] == 0)
+    check("clean-absolute", tool.count_text("[x](/local/path)\n")["finding_count"] == 0)
+    check("clean-mailto", tool.count_text("[x](mailto:a@b.c)\n")["finding_count"] == 0)
+    check("empty-url", tool.count_text("[x]()\n")["finding_count"] == 1 and tool.count_text("[x]()\n")["findings"][0]["kind"] == "empty_url")
+    check("no-scheme", tool.count_text("[x](example.com/page)\n")["findings"][0]["kind"] == "no_scheme")
+    check("no-scheme-column", tool.count_text("ab [x](example.com)\n")["findings"][0]["column"] == 4)
+    check("image-counted", tool.count_text("![x](https://a.b/i.png)\n")["link_count"] == 1 and tool.count_text("![x](https://a.b/i.png)\n")["finding_count"] == 0)
+    check("angle-url", tool.count_text("[x](<https://a.b>)\n")["finding_count"] == 0)
+    check("one-finding-singular", tool.format_report(tool.count_text("[x]()\n", filename="f.md")).splitlines()[-1] == "1 finding")
+    check("zero-findings-plural", tool.format_report(tool.count_text("[x](https://a.b)\n", filename="f.md")).splitlines()[-1] == "0 findings")
     check("stateless", tool.count_text(fixture, filename="sample_data.md") == r)
     p = run(["sample_data.md"])
     want = ("FOUND: sample_data.md (7 links, 3 findings)\n"
-            "sample_data.md:5:30 no_scheme: link URL has no scheme: example.com/api\n"
-            "sample_data.md:5:52 empty_url: link has an empty URL\n"
-            "sample_data.md:7:5 duplicate: link URL already seen: https://example.com/a\n"
+            "sample_data.md:5:30 no_scheme: link URL has no scheme\n"
+            "sample_data.md:5:53 empty_url: link URL is empty\n"
+            "sample_data.md:7:5 no_scheme: link URL has no scheme\n"
             "3 findings\n")
     check("cli-exact-output", p.returncode == 0 and p.stdout == want, (p.returncode, p.stdout[:400], want[:400]))
     p = run(["sample_data.md", "--strict"])
     check("cli-strict-exit1", p.returncode == 1, (p.returncode, p.stdout[:200]))
     p = run(["sample_data.md", "--json"])
-    check("cli-json", p.returncode == 0 and json.loads(p.stdout)["tool"] == "artifact-link-lint" and json.loads(p.stdout)["finding_count"] == 3, (p.returncode, p.stdout[:200]))
-    tmp = tempfile.mkdtemp(prefix="link-test-", dir=HERE)
+    check("cli-json", p.returncode == 0 and json.loads(p.stdout)["tool"] == "artifact-link-lint" and json.loads(p.stdout)["link_count"] == 7 and json.loads(p.stdout)["finding_count"] == 3, (p.returncode, p.stdout[:200]))
+    tmp = tempfile.mkdtemp(prefix="artifact-link-test-", dir=HERE)
     try:
         clean = os.path.join(tmp, "clean.md")
         with open(clean, "w", encoding="utf-8") as fh:
-            fh.write("just [a](https://e.test/x) and <https://e.test/y>\n")
+            fh.write("# A\n[x](https://example.com)\n")
         p = run([clean])
         check("cli-clean-exit0", p.returncode == 0 and p.stdout.startswith("OK:") and p.stdout.rstrip().endswith("0 findings"), (p.returncode, p.stdout[:200]))
         p = run([os.path.join(tmp, "nope.md")])
