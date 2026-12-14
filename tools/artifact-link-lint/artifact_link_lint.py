@@ -12,8 +12,8 @@ Rules:
 - A bare URL in angle brackets, <https://example.com>, is a link
   and is not flagged; the brackets are not part of the URL.
 - Inline links [text](url) and their URL are checked.
-- Autolinks and link-looking text inside a code span (`...`) or a
-  fenced code block (~~~ or backtick fence) are skipped.
+- Autolinks and link-looking text inside a code span or a fenced
+  code block (tilde fence or backtick fence) are skipped.
 - The last line of normal output is always the count line, with the
   singular for one: "0 findings" / "1 finding" / "N findings".
 - A missing file prints PROBLEMS, a file_not_found ERROR line, exits
@@ -26,9 +26,16 @@ scan_text is an alias of count_text; scan_file(path, strict=False)
 reads a file; scan is an alias of scan_file; format_report(report)
 renders the text form.
 """
-import argparse, json, os, re, sys
+import argparse
+import json
+import os
+import re
+import sys
 
 TOOL = "artifact-link-lint"
+
+_BT_FENCE = "`" * 3
+_TILDE_FENCE = "~" * 3
 
 # [text](url)  and  ![alt](url)
 _INLINE = re.compile(r"!?\[([^\]]*)\]\(([^)]*)\)")
@@ -39,16 +46,17 @@ _SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.\-]*:")
 
 
 def _strip_code(text):
-    """Blank out fenced blocks and inline code spans so their text is not read."""
+    """Blank out fenced blocks so their text is not read (line numbers kept)."""
     lines = (text or "").split("\n")
-    out, fence = [], None
+    out = []
+    fence = None
     for line in lines:
         stripped = line.strip()
         marker = None
-        if stripped.startswith("```"):
-            marker = "```"
-        elif stripped.startswith("~~~"):
-            marker = "~~~"
+        if stripped.startswith(_BT_FENCE):
+            marker = _BT_FENCE
+        elif stripped.startswith(_TILDE_FENCE):
+            marker = _TILDE_FENCE
         if fence is None and marker:
             fence = marker
             out.append("")
@@ -63,8 +71,9 @@ def _strip_code(text):
 
 
 def _strip_inline_code(line):
-    """Blank out `...` spans on one line."""
-    out, i = [], 0
+    """Blank out `...` spans on one line (width kept so columns stay true)."""
+    out = []
+    i = 0
     while i < len(line):
         ch = line[i]
         if ch == "`":
@@ -81,14 +90,22 @@ def _strip_inline_code(line):
 
 
 def _links(text):
-    """Yield (lineno, column, kind_of_source, url) for every link on each line."""
+    """Return [(lineno, column, source, url)] for every link, in order."""
     body = _strip_code(text)
     found = []
     for lineno, raw in enumerate(body.split("\n"), start=1):
         line = _strip_inline_code(raw)
+        spans = []
         for m in _INLINE.finditer(line):
-            found.append((lineno, m.start(2) + 1, "inline", m.group(2).strip()))
+            url = m.group(2).strip()
+            if len(url) >= 2 and url.startswith("<") and url.endswith(">"):
+                url = url[1:-1].strip()
+            spans.append((m.start(), m.end()))
+            found.append((lineno, m.start(2) + 1, "inline", url))
         for m in _ANGLE.finditer(line):
+            # an angle URL already inside an inline link is not a second link
+            if any(s <= m.start(1) < e for s, e in spans):
+                continue
             found.append((lineno, m.start(1) + 1, "angle", m.group(1).strip()))
     found.sort(key=lambda t: (t[0], t[1]))
     return found
@@ -100,7 +117,9 @@ def count_text(text, filename="", strict=False):
     total_lines = len(raw_lines) - 1 if text.endswith("\n") else len(raw_lines)
     if text == "":
         total_lines = 0
-    findings, seen, links = [], {}, []
+    findings = []
+    seen = {}
+    links = []
     for lineno, column, source, url in _links(text):
         links.append({"line": lineno, "column": column, "source": source, "url": url})
         if url == "":
@@ -112,7 +131,13 @@ def count_text(text, filename="", strict=False):
             findings.append({"file": filename, "line": lineno, "column": column,
                              "kind": "no_scheme", "url": url, "source": source,
                              "message": "link URL has no scheme: %s" % url})
- bugs = None
+            continue
+        if url in seen:
+            findings.append({"file": filename, "line": lineno, "column": column,
+                             "kind": "duplicate", "url": url, "source": source,
+                             "message": "link URL already seen: %s" % url})
+        else:
+            seen[url] = lineno
     return {"tool": TOOL, "file": filename, "strict": bool(strict),
             "valid": not findings, "total_lines": total_lines,
             "link_count": len(links), "finding_count": len(findings),
@@ -157,8 +182,8 @@ def format_report(report):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Offline link linter: list http(s) links and flag empty, scheme-less and duplicate URLs.")
-    ap.add_argument("path", nargs="?", default="sample_data.md", help="Markdown/text file to check (default: sample_data.md)"),
-    ap.add_argument("--strict", action="store_true", help="Exit 1 when any finding is present"),
+    ap.add_argument("path", nargs="?", default="sample_data.md", help="Markdown/text file to check (default: sample_data.md)")
+    ap.add_argument("--strict", action="store_true", help="Exit 1 when any finding is present")
     ap.add_argument("--json", action="store_true", dest="as_json")
     args = ap.parse_args(argv)
     here = os.path.dirname(os.path.abspath(__file__))
