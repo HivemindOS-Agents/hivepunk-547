@@ -2,22 +2,23 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-14T00:35:21Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49185937816
-- Tested commit: aa15bd66c9c740f61ebe1c329760fb1938d70d49
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-14T01:13:02Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49190144642
+- Tested commit: 17bf84887097354556b95f385dd07c8c80dbd05b
+- Verified by: runner
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
 PASS: stateless
-FAIL: cli-exact-output (0, 'FOUND: sample_data.md (7 links, 3 findings)\nsample_data.md:5:30 no_scheme: link URL has no scheme: example.com/api\nsample_data.md:5:53 empty_url: link has an empty URL\ns
+PASS: cli-exact-output
 PASS: cli-strict-exit1
 PASS: cli-json
 PASS: cli-clean-exit0
 PASS: cli-missing-file
 network: blocked (socket.connect raises)
-self-test: FAILED
+self-test: all checks passed
 ~~~
