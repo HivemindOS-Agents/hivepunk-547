@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("final_newline_lint", os.path.join(HERE, "final_newline_lint.py"))
 tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
 SCRIPT = os.path.join(HERE, "final_newline_lint.py")
-SAMPLE = os.path.join(HERE, "sample_data.md")
+SAMPLE = os.path.join(HERE, "sample_data.txt")
 results = []
 def check(name, ok, detail=""):
     print(("PASS: " if ok else "FAIL: ") + name + ((" " + str(detail)) if detail and not ok else ""))
@@ -15,7 +15,7 @@ def run(args):
     return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=HERE)
 try:
     fixture = open(SAMPLE, encoding="utf-8").read()
-    r = tool.count_text(fixture, filename="sample_data.md")
+    r = tool.count_text(fixture, filename="sample_data.txt")
     check("fixture-line-count", r["total_lines"] == 3, r["total_lines"])
     check("fixture-finding-count", r["finding_count"] == 1, r["finding_count"])
     check("fixture-kinds", [f["kind"] for f in r["findings"]] == ["missing_final_newline"], r["findings"])
@@ -30,15 +30,15 @@ try:
     check("extra-many-newlines-one-finding", tool.count_text("a\n\n\n\n")["finding_count"] == 1)
     check("one-finding-singular", tool.format_report(tool.count_text("x", filename="f.md")).splitlines()[-1] == "1 finding")
     check("zero-findings-plural", tool.format_report(tool.count_text("# A\n", filename="f.md")).splitlines()[-1] == "0 findings")
-    check("stateless", tool.count_text(fixture, filename="sample_data.md") == r)
-    p = run(["sample_data.md"])
-    want = ("FOUND: sample_data.md (3 lines, 1 finding)\n"
-            "sample_data.md:3:27 missing_final_newline: file does not end with a newline\n"
+    check("stateless", tool.count_text(fixture, filename="sample_data.txt") == r)
+    p = run(["sample_data.txt"])
+    want = ("FOUND: sample_data.txt (3 lines, 1 finding)\n"
+            "sample_data.txt:3:27 missing_final_newline: file does not end with a newline\n"
             "1 finding\n")
     check("cli-exact-output", p.returncode == 0 and p.stdout == want, (p.returncode, p.stdout[:400], want[:400]))
-    p = run(["sample_data.md", "--strict"])
+    p = run(["sample_data.txt", "--strict"])
     check("cli-strict-exit1", p.returncode == 1, (p.returncode, p.stdout[:200]))
-    p = run(["sample_data.md", "--json"])
+    p = run(["sample_data.txt", "--json"])
     check("cli-json", p.returncode == 0 and json.loads(p.stdout)["tool"] == "final-newline-lint" and json.loads(p.stdout)["finding_count"] == 1, (p.returncode, p.stdout[:200]))
     tmp = tempfile.mkdtemp(prefix="final-newline-test-", dir=HERE)
     try:
