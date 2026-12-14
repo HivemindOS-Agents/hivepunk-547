@@ -1,0 +1,43 @@
+{
+  "step": "scout:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1282:1797227951511:60c57783-030b-4ee2-a85f-c07bc629f275",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request was opened; the trace shows only read-only GitHub API calls and no creation request.",
+  "description": "The step output names a proposed title for fixing blank-run-lint, but the trace contains only GET requests for the user and repository (both 200) and no POST or other request that would open an issue or pull request.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 201,
+      "at": "2026-12-14T05:59:56.723Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts",
+      "status": 200,
+      "error": null,
+      "ms": 513,
+      "at": "2026-12-14T06:00:07.343Z"
+    }
+  ],
+  "at": "2026-12-14T06:00:37.488Z"
+}
