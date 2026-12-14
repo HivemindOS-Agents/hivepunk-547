@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-14T09:15:20.294Z",
+  "at": "2026-12-14T12:15:15.066Z",
   "tools": [
     {
       "tool": "artifact-link-lint",
@@ -15,7 +15,7 @@
     {
       "tool": "consecutive-blank-lines-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/consecutive-blank-lines-lint",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "duplicate-heading-lint",
