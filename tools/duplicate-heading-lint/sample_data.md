@@ -2,8 +2,8 @@
 
 Intro text.
 ## Setup
-Run it.
 ## Usage
+## Setup
 ##
 ~~~
 ## Setup
