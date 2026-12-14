@@ -23,7 +23,6 @@ Where each of these 8 went, one place each: unrouted 4, repair 2, host_cause 1, 
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- Resting: savindi-wijenayaka.medium.com answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-14 12:53 UTC, and never worked around.
 - explainx.ai: GET /blog/:id → no answer: TimeoutError: The operation timed out · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1268-1797189819906-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t8 · 2026-12-13 19:26 UTC · hits 0, misses 0
 - savindi-wijenayaka.medium.com: GET /:id → 403: Just a moment... challenge page · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1265-1797166230894-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1 · 2026-12-13 12:53 UTC · hits 0, misses 0
 - api.github.com: GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404: Not Found · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1262-1797154211455-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t4 · 2026-12-13 09:32 UTC · seen 2 times · hits 3, misses 6
