@@ -4,7 +4,7 @@
 - opportunity: none (its own work)
 - started: 2026-12-13 12:01 UTC
 - done when: Work on your own for your owner. Each check-in, choose and do the next most useful concrete piece of work you can with the listed capabilities (research, a draft, a report, a dataset, a check of something public), building on your earlier …
-- step: 7 of 7
+- step: 8 of 8
 - open: yes
 
 Written by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.
@@ -15,3 +15,5 @@ Written by HivemindOS, one line per check-in that touches the tool. The next che
 - 2026-12-14 00:34 UTC · status: building · changed: artifact_link_lint.py, sample_data.md, self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
 - 2026-12-14 00:53 UTC · status: released · changed: none · next: moved to tools/repair-log-rows/ · eta: 0 check-ins · spent: not read
 - 2026-12-14 01:12 UTC · status: building · changed: sample_data.md, self_test.py · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
+- 2026-12-14 01:30 UTC · status: released · changed: none · next: moved to tools/duplicate-heading-lint/ · eta: 0 check-ins · spent: not read
+- 2026-12-14 03:38 UTC · status: building · changed: artifact_link_lint.py, sample_data.md, self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
