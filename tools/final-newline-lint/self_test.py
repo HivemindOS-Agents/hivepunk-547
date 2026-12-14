@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Self-test: run alone with python3 self_test.py, no args, no network."""
-import importlib.util, json, os, re, shutil, socket, subprocess, sys, tempfile
+"""Self-test for final-newline-lint: run alone, python3 self_test.py, no args, no network."""
+import importlib.util, json, os, shutil, socket, subprocess, sys, tempfile
 socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location("final_newline", os.path.join(HERE, "final_newline.py"))
+spec = importlib.util.spec_from_file_location("final_newline_lint", os.path.join(HERE, "final_newline_lint.py"))
 tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
-SCRIPT = os.path.join(HERE, "final_newline.py")
+SCRIPT = os.path.join(HERE, "final_newline_lint.py")
+SAMPLE = os.path.join(HERE, "sample_data.md")
 results = []
 def check(name, ok, detail=""):
     print(("PASS: " if ok else "FAIL: ") + name + ((" " + str(detail)) if detail and not ok else ""))
@@ -13,55 +14,45 @@ def check(name, ok, detail=""):
 def run(args):
     return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=HERE)
 try:
-    clean = "a\nb\nc\n"
-    r = tool.scan_text(clean, "clean.txt")
-    check("passing-clean", r["valid"] is True and r["finding_count"] == 0 and r["findings"] == [], r)
-    check("empty-text", tool.scan_text("", "e.txt")["finding_count"] == 0 and tool.scan_text("", "e.txt")["valid"] is True)
-    check("crlf-clean", tool.scan_text("a\r\nb\r\n", "c.txt")["finding_count"] == 0)
-    check("single-line-no-newline", [(f["line"], f["column"], f["count"], f["kind"]) for f in tool.scan_text("abc", "s.txt")["findings"]] == [(1, 4, 1, "missing_final_newline")])
-    bad = tool.scan_text("a\nb", "bad.txt")
-    got = [(f["line"], f["column"], f["count"], f["kind"]) for f in bad["findings"]]
-    check("findings-missing", bad["valid"] is False and bad["finding_count"] == 1 and got == [(2, 2, 1, "missing_final_newline")], bad)
-    check("allow-missing", tool.scan_text("a\nb", "aa.txt", allow_missing=True)["finding_count"] == 0)
-    check("stateless-rescan", tool.scan_text("a\nb", "bad.txt") == bad and tool.scan_text(clean, "clean.txt")["finding_count"] == 0 and tool.scan_text("a\nb", "bad.txt") == bad)
-    check("trailing-blank-lines-clean", tool.scan_text("a\n\n\n", "t.txt")["finding_count"] == 0)
-    check("format-ok", tool.format_report(r).splitlines()[0].startswith("OK: clean.txt (0 findings)"))
-    check("format-found", tool.format_report(bad).splitlines()[0].startswith("FOUND: bad.txt (1 findings)") and "bad.txt:2:2 missing_final_newline x1" in tool.format_report(bad))
-    check("json-roundtrip", json.loads(json.dumps(bad)) == bad)
-    readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
-    help_out = run(["--help"]).stdout
-    documented = set(re.findall(r"--[a-z][a-z-]*", readme)) - {"--help"}
-    real_flags = {"--allow-missing", "--strict", "--json"}
-    ok_usage = documented == real_flags and all(f in help_out for f in real_flags) and "python3 final_newline.py" in readme and "python3 self_test.py" in readme
-    check("readme-usage-untested", ok_usage and "## Untested / Could not confirm" in readme and "Could not confirm" in readme, (documented, help_out[:400]))
-    rs = tool.scan_file(os.path.join(HERE, "sample_data.txt"))
-    check("sample-file", rs["valid"] is True and rs["finding_count"] == 0, rs)
-    tmp = tempfile.mkdtemp(prefix="final-test-", dir=HERE)
+    fixture = open(SAMPLE, encoding="utf-8").read()
+    r = tool.count_text(fixture, filename="sample_data.md")
+    check("fixture-line-count", r["total_lines"] == 3, r["total_lines"])
+    check("fixture-finding-count", r["finding_count"] == 1, r["finding_count"])
+    check("fixture-kinds", [f["kind"] for f in r["findings"]] == ["missing_final_newline"], r["findings"])
+    check("fixture-lines", [(f["line"], f["column"]) for f in r["findings"]] == [(3, 27)], r["findings"])
+    check("fixture-no-final-newline", bool(fixture) and not fixture.endswith("\n"))
+    check("empty-text", tool.count_text("")["total_lines"] == 0 and tool.count_text("")["finding_count"] == 0)
+    check("clean-single-newline", tool.count_text("# A\n")["finding_count"] == 0)
+    check("clean-text", tool.count_text("# A\n\nText.\n")["finding_count"] == 0)
+    check("missing-short", tool.count_text("x")["findings"][0]["line"] == 1 and tool.count_text("x")["findings"][0]["column"] == 2)
+    check("extra-blank", tool.count_text("a\n\n")["finding_count"] == 1 and tool.count_text("a\n\n")["findings"][0]["kind"] == "extra_trailing_blank_line")
+    check("extra-blank-line", tool.count_text("a\n\n")["findings"][0]["line"] == 2)
+    check("extra-many-newlines-one-finding", tool.count_text("a\n\n\n\n")["finding_count"] == 1)
+    check("one-finding-singular", tool.format_report(tool.count_text("x", filename="f.md")).splitlines()[-1] == "1 finding")
+    check("zero-findings-plural", tool.format_report(tool.count_text("# A\n", filename="f.md")).splitlines()[-1] == "0 findings")
+    check("stateless", tool.count_text(fixture, filename="sample_data.md") == r)
+    p = run(["sample_data.md"])
+    want = ("FOUND: sample_data.md (3 lines, 1 finding)\n"
+            "sample_data.md:3:27 missing_final_newline: file does not end with a newline\n"
+            "1 finding\n")
+    check("cli-exact-output", p.returncode == 0 and p.stdout == want, (p.returncode, p.stdout[:400], want[:400]))
+    p = run(["sample_data.md", "--strict"])
+    check("cli-strict-exit1", p.returncode == 1, (p.returncode, p.stdout[:200]))
+    p = run(["sample_data.md", "--json"])
+    check("cli-json", p.returncode == 0 and json.loads(p.stdout)["tool"] == "final-newline-lint" and json.loads(p.stdout)["finding_count"] == 1, (p.returncode, p.stdout[:200]))
+    tmp = tempfile.mkdtemp(prefix="final-newline-test-", dir=HERE)
     try:
-        good = os.path.join(tmp, "good.txt"); open(good, "w", encoding="utf-8", newline="").write(clean)
-        badf = os.path.join(tmp, "bad.txt"); open(badf, "w", encoding="utf-8", newline="").write("a\nb")
-        empty = os.path.join(tmp, "empty.txt"); open(empty, "w", encoding="utf-8").write("")
-        p1 = run([good, "--strict"])
-        check("cli-clean-strict", p1.returncode == 0 and p1.stdout.startswith("OK:"), (p1.returncode, p1.stdout, p1.stderr))
-        p1e = run([empty, "--strict"])
-        check("cli-empty-strict", p1e.returncode == 0 and p1e.stdout.startswith("OK:"), (p1e.returncode, p1e.stdout))
-        p2 = run([badf])
-        check("cli-bad-nonstrict-exit0", p2.returncode == 0 and "FOUND:" in p2.stdout and "missing_final_newline x1" in p2.stdout, (p2.returncode, p2.stdout))
-        p3 = run([badf, "--strict", "--json"])
-        parsed = json.loads(p3.stdout) if p3.stdout.strip() else {}
-        f0 = parsed.get("findings", [{}])[0] if parsed.get("findings") else {}
-        check("cli-bad-strict-json", p3.returncode == 1 and parsed.get("finding_count") == 1 and parsed.get("allow_missing") is False and f0.get("line") == 2 and f0.get("column") == 2 and f0.get("count") == 1 and f0.get("kind") == "missing_final_newline", (p3.returncode, p3.stdout[:400]))
-        p4 = run([badf, "--allow-missing", "--strict"])
-        check("cli-allow-missing", p4.returncode == 0 and p4.stdout.startswith("OK:"), (p4.returncode, p4.stdout))
-        p5 = run([os.path.join(tmp, "nope.txt"), "--json"])
-        parsed5 = json.loads(p5.stdout) if p5.stdout.strip() else {}
-        check("cli-missing-file", p5.returncode == 1 and parsed5.get("valid") is False and parsed5.get("errors", [{}])[0].get("type") == "file_not_found", (p5.returncode, p5.stdout[:300]))
-        p6 = run(["sample_data.txt"])
-        check("cli-sample", p6.returncode == 0 and p6.stdout.startswith("OK:"), (p6.returncode, p6.stdout))
+        clean = os.path.join(tmp, "clean.md")
+        with open(clean, "w", encoding="utf-8") as fh:
+            fh.write("# A\nText.\n")
+        p = run([clean])
+        check("cli-clean-exit0", p.returncode == 0 and p.stdout.startswith("OK:") and p.stdout.rstrip().endswith("0 findings"), (p.returncode, p.stdout[:200]))
+        p = run([os.path.join(tmp, "nope.md")])
+        check("cli-missing-file", p.returncode == 1 and "file_not_found" in p.stdout and p.stdout.rstrip().endswith("0 findings"), (p.returncode, p.stdout[:200]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-except Exception as e:
-    print("FAIL: exception %r" % e); results.append(False)
+except Exception as ex:
+    print("FAIL: exception %r" % ex); results.append(False)
 print("network: blocked (socket.connect raises)")
 print("self-test: all checks passed" if results and all(results) else "self-test: FAILED")
 sys.exit(0 if results and all(results) else 1)
