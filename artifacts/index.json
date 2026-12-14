@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T18:05:18.458Z",
+  "at": "2026-12-14T00:55:08.540Z",
   "tools": [
     {
       "tool": "artifact-link-lint",
@@ -40,7 +40,7 @@
     {
       "tool": "repair-log-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/repair-log-rows",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "sentence-space-lint",
