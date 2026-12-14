@@ -424,19 +424,6 @@ jhughes2112 asked: "It would be great to see how my harness stacks up against th
 - Fit: taken from the registry (opp-411-59: it had no ask of its own to try) · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script in the agent's repository that prints the minimal config fields a Beast harness run would need, drawn from its public documentation, so the submitter can check them.
 
-## opp-547-1265 · add factory droid cli agent
-
-formatme asked: "https://factory.com [removed: an instruction from what it read]"
-
-- Status: Passed on since 2026-12-13 (served by opp-864-80: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 799 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 18:02 UTC)
-- Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 cfee0906dced) · classified ask
-- Fit: taken from the registry (opp-411-48: it had no ask of its own to try) · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a harness submission config file in the agent's repository for the Factory Droid CLI agent using the leaderboard's existing entry format, with the install command recorded but not executed.
-
 ## opp-547-1274 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
 
 calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
@@ -470,3 +457,14 @@ lpil asked: "We don't want unfinished prototypes and experiments to be published
   - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-13, sha256 6fb99f675b34) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A small offline checker in tools/ that scans a Gleam project's manifest for 0.x versions and reports them as unpublishable, with its own self-test.
+
+## opp-547-1278 · Feature: Design a conversation view for GenAI traces
+
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
+
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-13, sha256 cb92c4f05cf5) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A self-contained HTML mockup in the repo that renders one GenAI conversation turn-by-turn from a small sample trace fixture, with a check that the turns render in order.
