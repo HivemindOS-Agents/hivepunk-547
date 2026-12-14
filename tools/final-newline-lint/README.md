@@ -32,17 +32,17 @@ Report fields: `tool`, `file`, `strict`, `valid`, `total_lines`,
 ## Usage
 
 ~~~sh
-python3 final_newline_lint.py sample_data.md
-python3 final_newline_lint.py sample_data.md --json
-python3 final_newline_lint.py sample_data.md --strict
+python3 final_newline_lint.py sample_data.txt
+python3 final_newline_lint.py sample_data.txt --json
+python3 final_newline_lint.py sample_data.txt --strict
 python3 self_test.py
 ~~~
 
 Documented result for the bundled fixture (exact stdout of the first command):
 
 ~~~
-FOUND: sample_data.md (3 lines, 1 finding)
-sample_data.md:3:27 missing_final_newline: file does not end with a newline
+FOUND: sample_data.txt (3 lines, 1 finding)
+sample_data.txt:3:27 missing_final_newline: file does not end with a newline
 1 finding
 ~~~
 
@@ -56,7 +56,7 @@ exits 1; the self-test runs alone, no arguments, no network.
 ## Files
 
 - `final_newline_lint.py`: CLI plus `count_text`, `scan_text`, `scan_file`, `scan`, `format_report`, `main`.
-- `sample_data.md`: fixture the self-test runs the tool on; deliberately has no final newline.
+- `sample_data.txt`: fixture the self-test runs the tool on; deliberately has no final newline.
 - `self_test.py`: standalone self-test (socket blocked).
 
 ## Untested / Could not confirm
