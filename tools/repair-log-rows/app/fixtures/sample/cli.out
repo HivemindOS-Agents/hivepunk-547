@@ -1,0 +1,3 @@
+{"folder": "tools/heading-space-lint", "check": "heading_space", "attempts": 3, "status": "passed", "last_seen": "2026-12-12"}
+{"folder": "tools/blank-run-lint", "check": "blank_run", "attempts": 1, "status": "failed", "last_seen": "2026-12-11"}
+{"folder": "tools/repair-log-rows", "check": "row_count", "attempts": 0, "status": "unknown", "last_seen": null}
