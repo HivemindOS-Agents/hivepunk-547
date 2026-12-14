@@ -1,0 +1,4 @@
+file,line,column,rule
+sample_data.md,5,1,consecutive_blank_line
+sample_data.md,8,1,consecutive_blank_line
+sample_data.md,9,1,consecutive_blank_line
