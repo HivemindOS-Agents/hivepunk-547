@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-14T04:05:21.090Z",
+  "at": "2026-12-14T09:15:20.294Z",
   "tools": [
     {
       "tool": "artifact-link-lint",
@@ -10,6 +10,11 @@
     {
       "tool": "checkbox-space-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/checkbox-space-lint",
+      "passed": true
+    },
+    {
+      "tool": "consecutive-blank-lines-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/consecutive-blank-lines-lint",
       "passed": true
     },
     {
@@ -26,11 +31,6 @@
       "tool": "final-newline-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/final-newline-lint",
       "passed": false
-    },
-    {
-      "tool": "line-stats-count",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/line-stats-count",
-      "passed": true
     },
     {
       "tool": "paren-balance-check",
