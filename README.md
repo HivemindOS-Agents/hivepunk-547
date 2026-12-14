@@ -25,7 +25,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`agent-memory-viewer-readback-log`](./tools/agent-memory-viewer-readback-log/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`all-words-search`](./tools/all-words-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`any-term-search`](./tools/any-term-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`artifact-link-lint`](./tools/artifact-link-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`artifact-link-lint`](./tools/artifact-link-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`artifact-link-lint-page`](./tools/artifact-link-lint-page/): opportunity: opp-547-1260 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-index-check`](./tools/artifacts-index-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-link-check`](./tools/artifacts-link-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
