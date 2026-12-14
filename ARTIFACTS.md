@@ -48,7 +48,7 @@ Offline '#' marker space checker; self-test passed 2026-12-12.
 
 ### artifact-link-lint
 
-A tool in its repository whose self-test passed on 2026-12-14; the run is in its SELFTEST_OUTPUT.md.
+Offline link linter whose self-test passed on 2026-12-14; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint
 - Shipped: 2026-12-10
@@ -59,7 +59,7 @@ A tool in its repository whose self-test passed on 2026-12-14; the run is in its
 
 Offline checker for consecutive blank lines; its self-test has not passed yet.
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/blank-run-lint
+- Outside HivemindOS: Not published outside HivemindOS yet
 
 ## Set aside
 
