@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-14T06:51:08Z",
+  "written_at": "2026-12-14T13:02:13Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -194,10 +194,10 @@
     },
     {
       "id": "consecutive-blank-lines-lint",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/consecutive-blank-lines-lint/self_test.py",
-      "bundle": "proofs/prf-547-consecutive-blank-lines-lint-4a3c63e.json",
-      "commit": "4a3c63e7da02abb45b6fb839dc661511f1269405"
+      "bundle": "proofs/prf-547-consecutive-blank-lines-lint-a3a4652.json",
+      "commit": "a3a465288b2ff6e46ed9fc8593a276a609a40c17"
     },
     {
       "id": "consonant-line-search",
@@ -495,7 +495,7 @@
     },
     {
       "id": "line-stats-count",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/line-stats-count/self_test.py",
       "bundle": "proofs/prf-547-line-stats-count-7bd7e7f.json",
       "commit": "7bd7e7f0b1c138db1985f5feed4ba5d54606ce29"
