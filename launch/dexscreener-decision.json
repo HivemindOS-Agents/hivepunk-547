@@ -85,6 +85,16 @@
   "execution": {
     "writtenBy": "host",
     "submitter": "Hive host relay",
-    "state": "decided"
+    "state": "paid",
+    "relayRunId": "dexscreener:1797368063918",
+    "submittedAt": "2026-12-15T22:56:45.055Z",
+    "paidAt": "2026-12-15T22:57:18.000Z",
+    "agentPayment": {
+      "txHash": "0x9cacdc7b3996471cc7c65b31e2ee5d09d92f221b82fd62aaef5295493f6de58e",
+      "wallet": "0x508dAB77c43F823cACD0285d0B90189e569d9d47",
+      "to": "0x60e3c742aba767f00a123834a15c03cc67e48580",
+      "amountUsdc": "299000000",
+      "blockTime": "2026-12-15T22:57:18.000Z"
+    }
   }
 }
