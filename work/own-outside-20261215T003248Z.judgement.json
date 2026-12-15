@@ -1,0 +1,82 @@
+{
+  "step": "own-outside-20261215T003248Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: horizonpulse.dev, agent402.tools, denk.halowerk.com, code.halowerk.com). code.halowerk.com gave no price that matches it…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step searched the x402 Bazaar and checked vetted services, tried code.halowerk.com which returned 402 payment_required, and reported that no vetted service under $1 fits while naming the services compared.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g73b23b64",
+      "host": "code.halowerk.com",
+      "observed": "POST /v1/markdownlint",
+      "result": "402: payment_required",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 742,
+      "at": "2026-12-15T00:32:48.827Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 128,
+      "at": "2026-12-15T00:32:49.569Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 598,
+      "at": "2026-12-15T00:32:55.757Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "code.halowerk.com",
+      "path": "/v1/markdownlint",
+      "status": 402,
+      "error": "{\"x402Version\":2,\"error\":\"payment_required\",\"extensions\":{\"bazaar\":{\"info\":{\"input\":{\"type\":\"http\",\"method\":\"POST\",\"bodyType\":\"json\",\"body\":{\"markdown\":\"# Title\\n\\n### Skipped level\\n\\n\\nSome text wit",
+      "ms": 547,
+      "at": "2026-12-15T00:32:56.355Z"
+    }
+  ],
+  "at": "2026-12-15T00:33:02.061Z",
+  "compared": [
+    "horizonpulse.dev",
+    "agent402.tools",
+    "denk.halowerk.com",
+    "code.halowerk.com"
+  ],
+  "judgeRunId": "run-judge:547:own-outside-20261215T003248Z:2026-12-15T00:33:02.061Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "1Bo57gY7IL3R0ojxqFkytidtm73KghqnUUtXzP4ZL1NolL8O1Yuf29GZVpxcP0uDRG7kFCy69FRfOjIMXuYBBA=="
+  }
+}
