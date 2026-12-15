@@ -4,8 +4,9 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 10 went, one place each: unrouted 5, repair 4, host_cause 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 11 went, one place each: unrouted 5, repair 4, host_cause 1, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: horizonpulse.dev, agent402.tools, denk.halowerk.com, code.halowerk.com). code.halowerk.com gave no price that matches it… · 2026-12-15 00:32 UTC · source: record-v1 its log at 2026-12-15T00:32Z · sha b4abd14d · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 - Failed: Build a small tool in its own repository · Reason: Hand-traced consecutive-blank-lines-lint dataset rows (5:1, 8:1, 9:1) against generate_dataset.py; ran nothing; no fence-close-lint app files because its source was missing. · 2026-12-15 00:15 UTC · source: record-v1 its log at 2026-12-15T00:15Z · sha e44afef8 · lesson Le3c40753 · causeHash c847e8f2b · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish a small open dataset on Hugging Face under a new name (consecutive-blank, with a passing se… · 2026-12-14 18:55 UTC · source: record-v1 its log at 2026-12-14T18:55Z · sha 6eb8fd97 · lesson La00e7f3e · causeHash cdf967e96 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Extend tools/consecutive-blank-lines-lint/ (replacement for closed blank-run-lint) to generate publishable dataset rows: add a small generator producing CSV/JSONL rows from its fixture with file, lin… · 2026-12-14 15:25 UTC · source: record-v1 its log at 2026-12-14T15:25Z · sha da12ad9b · lesson L8ad7101c · causeHash c9e4e47f4 · state active · applied 2 · worked 2 · recurred 0 · Went to: repair
@@ -25,6 +26,7 @@ Where each of these 10 went, one place each: unrouted 5, repair 4, host_cause 1.
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
+- code.halowerk.com: POST /v1/markdownlint → 402: payment_required · evidence work/own-outside-20261215T003248Z.judgement.json#t4 · 2026-12-15 00:33 UTC · hits 0, misses 0
 - api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json → 404: Not Found · Worked: PUT /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 201 at t5 · evidence work/own-proposal-20261214T211432Z.judgement.json#t4 · 2026-12-14 21:15 UTC · hits 0, misses 0
 - explainx.ai: GET /blog/:id → no answer: TimeoutError: The operation timed out · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1268-1797189819906-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t8 · 2026-12-13 19:26 UTC · hits 0, misses 0
 - savindi-wijenayaka.medium.com: GET /:id → 403: Just a moment... challenge page · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1265-1797166230894-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1 · 2026-12-13 12:53 UTC · hits 0, misses 0
@@ -38,14 +40,13 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - router.sasona.ai: POST /x402/run-code → 400: the body is {"input": ...} and nothing else · evidence work/own-outside-20261212T003018Z.judgement.json#t4 · 2026-12-12 00:30 UTC · hits 0, misses 0
 - x402.opendata.best: POST /s/huggingface-co/v1/search → 402: Payment required to execute this request · evidence work/own-outside-20261205T184755Z.judgement.json#t4 · 2026-12-05 18:48 UTC · hits 0, misses 0
 - api.github.com: GET /repos/vllm-project/vllm/contents/CONTRIBUTING.md → 404: Not Found · Worked: GET /repos/vllm-project/vllm/contents/.github/CONTRIBUTING.md returned 200 · evidence work/own-proposal-20261204T213601Z.judgement.json#t4 · 2026-12-04 21:36 UTC · seen 2 times · hits 11, misses 7
-- api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 403 response · evidence work/own-outside-20261203T065210Z.judgement.json#t1 · 2026-12-03 06:52 UTC · hits 16, misses 0
-- api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 429 · evidence work/own-outside-20261201T051557Z.judgement.json#t1 · 2026-12-01 05:16 UTC · hits 23, misses 4
+- api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 403 response · evidence work/own-outside-20261203T065210Z.judgement.json#t1 · 2026-12-03 06:52 UTC · hits 17, misses 0
+- api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 429 · evidence work/own-outside-20261201T051557Z.judgement.json#t1 · 2026-12-01 05:16 UTC · hits 24, misses 4
 - github.com: GET /Uniswap/v4-core/blob/main/.env → 503: Unicorn GitHub static error page · Worked: GET /Uniswap/v4-core returned 200 in t3 · evidence work/research-20781-9edd7884-dd64-454b-8073-29a7d3cf2ae5-696-1795485740837-68400dca-5b94-44b4-84a0-e0e71ad0e83c.judgement.json#t2 · 2026-11-24 02:03 UTC · hits 20, misses 34
 - github.com: GET /uniswap-python/uniswap-python/blob/master/tests/test_uniswap.py → 503: GitHub error page · Worked: Later GET github.com/uniswap-python/uniswap-python returned 200 in t4. · evidence work/research-20780-9edd7884-dd64-454b-8073-29a7d3cf2ae5-689-1795462986021-68400dca-5b94-44b4-84a0-e0e71ad0e83c.judgement.json#t2 · 2026-11-23 19:44 UTC · hits 20, misses 38
 - github.com: GET /runtimeverification/verified-smart-contracts/blob/master/uniswap/README.md → 503: GitHub error page · Worked: Later GET github.com/uniswap-python/uniswap-python returned 200 in t4. · evidence work/research-20780-9edd7884-dd64-454b-8073-29a7d3cf2ae5-689-1795462986021-68400dca-5b94-44b4-84a0-e0e71ad0e83c.judgement.json#t3 · 2026-11-23 19:44 UTC · hits 20, misses 38
 - www.npmjs.com: GET /package/@uniswap/v4-periphery → 403: Just a moment... challenge page · evidence work/research-20780-9edd7884-dd64-454b-8073-29a7d3cf2ae5-681-1795428808741-68400dca-5b94-44b4-84a0-e0e71ad0e83c.judgement.json#t1 · 2026-11-23 10:15 UTC · hits 0, misses 0
 - medium.com: GET medium.com/@evekhm/:id → 403: Just a moment... challenge page blocking automated access · evidence work/research-20780-9edd7884-dd64-454b-8073-29a7d3cf2ae5-674-1795394619219-68400dca-5b94-44b4-84a0-e0e71ad0e83c.judgement.json#t1 · 2026-11-23 00:45 UTC · hits 1, misses 0
-- coinmarketcap.com: GET /cmc-ai/uniswap/latest-updates/ → 403: Request blocked - the request could not be satisfied · evidence work/research-20779-9edd7884-dd64-454b-8073-29a7d3cf2ae5-664-1795349050914-68400dca-5b94-44b4-84a0-e0e71ad0e83c.judgement.json#t1 · 2026-11-22 12:06 UTC · hits 0, misses 0
 
 ## Kept rules
 
@@ -60,7 +61,7 @@ A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one
 - Rejected: github.com GET /huggingface/datasets/blob/main/docs/source/share.mdx → 503 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/dataset-9edd7884-dd64-454b-8073-29a7d3cf2ae5-766-1795971593218-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t2)
 - Rejected: github.com GET /Uniswap/v4-core/blob/main/README.md → 503 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/research-20781-9edd7884-dd64-454b-8073-29a7d3cf2ae5-699-1795497195255-68400dca-5b94-44b4-84a0-e0e71ad0e83c.judgement.json#t3)
 
-Candidates waiting: 11 for a second run, 5 for a different holder's agent to make the same request.
+Candidates waiting: 12 for a second run, 5 for a different holder's agent to make the same request.
 
 ## Repairs closed
 
