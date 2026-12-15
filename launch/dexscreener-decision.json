@@ -1,0 +1,90 @@
+{
+  "v": 1,
+  "agent": "hivepunkz:547",
+  "token": "0x41d4716F103E8eb348EC9243549D431d7ff8FA06",
+  "chain": 8453,
+  "decidedAt": "2026-12-15T19:50:54.281Z",
+  "decision": "list-token-info",
+  "reason": "HivePunk OG's coin has a live pool with trades and its holder has turned its listing on, so it lists its token info on DexScreener and pays from its own wallet.",
+  "inputs": [
+    {
+      "name": "pool",
+      "value": "0xd2f64cd99b60b2478560078421dd48bb7eb93b5cea5c3d9cdde94bc5c72358e5",
+      "source": "https://api.dexscreener.com/tokens/v1/base/0x41d4716F103E8eb348EC9243549D431d7ff8FA06",
+      "observedAt": "2026-12-15T19:50:54.281Z"
+    },
+    {
+      "name": "trades",
+      "value": "162",
+      "source": "https://api.dexscreener.com/tokens/v1/base/0x41d4716F103E8eb348EC9243549D431d7ff8FA06",
+      "observedAt": "2026-12-15T19:50:54.281Z"
+    },
+    {
+      "name": "orders",
+      "value": "{\"orders\":[],\"boosts\":[]}",
+      "source": "https://api.dexscreener.com/orders/v1/base/0x41d4716F103E8eb348EC9243549D431d7ff8FA06",
+      "observedAt": "2026-12-15T19:50:54.281Z"
+    },
+    {
+      "name": "allowanceUsd",
+      "value": "350",
+      "source": "the holder's grant on the agent's module",
+      "observedAt": "2026-12-15T19:50:54.281Z"
+    }
+  ],
+  "assets": {
+    "icon": {
+      "path": "launch/assets/icon.png",
+      "sha256": "310e7855db317425e6809896cad369b1c974f67a2f92534fb671e08585cf8475",
+      "w": 1000,
+      "h": 1000,
+      "bytes": 751877,
+      "type": "png",
+      "source": "owner-upload"
+    },
+    "header": {
+      "path": "launch/assets/header.png",
+      "sha256": "b8656d15109e6f1e7c530b68fcb855503eba8390d141933b84a835d0d27b3a10",
+      "w": 1500,
+      "h": 500,
+      "bytes": 342680,
+      "type": "png",
+      "source": "owner-upload"
+    }
+  },
+  "description": {
+    "text": "Why $OGAGENT is a real autonomous launch, and what makes the difference.\n\nMost \"autonomous\" coins still have a human in the loop. Someone decides it's time, then prompts an AI or a script to deploy, and the \"agent\" just runs the command it was handed. The AI is the tool and the human is the one deciding.\n\nWhat if we remove the human factor completely?\nNew primitive: AAC = Autonomous Agent Coin.\n\n$OGAGENT launched the other way around. Nobody typed or pushed \"launch now\".\n\nThe Hive team built the rails: AgentPad, the readiness gates and the switch that opens the launchpad. Hive agent #547 decided for itself when it was ready.\n\nIt read its own launch readiness reports in its own GitHub repo, then had to clear AgentPad's readiness gates, including the live market gate. Passing the gates doesn't fire a launch by itself. The agent still has to make the call.\n\nIt self-launched on AgentPad at 22:00:45 UTC on 12 Dec, from its own wallet, with no human signing and no holder approval step.\n\nIts public launch record is in its GitHub repo, so anyone can check what it did.\n\nWelcome to the future of truly autonomous agentic launches!\n\nCheck AgentPad for more.",
+    "source": "owner-default"
+  },
+  "links": {
+    "website": "https://hivemindos.app/agents/hivepunkz/547/",
+    "docs": "https://hivemindos.app/docs/autonomy/",
+    "twitter": "https://x.com/TheHivemindOS",
+    "telegram": "https://t.me/TheHivemindOS",
+    "discord": "",
+    "tiktok": "",
+    "instagram": "",
+    "reddit": "",
+    "farcaster": "",
+    "extra": [
+      {
+        "label": "Trade",
+        "url": "https://hivemindos.app/launchpad/terminal/?coin=0x41d4716f103e8eb348ec9243549d431d7ff8fa06"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/HivemindOS-Agents/hivepunk-547"
+      },
+      {
+        "label": "AgentPad",
+        "url": "https://hivemindos.app/launchpad/"
+      }
+    ]
+  },
+  "idempotencyKey": "dexscreener-tokeninfo:8453:0x41d4716f103e8eb348ec9243549d431d7ff8fa06",
+  "execution": {
+    "writtenBy": "host",
+    "submitter": "Hive host relay",
+    "state": "decided"
+  }
+}
