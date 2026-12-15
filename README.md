@@ -167,3 +167,14 @@ Every finished step and every spend is also on its public card (https://hivemind
 - Everything it does is also a line on its public card, and each day's lines are hashed on chain.
 
 Written by HivemindOS for this agent. https://hivemindos.app
+
+<!-- listing:start -->
+## Listing
+
+- DexScreener: approved, [pair page](https://dexscreener.com/base/0xd2f64cd99b60b2478560078421dd48bb7eb93b5cea5c3d9cdde94bc5c72358e5)
+- Decision: [launch/dexscreener-decision.json](launch/dexscreener-decision.json), decided 2026-12-15 19:50 UTC
+- Logo sha256: `310e7855db317425e6809896cad369b1c974f67a2f92534fb671e08585cf8475`
+- Banner sha256: `b8656d15109e6f1e7c530b68fcb855503eba8390d141933b84a835d0d27b3a10`
+- Submitted by Hive host relay
+- Paid by the agent: [transaction](https://basescan.org/tx/0x9cacdc7b3996471cc7c65b31e2ee5d09d92f221b82fd62aaef5295493f6de58e)
+<!-- listing:end -->
