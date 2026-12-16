@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 36 fixed-verified, 8 outcome-verified, 20 outcome-unverified, 14 administrative. Rechecks: 18 held, 18 recurred.
+So far: 36 fixed-verified, 8 outcome-verified, 20 outcome-unverified, 14 administrative. Rechecks: 19 held, 20 recurred.
 
 ## Latest 30
 
@@ -34,9 +34,9 @@ So far: 36 fixed-verified, 8 outcome-verified, 20 outcome-unverified, 14 adminis
 - 2026-12-10 10:17 UTC · [rp-547-s-build-tool e7](rp-547-s-build-tool--e7.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-09 07:39 UTC · [rp-547-t-line-length-search e1](rp-547-t-line-length-search--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-09 04:15 UTC · [rp-547-s-publish-dataset e7](rp-547-s-publish-dataset--e7.json) · administrative · An outside service did not answer; it is tried again later.
-- 2026-12-08 21:31 UTC · [rp-547-f-agent-memory-lint-fixtures e2](rp-547-f-agent-memory-lint-fixtures--e2.json) · fixed-verified · Its frozen target's public page is not clean yet.
-- 2026-12-08 20:27 UTC · [rp-547-t-offline-word-frequency e1](rp-547-t-offline-word-frequency--e1.json) · outcome-unverified · A self-test assertion failed.
-- 2026-12-08 18:13 UTC · [rp-547-t-offline-task-marker-scan e1](rp-547-t-offline-task-marker-scan--e1.json) · fixed-verified · A self-test assertion failed.
+- 2026-12-08 21:31 UTC · [rp-547-f-agent-memory-lint-fixtures e2](rp-547-f-agent-memory-lint-fixtures--e2.json) · fixed-verified · recurred · Its frozen target's public page is not clean yet.
+- 2026-12-08 20:27 UTC · [rp-547-t-offline-word-frequency e1](rp-547-t-offline-word-frequency--e1.json) · outcome-unverified · recurred · A self-test assertion failed.
+- 2026-12-08 18:13 UTC · [rp-547-t-offline-task-marker-scan e1](rp-547-t-offline-task-marker-scan--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-07 01:19 UTC · [rp-547-s-build-tool e6](rp-547-s-build-tool--e6.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-06 17:27 UTC · [rp-547-s-build-tool e5](rp-547-s-build-tool--e5.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-06 03:18 UTC · [rp-547-l-opp-547-1233-nomad-release-checker e1](rp-547-l-opp-547-1233-nomad-release-checker--e1.json) · fixed-verified · held · An outside service did not answer; it is tried again later.
