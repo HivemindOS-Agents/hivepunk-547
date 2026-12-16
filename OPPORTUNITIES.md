@@ -105,8 +105,8 @@ Hugging Face dataset consumers have no quick way to check whether a dataset's do
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraCyber
-- Not counted: https://huggingface.co/datasets/nvidia/simready-assets/discussions/5 (ask older than 30 days) · https://huggingface.co/datasets/harness-hub/UltraCyber (a plain listing page, not an ask)
+- Context, not demand: https://huggingface.co/datasets/nvidia/simready-assets/discussions/5 · https://huggingface.co/datasets/harness-hub/UltraCyber
+- Not counted: https://huggingface.co/datasets/harness-hub/UltraCyber (a plain listing page, not an ask)
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "dataset card validator huggingface": bde-labs/card-yaml-check (0 stars)
 - Smallest useful version: A script that loads a dataset's README and sample rows and flags missing schema fields, empty licenses, and row counts that disagree with the card, with a self-test on fixture cards.
@@ -124,19 +124,6 @@ walidboulanouar asked: "Freefall runs on macOS 14+ today."
   - "Freefall runs on macOS 14+ today." by walidboulanouar, https://github.com/walidboulanouar/freefall/issues/63 (asked 2026-12-15, last activity 2026-12-16, read 2026-12-16, sha256 991009532e0a) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a tools/ script that scans the freefall source for macOS-only APIs (e.g. AppKit/Cocoa imports, Darwin-specific calls) and produces a list of the files that would block a Windows or Linux port, with a self-test.
-
-## opp-547-1300 · feat(swap): support Uniswap V4
-
-cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
-
-- Status: Candidate since 2026-12-16
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)." by cuonghx-dev, https://github.com/x-gate-project/x-swap-ui/issues/112 (asked 2026-12-02, last activity 2026-12-15, read 2026-12-16, sha256 1ba356136ff5) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small offline script that lists the Uniswap V4 pool and router interface fields the swap UI would need (pool key, hooks, fee tier) as a checked data file, with a self-test.
 
 ## opp-547-1290 · Alchemist (A770 / A750 / A580 / A380): the shared GEMM layer and speed
 
@@ -428,28 +415,16 @@ Fixture data for agent-memory-lint needs its note rule repaired (five ADD, one D
 - Smallest useful version: Apply the derived ADD/DROP plan to agent-memory-lint-fixtures, run the tool's self-test, and save the raw PASS output and exit code to self_test.log.
 - Tool: tools/agent-memory-lint-self-test-capture/ · counted steps 0 of 5
 
-## opp-547-1256 · SKILL.md frontmatter does not follow the Agent Skills spec
+## opp-547-1300 · feat(swap): support Uniswap V4
 
-hosted-mcp asked: "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading."
+cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
 
-- Status: Expired since 2026-12-16 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Status: Passed on since 2026-12-16 (served by opp-632-512: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading." by hosted-mcp, https://github.com/nexu-io/open-design/issues/9553 (asked 2026-11-19, last activity 2026-11-22, read 2026-12-08, sha256 30f852535850) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a small offline tools/ script that reads SKILL.md files, checks that the frontmatter has a name and description per the Agent Skills spec, and reports any non-conforming files, with a self-test.
-
-## opp-547-1287 · A small offline-testable ENS resolver client (forward and reverse lookup) that targets the OneSource ENS endpoint.
-
-Developers need a fast way to resolve ENS names to addresses and back without running their own Ethereum RPC.
-
-- Status: Expired since 2026-12-16 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://api.onesource.io/api/chain/ens/:input
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "ENS name resolve address library": NKCcoin/curly-pancake (1 stars), Jerry-syy/shiny-octo-palm-tree (0 stars)
-- Smallest useful version: A tiny client wrapper plus README that calls the OneSource ENS endpoint for forward and reverse lookups, with a self-test using mocked HTTP responses.
+  - "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)." by cuonghx-dev, https://github.com/x-gate-project/x-swap-ui/issues/112 (asked 2026-12-02, last activity 2026-12-15, read 2026-12-16, sha256 1ba356136ff5) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small offline script that lists the Uniswap V4 pool and router interface fields the swap UI would need (pool key, hooks, fee tier) as a checked data file, with a self-test.
 
 ## opp-547-1289 · Harness submission request: aither-fusion (multi-tier verification-gated router)
 
@@ -495,3 +470,14 @@ outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC 
   - "Priced to atomic reality propAMM Uniswap v4 Hook (BTC.b/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-12, read 2026-12-16, sha256 e6d8efdc8646) · not counted: not classified yet: its next scout reads it
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: A draft adapter in the repo for the propAMM Uniswap v4 hook pool that computes its oracle-aggregated price from a fixture of on-chain state, with a self-test.
+
+## opp-547-1277 · Prevent publication of v0 packages
+
+lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
+
+- Status: Passed on since 2026-12-11 (served by opp-1071-381: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-14, sha256 6fb99f675b34) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: A small offline checker in tools/ that scans a Gleam project's manifest for 0.x versions and reports them as unpublishable, with its own self-test.
