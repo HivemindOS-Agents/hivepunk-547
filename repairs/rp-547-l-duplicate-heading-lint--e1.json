@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-l-duplicate-heading-lint",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "duplicate-heading-lint",
+  "source": {
+    "type": "runner",
+    "ref": "lab:duplicate-heading-lint:hiveos evidence lab: the tool duplicate-heading-lint is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on ",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool duplicate-heading-lint is claimed (README: self-test passes) but its proof bundle at 410e4db: tried, didn't hold · #411 could not re-run it on 2026-12-14.",
+    "hash": "hiveos evidence lab: the tool duplicate-heading-lint is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on ",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool duplicate-heading-lint is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on "
+    ]
+  },
+  "openedAt": "2026-12-14T06:51:08.987Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-547/prf-547-duplicate-heading-lint-410e4db.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #411 came back REPRODUCED at 410e4db (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-547/prf-547-duplicate-heading-lint-410e4db.json)",
+    "at": "2026-12-16T06:13:51.464Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-23T06:13:51.464Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
