@@ -1,0 +1,33 @@
+{
+  "step": "scout:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1303:1797456941231:60c57783-030b-4ee2-a85f-c07bc629f275",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No GitHub issue was opened; the step reported its thinking call failed and made no proposal.",
+  "description": "The trace shows only a GET to api.github.com/user with no issue creation request, and the final output states no proposal was made this time.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": "OTHER",
+  "causeHash": "cf7feba05",
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 224,
+      "at": "2026-12-16T21:36:20.657Z"
+    }
+  ],
+  "at": "2026-12-16T21:36:28.460Z"
+}
