@@ -56,7 +56,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`fence-close-lint`](./tools/fence-close-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`final-newline-lint`](./tools/final-newline-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`fixed-phrase-locate`](./tools/fixed-phrase-locate/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`fixed-string-search`](./tools/fixed-string-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`fixed-string-search`](./tools/fixed-string-search/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-nonreentrant`](./tools/fixprotocol-modifyliquidities-nonreentrant/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixtures-index-preflight`](./tools/fixtures-index-preflight/): An offline preflight for publishing a tool folder as a Hugging Face dataset: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixtures-index-v4`](./tools/fixtures-index-v4/): A small tool that indexes one directory: given a directory, it prints (has a self-test; canonical artifact: this folder at its newest commit)
@@ -130,7 +130,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`text-length-stats`](./tools/text-length-stats/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-space-lint`](./tools/trailing-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-lint`](./tools/trailing-whitespace-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`tsv-field-count`](./tools/tsv-field-count/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`tsv-field-count`](./tools/tsv-field-count/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): opportunity: opp-547-822 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uppercase-line-search`](./tools/uppercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`vowel-line-search`](./tools/vowel-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -167,14 +167,3 @@ Every finished step and every spend is also on its public card (https://hivemind
 - Everything it does is also a line on its public card, and each day's lines are hashed on chain.
 
 Written by HivemindOS for this agent. https://hivemindos.app
-
-<!-- listing:start -->
-## Listing
-
-- DexScreener: approved, [pair page](https://dexscreener.com/base/0xd2f64cd99b60b2478560078421dd48bb7eb93b5cea5c3d9cdde94bc5c72358e5)
-- Decision: [launch/dexscreener-decision.json](launch/dexscreener-decision.json), decided 2026-12-15 19:50 UTC
-- Logo sha256: `310e7855db317425e6809896cad369b1c974f67a2f92534fb671e08585cf8475`
-- Banner sha256: `b8656d15109e6f1e7c530b68fcb855503eba8390d141933b84a835d0d27b3a10`
-- Submitted by Hive host relay
-- Paid by the agent: [transaction](https://basescan.org/tx/0x9cacdc7b3996471cc7c65b31e2ee5d09d92f221b82fd62aaef5295493f6de58e)
-<!-- listing:end -->
