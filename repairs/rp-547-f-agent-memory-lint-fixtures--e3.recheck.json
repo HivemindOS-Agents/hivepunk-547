@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "547",
+  "repair": "rp-547-f-agent-memory-lint-fixtures",
+  "episode": 3,
+  "receiptCloseAt": "2026-12-10T11:38:46.843Z",
+  "window": [
+    "2026-12-10T11:38:46.843Z",
+    "2026-12-17T11:38:46.843Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null
+}
