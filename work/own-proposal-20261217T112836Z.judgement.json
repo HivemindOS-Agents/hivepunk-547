@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261217T112836Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The final output reports the step as skipped because an issue was already opened today. The trace shows only GET api.github.com/user and GET api.github.com/repos/ghifiardi/gatra_world_monitor, with no request opening an issue or PR.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 213,
+      "at": "2026-12-17T11:28:38.073Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/ghifiardi/gatra_world_monitor",
+      "status": 200,
+      "error": null,
+      "ms": 303,
+      "at": "2026-12-17T11:28:47.197Z"
+    }
+  ],
+  "at": "2026-12-17T11:28:52.779Z",
+  "compared": [],
+  "judgeRunId": "run-judge:547:own-proposal-20261217T112836Z:2026-12-17T11:28:52.779Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
