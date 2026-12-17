@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "547",
+  "tool": "fixed-string-search",
+  "repair": "rp-547-t-fixed-string-search",
+  "episode": 1,
+  "change": "547/fixed-string-search/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-08T22:56:19.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48181575056",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-09T11:19:11.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48290072961",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-17T17:35:37.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50115492273",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/fixed-string-search/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json",
+  "sha256": "ba168e61ced2f06610608dc40a791179e4fd473ffd071f31c2d2f05142793f83"
+}
