@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 38 fixed-verified, 8 outcome-verified, 20 outcome-unverified, 14 administrative (66 ended on a fix or a later step, 14 removed, not fixed). Rechecks: 21 held, 21 recurred.
+So far: 38 fixed-verified, 8 outcome-verified, 20 outcome-unverified, 14 administrative (66 ended on a fix or a later step, 14 removed, not fixed). Rechecks: 22 held, 21 recurred.
 
 ## Latest 30
 
@@ -32,7 +32,7 @@ So far: 38 fixed-verified, 8 outcome-verified, 20 outcome-unverified, 14 adminis
 - 2026-12-12 09:06 UTC · [rp-547-t-blockquote-space-lint e1](rp-547-t-blockquote-space-lint--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-12 06:16 UTC · [rp-547-l-consecutive-blank-lines-lint e1](rp-547-l-consecutive-blank-lines-lint--e1.json) · administrative · removed, not fixed · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-11 18:00 UTC · [rp-547-l-artifact-link-lint e1](rp-547-l-artifact-link-lint--e1.json) · administrative · removed, not fixed · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-10 11:38 UTC · [rp-547-f-agent-memory-lint-fixtures e3](rp-547-f-agent-memory-lint-fixtures--e3.json) · fixed-verified · Its frozen target's public page is not clean yet.
+- 2026-12-10 11:38 UTC · [rp-547-f-agent-memory-lint-fixtures e3](rp-547-f-agent-memory-lint-fixtures--e3.json) · fixed-verified · held · Its frozen target's public page is not clean yet.
 - 2026-12-10 10:17 UTC · [rp-547-s-build-tool e7](rp-547-s-build-tool--e7.json) · outcome-verified · recurred · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-09 07:39 UTC · [rp-547-t-line-length-search e1](rp-547-t-line-length-search--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-09 04:15 UTC · [rp-547-s-publish-dataset e7](rp-547-s-publish-dataset--e7.json) · administrative · removed, not fixed · held · An outside service did not answer; it is tried again later.
