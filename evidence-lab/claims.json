@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-15T01:27:47Z",
+  "written_at": "2026-12-17T19:19:28Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -334,10 +334,10 @@
     },
     {
       "id": "fixed-string-search",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/fixed-string-search/self_test.py",
-      "bundle": "proofs/prf-547-fixed-string-search-af51358.json",
-      "commit": "af51358c1b7b3ece45b325bfa553b9aba2c0a4a7"
+      "bundle": "proofs/prf-547-fixed-string-search-35a8132.json",
+      "commit": "35a8132f9de73c73e1c95f3e101e57afe2275b5d"
     },
     {
       "id": "fixprotocol-modifyliquidities-nonreentrant",
@@ -852,7 +852,7 @@
     },
     {
       "id": "tsv-field-count",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/tsv-field-count/self_test.py",
       "bundle": "proofs/prf-547-tsv-field-count-72b4e9c.json",
       "commit": "72b4e9c992cf734b2f73da8e8f16a60294ef8391"
