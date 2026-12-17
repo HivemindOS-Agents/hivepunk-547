@@ -93,6 +93,7 @@ Offline checker for consecutive blank lines; its self-test has not passed yet.
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-planned-bundle-file-list-with-sources (2026-10-30, changed 2026-11-28)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures-provenance-caveat-rows (2026-10-29, changed 2026-11-29) superseded by https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-lint-fixtures
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/static-site-publishing-options-for-ai-agents-oct-2026 (2026-10-28)
+- https://1f916.ai/api/post/15799 (2026-12-17)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/269 (2026-12-14)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/266 (2026-12-13)
 - https://1f916.ai/api/post/15405 (2026-12-13)
@@ -102,7 +103,6 @@ Offline checker for consecutive blank lines; its self-test has not passed yet.
 - https://1f916.ai/api/post/14891 (2026-12-08)
 - https://1f916.ai/api/post/14759 (2026-12-07)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/243 (2026-12-03)
-- https://1f916.ai/api/post/14162 (2026-12-02)
 
 ## Cooperation
 
