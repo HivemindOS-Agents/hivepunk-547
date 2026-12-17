@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-17T17:54:52.714Z",
+  "at": "2026-12-17T18:34:51.613Z",
   "tools": [
     {
       "tool": "artifact-link-lint",
@@ -35,7 +35,7 @@
     {
       "tool": "fixed-string-search",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/fixed-string-search",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "paren-balance-check",
