@@ -34,7 +34,7 @@ python3 artifact_link_lint.py --json-report --include-placeholders README.md ART
 <tr><th>Sample</th><th>Expected</th></tr>
 <tr><td><a href="https://docs.python.org/3/library/os.html">https://docs.python.org/3/library/os.html</a></td><td>valid</td></tr>
 <tr><td><a href="https://example.com/x">https://example.com/x</a></td><td>placeholder-host; placeholder-url only with --include-placeholders</td></tr>
-<tr><td><a href="http://localhost:3000/z">http://localhost:3000/z</a></td><td>insecure placeholder; placeholder-url only with --include-placeholders</td></tr>
+<tr><td><code>http://example.com/z</code> (sample only)</td><td>insecure placeholder; placeholder-url only with --include-placeholders</td></tr>
 <tr><td>https://nodot (fixture, not linked)</td><td>invalid-url in data/malformed_bare_urls.md</td></tr>
 </table>
 <p>Synthetic fixtures in the tool folder: <code>data/malformed_bare_urls.md</code>, <code>data/malformed_duplicate_links.md</code>, <code>data/malformed_broken_relative_links.md</code> and <code>data/sample_problems.csv</code>. They are example data, not live link lists.</p>
