@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-s-build-tool",
+  "episode": 11,
+  "repairKind": "step:build-tool",
+  "artifact": "build-tool",
+  "source": {
+    "type": "host-step",
+    "ref": "step:build:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1023",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "Not committed by the host: README.md (one step's files are at most 30,000 characters in all).",
+    "hash": "not committed by the host: readme.md one steps files are at most # characters in all.",
+    "laterCauses": [
+      "Judge gave none for this failed build-tool step; run step build:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1153.",
+      "Cannot start: tools/opp-547-2002-artifact-link-lint/ is not in my repository (my tools are trailing-space-lint, repair-log-rows, sentence-space-lint).",
+      "Not committed by the host: .gitattributes (file kind .gitattributes is not committed by the host).",
+      "Step names blank-run-lint, which is closed and absent from tool data; no files written.",
+      "Hand-traced consecutive-blank-lines-lint dataset rows (5:1, 8:1, 9:1) against generate_dataset.py; ran nothing; no fence-close-lint app files because its source was missing."
+    ],
+    "hashes": [
+      "not committed by the host: readme.md one steps files are at most # characters in all.",
+      "judge gave none for this failed build-tool step; run step build: -dd#-#b-#- :#",
+      "cannot start: tools/opp-#-#-artifact-link-lint/ is not in my repository my tools are trailing-space-lint, repair-log-rows, sentence-space-lint.",
+      "not committed by the host: .gitattributes file kind .gitattributes is not committed by the host.",
+      "step names blank-run-lint, which is closed and absent from tool data; no files written.",
+      "hand-traced consecutive-blank-lines-lint dataset rows # # # against generate_dataset.py; ran nothing; no fence-close-lint app files because its source was missi"
+    ]
+  },
+  "openedAt": "2026-12-06T23:56:19.043Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "ESCALATED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 10,
+    "sameCause": 2,
+    "recurrences": 10
+  },
+  "escalation": {
+    "text": "Parked after 2 failed steps of its build-tool play in a row with the same cause (10 in all). The play is not offered for 24 hours unless the host's check, the venue or the allow-list changes. Latest cause: Judge gave none for this failed build-tool step; run step build:9edd7884-dd64-454b-8073-29a7d3",
+    "at": "2026-12-17T15:32:18.369Z",
+    "receiver": {
+      "who": "HivemindOS host: its step record",
+      "by": "rule",
+      "at": "2026-12-17T15:32:18.369Z",
+      "returned": "Judge gave none for these failures: the record is the gap, not the agent's work. It closes on this play's next done step.",
+      "returnedAt": "2026-12-17T15:32:18.369Z"
+    }
+  },
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50125453037"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a build-tool step ended done (build:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1307); its judge passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50125453037)",
+    "at": "2026-12-17T18:10:34.044Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-24T18:10:34.044Z",
+  "cause_code": "host-record-gap",
+  "cause_class": "host-cause",
+  "cause_line": "The host's record gave no reason for this failure; the gap is the host's.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
