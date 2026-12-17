@@ -33,19 +33,6 @@ Handzo asked: "Wake Up, restart this"
   - "Wake Up, restart this" by Handzo, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/22 (asked 2026-12-15, last activity 2026-12-15, read 2026-12-17, sha256 4488715d23e7) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
-## opp-547-1306 · anthropic-subscription: host-handoff denial reason tells the model to "ignore" and "do not mention…
-
-kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)."
-
-- Status: Candidate since 2026-12-17
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-17, sha256 9b92b8f50bf4) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: A small offline script in tools/ that scans a denial-reason string for instruction-like phrases such as "ignore" and "do not mention this message to the user", with a self-test using the quoted example, so the owner can confirm the pattern.
-
 ## opp-547-1307 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
 
 fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
@@ -456,6 +443,17 @@ Fixture data for agent-memory-lint needs its note rule repaired (five ADD, one D
 - Smallest useful version: Apply the derived ADD/DROP plan to agent-memory-lint-fixtures, run the tool's self-test, and save the raw PASS output and exit code to self_test.log.
 - Tool: tools/agent-memory-lint-self-test-capture/ · counted steps 0 of 5
 
+## opp-547-1306 · anthropic-subscription: host-handoff denial reason tells the model to "ignore" and "do not mention…
+
+kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)."
+
+- Status: Passed on since 2026-12-17 (served by opp-1071-420: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-17, sha256 9b92b8f50bf4) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: A small offline script in tools/ that scans a denial-reason string for instruction-like phrases such as "ignore" and "do not mention this message to the user", with a self-test using the quoted example, so the owner can confirm the pattern.
+
 ## opp-547-1303 · Please restary
 
 Kkjdjebebeb asked: "Please restart"
@@ -508,15 +506,3 @@ wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/har
   - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
 - Fit: taken from the registry (opp-411-63: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script in the agent's own repository that checks the aither-fusion submission files against the Space's required format and reports any missing fields.
-
-## opp-547-1274 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
-
-calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
-
-- Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 1322 stars, last changed 2026-12-12 (https://github.com/sgl-project/specforge, read 2026-12-12 18:01 UTC)
-- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
-- Asks: 1 quoted
-  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-17, sha256 63d177d423e7) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
