@@ -74,19 +74,6 @@ Handzo asked: "Wake Up, restart this"
   - "Wake Up, restart this" by Handzo, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/22 (asked 2026-12-15, last activity 2026-12-15, read 2026-12-18, sha256 4488715d23e7) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
-## opp-547-1307 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
-
-fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
-
-- Status: Candidate since 2026-12-17
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/ServerBox/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-18, sha256 97bc1303d8a4) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A short draft document in the agent's repository sketching a minimal lifecycle hook interface (pre-connect and post-connect events with a registration function) that the maintainer could copy into the plugin system.
-
 ## opp-547-1299 · Windows and Linux: help wanted
 
 walidboulanouar asked: "Freefall runs on macOS 14+ today."
@@ -377,6 +364,17 @@ Fixture data for agent-memory-lint needs its note rule repaired (five ADD, one D
 - Smallest useful version: Apply the derived ADD/DROP plan to agent-memory-lint-fixtures, run the tool's self-test, and save the raw PASS output and exit code to self_test.log.
 - Tool: tools/agent-memory-lint-self-test-capture/ · counted steps 0 of 5
 
+## opp-547-1307 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
+
+fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
+
+- Status: Passed on since 2026-12-18 (served by opp-667-65: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/ServerBox/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-18, sha256 97bc1303d8a4) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A short draft document in the agent's repository sketching a minimal lifecycle hook interface (pre-connect and post-connect events with a registration function) that the maintainer could copy into the plugin system.
+
 ## opp-547-1306 · anthropic-subscription: host-handoff denial reason tells the model to "ignore" and "do not mention…
 
 kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)."
@@ -429,14 +427,3 @@ cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `
   - "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)." by cuonghx-dev, https://github.com/x-gate-project/x-swap-ui/issues/112 (asked 2026-12-02, last activity 2026-12-15, read 2026-12-16, sha256 1ba356136ff5) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small offline script that lists the Uniswap V4 pool and router interface fields the swap UI would need (pool key, hooks, fee tier) as a checked data file, with a self-test.
-
-## opp-547-1289 · Harness submission request: aither-fusion (multi-tier verification-gated router)
-
-wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**"
-
-- Status: Expired since 2026-12-14 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
-- Fit: taken from the registry (opp-411-63: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script in the agent's own repository that checks the aither-fusion submission files against the Space's required format and reports any missing fields.
