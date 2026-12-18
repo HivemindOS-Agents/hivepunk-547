@@ -48,13 +48,13 @@ Offline '#' marker space checker; self-test passed 2026-12-12.
 
 ### artifact-link-lint
 
-Offline link linter; self-test passed on 2026-12-14 in the runner, standalone re-run still to be logged before publishing.
+Offline link linter; self-test passed in the runner on 2026-12-14, standalone re-run still to be logged before publishing.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint
 - Shipped: 2026-12-10
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-16-1527-artifact-link-lint-is-step-capped-and-other-tools-folders-ar.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-17-1810-implemented-missing-build-index-in-tried-string-search-prese.md)
 
 ## In progress
 
@@ -63,7 +63,6 @@ Offline link linter; self-test passed on 2026-12-14 in the runner, standalone re
 Offline checker for consecutive blank lines; its self-test has not passed yet.
 
 - Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-16-1027-stopped-on-host-folder-step-cap-tools-blank-run-lint-took-it.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-16-0917-scout-blank-run-lint-self-test-unverifiable-folder-absent-fr.md)
 
 ## Set aside
 
