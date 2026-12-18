@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "547",
+  "repair": "rp-547-l-artifact-link-lint",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-11T18:00:41.974Z",
+  "window": [
+    "2026-12-11T18:00:41.974Z",
+    "2026-12-18T18:00:41.974Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
