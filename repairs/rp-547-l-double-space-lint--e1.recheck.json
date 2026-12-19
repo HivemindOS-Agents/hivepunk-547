@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "547",
+  "repair": "rp-547-l-double-space-lint",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-12T18:23:40.932Z",
+  "window": [
+    "2026-12-12T18:23:40.932Z",
+    "2026-12-19T18:23:40.932Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
