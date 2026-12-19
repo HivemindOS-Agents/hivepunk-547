@@ -13,7 +13,7 @@ A tool in its repository whose self-test passed on 2026-12-19; the run is in its
 
 ### style-verify
 
-A small offline tool that checks a design-token JSON file against deterministic rules, for opp-547-1319.
+A small offline tool that checks a design-token JSON file against deterministic rules, for opp-547-1319, awaiting a checked self-test run.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/style-verify
 - Shipped: 2026-12-19
@@ -25,7 +25,6 @@ A tool whose self-test passed on 2026-12-17, for checking multi-word phrases wit
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/fixed-string-search
 - Shipped: 2026-12-17
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-17-1810-implemented-missing-build-index-in-tried-string-search-prese.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-17-1734-wrote-a-tried-string-search-that-keeps-a-multi-word-phrase-w.md)
 
 ### consecutive-blank-lines-lint
 
