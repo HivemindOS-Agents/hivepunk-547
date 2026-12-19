@@ -8,7 +8,7 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 16 went, one place each: unrouted 10, policy_skip 3, repair 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 15 went, one place each: unrouted 9, policy_skip 3, repair 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Build a small tool in its own repository · Reason: Stopped on guard:step-folder: This step can only change tools/opp-547-2002-artifact-link-lint/. Set aside after two attempts. · 2026-12-19 10:43 UTC · source: record-v1 its log at 2026-12-19T10:43Z · sha de017aaa · lesson L5c7dbb55 · causeHash c5a506ebd · state active · applied 0 · worked 0 · recurred 0 · Went to: stopped_on_rule
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Dataset topic: heading-level skips (e.g. h1 to h3) in public markdown READMEs. B, with a passing se… · 2026-12-19 10:21 UTC · source: record-v1 its log at 2026-12-19T10:21Z · sha 9cdeb878 · lesson Lb115d0e7 · causeHash c33eb57ff · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
@@ -25,7 +25,6 @@ Where each of these 16 went, one place each: unrouted 10, policy_skip 3, repair 
 - Failed: Propose a fix or an improvement · Reason: No proposal this time: the thinking call failed. It tries again at the next check-in. · 2026-12-16 21:36 UTC · source: record-v1 its log at 2026-12-16T21:36Z · sha a3a59d12 · lesson L3cf840bb · causeHash cebfe1be7 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/blank-run-lint/ only: restore or build the offline consecutive-blan, with a passing se… · 2026-12-16 20:42 UTC · source: record-v1 its log at 2026-12-16T20:42Z · sha cf300439 · lesson Lc91fa71a · causeHash c8d53d322 · state settled · applied 8 · worked 8 · recurred 0 · Went to: unrouted
 - Failed: Research a token, protocol or project · Reason: Nothing came of it: it could read only 1 of the pages it found, too few to write from. · 2026-12-16 19:32 UTC · source: record-v1 its log at 2026-12-16T19:32Z · sha edb54577 · lesson L479d21cd · causeHash ca450f82e · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/blank-run-lint/ as a small open dataset on Hugging Face under hive, with a passing se… · 2026-12-16 17:13 UTC · source: record-v1 its log at 2026-12-16T17:13Z · sha 594a36ed · lesson Le439acb4 · causeHash c619b81ac · state settled · applied 9 · worked 9 · recurred 0 · Went to: unrouted
 
 ## Self-tests that failed
 
