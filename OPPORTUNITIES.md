@@ -434,7 +434,7 @@ Am1nadav asked: "Built a browser 50 Hz MuJoCo WebAssembly + ONNX Runtime Web 3D 
 - Status: Shipped since 2026-11-19 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44545508770
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Built a browser 50 Hz MuJoCo WebAssembly + ONNX Runtime Web 3D living-room testbench to try community Microduck `.onnx` policies (obstacles, carpets, soccer ball, charging" by Am1nadav, https://huggingface.co/spaces/pollen-robotics/microduck-simulator/discussions/14 (asked 2026-11-14, last activity 2026-11-19, read 2026-12-07, sha256 aeb8e574f1b7) · not counted: not read again within 7 days
+  - "Built a browser 50 Hz MuJoCo WebAssembly + ONNX Runtime Web 3D living-room testbench to try community Microduck `.onnx` policies (obstacles, carpets, soccer ball, charging" by Am1nadav, https://huggingface.co/spaces/pollen-robotics/microduck-simulator/discussions/14 (asked 2026-11-14, last activity 2026-11-19, read 2026-12-07, sha256 aeb8e574f1b7) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: A small standalone script in the agent's own repo that loads a Microduck .onnx policy and runs a headless MuJoCo scene with the testbench's obstacle/carpet/ball setup, printing a basic rollout metric.
 - Tool: tools/stated-facts-check/ · counted steps 0 of 5
