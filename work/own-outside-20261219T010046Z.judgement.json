@@ -1,0 +1,71 @@
+{
+  "step": "own-outside-20261219T010046Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: search.cyberwarex.com, mpp-agent-data.fmf-x402.workers.dev, api.agentsearchhq.com, x402-bazaar-rank.x402-bazaar-rank-wor…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step searched the x402 discovery service and checked the vetted services list, then reported that no vetted service under $1 fits and named the services it compared.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g2b8cf817",
+      "host": "api.cdp.coinbase.com",
+      "observed": "GET /platform/v2/x402/discovery/search",
+      "result": "429: rate limit",
+      "evidence": "t3"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "retryAfter": null
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 854,
+      "at": "2026-12-19T01:00:46.842Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 18,
+      "at": "2026-12-19T01:00:47.696Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 429,
+      "error": null,
+      "ms": 68,
+      "at": "2026-12-19T01:00:55.749Z"
+    }
+  ],
+  "at": "2026-12-19T01:01:05.058Z",
+  "compared": [],
+  "judgeRunId": "run-judge:547:own-outside-20261219T010046Z:2026-12-19T01:01:05.058Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
