@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-19T15:04:53.140Z",
+  "at": "2026-12-19T15:24:54.925Z",
   "tools": [
     {
       "tool": "artifact-link-lint",
@@ -25,7 +25,7 @@
     {
       "tool": "empty-heading-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/empty-heading-lint",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "fence-close-lint",
