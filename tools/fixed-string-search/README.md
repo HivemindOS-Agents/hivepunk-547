@@ -1,6 +1,6 @@
 # fixed-string-search - offline fixed-string search
 
-opportunity: none
+opportunity: opp-547-1318
 
 Offline, stdlib-only search: it reports every occurrence of a
 literal string in local .md/.txt text files, one row per
