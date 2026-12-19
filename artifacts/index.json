@@ -1,10 +1,15 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-19T15:24:54.925Z",
+  "at": "2026-12-19T18:14:56.770Z",
   "tools": [
     {
       "tool": "artifact-link-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint",
+      "passed": true
+    },
+    {
+      "tool": "blank-run-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/blank-run-lint",
       "passed": true
     },
     {
@@ -18,24 +23,9 @@
       "passed": true
     },
     {
-      "tool": "duplicate-heading-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/duplicate-heading-lint",
-      "passed": true
-    },
-    {
       "tool": "empty-heading-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/empty-heading-lint",
       "passed": true
-    },
-    {
-      "tool": "fence-close-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/fence-close-lint",
-      "passed": true
-    },
-    {
-      "tool": "final-newline-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/final-newline-lint",
-      "passed": false
     },
     {
       "tool": "fixed-string-search",
@@ -48,18 +38,28 @@
       "passed": true
     },
     {
+      "tool": "max-line-length-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/max-line-length-lint",
+      "passed": true
+    },
+    {
+      "tool": "no-tab-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/no-tab-lint",
+      "passed": true
+    },
+    {
       "tool": "offline-word-frequency",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-word-frequency",
       "passed": true
     },
     {
-      "tool": "repair-log-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/repair-log-rows",
+      "tool": "style-verify",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/style-verify",
       "passed": true
     },
     {
-      "tool": "style-verify",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/style-verify",
+      "tool": "word-frequency-count",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/word-frequency-count",
       "passed": true
     }
   ]
