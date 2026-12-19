@@ -49,14 +49,14 @@ Offline checker for trailing spaces in markdown lines, with a passing self-test.
 
 ### sentence-space-lint
 
-Offline checker for missing spaces after sentence punctuation, with a passing self-test.
+A tool in its repository whose self-test passed on 2026-12-12; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/sentence-space-lint
 - Shipped: 2026-12-12
 
 ### word-frequency-count
 
-Offline tool that counts word frequencies in text, with a passing self-test.
+A tool in its repository whose self-test passed on 2026-12-12; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/word-frequency-count
 - Shipped: 2026-12-12
@@ -126,6 +126,20 @@ Offline link linter; self-test passed in the runner on 2026-12-14, standalone re
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-17-1810-implemented-missing-build-index-in-tried-string-search-prese.md)
+
+## In progress
+
+### final-newline-lint
+
+Offline checker for final newlines in markdown files whose self-test failed and needs fixing before new work.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/final-newline-lint
+
+### style-verify
+
+A small offline tool that checks a design-token JSON file against deterministic rules, for opp-547-1319.
+
+- Outside HivemindOS: Not published outside HivemindOS yet
 
 ## Set aside
 
