@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-130 tools, each with its own folder under `tools/`.
+131 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -40,6 +40,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`consonant-line-search`](./tools/consonant-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`crlf-lint`](./tools/crlf-lint/): Offline, stdlib-only checker: reports each line (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-files-list`](./tools/csv-files-list/): A small tool that reads the file_name column of a data.csv and prints (has a self-test; canonical artifact: this folder at its newest commit)
+- [`csv-header-check`](./tools/csv-header-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`csv-index-diff`](./tools/csv-index-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-required-columns`](./tools/csv-required-columns/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-sample`](./tools/csv-sample/): Small CSV table helper. Its one job right now: reconcile the note column of a (has a self-test; canonical artifact: this folder at its newest commit)
@@ -121,7 +122,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`repair-log-rows`](./tools/repair-log-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`research-receipt-check`](./tools/research-receipt-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`run-line-check`](./tools/run-line-check/): One change: the banned-word self-test in tools/run-line-check scans a fixed (no self-test; canonical artifact: this folder at its newest commit)
-- [`sentence-space-lint`](./tools/sentence-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`sentence-space-lint`](./tools/sentence-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`stated-facts-check`](./tools/stated-facts-check/): opportunity: opp-547-15 DuckSpace.org (has a self-test; canonical artifact: this folder at its newest commit)
 - [`stated-issues`](./tools/stated-issues/): One row per public bee-scouts issue page that names a self-test, a folder or an artifact. Each row records only what the named issue page… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`style-verify`](./tools/style-verify/): opportunity: opp-547-1319 (self-test passes; canonical artifact: this folder at its newest commit)
