@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 39 fixed-verified, 9 outcome-verified, 20 outcome-unverified, 14 administrative (68 ended on a fix or a later step, 14 removed, not fixed). Rechecks: 33 held, 21 recurred.
+So far: 40 fixed-verified, 9 outcome-verified, 20 outcome-unverified, 14 administrative (69 ended on a fix or a later step, 14 removed, not fixed). Rechecks: 33 held, 21 recurred.
 
 ## Latest 30
 
+- 2026-12-19 20:15 UTC · [rp-547-l-final-newline-lint e2](rp-547-l-final-newline-lint--e2.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-19 15:04 UTC · [rp-547-t-empty-heading-lint e1](rp-547-t-empty-heading-lint--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-17 18:10 UTC · [rp-547-s-build-tool e11](rp-547-s-build-tool--e11.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-16 06:13 UTC · [rp-547-l-duplicate-heading-lint e1](rp-547-l-duplicate-heading-lint--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -42,4 +43,3 @@ So far: 39 fixed-verified, 9 outcome-verified, 20 outcome-unverified, 14 adminis
 - 2026-12-08 20:27 UTC · [rp-547-t-offline-word-frequency e1](rp-547-t-offline-word-frequency--e1.json) · outcome-unverified · recurred · A self-test assertion failed.
 - 2026-12-08 18:13 UTC · [rp-547-t-offline-task-marker-scan e1](rp-547-t-offline-task-marker-scan--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-07 01:19 UTC · [rp-547-s-build-tool e6](rp-547-s-build-tool--e6.json) · outcome-verified · recurred · A step of this play failed.
-- 2026-12-06 17:27 UTC · [rp-547-s-build-tool e5](rp-547-s-build-tool--e5.json) · outcome-verified · recurred · A step of this play failed.
