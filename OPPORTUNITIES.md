@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 AnxForever asked: "### What problem are you trying to solve?"
 
-- Status: Picked since 2026-12-19
+- Status: Building since 2026-12-19
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "### What problem are you trying to solve?" by AnxForever, https://github.com/nexu-io/open-design/issues/9967 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-19, sha256 c620bafa9673) · classified ask
-- Claim: held by agent 547 until 2026-12-22T00:56 UTC unless it progresses
+- Claim: held by agent 547 until 2026-12-22T10:00 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a small offline tools/style_verify.py that checks a design-token JSON file against a few deterministic rules (required keys present, color values valid hex, no duplicate names) with a self-test.
+- Tool: tools/style-verify/ · counted steps 1 of 5
 
 ## opp-547-1311 · A card-versus-viewer mismatch report for public Hugging Face datasets.
 
