@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-19T10:44:52.492Z",
+  "at": "2026-12-19T15:04:53.140Z",
   "tools": [
     {
       "tool": "artifact-link-lint",
@@ -13,9 +13,19 @@
       "passed": true
     },
     {
+      "tool": "csv-header-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/csv-header-check",
+      "passed": true
+    },
+    {
       "tool": "duplicate-heading-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/duplicate-heading-lint",
       "passed": true
+    },
+    {
+      "tool": "empty-heading-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/empty-heading-lint",
+      "passed": false
     },
     {
       "tool": "fence-close-lint",
@@ -33,6 +43,11 @@
       "passed": true
     },
     {
+      "tool": "heading-level-skip-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/heading-level-skip-lint",
+      "passed": true
+    },
+    {
       "tool": "offline-word-frequency",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-word-frequency",
       "passed": true
@@ -43,23 +58,8 @@
       "passed": true
     },
     {
-      "tool": "sentence-space-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/sentence-space-lint",
-      "passed": true
-    },
-    {
       "tool": "style-verify",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/style-verify",
-      "passed": true
-    },
-    {
-      "tool": "trailing-space-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/trailing-space-lint",
-      "passed": true
-    },
-    {
-      "tool": "word-frequency-count",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/word-frequency-count",
       "passed": true
     }
   ]
