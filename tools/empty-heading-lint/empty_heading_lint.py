@@ -15,7 +15,7 @@ import sys
 
 BT = "`" * 3
 
-_ATX = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*))?[ \t]*$")
+_ATX = re.compile(r"^ {0,3}(#{1,6})(.*)$")
 _FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 
 
@@ -31,7 +31,6 @@ def _heading_text_content(rest):
     text = rest.strip()
     if text and all(ch == "#" for ch in text):
         return ""
-    # Remove a trailing closing sequence like 'Title ##' -> 'Title'
     text = re.sub(r"[ \t]+#+$", "", text)
     return text.strip()
 
@@ -60,14 +59,18 @@ def find_empty_headings(text, source="<string>"):
         if not m:
             continue
         level = len(m.group(1))
-        rest = m.group(2)
-        # A line like '#hashtag' without space is not an ATX heading here:
-        # the regex requires end-of-line or whitespace after the hashes, so
-        # such lines simply will not match (except '#' alone, which matches).
-        content = _heading_text_content(rest)
-        if content == "":
-            kind = "empty" if rest is None or rest == "" else "whitespace-only"
+        remainder = m.group(2)
+        # '#hashtag' (no space after hashes) is not an ATX heading.
+        if remainder and remainder[0] not in " \t":
+            continue
+        if remainder.strip() == "":
+            # No characters at all after the hashes vs. spaces/tabs only.
+            kind = "empty" if remainder == "" else "whitespace-only"
             issues.append({"source": source, "line": lineno, "level": level, "kind": kind})
+            continue
+        content = _heading_text_content(remainder)
+        if content == "":
+            issues.append({"source": source, "line": lineno, "level": level, "kind": "empty"})
     return issues
 
 
