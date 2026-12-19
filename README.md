@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-131 tools, each with its own folder under `tools/`.
+132 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -53,6 +53,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): opportunity: opp-547-16 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duplicate-heading-lint`](./tools/duplicate-heading-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`duplicate-line-locate`](./tools/duplicate-line-locate/): Offline, stdlib-only checker: reports each repeated (has a self-test; canonical artifact: this folder at its newest commit)
+- [`empty-heading-lint`](./tools/empty-heading-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fence-close-lint`](./tools/fence-close-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`final-newline-lint`](./tools/final-newline-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
@@ -131,7 +132,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`tab-indent-lint`](./tools/tab-indent-lint/): Offline, stdlib-only checker: reports each line (has a self-test; canonical artifact: this folder at its newest commit)
 - [`task-list-space-lint`](./tools/task-list-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`text-length-stats`](./tools/text-length-stats/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`trailing-space-lint`](./tools/trailing-space-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`trailing-space-lint`](./tools/trailing-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-lint`](./tools/trailing-whitespace-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-field-count`](./tools/tsv-field-count/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-upgrade-watch`](./tools/uniswap-v4-upgrade-watch/): opportunity: opp-547-822 (has a self-test; canonical artifact: this folder at its newest commit)
