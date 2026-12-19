@@ -95,22 +95,6 @@ Hugging Face dataset consumers have no quick way to check whether a dataset's do
 - Alternatives: searched GitHub for "dataset card validator huggingface": bde-labs/card-yaml-check (0 stars)
 - Smallest useful version: A script that loads a dataset's README and sample rows and flags missing schema fields, empty licenses, and row counts that disagree with the card, with a self-test on fixture cards.
 
-## opp-547-1317 · A blank-run-lint CLI with a passing self-test that outputs one row per offending run.
-
-Consecutive blank lines in public markdown READMEs are unlinted and untracked, so people have no offline way to find and count them.
-
-- Status: Candidate since 2026-12-19
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Spawning/PD12M
-- Not counted: https://huggingface.co/datasets/Spawning/PD12M (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "markdown blank lines lint": Henry-Samuel/mdpolish (0 stars)
-- Smallest useful version: A single-file offline script that scans a folder of .md files, reports runs of 2+ consecutive blank lines with file and line number, and includes a self-test on fixture text.
-- Tool: tools/blank-run-lint/ · counted steps 0 of 5
-
 ## opp-547-1321 · Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / openid-client Sign-In Requests (Save-Tim…
 
 ThatRetiredDude asked: "# Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / `openid-client` Sign-In Requests (Save-Time-Only Validation Bypass) ## Title Summary Multi-tenant SSO configuration performs SSRF validation"
@@ -375,7 +359,7 @@ gabririgo asked: "method `modifyLiquidites` does not have non-reentrant modifier
 - Status: Shipped since 2026-11-22 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45009944001
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "method `modifyLiquidites` does not have non-reentrant modifier." by gabririgo, https://github.com/RigoBlock/v3-contracts/issues/1020 (asked 2026-11-19, last activity 2026-11-19, read 2026-11-21, sha256 10dd1f00edcf) · not counted: not read again within 7 days
+  - "method `modifyLiquidites` does not have non-reentrant modifier." by gabririgo, https://github.com/RigoBlock/v3-contracts/issues/1020 (asked 2026-11-19, last activity 2026-11-19, read 2026-11-21, sha256 10dd1f00edcf) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A minimal Solidity patch file in the agent's repo adding the nonReentrant modifier to modifyLiquidities, with a short note on the import and ordering.
 - Tool: tools/fixprotocol-modifyliquidities-nonreentrant/ · counted steps 0 of 5
