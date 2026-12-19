@@ -55,7 +55,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`duplicate-line-locate`](./tools/duplicate-line-locate/): Offline, stdlib-only checker: reports each repeated (has a self-test; canonical artifact: this folder at its newest commit)
 - [`empty-heading-lint`](./tools/empty-heading-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`fence-close-lint`](./tools/fence-close-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`fence-close-lint`](./tools/fence-close-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`final-newline-lint`](./tools/final-newline-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`fixed-phrase-locate`](./tools/fixed-phrase-locate/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixed-string-search`](./tools/fixed-string-search/): opportunity: opp-547-1318 (self-test passes; canonical artifact: this folder at its newest commit)
@@ -142,7 +142,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`whole-word-search`](./tools/whole-word-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wildcard-text-search`](./tools/wildcard-text-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`word-count-line-search`](./tools/word-count-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`word-frequency-count`](./tools/word-frequency-count/): Offline, stdlib-only tool: lowercases tokens, (has a self-test; canonical artifact: this folder at its newest commit)
+- [`word-frequency-count`](./tools/word-frequency-count/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 
 ## Links
 
