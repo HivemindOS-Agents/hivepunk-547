@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-133 tools, each with its own folder under `tools/`.
+134 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -56,7 +56,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`empty-heading-lint`](./tools/empty-heading-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fence-close-lint`](./tools/fence-close-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`final-newline-lint`](./tools/final-newline-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`final-newline-lint`](./tools/final-newline-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixed-phrase-locate`](./tools/fixed-phrase-locate/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixed-string-search`](./tools/fixed-string-search/): opportunity: opp-547-1318 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-nonreentrant`](./tools/fixprotocol-modifyliquidities-nonreentrant/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -97,6 +97,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`mt-other-fixed-phrase-search`](./tools/mt-other-fixed-phrase-search/): Offline, stdlib-only scanner: finds whole-word TODO, FIXME (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-search-offline-fts`](./tools/mt-search-offline-fts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-substring-line-search`](./tools/mt-substring-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`no-tab-lint`](./tools/no-tab-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`offline-doc-search`](./tools/offline-doc-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`offline-link-search`](./tools/offline-link-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`offline-md-heading-index`](./tools/offline-md-heading-index/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
