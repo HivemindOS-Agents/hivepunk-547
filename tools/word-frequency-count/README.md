@@ -1,5 +1,7 @@
 # word-frequency-count - offline word frequency counter
 
+opportunity: none
+
 Offline, stdlib-only tool: lowercases tokens,
 keeps internal apostrophes such as dog's,
 strips surrounding punctuation, and reports
