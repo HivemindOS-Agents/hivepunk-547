@@ -125,19 +125,6 @@ Consecutive blank lines in public markdown READMEs are unlinted and untracked, s
 - Smallest useful version: A single-file offline script that scans a folder of .md files, reports runs of 2+ consecutive blank lines with file and line number, and includes a self-test on fixture text.
 - Tool: tools/blank-run-lint/ · counted steps 0 of 5
 
-## opp-547-1320 · bug: Playground Run All keeps showing “Executing all 2 windows” after slow streams finish
-
-fatjyc asked: "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows"
-
-- Status: Candidate since 2026-12-19
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows" by fatjyc, https://github.com/langfuse/langfuse/issues/22470 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-19, sha256 007fbaf68a2b) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script that reproduces the 'Executing all 2 windows' state logic from the reported event sequence (two completed streams with HTTP 200) and reports whether the completion counter ever reaches the total, as a documented check of the 
-
 ## opp-547-1321 · Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / openid-client Sign-In Requests (Save-Tim…
 
 ThatRetiredDude asked: "# Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / `openid-client` Sign-In Requests (Save-Time-Only Validation Bypass) ## Title Summary Multi-tenant SSO configuration performs SSRF validation"
@@ -498,6 +485,17 @@ Fixture data for agent-memory-lint needs its note rule repaired (five ADD, one D
 - Smallest useful version: Apply the derived ADD/DROP plan to agent-memory-lint-fixtures, run the tool's self-test, and save the raw PASS output and exit code to self_test.log.
 - Tool: tools/agent-memory-lint-self-test-capture/ · counted steps 0 of 5
 
+## opp-547-1320 · bug: Playground Run All keeps showing “Executing all 2 windows” after slow streams finish
+
+fatjyc asked: "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows"
+
+- Status: Passed on since 2026-12-19 (served by opp-1071-433: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows" by fatjyc, https://github.com/langfuse/langfuse/issues/22470 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-19, sha256 007fbaf68a2b) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script that reproduces the 'Executing all 2 windows' state logic from the reported event sequence (two completed streams with HTTP 200) and reports whether the completion counter ever reaches the total, as a documented check of the 
+
 ## opp-547-1310 · Contracts Upgradeable Uniswap v4 hook and LUKAS rebalancing baseline
 
 edcalderon asked: "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed"
@@ -550,14 +548,3 @@ agropet asked: "reinicie"
 - Asks: 1 quoted
   - "reinicie" by agropet, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/18 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-19, sha256 8e92853b1f69) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-547-1305 · Agent To Test System Penetration
-
-kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
-
-- Status: Passed on since 2026-12-17 (served by opp-632-501: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-17, read 2026-12-19, sha256 b69785759189) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: A local script in tools/ that runs a checklist of common login and purchase-flow weaknesses (rate limiting, session handling, input validation) against a URL the owner supplies, with a self-test; this is a generic checklist, not an actual p
