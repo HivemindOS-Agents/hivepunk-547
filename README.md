@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-134 tools, each with its own folder under `tools/`.
+135 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -25,7 +25,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`agent-memory-viewer-readback-log`](./tools/agent-memory-viewer-readback-log/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`all-words-search`](./tools/all-words-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`any-term-search`](./tools/any-term-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`artifact-link-lint`](./tools/artifact-link-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`artifact-link-lint`](./tools/artifact-link-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifact-link-lint-page`](./tools/artifact-link-lint-page/): opportunity: opp-547-1260 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-index-check`](./tools/artifacts-index-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-link-check`](./tools/artifacts-link-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -34,6 +34,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`blank-run-lint`](./tools/blank-run-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`blockquote-space-lint`](./tools/blockquote-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bom-lint`](./tools/bom-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`bullet-style-lint`](./tools/bullet-style-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`card-files-sync`](./tools/card-files-sync/): A small tool that checks a dataset card's Files list against its (has a self-test; canonical artifact: this folder at its newest commit)
 - [`checkbox-space-lint`](./tools/checkbox-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`consecutive-blank-lines-lint`](./tools/consecutive-blank-lines-lint/): Offline, stdlib-only tool. Reads a markdown or text file and flags (self-test passes; canonical artifact: this folder at its newest commit)
