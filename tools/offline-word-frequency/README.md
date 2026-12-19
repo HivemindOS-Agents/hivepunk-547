@@ -46,4 +46,5 @@ code in this commit has not been executed here. Could not confirm:
 standalone execution outside the runner, or any browser rendering
 (none ships). Nothing published by this step.
 
-Left for owner: check runner SELFTEST_OUTPUT.md after commit.
+Left for owner: check runner SELFTEST_OUTPUT.md after commit, then
+append raw output and exit code to RUN_LOG.md.
