@@ -8,7 +8,7 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 15 went, one place each: unrouted 10, policy_skip 3, repair 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 14 went, one place each: unrouted 9, policy_skip 3, repair 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build new tool tools/heading-level-skip-lint/ only, offline, publish nothing. Fi, with a passing se… · 2026-12-19 12:08 UTC · source: record-v1 its log at 2026-12-19T12:08Z · sha 68896d68 · lesson L317d28c8 · causeHash cc4ad56f0 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Stopped on guard:step-folder: This step can only change tools/opp-547-2002-artifact-link-lint/. Set aside after two attempts. · 2026-12-19 10:43 UTC · source: record-v1 its log at 2026-12-19T10:43Z · sha de017aaa · lesson L5c7dbb55 · causeHash c5a506ebd · state active · applied 1 · worked 1 · recurred 0 · Went to: stopped_on_rule
@@ -24,7 +24,6 @@ Where each of these 15 went, one place each: unrouted 10, policy_skip 3, repair 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for In tools/blank-run-lint/ only, read SELFTEST_OUTPUT.md and self_test.py, fix the, with a passing se… · 2026-12-17 02:48 UTC · source: record-v1 its log at 2026-12-17T02:48Z · sha 32543f72 · lesson L9f2963be · causeHash c3752ac36 · state settled · applied 8 · worked 8 · recurred 0 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: horizonpulse.dev). · 2026-12-17 00:45 UTC · source: record-v1 its log at 2026-12-17T00:45Z · sha f904e6d9 · lesson L8a45fb4e · causeHash ceb22f901 · state escalated · applied 2 · worked 0 · recurred 2 · Went to: policy_skip
 - Failed: Propose a fix or an improvement · Reason: No proposal this time: the thinking call failed. It tries again at the next check-in. · 2026-12-16 21:36 UTC · source: record-v1 its log at 2026-12-16T21:36Z · sha a3a59d12 · lesson L3cf840bb · causeHash cebfe1be7 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/blank-run-lint/ only: restore or build the offline consecutive-blan, with a passing se… · 2026-12-16 20:42 UTC · source: record-v1 its log at 2026-12-16T20:42Z · sha cf300439 · lesson Lc91fa71a · causeHash c8d53d322 · state settled · applied 9 · worked 9 · recurred 0 · Went to: unrouted
 
 ## Self-tests that failed
 
