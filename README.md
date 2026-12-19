@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-132 tools, each with its own folder under `tools/`.
+133 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -51,7 +51,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`digit-line-search`](./tools/digit-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`double-space-lint`](./tools/double-space-lint/): Offline, stdlib-only checker: reports each line (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): opportunity: opp-547-16 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`duplicate-heading-lint`](./tools/duplicate-heading-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`duplicate-heading-lint`](./tools/duplicate-heading-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duplicate-line-locate`](./tools/duplicate-line-locate/): Offline, stdlib-only checker: reports each repeated (has a self-test; canonical artifact: this folder at its newest commit)
 - [`empty-heading-lint`](./tools/empty-heading-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -90,6 +90,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`local-exact-search`](./tools/local-exact-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`lowercase-line-search`](./tools/lowercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-link-lint`](./tools/markdown-link-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`max-line-length-lint`](./tools/max-line-length-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mixed-indentation-lint`](./tools/mixed-indentation-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
