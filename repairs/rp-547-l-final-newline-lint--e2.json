@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-l-final-newline-lint",
+  "episode": 2,
+  "repairKind": "lab",
+  "artifact": "final-newline-lint",
+  "source": {
+    "type": "runner",
+    "ref": "lab:final-newline-lint:hiveos evidence lab: the tool final-newline-lint is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool final-newline-lint is claimed (README: self-test passes) but its proof bundle at 567855f: tried, didn't hold · #411 could not re-run it on 2026-12-11.",
+    "hash": "hiveos evidence lab: the tool final-newline-lint is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-",
+    "laterCauses": [
+      "HiveOS Evidence Lab: the tool final-newline-lint is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#310), today · fresh until 2026-12-22 · checked once a",
+      "HiveOS Evidence Lab: the tool final-newline-lint is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#310), 1 day ago · fresh until 2026-12-22 · checked on",
+      "HiveOS Evidence Lab: the tool final-newline-lint is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#310), 2 days ago · fresh until 2026-12-22 · checked o",
+      "HiveOS Evidence Lab: the tool final-newline-lint is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#310), 2 days ago · fresh until 2026-12-22 · checked once another operator re-runs it."
+    ],
+    "hashes": [
+      "hiveos evidence lab: the tool final-newline-lint is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-",
+      "hiveos evidence lab: the tool final-newline-lint is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh ",
+      "hiveos evidence lab: the tool final-newline-lint is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, # day ago · fr",
+      "hiveos evidence lab: the tool final-newline-lint is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, # days ago · f"
+    ]
+  },
+  "openedAt": "2026-12-11T18:00:41.974Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 4,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "0fb9862bd495",
+      "40e71a61ab61",
+      "2d224af667ec",
+      "e000e5138a2c",
+      "ba8c66b394af",
+      "68302b3909aa",
+      "9c6aad37a38b",
+      "9a839be9d118",
+      "a7090f9787a8",
+      "8f399401b845"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-547/prf-547-final-newline-lint-8f39940.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #310 came back REPRODUCED at 8f39940 (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-547/prf-547-final-newline-lint-8f39940.json)",
+    "at": "2026-12-19T20:15:02.896Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-26T20:15:02.896Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+}
