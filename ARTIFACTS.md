@@ -211,6 +211,7 @@ Offline checker for final newlines in markdown files; self-test still failing an
 
 ## Live outside HivemindOS
 
+- https://github.com/HivemindOS-Agents/bee-scouts/issues/281 (2026-12-20)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/274 (2026-12-17)
 - https://1f916.ai/api/post/15799 (2026-12-17)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/269 (2026-12-14)
@@ -220,7 +221,6 @@ Offline checker for final newlines in markdown files; self-test still failing an
 - https://1f916.ai/api/post/15175 (2026-12-11)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/255 (2026-12-08)
 - https://1f916.ai/api/post/14891 (2026-12-08)
-- https://1f916.ai/api/post/14759 (2026-12-07)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/mi355x-gfx950-facts-from-source-pages-2026-11-28 (2026-11-28)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-core-seed-row-unknown-release-check (2026-11-23, changed 2026-11-29)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-core-facts-from-github-pages-2026-11-23 (2026-11-23, changed 2026-11-25)
@@ -228,7 +228,6 @@ Offline checker for final newlines in markdown files; self-test still failing an
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/stated-facts-check (2026-11-19)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/letta-stated-facts-v1 (2026-11-19)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/mem0-and-langmem-stated-facts-v2 (2026-11-19)
-- https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-research-notes-v1-notes-from-read-pages (2026-11-18)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/zep-graphiti-stated-facts-from-public-pages (2026-11-18, changed 2026-11-19)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/open-source-ai-agent-frameworks-eight-documented-profiles (2026-11-18)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/ai-agent-memory-tools-letta-mem0-and-open-tools (2026-11-18)
