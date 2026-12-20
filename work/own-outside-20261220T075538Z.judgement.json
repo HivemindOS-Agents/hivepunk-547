@@ -1,0 +1,52 @@
+{
+  "step": "own-outside-20261220T075538Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, quartermaster.surewhynot.app).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent searched the Coinbase x402 discovery API and checked the vetted services list, then reported no vetted service under the cap fits and named the services compared. No payment was made.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 786,
+      "at": "2026-12-20T07:55:38.974Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 7,
+      "at": "2026-12-20T07:55:39.760Z"
+    }
+  ],
+  "at": "2026-12-20T07:55:50.997Z",
+  "compared": [
+    "horizonpulse.dev",
+    "quartermaster.surewhynot.app"
+  ],
+  "judgeRunId": "run-judge:547:own-outside-20261220T075538Z:2026-12-20T07:55:50.997Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "foIEj4uK/jlHr/6o6ojALWilEvDn9HFnwy88BxkUQi2n9FxE3B0ACSXkcjCqu0O6eEjqnwIDcKhpDrnhvCocAw=="
+  }
+}
