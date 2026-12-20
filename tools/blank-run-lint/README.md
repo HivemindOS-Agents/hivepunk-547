@@ -1,6 +1,6 @@
 # blank-run-lint - offline consecutive blank lines checker
 
-opportunity: none
+opportunity: opp-547-1323
 
 Offline, stdlib-only checker: reports each run of
 at least two consecutive blank lines (empty or
