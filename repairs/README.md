@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 15 administrative (70 ended on a fix or a later step, 15 removed, not fixed). Rechecks: 34 held, 21 recurred.
+So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 15 administrative (70 ended on a fix or a later step, 15 removed, not fixed). Rechecks: 35 held, 21 recurred.
 
 ## Latest 30
 
@@ -24,7 +24,7 @@ So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 15 admini
 - 2026-12-14 08:54 UTC · [rp-547-s-build-tool e10](rp-547-s-build-tool--e10.json) · outcome-verified · A step of this play failed.
 - 2026-12-14 03:38 UTC · [rp-547-s-build-tool e9](rp-547-s-build-tool--e9.json) · outcome-verified · A step of this play failed.
 - 2026-12-14 00:54 UTC · [rp-547-s-build-tool e8](rp-547-s-build-tool--e8.json) · outcome-verified · An outside service did not answer; it is tried again later.
-- 2026-12-13 17:47 UTC · [rp-547-t-trailing-space-lint e1](rp-547-t-trailing-space-lint--e1.json) · fixed-verified · A self-test assertion failed.
+- 2026-12-13 17:47 UTC · [rp-547-t-trailing-space-lint e1](rp-547-t-trailing-space-lint--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-13 00:27 UTC · [rp-547-l-blockquote-space-lint e1](rp-547-l-blockquote-space-lint--e1.json) · administrative · removed, not fixed · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-12 18:23 UTC · [rp-547-l-crlf-lint e1](rp-547-l-crlf-lint--e1.json) · administrative · removed, not fixed · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-12 18:23 UTC · [rp-547-l-double-space-lint e1](rp-547-l-double-space-lint--e1.json) · administrative · removed, not fixed · held · The Evidence Lab's re-run or claim line does not match the tool's record.
