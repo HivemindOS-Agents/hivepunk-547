@@ -42,7 +42,7 @@ Empty Markdown heading checker; self-test passed 2026-12-19.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/empty-heading-lint
 - Shipped: 2026-12-19
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-19-1503-fixed-whitespace-only-heading-kind-detection-in-empty-headin.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-19-1428-built-empty-heading-lint-offline-markdown-empty-heading-chec.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-19-1428-built-empty-heading-lint-offline-markdown-empty-heading-chec.md)
 
 ### csv-header-check
 
