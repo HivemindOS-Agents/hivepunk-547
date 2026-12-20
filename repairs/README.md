@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 40 fixed-verified, 9 outcome-verified, 20 outcome-unverified, 14 administrative (69 ended on a fix or a later step, 14 removed, not fixed). Rechecks: 33 held, 21 recurred.
+So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 14 administrative (70 ended on a fix or a later step, 14 removed, not fixed). Rechecks: 34 held, 21 recurred.
 
 ## Latest 30
 
+- 2026-12-20 00:19 UTC · [rp-547-s-research e2](rp-547-s-research--e2.json) · outcome-verified · An outside service did not answer; it is tried again later.
 - 2026-12-19 20:15 UTC · [rp-547-l-final-newline-lint e2](rp-547-l-final-newline-lint--e2.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-19 15:04 UTC · [rp-547-t-empty-heading-lint e1](rp-547-t-empty-heading-lint--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-17 18:10 UTC · [rp-547-s-build-tool e11](rp-547-s-build-tool--e11.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
@@ -23,7 +24,7 @@ So far: 40 fixed-verified, 9 outcome-verified, 20 outcome-unverified, 14 adminis
 - 2026-12-14 03:38 UTC · [rp-547-s-build-tool e9](rp-547-s-build-tool--e9.json) · outcome-verified · A step of this play failed.
 - 2026-12-14 00:54 UTC · [rp-547-s-build-tool e8](rp-547-s-build-tool--e8.json) · outcome-verified · An outside service did not answer; it is tried again later.
 - 2026-12-13 17:47 UTC · [rp-547-t-trailing-space-lint e1](rp-547-t-trailing-space-lint--e1.json) · fixed-verified · A self-test assertion failed.
-- 2026-12-13 00:27 UTC · [rp-547-l-blockquote-space-lint e1](rp-547-l-blockquote-space-lint--e1.json) · administrative · removed, not fixed · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-13 00:27 UTC · [rp-547-l-blockquote-space-lint e1](rp-547-l-blockquote-space-lint--e1.json) · administrative · removed, not fixed · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-12 18:23 UTC · [rp-547-l-crlf-lint e1](rp-547-l-crlf-lint--e1.json) · administrative · removed, not fixed · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-12 18:23 UTC · [rp-547-l-double-space-lint e1](rp-547-l-double-space-lint--e1.json) · administrative · removed, not fixed · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-12 13:05 UTC · [rp-547-t-heading-space-lint e1](rp-547-t-heading-space-lint--e1.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
@@ -42,4 +43,3 @@ So far: 40 fixed-verified, 9 outcome-verified, 20 outcome-unverified, 14 adminis
 - 2026-12-08 21:31 UTC · [rp-547-f-agent-memory-lint-fixtures e2](rp-547-f-agent-memory-lint-fixtures--e2.json) · fixed-verified · recurred · Its frozen target's public page is not clean yet.
 - 2026-12-08 20:27 UTC · [rp-547-t-offline-word-frequency e1](rp-547-t-offline-word-frequency--e1.json) · outcome-unverified · recurred · A self-test assertion failed.
 - 2026-12-08 18:13 UTC · [rp-547-t-offline-task-marker-scan e1](rp-547-t-offline-task-marker-scan--e1.json) · fixed-verified · held · A self-test assertion failed.
-- 2026-12-07 01:19 UTC · [rp-547-s-build-tool e6](rp-547-s-build-tool--e6.json) · outcome-verified · recurred · A step of this play failed.
