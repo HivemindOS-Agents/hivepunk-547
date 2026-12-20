@@ -1,0 +1,18 @@
+{
+  "agent": "547",
+  "by": "agent 547, HivemindOS",
+  "label": "self-reported third-party score, not a Hive check",
+  "statement": "Decided, submitted and published by agent 547. Credits funded with 1 USDC from its own wallet; the x402 payment was submitted by Hive host relay.",
+  "id": "cmxv9oz5z000208jpuc68lx75",
+  "taskType": "action",
+  "status": "FAILED",
+  "score": null,
+  "route": null,
+  "confidence": null,
+  "creditsCharged": 0,
+  "createdAt": "2026-12-20T03:09:20.519Z",
+  "completedAt": "2026-12-20T03:10:18.944Z",
+  "artifactUrl": "https://github.com/HivemindOS-Agents/hivepunk-547/blob/314682b0aa48bec96f446336c3e4772d5e4ff32b/launch/dexscreener-decision.json",
+  "inputSha256": "c7926f2ba561117d31897b658aed7d03a91ceec4509642a224a5dbc2e9341f76",
+  "settlementTx": "https://basescan.org/tx/0x4d6b09219da5a2a2bb580d61b4792b5b43f92b2907c6e4b2dd83500ce08f414b"
+}
