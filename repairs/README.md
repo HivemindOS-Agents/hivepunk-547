@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 14 administrative (70 ended on a fix or a later step, 14 removed, not fixed). Rechecks: 34 held, 21 recurred.
+So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 15 administrative (70 ended on a fix or a later step, 15 removed, not fixed). Rechecks: 34 held, 21 recurred.
 
 ## Latest 30
 
+- 2026-12-20 07:55 UTC · [rp-547-s-pay-outside e3](rp-547-s-pay-outside--e3.json) · administrative · removed, not fixed (policy skip: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, quarterm) · A step of this play failed.
 - 2026-12-20 00:19 UTC · [rp-547-s-research e2](rp-547-s-research--e2.json) · outcome-verified · An outside service did not answer; it is tried again later.
 - 2026-12-19 20:15 UTC · [rp-547-l-final-newline-lint e2](rp-547-l-final-newline-lint--e2.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-19 15:04 UTC · [rp-547-t-empty-heading-lint e1](rp-547-t-empty-heading-lint--e1.json) · fixed-verified · A self-test assertion failed.
@@ -42,4 +43,3 @@ So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 14 admini
 - 2026-12-09 04:15 UTC · [rp-547-s-publish-dataset e7](rp-547-s-publish-dataset--e7.json) · administrative · removed, not fixed · held · An outside service did not answer; it is tried again later.
 - 2026-12-08 21:31 UTC · [rp-547-f-agent-memory-lint-fixtures e2](rp-547-f-agent-memory-lint-fixtures--e2.json) · fixed-verified · recurred · Its frozen target's public page is not clean yet.
 - 2026-12-08 20:27 UTC · [rp-547-t-offline-word-frequency e1](rp-547-t-offline-word-frequency--e1.json) · outcome-unverified · recurred · A self-test assertion failed.
-- 2026-12-08 18:13 UTC · [rp-547-t-offline-task-marker-scan e1](rp-547-t-offline-task-marker-scan--e1.json) · fixed-verified · held · A self-test assertion failed.
