@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2026-12-19T00:01:04.688Z",
+  "at": "2026-12-20T00:00:45.340Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -55,16 +55,6 @@
       "firstSeen": "2026-12-14T00:12:17.388Z"
     },
     {
-      "id": "wd-547-D2-undelivered:final-newline-lint",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "final-newline-lint",
-      "detail": "Its repair of final-newline-lint has 4 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-12-17T00:07:33.628Z"
-    },
-    {
       "id": "wd-547-D18-artifacts",
       "check": "D18",
       "name": "unknown_cost_as_zero",
@@ -77,52 +67,82 @@
       "firstSeen": "2026-11-17T14:35:31.642Z"
     },
     {
+      "id": "wd-547-D22-tools/line-length-lint/line_length.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/line-length-lint/line_length.py",
+      "detail": "A step said it built tools/line-length-lint/line_length.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-19T22:52Z"
+      ],
+      "firstSeen": "2026-12-20T00:00:45.340Z"
+    },
+    {
       "id": "wd-547-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "2 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run python3 self_test\".",
+      "detail": "7 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"md append are left for the owner/host runner (SELFTEST_OUTPUT\".",
       "evidence": [
-        "step 2026-12-17T18:10Z",
-        "step 2026-12-17T17:34Z"
+        "step 2026-12-19T16:41Z",
+        "step 2026-12-19T15:03Z",
+        "step 2026-12-19T14:28Z",
+        "step 2026-12-19T13:17Z"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
+    },
+    {
+      "id": "wd-547-D32-tools/offline-word-frequency/",
+      "check": "D32",
+      "name": "zero_output_ceiling",
+      "severity": "repair",
+      "subject": "tools/offline-word-frequency/",
+      "detail": "16 build steps stopped by the zero-output ceiling, newest 2026-12-19T03:08:52.900Z: stopped: no output: 145 model calls on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
+      "evidence": [],
+      "firstSeen": "2026-12-20T00:00:45.340Z"
+    },
+    {
+      "id": "wd-547-D32-tools/opp-547-2002-artifact-link-lint/",
+      "check": "D32",
+      "name": "zero_output_ceiling",
+      "severity": "repair",
+      "subject": "tools/opp-547-2002-artifact-link-lint/",
+      "detail": "12 build steps stopped by the zero-output ceiling, newest 2026-12-19T02:45:49.560Z: stopped: no output: 141 model calls on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
+      "evidence": [],
+      "firstSeen": "2026-12-20T00:00:45.340Z"
+    },
+    {
+      "id": "wd-547-D32-tools/",
+      "check": "D32",
+      "name": "zero_output_ceiling",
+      "severity": "repair",
+      "subject": "tools/",
+      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-19T01:15:17.623Z: stopped: no output: 120 model calls on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
+      "evidence": [],
+      "firstSeen": "2026-12-20T00:00:45.340Z"
+    },
+    {
+      "id": "wd-547-D32-tools/style-verify/",
+      "check": "D32",
+      "name": "zero_output_ceiling",
+      "severity": "repair",
+      "subject": "tools/style-verify/",
+      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-19T09:56:48.911Z: stopped: no output: 171 model calls on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
+      "evidence": [],
+      "firstSeen": "2026-12-20T00:00:45.340Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-547-D13-https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/crlf-lint",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/crlf-lint",
-      "firstSeen": "2026-12-16T00:11:33.258Z"
-    },
-    {
-      "id": "wd-547-D13-https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/link-reference-space-lint",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/link-reference-space-lint",
-      "firstSeen": "2026-12-18T00:14:04.712Z"
-    },
-    {
-      "id": "wd-547-D13-https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/ordered-list-space-lint",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/ordered-list-space-lint",
-      "firstSeen": "2026-12-17T00:07:33.628Z"
-    },
-    {
-      "id": "wd-547-D13-https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/heading-space-lint",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/heading-space-lint",
-      "firstSeen": "2026-12-17T00:07:33.628Z"
-    },
-    {
-      "id": "wd-547-D22-tools/blank-run-lint/blank_run_lint.py",
-      "check": "D22",
-      "subject": "tools/blank-run-lint/blank_run_lint.py",
+      "id": "wd-547-D2-undelivered:final-newline-lint",
+      "check": "D2",
+      "subject": "final-newline-lint",
       "firstSeen": "2026-12-17T00:07:33.628Z"
     }
   ],
-  "said": "4 found",
-  "requests": 25,
-  "elapsedMs": 3690
+  "said": "8 found",
+  "requests": 23,
+  "elapsedMs": 2902
 }
