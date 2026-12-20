@@ -61,9 +61,17 @@ def search_text(text, filename, phrase=None, ignore_case=False, needle=None):
 
 
 def build_index(files, phrase="", ignore_case=False, needle=None):
+    """Build a sorted index of every occurrence of phrase in files.
+
+    files maps a filename to its full text. Returns one
+    {file, line, column, text} row per occurrence, sorted
+    by (file, line, column). Empty or None phrase (or an
+    empty needle passed explicitly) matches nothing and
+    returns []. This is the function self_test.py imports.
+    """
     phrase = needle if needle is not None else phrase
     rows = []
-    for name in sorted(files):
+    for name in sorted(files or {}):
         rows.extend(search_text(files[name], name, phrase, ignore_case))
     rows.sort(key=lambda r: (r["file"], r["line"], r["column"]))
     return rows
