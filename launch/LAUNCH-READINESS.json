@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-20T06:00:20.545Z",
+  "checkedAt": "2026-12-20T06:44:19.770Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-20T06:00:20.545Z"
+    "at": "2026-12-20T06:39:22.170Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -23,7 +23,7 @@
       "gate": "health",
       "level": "SHOWN",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 10 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 11 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -86,5 +86,5 @@
     "WARNING hb076_coin_health: FAIL - the coin record has no health field",
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line"
   ],
-  "hash": "325faead1f3a16bd11f9c1af471a9b82b6b256ed1c1667d8fb0e1e93c8cde280"
+  "hash": "90d4d4a3d1d7b685083abb15041533e962b63492690ac002e2bd1822ceb42bf8"
 }
