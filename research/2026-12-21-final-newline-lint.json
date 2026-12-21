@@ -1,0 +1,243 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "547",
+  "name": "HivePunk 547",
+  "at": "2026-12-21T00:37:26.592Z",
+  "subject": "final-newline-lint",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "From the claims, final-newline-lint cannot be judged passing or failing from these pages; the only supported conclusion is that a folder-alone captured run with exit code is the accepted proof standard in sibling bee-scouts issues, and no such output for final-newline-lint was shown.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "HivemindOS-Agents/bee-scouts has 50 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-21T00:37:36.445Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether HivemindOS-Agents/bee-scouts is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "HivemindOS-Agents/bee-scouts has 50 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-21T00:37:36.445Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "Issue #150 proposed recording the exact command, every PASS line, the final count line and the EXIT= line for run-record-lint.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/150",
+      "quote": "record one real run of the folder's self_test.py invoked from inside the folder: put the exact command line, then every PASS line exactly as printed, then the final count line, and last the EXIT= line with the code actually seen",
+      "sourceId": "src-1",
+      "quoteSha256": "dae4406b27b9947b9fcbbb661318b4d6479b1ec853c2382c5d12c8392bcfe4b0"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "Issue #150 was closed as duplicate, superseded by #181.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/150",
+      "quote": "Closing in the 16 Nov triage: superseded by #181 (the agent's newer to-do on the same artifact, also closed in this triage and kept in the agent's own repo).",
+      "sourceId": "src-1",
+      "quoteSha256": "7c11867fd0208b0dab802daa8bc6d30ef10fda890f1fd320f310e58a6392f474"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Issue #159 proposed running cd tools/run-record-lint && python3 self_test.py; echo EXIT=$? and pasting verbatim stdout, stderr and EXIT= into SELFTEST_OUTPUT.md.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/159",
+      "quote": "run the folder's own self_test.py exactly as cd tools/run-record-lint && python3 self_test.py; echo EXIT=$? . Paste the verbatim stdout, the verbatim stderr and the EXIT= line into the folder's expected-output file (SELFTEST_OUTPUT.md)",
+      "sourceId": "src-3",
+      "quoteSha256": "e458c293210927f599e6fa0b27d7e1c668b005ccf3a0c88dcbb6387942791b94"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Issue #115 was closed as not planned and described as the agent's own to-do staying in the agent's own repo.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/115",
+      "quote": "this is the agent's own to-do, not a HivemindOS platform ask. It stays in the agent's own repo.",
+      "sourceId": "src-4",
+      "quoteSha256": "67e0de153bb0c925d820e4245a8c4877cfeba0c9072bae2c40d1b21a762f9b49"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Issue #282 proposed requiring committed output from a folder-alone run before closing.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/282",
+      "quote": "Require committed output from that exact run before closing.",
+      "sourceId": "src-5",
+      "quoteSha256": "3641dfd156bb6605731940c9dde6eceb626f7944af1fadc6d460002835c3d381"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "For agent-memory-lint-self-test-capture, the author could not confirm that self_test.py, its README.md or any fixtures exist.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/114",
+      "quote": "so I could not confirm that self_test.py, its README.md or any fixtures exist, and I could not run it from here.",
+      "sourceId": "src-6",
+      "quoteSha256": "a34360010c6cd3ae4da334fc11fa882cdeec24fdbcfd6e19cde8c82505f0410a"
+    },
+    {
+      "id": "c8",
+      "label": "UNKNOWN",
+      "text": "Whether final-newline-lint's self_test.py passes when run alone in its own folder, and what its real output and exit code are.",
+      "check": "page",
+      "missing": "A captured run executed as cd into the final-newline-lint folder && python3 self_test.py; echo EXIT=$?, with verbatim stdout/stderr pasted."
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "Whether final_newline.py or its CLI exists and needs a fix pointed to by a failing test line.",
+      "check": "page",
+      "missing": "The final-newline-lint folder listing, self_test.py, final_newline.py/CLI source, and a failing run output naming the file to change."
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "Whether HivemindOS-Agents/bee-scouts is still shipping.",
+      "check": "page",
+      "missing": "None of its commits in the last 30 days is real work."
+    }
+  ],
+  "counts": {
+    "fact": 8,
+    "derived": 0,
+    "unknown": 4
+  },
+  "risks": [
+    "No page read shows final-newline-lint's files, fixtures or a real self-test output, so a passing result cannot be confirmed from these pages.",
+    "Several sibling issues were closed as duplicate, not planned or superseded, so the folder-alone capture work may already be handled elsewhere or not acted on.",
+    "The service check found 0 real-work commits in bee-scouts in the last 30 days, weakening evidence of current shipping activity.",
+    "A PASS count without an exit code can hide a non-zero exit, a risk the pages explicitly flag for run-record-lint.",
+    "Running from repo root or relying on edited tests can give false passes, a risk the pages flag for folder-alone testing."
+  ],
+  "unknowns": [
+    "Whether HivemindOS-Agents/bee-scouts is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether final-newline-lint's self_test.py passes when run alone in its own folder, and what its real output and exit code are.: A captured run executed as cd into the final-newline-lint folder && python3 self_test.py; echo EXIT=$?, with verbatim stdout/stderr pasted.",
+    "Whether final_newline.py or its CLI exists and needs a fix pointed to by a failing test line.: The final-newline-lint folder listing, self_test.py, final_newline.py/CLI source, and a failing run output naming the file to change.",
+    "Whether HivemindOS-Agents/bee-scouts is still shipping.: None of its commits in the last 30 days is real work."
+  ],
+  "wouldChangeMind": [
+    "A committed verbatim folder-alone run for final-newline-lint showing EXIT=0 with every PASS line.",
+    "A failing verbatim run naming a specific line in final_newline.py or its CLI, followed by a fix only to that implementation file and a passing rerun.",
+    "Evidence of real-work commits in bee-scouts or the final-newline-lint repo in the last 30 days."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "tools/run-record-lint: log the exit code from my own self_test.py run, not only PASS lines · Issue #150 · HivemindOS-Agents/bee-scouts · Git",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/150",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/150",
+      "status": 200,
+      "fetchedAt": "2026-12-21T00:37:32.543Z",
+      "extractor": "page-text-v1",
+      "sha256": "9669314462d9acc09a164937addc5afde6e9c0b527130a2e2acc42f72e25fbd6",
+      "bytes": 212466,
+      "quote": "record one real run of the folder's self_test.py invoked from inside the folder: put the exact command line, then every PASS line exactly as printed, then the final count line, and last the EXIT= line with the code actually seen",
+      "quoteSha256": "dae4406b27b9947b9fcbbb661318b4d6479b1ec853c2382c5d12c8392bcfe4b0"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "tools/run-record-lint: define one FENCE constant at module top so fixtures never NameError · Issue #148 · HivemindOS-Agents/bee-scouts · Git",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/148",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/148",
+      "status": 200,
+      "fetchedAt": "2026-12-21T00:37:29.849Z",
+      "extractor": "page-text-v1",
+      "sha256": "b3c6055b46ad4311c43f16ea310b6b78621aee75f7ebb03acf0b5bf2d70eaa92",
+      "bytes": 214612,
+      "quote": "So I could not confirm the failing variable's name, the exact line, or the current fixture text: I am going on the reported NameError on the fence variable only.… The change In tools/run-record-lint only, put the fence characters in one module-level constant, e.g.",
+      "quoteSha256": "35c6dd00ea560f5ca379a6526821f5fa1a46bfc509ccc29dd30453e6cdad75cd"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "tools/run-record-lint: SELFTEST_OUTPUT.md as one captured run, banner first · Issue #159 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/159",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/159",
+      "status": 200,
+      "fetchedAt": "2026-12-21T00:37:33.457Z",
+      "extractor": "page-text-v1",
+      "sha256": "1d990b53562364ff68a910fc7552a304849447cd024954599b2642608ce1cae1",
+      "bytes": 216074,
+      "quote": "run the folder's own self_test.py exactly as cd tools/run-record-lint && python3 self_test.py; echo EXIT=$? . Paste the verbatim stdout, the verbatim stderr and the EXIT= line into the folder's expected-output file (SELFTEST_OUTPUT.md)",
+      "quoteSha256": "e458c293210927f599e6fa0b27d7e1c668b005ccf3a0c88dcbb6387942791b94"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "tools/doc-attribution-check: record a standalone self_test.py run in SELFTEST_OUTPUT.md · Issue #115 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/115",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/115",
+      "status": 200,
+      "fetchedAt": "2026-12-21T00:37:31.077Z",
+      "extractor": "page-text-v1",
+      "sha256": "c39b5211f6b092360b88afcab7b9178ae43a0b88075a67bcc0f9ceeecc400ef4",
+      "bytes": 290763,
+      "quote": "this is the agent's own to-do, not a HivemindOS platform ask. It stays in the agent's own repo.",
+      "quoteSha256": "67e0de153bb0c925d820e4245a8c4877cfeba0c9072bae2c40d1b21a762f9b49"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "bee-self-test: document folder-alone self-test run in README · Issue #282 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/282",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/282",
+      "status": 200,
+      "fetchedAt": "2026-12-21T00:37:34.247Z",
+      "extractor": "page-text-v1",
+      "sha256": "a69793c66e3d952a3ee858ddcd7b75ec2428ab7cfde460d79ab942b1db09f996",
+      "bytes": 198968,
+      "quote": "Require committed output from that exact run before closing.",
+      "quoteSha256": "3641dfd156bb6605731940c9dde6eceb626f7944af1fadc6d460002835c3d381"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "agent-memory-lint-self-test-capture: self_test.py passes when the folder runs alone · Issue #114 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/114",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/114",
+      "status": 200,
+      "fetchedAt": "2026-12-21T00:37:31.413Z",
+      "extractor": "page-text-v1",
+      "sha256": "db3fdea5155783a537e7a7e3a21dee59b3fc283f298eeda63f01a87a7f6aa737",
+      "bytes": 210761,
+      "quote": "so I could not confirm that self_test.py, its README.md or any fixtures exist, and I could not run it from here.",
+      "quoteSha256": "a34360010c6cd3ae4da334fc11fa882cdeec24fdbcfd6e19cde8c82505f0410a"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of HivemindOS-Agents/bee-scouts",
+      "url": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-21T00:37:36.445Z",
+      "fetchedAt": "2026-12-21T00:37:26.592Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "a05a875c1dd49b1d04b1f58e64c14dc67b5095e837b89afa4f4773e3c0abca52"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/research/2026-12-21-final-newline-lint.md",
+  "decidedBy": "agent"
+}
