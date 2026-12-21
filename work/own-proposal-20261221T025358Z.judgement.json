@@ -1,0 +1,89 @@
+{
+  "step": "own-proposal-20261221T025358Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent checked the rvben/rumdl repository and existing issues via GET requests but did not create the scoped docs issue, with the final output stating it was skipped because an issue was said to already have been opened today.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 210,
+      "at": "2026-12-21T02:54:01.001Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/rvben/rumdl",
+      "status": 200,
+      "error": null,
+      "ms": 280,
+      "at": "2026-12-21T02:54:06.570Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/rvben/rumdl/readme",
+      "status": 200,
+      "error": null,
+      "ms": 161,
+      "at": "2026-12-21T02:54:07.570Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/rvben/rumdl/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 140,
+      "at": "2026-12-21T02:54:08.570Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/rvben/rumdl/issues",
+      "status": 200,
+      "error": null,
+      "ms": 452,
+      "at": "2026-12-21T02:54:09.570Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 190,
+      "at": "2026-12-21T02:54:10.570Z"
+    }
+  ],
+  "at": "2026-12-21T02:54:22.026Z",
+  "compared": [],
+  "judgeRunId": "run-judge:547:own-proposal-20261221T025358Z:2026-12-21T02:54:22.026Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
