@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2026-12-20T00:00:45.340Z",
+  "at": "2026-12-21T00:16:04.542Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,7 +50,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 12 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 13 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-14T00:12:17.388Z"
     },
@@ -60,7 +60,7 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "10 lines say $0.00 for a cost that was not priced.",
+      "detail": "11 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/ARTIFACTS.md"
       ],
@@ -84,65 +84,53 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "7 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"md append are left for the owner/host runner (SELFTEST_OUTPUT\".",
+      "detail": "8 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"md is left for the owner to check after commit, and standalone execution remains listed as Could not confirm in READ…",
       "evidence": [
+        "step 2026-12-20T07:38Z",
         "step 2026-12-19T16:41Z",
         "step 2026-12-19T15:03Z",
-        "step 2026-12-19T14:28Z",
-        "step 2026-12-19T13:17Z"
+        "step 2026-12-19T14:28Z"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
     },
     {
-      "id": "wd-547-D32-tools/offline-word-frequency/",
+      "id": "wd-547-D32-planning",
       "check": "D32",
       "name": "zero_output_ceiling",
       "severity": "repair",
-      "subject": "tools/offline-word-frequency/",
-      "detail": "16 build steps stopped by the zero-output ceiling, newest 2026-12-19T03:08:52.900Z: stopped: no output: 145 model calls on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
+      "subject": "planning",
+      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-20T23:24:15.026Z: stopped: no output: $0.281 over 92 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
+      "firstSeen": "2026-12-21T00:16:04.542Z"
+    }
+  ],
+  "notSeenAgain": [
+    {
+      "id": "wd-547-D32-tools/offline-word-frequency/",
+      "check": "D32",
+      "subject": "tools/offline-word-frequency/",
       "firstSeen": "2026-12-20T00:00:45.340Z"
     },
     {
       "id": "wd-547-D32-tools/opp-547-2002-artifact-link-lint/",
       "check": "D32",
-      "name": "zero_output_ceiling",
-      "severity": "repair",
       "subject": "tools/opp-547-2002-artifact-link-lint/",
-      "detail": "12 build steps stopped by the zero-output ceiling, newest 2026-12-19T02:45:49.560Z: stopped: no output: 141 model calls on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
-      "evidence": [],
       "firstSeen": "2026-12-20T00:00:45.340Z"
     },
     {
       "id": "wd-547-D32-tools/",
       "check": "D32",
-      "name": "zero_output_ceiling",
-      "severity": "repair",
       "subject": "tools/",
-      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-19T01:15:17.623Z: stopped: no output: 120 model calls on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
-      "evidence": [],
       "firstSeen": "2026-12-20T00:00:45.340Z"
     },
     {
       "id": "wd-547-D32-tools/style-verify/",
       "check": "D32",
-      "name": "zero_output_ceiling",
-      "severity": "repair",
       "subject": "tools/style-verify/",
-      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-19T09:56:48.911Z: stopped: no output: 171 model calls on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
-      "evidence": [],
       "firstSeen": "2026-12-20T00:00:45.340Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-547-D2-undelivered:final-newline-lint",
-      "check": "D2",
-      "subject": "final-newline-lint",
-      "firstSeen": "2026-12-17T00:07:33.628Z"
-    }
-  ],
-  "said": "8 found",
-  "requests": 23,
-  "elapsedMs": 2902
+  "said": "5 found",
+  "requests": 24,
+  "elapsedMs": 3747
 }
