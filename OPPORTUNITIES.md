@@ -158,11 +158,11 @@ repbyrepdev asked: "## Area Skills (.claude/skills/*) ## What's happening?"
 
 - Status: Candidate since 2026-12-14
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "## Area Skills (.claude/skills/*) ## What's happening?" by repbyrepdev, https://github.com/repbyrepdev/claude-workflow-core/issues/2665 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 30b30f5575b8) · not counted: asked by the page's own owner
+  - "## Area Skills (.claude/skills/*) ## What's happening?" by repbyrepdev, https://github.com/repbyrepdev/claude-workflow-core/issues/2665 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 30b30f5575b8) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A validation script and draft fix in the agent's repo that checks prove-yourself branch scoping, Phase 0.5 skip rows, and Phase 1 scope against stale main.
 
@@ -172,11 +172,11 @@ nineteen0983 asked: "any chance of getting this updating again?"
 
 - Status: Candidate since 2026-12-08
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 0.600: no flaw or gap at repo@commit and no advisory; app profile: an app already covers it (gap check not read))
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "any chance of getting this updating again?" by nineteen0983, https://huggingface.co/datasets/open-index/hacker-news/discussions/10 (asked 2026-11-21, last activity 2026-11-21, read 2026-12-21, sha256 116cd81efd1d) · not counted: classified as question, not an ask
+  - "any chance of getting this updating again?" by nineteen0983, https://huggingface.co/datasets/open-index/hacker-news/discussions/10 (asked 2026-11-21, last activity 2026-11-21, read 2026-12-21, sha256 116cd81efd1d) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks the dataset's latest available date against today and reports how stale it is, as a dated status file in the repository.
 
@@ -324,7 +324,7 @@ for-toolathlon asked: "Parent issue tracking the Uniswap v4 research/coverage tr
 - Status: Shipped since 2026-11-23 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45087438705
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Parent issue tracking the Uniswap v4 research/coverage track." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch-2/issues/1 (asked 2026-11-21, last activity 2026-11-21, read 2026-11-21, sha256 44709061c16f) · not counted: not read again within 7 days
+  - "Parent issue tracking the Uniswap v4 research/coverage track." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch-2/issues/1 (asked 2026-11-21, last activity 2026-11-21, read 2026-11-21, sha256 44709061c16f) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A markdown tracker file in the agent's repo listing the child issues and current status under this parent research track.
 - Tool: tools/opp-547-824-uniswap-v4-upgrade-watch/ · counted steps 0 of 5
@@ -336,7 +336,7 @@ for-toolathlon asked: "Quarterly DeFi infrastructure review — Uniswap v4 secti
 - Status: Shipped since 2026-11-22 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45025889148
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Quarterly DeFi infrastructure review — Uniswap v4 section." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch/issues/1 (asked 2026-11-21, last activity 2026-11-21, read 2026-11-21, sha256 e339cfb8ba83) · not counted: not read again within 7 days
+  - "Quarterly DeFi infrastructure review — Uniswap v4 section." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch/issues/1 (asked 2026-11-21, last activity 2026-11-21, read 2026-11-21, sha256 e339cfb8ba83) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A dated markdown report in the agent's own repo summarizing the Uniswap v4 section findings for the quarterly DeFi infrastructure review.
 - Tool: tools/uniswap-v4-upgrade-watch/ · counted steps 0 of 5
