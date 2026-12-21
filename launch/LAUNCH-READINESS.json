@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-20T08:04:19.746Z",
+  "checkedAt": "2026-12-21T01:14:20.060Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-20T07:57:12.786Z"
+    "at": "2026-12-21T01:10:31.847Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -29,7 +29,7 @@
       "gate": "watchdog",
       "level": "SHOWN",
       "status": "PASS",
-      "why": "8 open and 0 with no repair, none on money, security or identity (shown, never blocking)"
+      "why": "5 open and 1 with no repair, none on money, security or identity (shown, never blocking)"
     },
     {
       "gate": "hb076_coin_health",
@@ -58,8 +58,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "REPRODUCED by a different owner"
+      "status": "UNKNOWN",
+      "why": "its latest artifact's proof is not public"
     },
     {
       "gate": "artifact_live",
@@ -84,7 +84,8 @@
   "mustFailing": [],
   "receiptWarnings": [
     "WARNING hb076_coin_health: FAIL - the coin record has no health field",
-    "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line"
+    "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
+    "WARNING proofs: UNKNOWN - its latest artifact's proof is not public"
   ],
-  "hash": "1960e06ae1a082e2be0923c951df874676760d6133a378b867a04a1baefdb570"
+  "hash": "22479aed1f0c5f44ecf22fac78b6cc6fda359e887b87836bee5f41ce2b56aaf7"
 }
