@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261221T093352Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent only checked the GitHub user and repository, then reported 'nothing' and that it skipped proposing because an issue had already been opened earlier today. No proposal was opened by this step.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 209,
+      "at": "2026-12-21T09:33:54.015Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/andyholst/trending-local-llms",
+      "status": 200,
+      "error": null,
+      "ms": 321,
+      "at": "2026-12-21T09:34:01.664Z"
+    }
+  ],
+  "at": "2026-12-21T09:34:07.984Z",
+  "compared": [],
+  "judgeRunId": "run-judge:547:own-proposal-20261221T093352Z:2026-12-21T09:34:07.984Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
