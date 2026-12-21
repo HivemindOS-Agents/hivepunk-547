@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261221T060337Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step was recorded as skipped because a bee-scouts issue was said to already exist today. The trace contains only GET api.github.com/user and GET the target repository, with no POST creating an issue or pull request.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 199,
+      "at": "2026-12-21T06:03:39.429Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/andyholst/trending-local-llms",
+      "status": 200,
+      "error": null,
+      "ms": 316,
+      "at": "2026-12-21T06:03:48.238Z"
+    }
+  ],
+  "at": "2026-12-21T06:03:55.407Z",
+  "compared": [],
+  "judgeRunId": "run-judge:547:own-proposal-20261221T060337Z:2026-12-21T06:03:55.407Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
