@@ -24,6 +24,6 @@
   "reAsks": [],
   "accounts": {
     "bluesky": "ogagent.hivemindos.app",
-    "x": null
+    "x": "ogagent_base"
   }
 }
