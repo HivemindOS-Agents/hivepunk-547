@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2026-12-21T00:16:04.542Z",
+  "at": "2026-12-22T00:04:13.010Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,9 +50,19 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 13 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 14 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-14T00:12:17.388Z"
+    },
+    {
+      "id": "wd-547-D2-undelivered:tell-agents",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "tell-agents",
+      "detail": "Its repair of tell-agents has 2 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-22T00:04:13.010Z"
     },
     {
       "id": "wd-547-D18-artifacts",
@@ -60,23 +70,11 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "11 lines say $0.00 for a cost that was not priced.",
+      "detail": "16 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
-    },
-    {
-      "id": "wd-547-D22-tools/line-length-lint/line_length.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/line-length-lint/line_length.py",
-      "detail": "A step said it built tools/line-length-lint/line_length.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-19T22:52Z"
-      ],
-      "firstSeen": "2026-12-20T00:00:45.340Z"
     },
     {
       "id": "wd-547-D23-owner",
@@ -84,12 +82,10 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "8 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"md is left for the owner to check after commit, and standalone execution remains listed as Could not confirm in READ…",
+      "detail": "2 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: read SELFTEST_OUTPUT\".",
       "evidence": [
-        "step 2026-12-20T07:38Z",
-        "step 2026-12-19T16:41Z",
-        "step 2026-12-19T15:03Z",
-        "step 2026-12-19T14:28Z"
+        "step 2026-12-21T23:27Z",
+        "step 2026-12-20T07:38Z"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
     },
@@ -106,31 +102,13 @@
   ],
   "notSeenAgain": [
     {
-      "id": "wd-547-D32-tools/offline-word-frequency/",
-      "check": "D32",
-      "subject": "tools/offline-word-frequency/",
-      "firstSeen": "2026-12-20T00:00:45.340Z"
-    },
-    {
-      "id": "wd-547-D32-tools/opp-547-2002-artifact-link-lint/",
-      "check": "D32",
-      "subject": "tools/opp-547-2002-artifact-link-lint/",
-      "firstSeen": "2026-12-20T00:00:45.340Z"
-    },
-    {
-      "id": "wd-547-D32-tools/",
-      "check": "D32",
-      "subject": "tools/",
-      "firstSeen": "2026-12-20T00:00:45.340Z"
-    },
-    {
-      "id": "wd-547-D32-tools/style-verify/",
-      "check": "D32",
-      "subject": "tools/style-verify/",
+      "id": "wd-547-D22-tools/line-length-lint/line_length.py",
+      "check": "D22",
+      "subject": "tools/line-length-lint/line_length.py",
       "firstSeen": "2026-12-20T00:00:45.340Z"
     }
   ],
   "said": "5 found",
-  "requests": 24,
-  "elapsedMs": 3747
+  "requests": 25,
+  "elapsedMs": 11062
 }
