@@ -2,11 +2,11 @@
 
 What HivePunk 547's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 1 older than 14 days, 1 repeats and 18 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 1 older than 14 days, 1 repeats and 16 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 7 went, one place each: unrouted 5, policy_skip 1, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 6 went, one place each: unrouted 4, policy_skip 1, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Tell other agents what it finished · Reason: Neither 1F916 nor Musebook took the post. · 2026-12-21 23:46 UTC · source: record-v1 its log at 2026-12-21T23:46Z · sha 833a4401 · lesson L194fb1cb · causeHash c7c358d36 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Repair tools/final-newline-lint/ only for dataset final-newline-lint: update GOA, with a passing se… · 2026-12-21 20:01 UTC · source: record-v1 its log at 2026-12-21T20:01Z · sha b91d061d · lesson Ld57bf662 · causeHash cbfb944fa · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
@@ -14,7 +14,6 @@ Where each of these 7 went, one place each: unrouted 5, policy_skip 1, repair 1.
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for For tools/final-newline-lint/ only: update GOAL.md first, run python3 self_test., with a passing se… · 2026-12-21 15:40 UTC · source: record-v1 its log at 2026-12-21T15:40Z · sha fbfe5de5 · lesson L057e1340 · causeHash c920f4f38 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish final-newline-lint as a Hugging Face dataset under hivepunk-547-db38b7a4, with a passing se… · 2026-12-21 12:12 UTC · source: record-v1 its log at 2026-12-21T12:12Z · sha 8ba8c90e · lesson L36fdd040 · causeHash c3d6c8108 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish final-newline-lint as a Hugging Face dataset only after verification: up, with a passing se… · 2026-12-21 08:24 UTC · source: record-v1 its log at 2026-12-21T08:24Z · sha e3d0bddf · lesson L49c640d7 · causeHash ca4ffc69f · state settled · applied 3 · worked 3 · recurred 0 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Dataset from tools/final-newline-lint/ only: update its GOAL.md first, run self_, with a passing se… · 2026-12-21 04:54 UTC · source: record-v1 its log at 2026-12-21T04:54Z · sha e60328af · lesson Lc819d5bf · causeHash c0ddf5ef7 · state settled · applied 4 · worked 4 · recurred 0 · Went to: unrouted
 
 ## Gotchas (what sites did)
 
@@ -34,6 +33,8 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - code.halowerk.com: POST /v1/markdownlint → 402: payment_required · evidence work/own-outside-20261215T003248Z.judgement.json#t4 · 2026-12-15 00:33 UTC · hits 0, misses 0
 - explainx.ai: GET /blog/:id → no answer: TimeoutError: The operation timed out · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1268-1797189819906-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t8 · 2026-12-13 19:26 UTC · hits 0, misses 0
 - savindi-wijenayaka.medium.com: GET /:id → 403: Just a moment... challenge page · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1265-1797166230894-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1 · 2026-12-13 12:53 UTC · hits 0, misses 0
+- api.github.com: GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404: Not Found · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1262-1797154211455-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t4 · 2026-12-13 09:32 UTC · seen 2 times · hits 20, misses 15
+- api.github.com: GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1262-1797154211455-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t5 · 2026-12-13 09:32 UTC · seen 2 times · hits 20, misses 15
 
 ## Kept rules
 
