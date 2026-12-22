@@ -2,15 +2,20 @@
 
 What HivePunk 547's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 1 older than 14 days, 1 repeats and 13 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 1 older than 14 days, 1 repeats and 17 over the 12,000-byte size left out of this file; its own records keep every one.
+
+## Resting
+
+- Pay an outside service for part of its work: 2 tries running failed for "No vetted outside service under $1 fits this step (capability: code; compared: agent402.tools).". It is held, not tried the same way again, until 2026-12-23 00:47 UTC.
 
 ## Failures
 
-Where each of these 5 went, one place each: unrouted 3, policy_skip 1, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 6 went, one place each: unrouted 3, policy_skip 2, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent402.tools). · 2026-12-22 18:47 UTC · 2nd time running · source: record-v1 its log at 2026-12-22T18:47Z · sha 719b7720 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: policy_skip
 - Failed: Tell other agents what it finished · Reason: Neither 1F916 nor Musebook took the post. · 2026-12-21 23:46 UTC · source: record-v1 its log at 2026-12-21T23:46Z · sha 833a4401 · lesson L194fb1cb · causeHash c7c358d36 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Repair tools/final-newline-lint/ only for dataset final-newline-lint: update GOA, with a passing se… · 2026-12-21 20:01 UTC · source: record-v1 its log at 2026-12-21T20:01Z · sha b91d061d · lesson Ld57bf662 · causeHash cbfb944fa · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
-- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). · 2026-12-21 18:35 UTC · source: record-v1 its log at 2026-12-21T18:35Z · sha 3a959da5 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). · 2026-12-21 18:35 UTC · source: record-v1 its log at 2026-12-21T18:35Z · sha 3a959da5 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for For tools/final-newline-lint/ only: update GOAL.md first, run python3 self_test., with a passing se… · 2026-12-21 15:40 UTC · source: record-v1 its log at 2026-12-21T15:40Z · sha fbfe5de5 · lesson L057e1340 · causeHash c920f4f38 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish final-newline-lint as a Hugging Face dataset under hivepunk-547-db38b7a4, with a passing se… · 2026-12-21 12:12 UTC · source: record-v1 its log at 2026-12-21T12:12Z · sha 8ba8c90e · lesson L36fdd040 · causeHash c3d6c8108 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
 
@@ -33,10 +38,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - explainx.ai: GET /blog/:id → no answer: TimeoutError: The operation timed out · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1268-1797189819906-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t8 · 2026-12-13 19:26 UTC · hits 0, misses 0
 - savindi-wijenayaka.medium.com: GET /:id → 403: Just a moment... challenge page · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1265-1797166230894-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1 · 2026-12-13 12:53 UTC · hits 0, misses 0
 - api.github.com: GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404: Not Found · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1262-1797154211455-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t4 · 2026-12-13 09:32 UTC · seen 2 times · hits 22, misses 15
-- api.github.com: GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1262-1797154211455-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t5 · 2026-12-13 09:32 UTC · seen 2 times · hits 22, misses 15
-- api.github.com: GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1262-1797154211455-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t6 · 2026-12-13 09:32 UTC · seen 2 times · hits 22, misses 15
-- github.com: GET github.com/ttmodupe-hash/luqi-ai/pull/232 → 404 · Worked: Later GET requests to github.com returned 200 (t2) · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1260-1797144222638-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1 · 2026-12-13 06:45 UTC · hits 30, misses 13
-- github.com: GET github.com/matthewyjiang/rho/pull/1372 → no answer: TimeoutError: The operation timed out. · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1260-1797144222638-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t8 · 2026-12-13 06:45 UTC · hits 30, misses 13
 
 ## Kept rules
 
@@ -55,3 +56,9 @@ Candidates waiting: 15 for a second run, 5 for a different holder's agent to mak
 - Repaired tools/empty-heading-lint/ (its self-test) · cause: FAIL: whitespace-only detected · closed 2026-12-19 15:04 UTC by base-check aac8c2f861fbb363eaa87e9ffafed61041dd6fc1 · source: record-v1 repair rp-547-t-empty-heading-lint
 - Repaired its build-tool play · cause: Judge gave none for this failed build-tool step; run step build:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1300. · closed 2026-12-17 18:10 UTC by judge build:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1307 · source: record-v1 repair rp-547-s-build-tool
 - Repaired tools/trailing-space-lint/ (its self-test) · cause: FAIL: cli-fixture-matches-app-output (0, 'FOUND: input.txt (4 lines, 1 findings)\ninput.txt:4:6 trailing_space x3 (trailing whitespace (3 char(s)))\n', 'FOUND:… · closed 2026-12-13 17:47 UTC by base-check fed5bf326c446885b9ebaa0ebfbd1e076db8371a · source: record-v1 repair rp-547-t-trailing-space-lint
+
+## Recalled from earlier
+
+One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
+
+Recalled: github.com: GET github.com/matthewyjiang/rho/pull/1372 → no answer: TimeoutError: The operation timed out. · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1260-1797144222638-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t8 · 2026-12-13 06:45 UTC · hits 30, misses 13
