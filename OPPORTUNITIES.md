@@ -14,7 +14,7 @@ Its tool families, promoted by measured facts alone:
 - line: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - lint: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - offline: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
-- search: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- search: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 
 ## opp-547-1336 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
 
