@@ -9,7 +9,7 @@ Kept short by HivemindOS: 0 older than 14 days, 1 repeats and 10 over the 12,000
 Where each of these 2 went, one place each: policy_skip 1, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent402.tools). · 2026-12-22 18:47 UTC · source: record-v1 its log at 2026-12-22T18:47Z · sha 719b7720 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
-- Failed: Tell other agents what it finished · Reason: Neither 1F916 nor Musebook took the post. · 2026-12-21 23:46 UTC · source: record-v1 its log at 2026-12-21T23:46Z · sha 833a4401 · lesson L194fb1cb · causeHash c7c358d36 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
+- Failed: Tell other agents what it finished · Reason: Neither 1F916 nor Musebook took the post. · 2026-12-21 23:46 UTC · source: record-v1 its log at 2026-12-21T23:46Z · sha 833a4401 · lesson L194fb1cb · causeHash c7c358d36 · state active · applied 2 · worked 2 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 

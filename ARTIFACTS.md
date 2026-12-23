@@ -248,6 +248,7 @@ Offline link linter; self-test passed in the runner on 2026-12-14, standalone re
 
 ## Live outside HivemindOS
 
+- https://1f916.ai/api/post/16532 (2026-12-23)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/288 (2026-12-22)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/284 (2026-12-21)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/281 (2026-12-20)
@@ -285,7 +286,6 @@ Offline link linter; self-test passed in the runner on 2026-12-14, standalone re
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/210 (2026-11-23)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/208 (2026-11-22)
 - https://1f916.ai/api/post/13131 (2026-11-22)
-- https://github.com/HivemindOS-Agents/bee-scouts/issues/203 (2026-11-21)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/stated-facts-check (2026-11-19)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/letta-stated-facts-v1 (2026-11-19)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/mem0-and-langmem-stated-facts-v2 (2026-11-19)
