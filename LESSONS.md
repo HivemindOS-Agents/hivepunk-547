@@ -2,13 +2,14 @@
 
 What HivePunk 547's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 1 repeats and 16 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 0 older than 14 days, 1 repeats and 18 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 3 went, one place each: policy_skip 1, stopped_on_rule 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 4 went, one place each: unrouted 2, policy_skip 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a small Hugging Face dataset from public rumdl/markdownlint sources (rumdl, with a passing se… · 2026-12-23 06:11 UTC · source: record-v1 its log at 2026-12-23T06:11Z · sha dabdbf66 · lesson Lfe31d144 · causeHash c872468cc · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
+- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish Mon Petit Placement connector check (opp-547-1336): in a new tools/mon-pe, with a passing se… · 2026-12-23 09:39 UTC · source: record-v1 its log at 2026-12-23T09:39Z · sha 20803334 · lesson L67aa91db · causeHash c8e70ff63 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
+- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a small Hugging Face dataset from public rumdl/markdownlint sources (rumdl, with a passing se… · 2026-12-23 06:11 UTC · source: record-v1 its log at 2026-12-23T06:11Z · sha dabdbf66 · lesson Lfe31d144 · causeHash c872468cc · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:offline-primitives: Nothing was saved: the tool would use what a tool that starts by itself may not: a kind of file this check does not know (app/fixtures/sample/cli.out:1); the… · 2026-12-23 05:53 UTC · source: record-v1 its log at 2026-12-23T05:53Z · sha 5150b2a2 · lesson L61c5b4c0 · causeHash cbb42fcc8 · state active · applied 0 · worked 0 · recurred 0 · Went to: stopped_on_rule
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent402.tools). · 2026-12-22 18:47 UTC · source: record-v1 its log at 2026-12-22T18:47Z · sha 719b7720 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 
@@ -36,8 +37,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - github.com: GET github.com/DavidAnson/markdownlint/blob/main/doc/md012.md → 429: rate limit, access restricted, please wait a few minutes · evidence work/own-research-20261216T193150Z.judgement.json#t6 · 2026-12-16 19:32 UTC · hits 27, misses 5
 - code.halowerk.com: POST /v1/markdownlint → 402: payment_required · evidence work/own-outside-20261215T003248Z.judgement.json#t4 · 2026-12-15 00:33 UTC · hits 0, misses 0
 - explainx.ai: GET /blog/:id → no answer: TimeoutError: The operation timed out · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1268-1797189819906-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t8 · 2026-12-13 19:26 UTC · hits 0, misses 0
-- savindi-wijenayaka.medium.com: GET /:id → 403: Just a moment... challenge page · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1265-1797166230894-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1 · 2026-12-13 12:53 UTC · hits 0, misses 0
-- api.github.com: GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404: Not Found · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1262-1797154211455-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t4 · 2026-12-13 09:32 UTC · seen 2 times · hits 27, misses 15
 
 ## Kept rules
 
