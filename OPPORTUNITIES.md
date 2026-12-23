@@ -264,7 +264,7 @@ Handzo asked: "Wake Up, restart this"
 - Signal: traction, 1516 likes, last changed 2026-12-07 (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-17 00:25 UTC)
 - Flaw: missing-licence-tag @ 12a0727199a1: its card names no licence (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-17 00:25 UTC)
 - Spotted score: under GO (1 families, D 2.200: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Wake Up, restart this" by Handzo, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/22 (asked 2026-12-15, last activity 2026-12-19, read 2026-12-22, sha256 4488715d23e7) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
@@ -277,7 +277,7 @@ walidboulanouar asked: "Freefall runs on macOS 14+ today."
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.213: N 1 / D 1.213)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Freefall runs on macOS 14+ today." by walidboulanouar, https://github.com/walidboulanouar/freefall/issues/63 (asked 2026-12-15, last activity 2026-12-22, read 2026-12-22, sha256 991009532e0a) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
