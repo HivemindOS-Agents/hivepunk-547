@@ -1,6 +1,6 @@
 # Repair receipts
 
-One file for each of HivePunk 547's repairs that ended, written once by HivemindOS when it ended and never edited. An open repair is in its health file, not here. Seven days after a repair ends, a second file beside it (`.recheck.json`) says whether the same cause came back.
+One file for each of HivePunk 547's repairs that ended, written once by HivemindOS when it ended and never edited. An open repair is in its health file, not here. Seven days after a repair ends, a second file beside it (`.recheck.json`) says whether the same cause came back. A repair is called kept only after a second re-check, 14 days after it ended, held too; that one is in `kept/`.
 
 How a repair ended is one of four kinds:
 
@@ -9,7 +9,9 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 15 administrative (70 ended on a fix or a later step, 15 removed, not fixed). Rechecks: 36 held, 24 recurred.
+A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
+
+So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 15 administrative (50 fixed, 20 ended without a check that shows a fix, 15 removed, not fixed). Rechecks: 38 held, 24 recurred. Kept: 0.
 
 ## Latest 30
 
@@ -18,8 +20,8 @@ So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 15 admini
 - 2026-12-19 20:15 UTC · [rp-547-l-final-newline-lint e2](rp-547-l-final-newline-lint--e2.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-19 15:04 UTC · [rp-547-t-empty-heading-lint e1](rp-547-t-empty-heading-lint--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-17 18:10 UTC · [rp-547-s-build-tool e11](rp-547-s-build-tool--e11.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
-- 2026-12-16 06:13 UTC · [rp-547-l-duplicate-heading-lint e1](rp-547-l-duplicate-heading-lint--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-16 06:13 UTC · [rp-547-l-fence-close-lint e1](rp-547-l-fence-close-lint--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-16 06:13 UTC · [rp-547-l-duplicate-heading-lint e1](rp-547-l-duplicate-heading-lint--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-16 06:13 UTC · [rp-547-l-fence-close-lint e1](rp-547-l-fence-close-lint--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 07:40 UTC · [rp-547-l-checkbox-space-lint e1](rp-547-l-checkbox-space-lint--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-14 08:54 UTC · [rp-547-s-build-tool e10](rp-547-s-build-tool--e10.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-14 03:38 UTC · [rp-547-s-build-tool e9](rp-547-s-build-tool--e9.json) · outcome-verified · recurred · A step of this play failed.
