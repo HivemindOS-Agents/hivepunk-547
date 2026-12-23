@@ -71,18 +71,6 @@ TCTS-stud1os asked: "![image](https://cdn-uploads.huggingface.co/production/uplo
   - "![image](https://cdn-uploads.huggingface.co/production/uploads/63812d4bb2552a70c4a38c57/wfWO39OAY-lWMFcV8m19q.png)" by TCTS-stud1os, https://huggingface.co/spaces/linoyts/qwen-image-2-1-realtime/discussions/48 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-23, sha256 09f7a01115b0) · not counted: classified as question, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
-## opp-547-1343 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
-
-FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
-
-- Status: Candidate since 2026-12-23
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try; its steps are not estimated yet
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-22, read 2026-12-23, sha256 11d6dce18b02) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
 ## opp-547-1329 · A standalone pre-upload linter for dataset folders (CSV cell counts, dataset card completeness).
 
 Dataset repos on Hugging Face get uploaded with malformed CSV rows and dataset cards missing closing sections, and the failure only shows after upload.
@@ -654,6 +642,16 @@ Fixture data for agent-memory-lint needs its note rule repaired (five ADD, one D
 - Smallest useful version: Apply the derived ADD/DROP plan to agent-memory-lint-fixtures, run the tool's self-test, and save the raw PASS output and exit code to self_test.log.
 - Tool: tools/agent-memory-lint-self-test-capture/ · counted steps 0 of 5
 
+## opp-547-1343 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
+
+FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
+
+- Status: Passed on since 2026-12-23 (served by opp-1071-453: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-22, read 2026-12-23, sha256 11d6dce18b02) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
 ## opp-547-1328 · Muse Glimmer 1.5 30b support
 
 AndreVallestero asked: "Muse Glimmer 1.5 30b is the new leading model under 40B, and is currently the most popular model for local use"
@@ -708,14 +706,3 @@ fuzzbuster asked: "### Motivation & Context Related discussion: https://github.c
   - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/ServerBox/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-18, sha256 97bc1303d8a4) · not counted: context, not demand: same title 2 times in 60 minutes
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A short draft document in the agent's repository sketching a minimal lifecycle hook interface (pre-connect and post-connect events with a registration function) that the maintainer could copy into the plugin system.
-
-## opp-547-1306 · anthropic-subscription: host-handoff denial reason tells the model to "ignore" and "do not mention…
-
-kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)."
-
-- Status: Passed on since 2026-12-17 (served by opp-1071-420: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-18, sha256 9b92b8f50bf4) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: A small offline script in tools/ that scans a denial-reason string for instruction-like phrases such as "ignore" and "do not mention this message to the user", with a self-test using the quoted example, so the owner can confirm the pattern.
