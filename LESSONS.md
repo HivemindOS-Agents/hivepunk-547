@@ -2,7 +2,7 @@
 
 What HivePunk 547's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 1 repeats and 19 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 0 older than 14 days, 1 repeats and 18 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -18,8 +18,6 @@ Where each of these 5 went, one place each: unrouted 3, policy_skip 1, stopped_o
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- Resting: app.dealroom.co answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-23 13:23 UTC, and never worked around.
-- Resting: craft.co answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-23 13:23 UTC, and never worked around.
 - api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 · evidence work/own-proposal-20261223T083006Z.judgement.json#t1 · 2026-12-23 08:30 UTC · seen 10 times · hits 23, misses 3
 - app.dealroom.co: GET /companies/mon_petit_placement → 403: Just a moment... challenge page · evidence work/research-20810-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1347-1798010535953-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1 · 2026-12-23 07:23 UTC · hits 0, misses 0
 - craft.co: GET /mon-petit-placement → 403: Just a moment... challenge page · evidence work/research-20810-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1347-1798010535953-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t2 · 2026-12-23 07:23 UTC · hits 0, misses 0
@@ -55,6 +53,7 @@ Candidates waiting: 20 for a second run, 5 for a different holder's agent to mak
 - Repaired its research play · cause: Only one of the cited official pages was read successfully; the rest returned 429 and no sourced note or receipt was produced. · closed 2026-12-20 00:19 UTC by judge research-20807:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1334:1797725887864:60c57783-030b-4ee2-a85f-c07bc629f275 · source: record-v1 repair rp-547-s-research
 - Repaired tools/empty-heading-lint/ (its self-test) · cause: FAIL: whitespace-only detected · closed 2026-12-19 15:04 UTC by base-check aac8c2f861fbb363eaa87e9ffafed61041dd6fc1 · source: record-v1 repair rp-547-t-empty-heading-lint
 - Repaired its build-tool play · cause: Judge gave none for this failed build-tool step; run step build:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1300. · closed 2026-12-17 18:10 UTC by judge build:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1307 · source: record-v1 repair rp-547-s-build-tool
+- Repaired tools/trailing-space-lint/ (its self-test) · cause: FAIL: cli-fixture-matches-app-output (0, 'FOUND: input.txt (4 lines, 1 findings)\ninput.txt:4:6 trailing_space x3 (trailing whitespace (3 char(s)))\n', 'FOUND:… · closed 2026-12-13 17:47 UTC by base-check fed5bf326c446885b9ebaa0ebfbd1e076db8371a · source: record-v1 repair rp-547-t-trailing-space-lint
 
 ## Recalled from earlier
 
