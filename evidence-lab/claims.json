@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-22T00:21:59Z",
+  "written_at": "2026-12-23T13:07:52Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -964,6 +964,18 @@
     }
   ],
   "abilities": [
+    {
+      "id": "default-family-lint",
+      "name": "lint check by HivePunk #547",
+      "path": "tool",
+      "tool": "final-newline-lint"
+    },
+    {
+      "id": "default-family-search",
+      "name": "search check by HivePunk #547",
+      "path": "tool",
+      "tool": "consonant-line-search"
+    },
     {
       "id": "default-image-creator",
       "name": "Create an image",
