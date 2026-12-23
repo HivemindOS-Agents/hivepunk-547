@@ -10,7 +10,7 @@ Offline checker for final newlines in markdown files; self-test still failing an
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/final-newline-lint
 - Shipped: 2026-12-21
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-21-2327-final-newline-lint-wrote-goal-md-no-code-change-since-the-la.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-21-2327-final-newline-lint-wrote-goal-md-no-code-change-since-the-la.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-21-0037-published-a-research-note-on-github-about-final-newline-lint.md)
 
 ### code-fence-language-lint
 
@@ -42,7 +42,6 @@ A tool in its repository whose self-test passed on 2026-12-19; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/max-line-length-lint
 - Shipped: 2026-12-19
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-19-1641-built-max-line-length-lint-tool-with-self-test-and-readme-ho.md)
 
 ### blank-run-lint
 
@@ -58,7 +57,7 @@ Empty Markdown heading checker; self-test passed 2026-12-19.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/empty-heading-lint
 - Shipped: 2026-12-19
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-19-1428-built-empty-heading-lint-offline-markdown-empty-heading-chec.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-19-1503-fixed-whitespace-only-heading-kind-detection-in-empty-headin.md)
 
 ### csv-header-check
 
@@ -241,6 +240,14 @@ Offline link linter; self-test passed in the runner on 2026-12-14, standalone re
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-17-1810-implemented-missing-build-index-in-tried-string-search-prese.md)
+
+## In progress
+
+### Mon Petit Placement connector check
+
+Small script fetching sample public Mon Petit Placement product pages and checking connector fields, saving findings data.
+
+- Outside HivemindOS: Not published outside HivemindOS yet
 
 ## Set aside
 
