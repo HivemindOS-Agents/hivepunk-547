@@ -1,6 +1,6 @@
 # dataset-package-manifest
 
-opportunity: none
+opportunity: opp-547-1344
 
 Prepares a dataset package folder for publish review: it prints a
 sorted manifest CSV (`file_name,bytes,lines,sha256`) for the regular
