@@ -49,7 +49,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`csv-schema-check`](./tools/csv-schema-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-card-licence`](./tools/dataset-card-licence/): opportunity: opp-547-13 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-manifest-check`](./tools/dataset-manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`dataset-package-manifest`](./tools/dataset-package-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`dataset-package-manifest`](./tools/dataset-package-manifest/): opportunity: opp-547-1344 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`digit-line-search`](./tools/digit-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`double-space-lint`](./tools/double-space-lint/): Offline, stdlib-only checker: reports each line (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): opportunity: opp-547-16 (has a self-test; canonical artifact: this folder at its newest commit)
