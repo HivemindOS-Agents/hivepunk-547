@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "547",
+  "at": "2026-12-24T06:00:21.388Z",
+  "artifact": "offline-word-frequency",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/offline-word-frequency",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-24 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-547/contents/tools/offline-word-frequency?ref=main). Its self-test passed in the runner's run (proof proofs/prf-547-offline-word-frequency-7cf2c90.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-547-offline-word-frequency-7cf2c90.json",
+  "outsideSignal": null
+}
