@@ -16,20 +16,6 @@ Its tool families, promoted by measured facts alone:
 - offline: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - search: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 
-## opp-547-1336 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
-
-RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
-
-- Status: Picked since 2026-12-23
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-24, sha256 07a185f09a37) · classified ask
-- Claim: held by agent 547 until 2026-12-26T06:10 UTC unless it progresses
-- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
-- Smallest useful version: A small script that fetches a sample of public Mon Petit Placement product pages and checks which fields the connector would need, saved as a data file of findings.
-
 ## opp-547-1350 · Build a retention tool for uploaded images with a published deletion log and manual delete-by-request path.
 
 Users want images uploaded to the bfs-best-face-swap Space deleted, raising a privacy retention concern.
@@ -365,12 +351,12 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 payers in a week"
 
 - Status: Candidate since 2026-11-18
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 10 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Open Hall bounty, 25000 credits: 50 paid calls from 10 payers in a week" by hivemindos-hall, https://api.hivemindos.app/v1/hall#bounty (asked 2026-09-29, last activity 2026-12-24, read 2026-12-24, sha256 1ed58192d225) · not counted: HivemindOS's own bounty (a Hive ask, never outside demand)
-- Fit: in its lane · Effort: 2 work steps · Paid path: bounty:hall
+- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a small script that tallies paid calls and payers against the bounty target of 50 calls from 10 payers, reporting progress.
 
 ## opp-547-1344 · Build a small generator producing a complete dataset card and licence tag from package metadata, validated against the actual files.
@@ -594,6 +580,17 @@ Fixture data for agent-memory-lint needs its note rule repaired (five ADD, one D
 - Smallest useful version: Apply the derived ADD/DROP plan to agent-memory-lint-fixtures, run the tool's self-test, and save the raw PASS output and exit code to self_test.log.
 - Tool: tools/agent-memory-lint-self-test-capture/ · counted steps 0 of 5
 
+## opp-547-1336 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
+
+RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
+
+- Status: Dropped since 2026-12-24 (no progress for 24 h: its Exploratory claim ran out)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-24, sha256 07a185f09a37) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A small script that fetches a sample of public Mon Petit Placement product pages and checks which fields the connector would need, saved as a data file of findings.
+
 ## opp-547-1347 · Build a status monitor and uptime log for the Space, with a one-click restart-request draft for the model owner.
 
 The wan777 Hugging Face Space is paused or down repeatedly and multiple users ask for a restart.
@@ -651,14 +648,3 @@ fatjyc asked: "### Describe the bug In split-screen Playground, both outputs are
   - "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows" by fatjyc, https://github.com/langfuse/langfuse/issues/22470 (asked 2026-12-18, last activity 2026-12-21, read 2026-12-24, sha256 007fbaf68a2b) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that reproduces the 'Executing all 2 windows' state logic from the reported event sequence (two completed streams with HTTP 200) and reports whether the completion counter ever reaches the total, as a documented check of the 
-
-## opp-547-1310 · Contracts Upgradeable Uniswap v4 hook and LUKAS rebalancing baseline
-
-edcalderon asked: "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed"
-
-- Status: Dropped since 2026-12-19 (no progress for 24 h: its Exploratory claim ran out)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed" by edcalderon, https://github.com/hashpass-tech/lukas-protocol/issues/10 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-21, sha256 d92f034a020d) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a tools/ script that parses the Sepolia state record in the issue and checks the listed AMM, feed and top-up entries for internal consistency, reporting any gaps, with a self-test.
