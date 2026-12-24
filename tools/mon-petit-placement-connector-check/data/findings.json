@@ -1,0 +1,54 @@
+{
+  "source": "synthetic samples written by the agent, not fetched pages",
+  "pages": [
+    {
+      "id": "av_page",
+      "assurance_vie": true,
+      "per": false,
+      "partner_contract": true,
+      "fields_present": [
+        "frais_gestion",
+        "fonds_euros",
+        "unites_compte",
+        "versement_minimum",
+        "assureur",
+        "performance"
+      ],
+      "field_count": 6
+    },
+    {
+      "id": "per_page",
+      "assurance_vie": false,
+      "per": true,
+      "partner_contract": false,
+      "fields_present": [
+        "frais_versement",
+        "assureur",
+        "deductibilite",
+        "sortie_rente_capital"
+      ],
+      "field_count": 4
+    },
+    {
+      "id": "blog_page",
+      "assurance_vie": false,
+      "per": false,
+      "partner_contract": false,
+      "fields_present": [],
+      "field_count": 0
+    },
+    {
+      "id": "partner_page",
+      "assurance_vie": true,
+      "per": true,
+      "partner_contract": true,
+      "fields_present": [
+        "frais_gestion",
+        "frais_versement",
+        "assureur",
+        "performance"
+      ],
+      "field_count": 4
+    }
+  ]
+}
