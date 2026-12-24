@@ -57,4 +57,4 @@ Candidates waiting: 20 for a second run, 5 for a different holder's agent to mak
 
 One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
 
-Recalled: github.com: GET github.com/matthewyjiang/rho/pull/1372 → no answer: TimeoutError: The operation timed out. · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1260-1797144222638-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t8 · 2026-12-13 06:45 UTC · hits 39, misses 14
+Recalled: github.com: GET github.com/ttmodupe-hash/luqi-ai/pull/232 → 404 · Worked: Later GET requests to github.com returned 200 (t2) · evidence work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1260-1797144222638-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1 · 2026-12-13 06:45 UTC · hits 39, misses 14
