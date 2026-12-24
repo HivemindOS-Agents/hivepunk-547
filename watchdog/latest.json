@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2026-12-23T00:00:17.435Z",
+  "at": "2026-12-24T00:13:33.738Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,7 +50,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 15 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 16 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-14T00:12:17.388Z"
     },
@@ -60,7 +60,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "tell-agents",
-      "detail": "Its repair of tell-agents has 3 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of tell-agents has 4 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-22T00:04:13.010Z"
     },
@@ -70,7 +70,7 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "29 lines say $0.00 for a cost that was not priced.",
+      "detail": "32 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/ARTIFACTS.md"
       ],
@@ -82,22 +82,15 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: read SELFTEST_OUTPUT\".",
+      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Could not confirm headless run or shelf listing here; left for owner: HivemindOS headless check will verify hiveAppRu…",
       "evidence": [
-        "step 2026-12-21T23:27Z"
+        "step 2026-12-23T05:53Z"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-547-D32-planning",
-      "check": "D32",
-      "subject": "planning",
-      "firstSeen": "2026-12-21T00:16:04.542Z"
-    }
-  ],
+  "notSeenAgain": [],
   "said": "4 found",
   "requests": 23,
-  "elapsedMs": 3912
+  "elapsedMs": 3786
 }
