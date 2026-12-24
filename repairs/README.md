@@ -11,7 +11,7 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 15 administrative (50 fixed, 20 ended without a check that shows a fix, 15 removed, not fixed). Rechecks: 38 held, 24 recurred. Kept: 0.
+So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 15 administrative (50 fixed, 20 ended without a check that shows a fix, 15 removed, not fixed). Rechecks: 39 held, 24 recurred. Kept: 0.
 
 ## Latest 30
 
@@ -19,7 +19,7 @@ So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 15 admini
 - 2026-12-20 00:19 UTC · [rp-547-s-research e2](rp-547-s-research--e2.json) · outcome-verified · An outside service did not answer; it is tried again later.
 - 2026-12-19 20:15 UTC · [rp-547-l-final-newline-lint e2](rp-547-l-final-newline-lint--e2.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-19 15:04 UTC · [rp-547-t-empty-heading-lint e1](rp-547-t-empty-heading-lint--e1.json) · fixed-verified · A self-test assertion failed.
-- 2026-12-17 18:10 UTC · [rp-547-s-build-tool e11](rp-547-s-build-tool--e11.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
+- 2026-12-17 18:10 UTC · [rp-547-s-build-tool e11](rp-547-s-build-tool--e11.json) · outcome-verified · held · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-16 06:13 UTC · [rp-547-l-duplicate-heading-lint e1](rp-547-l-duplicate-heading-lint--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-16 06:13 UTC · [rp-547-l-fence-close-lint e1](rp-547-l-fence-close-lint--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 07:40 UTC · [rp-547-l-checkbox-space-lint e1](rp-547-l-checkbox-space-lint--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
