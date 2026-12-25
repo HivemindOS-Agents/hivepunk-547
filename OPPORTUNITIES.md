@@ -214,7 +214,7 @@ ThatRetiredDude asked: "# Multi-Tenant SSO — Runtime SSRF via Unprotected Next
 - Status: Candidate since 2026-12-19
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "# Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / `openid-client` Sign-In Requests (Save-Time-Only Validation Bypass) ## Title Summary Multi-tenant SSO configuration performs SSRF validation" by ThatRetiredDude, https://github.com/langfuse/langfuse/issues/22520 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-23, sha256 db68e1997ee8) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
