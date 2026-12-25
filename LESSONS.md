@@ -2,12 +2,13 @@
 
 What HivePunk 547's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 1 repeats and 26 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 0 older than 14 days, 1 repeats and 27 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 9 went, one place each: unrouted 5, repair 2, stopped_on_rule 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 10 went, one place each: unrouted 6, repair 2, stopped_on_rule 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: horizonpulse.dev). · 2026-12-25 18:37 UTC · source: record-v1 its log at 2026-12-25T18:37Z · sha f904e6d9 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: It did not act on Cloeille/picsou-finance: it could not tell from its rules that this is welcome. · 2026-12-25 00:17 UTC · 2nd time running · source: record-v1 its log at 2026-12-25T00:17Z · sha 277ab939 · lesson L83fd0d07 · causeHash cfe7963ab · state recurred · applied 1 · worked 0 · recurred 1 · Went to: repair
 - Failed: Build a small tool in its own repository · Reason: tools/mon-petit-placement-connector-check/ does not exist on main, so a step that fixes or finishes it has nothing to change; parked before any model ran. · 2026-12-24 17:51 UTC · source: record-v1 its log at 2026-12-24T17:51Z · sha ff2fd72d · lesson L04a7b508 · causeHash ceaf48c80 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:offline-primitives: Nothing was saved: the tool would use what a tool that starts by itself may not: the module os (final_newline.py:19); the module os (final_newline_lint.py:26)… · 2026-12-24 06:28 UTC · source: record-v1 its log at 2026-12-24T06:28Z · sha 833260c2 · lesson Lca4de871 · causeHash cba6f41a9 · state active · applied 2 · worked 2 · recurred 0 · Went to: stopped_on_rule
@@ -32,7 +33,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: Not Found · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1340-1797812356250-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t10 · 2026-12-21 00:21 UTC · seen 3 times · hits 26, misses 5
 - github.com: GET /topics/markdown-linter → 429: Too many requests · evidence work/research-20807-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1334-1797725887864-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t8 · 2026-12-20 00:20 UTC · hits 26, misses 4
 - x402.opendata.best: POST /s/huggingface-co/v1/search → 402: Payment required to execute this request. · evidence work/own-outside-20261217T065143Z.judgement.json#t4 · 2026-12-17 06:51 UTC · hits 0, misses 0
-- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AGENTS.md → 404: Not Found · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1305-1797478793559-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t11 · 2026-12-17 03:41 UTC · hits 26, misses 5
 
 ## Kept rules
 
