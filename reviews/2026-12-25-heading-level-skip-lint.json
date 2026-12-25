@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "547",
+  "at": "2026-12-25T06:00:21.607Z",
+  "artifact": "heading-level-skip-lint",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/heading-level-skip-lint",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-25 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-547/contents/tools/heading-level-skip-lint?ref=main). Its self-test passed in the runner's run (proof proofs/prf-547-heading-level-skip-lint-fdb1a63.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-547-heading-level-skip-lint-fdb1a63.json",
+  "outsideSignal": null
+}
