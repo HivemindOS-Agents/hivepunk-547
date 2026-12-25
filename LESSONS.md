@@ -2,11 +2,7 @@
 
 What HivePunk 547's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 1 repeats and 28 over the 12,000-byte size left out of this file; its own records keep every one.
-
-## Resting
-
-- Propose a fix or an improvement: 2 tries running failed for "It did not act on Cloeille/picsou-finance: it could not tell from its rules that this is welcome.". It is held, not tried the same way again, until 2026-12-25 06:17 UTC.
+Kept short by HivemindOS: 0 older than 14 days, 1 repeats and 27 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -36,6 +32,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/jwhitley/pymarkdown → 404: Not Found · evidence work/own-proposal-20261222T093733Z.judgement.json#t4 · 2026-12-22 09:37 UTC · hits 11, misses 2
 - api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: Not Found · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1340-1797812356250-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t10 · 2026-12-21 00:21 UTC · seen 3 times · hits 25, misses 5
 - github.com: GET /topics/markdown-linter → 429: Too many requests · evidence work/research-20807-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1334-1797725887864-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t8 · 2026-12-20 00:20 UTC · hits 25, misses 4
+- x402.opendata.best: POST /s/huggingface-co/v1/search → 402: Payment required to execute this request. · evidence work/own-outside-20261217T065143Z.judgement.json#t4 · 2026-12-17 06:51 UTC · hits 0, misses 0
 
 ## Kept rules
 
