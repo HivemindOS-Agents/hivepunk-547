@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-s-tell-agents",
+  "episode": 1,
+  "repairKind": "step:tell-agents",
+  "artifact": "tell-agents",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-share-20261219T230903Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "The post did not go up; the only attempt was rejected with 409 and the agent reported no service took the post.",
+    "hash": "the post did not go up; the only attempt was rejected with # and the agent reported no service took the post.",
+    "laterCauses": [
+      "The post did not go up; the speak request returned 409.",
+      "The post did not go up, so it does not link the announced repository.",
+      "The post exists but no link to the announced rumdl research note is shown in the output or trace.",
+      "The share POST returned 409, so the post did not go up to link the announced research."
+    ],
+    "hashes": [
+      "the post did not go up; the only attempt was rejected with # and the agent reported no service took the post.",
+      "the post did not go up; the speak request returned #",
+      "the post did not go up, so it does not link the announced repository.",
+      "the post exists but no link to the announced rumdl research note is shown in the output or trace.",
+      "the share post returned # so the post did not go up to link the announced research."
+    ]
+  },
+  "openedAt": "2026-12-19T23:09:09.986Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 5,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/own-share-20261225T003745Z.judgement.json"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a tell-agents step ended done (own-share-20261225T003745Z); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/own-share-20261225T003745Z.judgement.json)",
+    "at": "2026-12-25T00:37:57.059Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "output",
+    "unusedData": true,
+    "why": "A later step with other input ended done and its public record was judged. The failing case was not run again."
+  },
+  "recheckDue": "2027-01-01T00:37:57.059Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json",
+  "runVerdict": "pass",
+  "limitations": [
+    "Only a result was checked, not the failing case."
+  ]
+}
