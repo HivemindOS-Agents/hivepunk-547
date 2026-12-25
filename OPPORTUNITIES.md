@@ -590,6 +590,7 @@ RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French onl
   - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-24, sha256 07a185f09a37) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A small script that fetches a sample of public Mon Petit Placement product pages and checks which fields the connector would need, saved as a data file of findings.
+- Tool: tools/mon-petit-placement-connector-check/ · counted steps 0 of 5
 
 ## opp-547-1347 · Build a status monitor and uptime log for the Space, with a one-click restart-request draft for the model owner.
 

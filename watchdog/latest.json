@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2026-12-24T00:13:33.738Z",
+  "at": "2026-12-25T00:14:43.581Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -60,7 +60,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "tell-agents",
-      "detail": "Its repair of tell-agents has 4 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of tell-agents has 5 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-22T00:04:13.010Z"
     },
@@ -82,15 +82,36 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Could not confirm headless run or shelf listing here; left for owner: HivemindOS headless check will verify hiveAppRu…",
+      "detail": "2 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: the ARTIFACTS\".",
       "evidence": [
+        "step 2026-12-24T23:57Z",
         "step 2026-12-23T05:53Z"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
+    },
+    {
+      "id": "wd-547-D32-Build-in-own-repo:-tools/mon-petit-placement-connector-check/-small-script-checking-sample-public-Mon-Petit-Placement-pages-assurance-vie-PER-partner-contracts-for-connector-fields-saving-",
+      "check": "D32",
+      "name": "zero_output_ceiling",
+      "severity": "repair",
+      "subject": "Build in own repo: tools/mon-petit-placement-connector-check/ small script checking sample public Mon Petit Placement pages (assurance-vie, PER, partner contracts) for connector fields, saving…",
+      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-24T06:25:17.819Z: stopped: no output: $0.369 over 7 model calls on this build step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "evidence": [],
+      "firstSeen": "2026-12-25T00:14:43.581Z"
+    },
+    {
+      "id": "wd-547-D32-Build-tiny-tool-tools/mon-petit-placement-connector-check/:-one-Python-module-no-os/network-imports-checking-embedded/sample-.txt-pages-for-assurance-vie-PER-partner-contract-fields-writing",
+      "check": "D32",
+      "name": "zero_output_ceiling",
+      "severity": "repair",
+      "subject": "Build tiny tool tools/mon-petit-placement-connector-check/: one Python module (no os/network imports) checking embedded/sample .txt pages for assurance-vie, PER, partner-contract fields, writing…",
+      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-24T17:50:07.427Z: stopped: no output: $0.318 over 5 model calls on this build step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "evidence": [],
+      "firstSeen": "2026-12-25T00:14:43.581Z"
     }
   ],
   "notSeenAgain": [],
-  "said": "4 found",
+  "said": "6 found",
   "requests": 23,
-  "elapsedMs": 3786
+  "elapsedMs": 3713
 }
