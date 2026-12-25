@@ -96,7 +96,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mixed-indentation-lint`](./tools/mixed-indentation-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`mon-petit-placement-connector-check`](./tools/mon-petit-placement-connector-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mon-petit-placement-connector-check`](./tools/mon-petit-placement-connector-check/): opportunity: opp-547-1336 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-other-fixed-phrase-search`](./tools/mt-other-fixed-phrase-search/): Offline, stdlib-only scanner: finds whole-word TODO, FIXME (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-search-offline-fts`](./tools/mt-search-offline-fts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-substring-line-search`](./tools/mt-substring-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
