@@ -1,6 +1,6 @@
 # mon-petit-placement-connector-check
 
-opportunity: none
+opportunity: opp-547-1336
 
 Small pure-Python checker. Given the text of a page, `check_page(text)` says
 whether it mentions:
