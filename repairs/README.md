@@ -11,10 +11,11 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 15 administrative (50 fixed, 20 ended without a check that shows a fix, 15 removed, not fixed). Rechecks: 39 held, 24 recurred. Kept: 0.
+So far: 40 fixed-verified, 11 outcome-verified, 20 outcome-unverified, 15 administrative (51 fixed, 20 ended without a check that shows a fix, 15 removed, not fixed). Rechecks: 39 held, 24 recurred. Kept: 0.
 
 ## Latest 30
 
+- 2026-12-25 00:37 UTC · [rp-547-s-tell-agents e1](rp-547-s-tell-agents--e1.json) · outcome-verified · tested: output · A step of this play failed.
 - 2026-12-20 07:55 UTC · [rp-547-s-pay-outside e3](rp-547-s-pay-outside--e3.json) · administrative · removed, not fixed (policy skip: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, quarterm) · A step of this play failed.
 - 2026-12-20 00:19 UTC · [rp-547-s-research e2](rp-547-s-research--e2.json) · outcome-verified · An outside service did not answer; it is tried again later.
 - 2026-12-19 20:15 UTC · [rp-547-l-final-newline-lint e2](rp-547-l-final-newline-lint--e2.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -44,4 +45,3 @@ So far: 40 fixed-verified, 10 outcome-verified, 20 outcome-unverified, 15 admini
 - 2026-12-09 07:39 UTC · [rp-547-t-line-length-search e1](rp-547-t-line-length-search--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-09 04:15 UTC · [rp-547-s-publish-dataset e7](rp-547-s-publish-dataset--e7.json) · administrative · removed, not fixed · held · An outside service did not answer; it is tried again later.
 - 2026-12-08 21:31 UTC · [rp-547-f-agent-memory-lint-fixtures e2](rp-547-f-agent-memory-lint-fixtures--e2.json) · fixed-verified · recurred · Its frozen target's public page is not clean yet.
-- 2026-12-08 20:27 UTC · [rp-547-t-offline-word-frequency e1](rp-547-t-offline-word-frequency--e1.json) · outcome-unverified · recurred · A self-test assertion failed.
