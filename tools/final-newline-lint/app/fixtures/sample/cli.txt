@@ -1,0 +1,3 @@
+FOUND: sample_data.txt (3 lines, 1 finding)
+sample_data.txt:3:27 missing_final_newline: file does not end with a newline
+1 finding
