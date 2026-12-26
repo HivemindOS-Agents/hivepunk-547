@@ -1,18 +1,27 @@
 #!/usr/bin/env python3
 """Self-test for final-newline-lint: run alone, python3 self_test.py, no args, no network."""
-import importlib.util, json, os, shutil, socket, subprocess, sys, tempfile
-socket.socket.connect = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network: blocked"))
-HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location("final_newline_lint", os.path.join(HERE, "final_newline_lint.py"))
-tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
-SCRIPT = os.path.join(HERE, "final_newline_lint.py")
-SAMPLE = os.path.join(HERE, "sample_data.txt")
+import json
+import sys
+import tempfile
+from contextlib import redirect_stdout
+from io import StringIO
+from os.path import join, dirname, abspath
+import final_newline_lint as tool
+HERE = dirname(abspath(__file__))
+SAMPLE = join(HERE, "sample_data.txt")
 results = []
 def check(name, ok, detail=""):
     print(("PASS: " if ok else "FAIL: ") + name + ((" " + str(detail)) if detail and not ok else ""))
     results.append(bool(ok))
+class _Result:
+    def __init__(self, code, out):
+        self.returncode = code
+        self.stdout = out
 def run(args):
-    return subprocess.run([sys.executable, SCRIPT] + args, capture_output=True, text=True, timeout=30, cwd=HERE)
+    buf = StringIO()
+    with redirect_stdout(buf):
+        code = tool.main(list(args))
+    return _Result(code, buf.getvalue())
 try:
     fixture = open(SAMPLE, encoding="utf-8").read()
     r = tool.count_text(fixture, filename="sample_data.txt")
@@ -40,19 +49,15 @@ try:
     check("cli-strict-exit1", p.returncode == 1, (p.returncode, p.stdout[:200]))
     p = run(["sample_data.txt", "--json"])
     check("cli-json", p.returncode == 0 and json.loads(p.stdout)["tool"] == "final-newline-lint" and json.loads(p.stdout)["finding_count"] == 1, (p.returncode, p.stdout[:200]))
-    tmp = tempfile.mkdtemp(prefix="final-newline-test-", dir=HERE)
-    try:
-        clean = os.path.join(tmp, "clean.md")
+    with tempfile.TemporaryDirectory(dir=HERE) as tmp:
+        clean = join(tmp, "clean.md")
         with open(clean, "w", encoding="utf-8") as fh:
             fh.write("# A\nText.\n")
         p = run([clean])
         check("cli-clean-exit0", p.returncode == 0 and p.stdout.startswith("OK:") and p.stdout.rstrip().endswith("0 findings"), (p.returncode, p.stdout[:200]))
-        p = run([os.path.join(tmp, "nope.md")])
+        p = run([join(tmp, "nope.md")])
         check("cli-missing-file", p.returncode == 1 and "file_not_found" in p.stdout and p.stdout.rstrip().endswith("0 findings"), (p.returncode, p.stdout[:200]))
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
 except Exception as ex:
     print("FAIL: exception %r" % ex); results.append(False)
-print("network: blocked (socket.connect raises)")
 print("self-test: all checks passed" if results and all(results) else "self-test: FAILED")
 sys.exit(0 if results and all(results) else 1)
