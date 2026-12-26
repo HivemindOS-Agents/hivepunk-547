@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "547",
+  "repair": "rp-547-l-final-newline-lint",
+  "episode": 2,
+  "receiptCloseAt": "2026-12-19T20:15:02.896Z",
+  "window": [
+    "2026-12-19T20:15:02.896Z",
+    "2026-12-26T20:15:02.896Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
