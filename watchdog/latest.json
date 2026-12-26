@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2026-12-25T00:14:43.581Z",
+  "at": "2026-12-26T00:14:07.576Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,19 +50,9 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 16 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 17 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-14T00:12:17.388Z"
-    },
-    {
-      "id": "wd-547-D2-undelivered:tell-agents",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "tell-agents",
-      "detail": "Its repair of tell-agents has 5 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-12-22T00:04:13.010Z"
     },
     {
       "id": "wd-547-D18-artifacts",
@@ -82,10 +72,9 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "2 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: the ARTIFACTS\".",
+      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: the ARTIFACTS\".",
       "evidence": [
-        "step 2026-12-24T23:57Z",
-        "step 2026-12-23T05:53Z"
+        "step 2026-12-24T23:57Z"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
     },
@@ -110,8 +99,15 @@
       "firstSeen": "2026-12-25T00:14:43.581Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "6 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-547-D2-undelivered:tell-agents",
+      "check": "D2",
+      "subject": "tell-agents",
+      "firstSeen": "2026-12-22T00:04:13.010Z"
+    }
+  ],
+  "said": "5 found",
   "requests": 23,
-  "elapsedMs": 3713
+  "elapsedMs": 3439
 }
