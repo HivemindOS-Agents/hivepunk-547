@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-25T18:44:20.115Z",
+  "checkedAt": "2026-12-26T02:04:19.790Z",
   "health": {
-    "status": null,
-    "at": null
+    "status": "repairing",
+    "at": "2026-12-26T02:00:55.013Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -22,14 +22,14 @@
     {
       "gate": "health",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "its health file could not be read"
+      "status": "PASS",
+      "why": "no money, security or identity repair (status repairing; 9 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
       "level": "SHOWN",
-      "status": "UNKNOWN",
-      "why": "no watchdog block in its health file"
+      "status": "PASS",
+      "why": "5 open and 2 with no repair, none on money, security or identity (shown, never blocking)"
     },
     {
       "gate": "hb076_coin_health",
@@ -83,10 +83,8 @@
   "ready": false,
   "mustFailing": [],
   "receiptWarnings": [
-    "WARNING health: FAIL - its health file could not be read",
-    "WARNING watchdog: UNKNOWN - no watchdog block in its health file",
     "WARNING hb076_coin_health: FAIL - the coin record has no health field",
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line"
   ],
-  "hash": "8acd162554e595ffb672b9f7eeb951875d0a3602dae385f3476b95b46fb4d63b"
+  "hash": "7cf050bfc60dee61cfce3baeffac6098ee4e6baf902bead7be09ddb81580d66e"
 }
