@@ -1,0 +1,10 @@
+{
+  "name": "final-newline-lint",
+  "title": "final-newline-lint",
+  "entry": "app/index.html",
+  "input": "app/fixtures/sample/input.txt",
+  "expected": "app/fixtures/sample/cli.txt",
+  "cli": "final_newline_lint.py",
+  "offline": true,
+  "run": "hiveAppRun"
+}
