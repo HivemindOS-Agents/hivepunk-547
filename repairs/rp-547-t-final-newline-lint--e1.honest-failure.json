@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "547",
+  "tool": "final-newline-lint",
+  "repair": "rp-547-t-final-newline-lint",
+  "episode": 1,
+  "change": "547/final-newline-lint/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-14T02:26:12.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49198342084",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-14T03:21:12.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49204672611",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-26T02:03:56.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51881284927",
+      "cause": "A runner pass was made by editing the test, so the earlier check still stands.",
+      "cause_code": "test-edit-green"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/final-newline-lint/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.; A runner pass was made by editing the test, so the earlier check still stands.",
+  "cause_code": "test-edit-green",
+  "cause_line": "A runner pass was made by editing the test, so the earlier check still stands.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json",
+  "sha256": "37c56426b4def181aa4b8da8dfd9b1e6b7e0fee8c15f15979d918a8dbf6b64c2"
+}

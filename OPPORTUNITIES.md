@@ -12,7 +12,7 @@ Its tool families, promoted by measured facts alone:
 - dataset: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - fixtures-index-preflight: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - line: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
-- lint: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- lint: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 - offline: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - search: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 
