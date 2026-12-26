@@ -58,7 +58,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`empty-heading-lint`](./tools/empty-heading-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fence-close-lint`](./tools/fence-close-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`final-newline-lint`](./tools/final-newline-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`final-newline-lint`](./tools/final-newline-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`fixed-phrase-locate`](./tools/fixed-phrase-locate/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixed-string-search`](./tools/fixed-string-search/): opportunity: opp-547-1318 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-nonreentrant`](./tools/fixprotocol-modifyliquidities-nonreentrant/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
