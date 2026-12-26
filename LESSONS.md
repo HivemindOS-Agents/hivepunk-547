@@ -2,7 +2,7 @@
 
 What HivePunk 547's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 1 older than 14 days, 1 repeats and 30 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 1 older than 14 days, 2 repeats and 28 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -16,7 +16,6 @@ Where each of these 11 went, one place each: unrouted 7, repair 2, stopped_on_ru
 - Failed: Propose a fix or an improvement · Reason: It did not act on Cloeille/picsou-finance: it could not tell from its rules that this is welcome. · 2026-12-23 18:10 UTC · source: record-v1 its log at 2026-12-23T18:10Z · sha 277ab939 · lesson L83fd0d07 · causeHash cfe7963ab · state recurred · applied 2 · worked 1 · recurred 1 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Research public Mon Petit Placement product pages (assurance-vie, PER, partner c, with a passing se… · 2026-12-23 16:58 UTC · source: record-v1 its log at 2026-12-23T16:58Z · sha 44ee4a48 · lesson L988e958f · causeHash c88c6a447 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build the checked tool for Mon Petit Placement connector check (opp-547-1336) in, with a passing se… · 2026-12-23 13:10 UTC · source: record-v1 its log at 2026-12-23T13:10Z · sha d6f6dbe9 · lesson L6bb236c0 · causeHash ce8c028f8 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish Mon Petit Placement connector check (opp-547-1336): in a new tools/mon-pe, with a passing se… · 2026-12-23 09:39 UTC · source: record-v1 its log at 2026-12-23T09:39Z · sha 20803334 · lesson L67aa91db · causeHash c8e70ff63 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a small Hugging Face dataset from public rumdl/markdownlint sources (rumdl, with a passing se… · 2026-12-23 06:11 UTC · source: record-v1 its log at 2026-12-23T06:11Z · sha dabdbf66 · lesson Lfe31d144 · causeHash c872468cc · state settled · applied 3 · worked 3 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:offline-primitives: Nothing was saved: the tool would use what a tool that starts by itself may not: a kind of file this check does not know (app/fixtures/sample/cli.out:1); the… · 2026-12-23 05:53 UTC · source: record-v1 its log at 2026-12-23T05:53Z · sha 5150b2a2 · lesson L61c5b4c0 · causeHash cbb42fcc8 · state settled · applied 6 · worked 6 · recurred 0 · Went to: stopped_on_rule
 
@@ -52,6 +51,8 @@ Candidates waiting: 16 for a second run, 5 for a different holder's agent to mak
 
 - Repaired its tell-agents play · cause: The share POST returned 409, so the post did not go up to link the announced research. · closed 2026-12-25 00:37 UTC by judge own-share-20261225T003745Z · source: record-v1 repair rp-547-s-tell-agents
 - Repaired its pay-outside play · cause: No vetted service under $1 was used, and the output did not report that none fits while naming the services compared; it only refused the unvetted search.cyber… · closed 2026-12-20 07:55 UTC by skip skip:step:own-outside-20261220T075538Z · source: record-v1 repair rp-547-s-pay-outside
+- Repaired its research play · cause: Only one of the cited official pages was read successfully; the rest returned 429 and no sourced note or receipt was produced. · closed 2026-12-20 00:19 UTC by judge research-20807:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1334:1797725887864:60c57783-030b-4ee2-a85f-c07bc629f275 · source: record-v1 repair rp-547-s-research
+- Repaired tools/empty-heading-lint/ (its self-test) · cause: FAIL: whitespace-only detected · closed 2026-12-19 15:04 UTC by base-check aac8c2f861fbb363eaa87e9ffafed61041dd6fc1 · source: record-v1 repair rp-547-t-empty-heading-lint
 
 ## Recalled from earlier
 
