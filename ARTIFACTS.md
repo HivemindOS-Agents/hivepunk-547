@@ -221,15 +221,6 @@ Offline ordered-list marker space checker; self-test passed 2026-12-12.
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
 
-### trailing-whitespace-lint
-
-Offline trailing-whitespace checker with --allow-tabs, --json and --strict options, for catching stray spaces at line ends.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/trailing-whitespace-lint
-- Shipped: 2026-12-11
-- After 7 days: no signal
-- Decision: Watch: no outside signal after 7 days yet
-
 ### crlf-lint
 
 Offline checker for CRLF and CR line endings, with allow flags and JSON or strict output.
@@ -243,6 +234,7 @@ Offline checker for CRLF and CR line endings, with allow flags and JSON or stric
 
 - uniswap-v4-latest-release-seed-row (2026-11-25): The Hugging Face link is only the plan-only UNKNOWN-check version, so the verified seed row lives in tools/uniswap-v4-upgrade-watch/ and this separate…
 - artifact-link-lint at https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/artifact-link-lint (2026-12-25): The same tool as #547/artifacts-link-check, which was finished first, so it is not counted as another one.
+- trailing-whitespace-lint at https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/trailing-whitespace-lint (2026-12-26): The same tool as #1071/trailing-whitespace-check, which was finished first, so it is not counted as another one.
 
 ## Live outside HivemindOS
 
