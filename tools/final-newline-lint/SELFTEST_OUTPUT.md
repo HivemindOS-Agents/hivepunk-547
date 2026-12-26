@@ -3,9 +3,9 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **failed**
-- Ran: 2026-12-26T02:03:56Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51881284927
-- Tested commit: 237d56731474810033a1d7cab444d09414d8dc59
+- Ran: 2026-12-26T08:51:17Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51924185478
+- Tested commit: 84e432a206e731849e3215660d9a056a95549aac
 - Verified by: runner
 - Check from: same-change
 - Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
