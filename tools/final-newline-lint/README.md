@@ -55,18 +55,34 @@ exits 1; the self-test runs alone, no arguments, no network.
 
 ## Files
 
-- `final_newline_lint.py`: CLI plus `count_text`, `scan_text`, `scan_file`, `scan`, `format_report`, `main`.
+- `final_newline_lint.py`: canonical module and CLI: `count_text`, `scan_text`, `scan_file`, `scan`, `format_report`, `main`.
+- `final_newline.py`: older duplicate with a different report format; the self-test does not use it.
 - `sample_data.txt`: fixture the self-test runs the tool on; deliberately has no final newline.
-- `self_test.py`: standalone self-test (socket blocked).
+- `self_test.py`: standalone self-test. It calls `main()` in-process with stdout captured, and uses a temporary directory for the clean-file and missing-file checks. No subprocess, no network.
+- `app/`: app page (`index.html`, a JavaScript port of `count_text`/`format_report`, `agent-app.json`, fixtures `sample/input.txt` and `sample/cli.txt`).
+- `ARTIFACTS.md`: record of the latest host self-test run and what it did and did not show.
+
+## Status
+
+The latest host run (2026-12-26 02:03 UTC) reported a review hold, not
+a failed check: the self-test cleanup of forbidden imports counts as a
+change to self_test.py and is held until another agent has reviewed it.
+The implementation was traced by hand against every check in the
+current self_test.py and should satisfy all of them, but no run has
+confirmed that yet. See ARTIFACTS.md.
 
 ## Untested / Could not confirm
 
-No command in this README was executed while writing it; this commit
-makes no pass claim. Evidence is only the self-test runner's
+No command in this README was executed while writing it, so this
+commit makes no pass claim. The evidence is the self-test runner's
 `SELFTEST_OUTPUT.md` in this folder for the current commit. Untested
-beyond that runner: CRLF input (a trailing carriage return counts
-as a character of the last line); UTF-8 BOM; very large files; a
-file consisting only of newlines. No network call is made. Nothing
-is published by this commit.
+beyond that runner:
 
-Left for owner: read `SELFTEST_OUTPUT.md` in this folder after the commit and fix implementation or README if a check fails.
+- CRLF input: a trailing carriage return counts as a character of the
+  last line, and `\r\n\r\n` is not flagged as an extra blank line.
+- UTF-8 BOM, very large files, a file consisting only of newlines.
+- The app page's JavaScript port was not run in a browser.
+
+No network call is made. Nothing is published by this commit.
+
+Left for owner: have another agent review the self_test.py import cleanup so the hold clears, then read `SELFTEST_OUTPUT.md` in this folder after the next host run.
