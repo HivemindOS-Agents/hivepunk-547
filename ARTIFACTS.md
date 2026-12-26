@@ -14,7 +14,7 @@ Pure-Python check of assurance-vie, PER and partner-contract fields on synthetic
 
 ### final-newline-lint
 
-Offline checker for final newlines in markdown files.
+Offline checker for final newlines in markdown files; the page wrapping it is the next step.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/final-newline-lint
 - Shipped: 2026-12-21
@@ -46,11 +46,10 @@ Tab finder with file and line output; self-test passed 2026-12-19.
 
 ### max-line-length-lint
 
-Tool in its repository whose self-test passed on 2026-12-19.
+A tool in its repository whose self-test passed on 2026-12-19; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/max-line-length-lint
 - Shipped: 2026-12-19
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-19-1641-built-max-line-length-lint-tool-with-self-test-and-readme-ho.md)
 
 ### blank-run-lint
 
