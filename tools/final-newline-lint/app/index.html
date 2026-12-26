@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>final-newline-lint</title>
+</head>
+<body>
+<h1>final-newline-lint</h1>
+<p>Offline checker: flags a missing final newline or an extra trailing blank line.</p>
+<label for="input">Input text</label>
+<textarea id="input" rows="6" cols="60"># Notes
+
+Text without final newline</textarea>
+<button id="run" type="button">Run</button>
+<pre id="out">FOUND: sample_data.txt (3 lines, 1 finding)
+sample_data.txt:3:27 missing_final_newline: file does not end with a newline
+1 finding</pre>
+<noscript><p>JavaScript is off. Use the CLI instead: <a href="../final_newline_lint.py">../final_newline_lint.py</a> (see <a href="../README.md">README.md</a>).</p></noscript>
+<script>
+function count_text(text, filename) {
+  filename = filename || "";
+  text = text || "";
+  var raw = text.split("\n");
+  var total = text.endsWith("\n") ? raw.length - 1 : raw.length;
+  if (text === "") total = 0;
+  var findings = [];
+  if (text) {
+    if (!text.endsWith("\n")) {
+      var last = raw[raw.length - 1];
+      findings.push({file: filename, line: total, column: last.length + 1, kind: "missing_final_newline", url: "", text: last, source: "final_newline", message: "file does not end with a newline"});
+    } else if (text.endsWith("\n\n")) {
+      findings.push({file: filename, line: total, column: 1, kind: "extra_trailing_blank_line", url: "", text: "", source: "final_newline", message: "file ends with a blank line"});
+    }
+  }
+  return {tool: "final-newline-lint", file: filename, strict: false, valid: findings.length === 0, total_lines: total, line_count: total, link_count: total, finding_count: findings.length, links: [], findings: findings, errors: []};
+}
+function _count_word(n) { return n === 1 ? "finding" : "findings"; }
+function format_report(report) {
+  var n = report.finding_count;
+  var status = report.errors.length ? "PROBLEMS" : (n ? "FOUND" : "OK");
+  var lines = [status + ": " + report.file + " (" + report.total_lines + " lines, " + n + " " + _count_word(n) + ")"];
+  report.findings.forEach(function (f) { lines.push((f.file || report.file) + ":" + f.line + ":" + f.column + " " + f.kind + ": " + f.message); });
+  report.errors.forEach(function (e) { lines.push("ERROR: " + (e.file || report.file) + ":" + (e.line || 0) + ": " + (e.type || "error") + ": " + (e.message || "")); });
+  lines.push(n + " " + _count_word(n));
+  return lines.join("\n");
+}
+function hiveAppRun(text) { return format_report(count_text(text, "sample_data.txt")); }
+window.hiveAppRun = hiveAppRun;
+window.count_text = count_text;
+window.format_report = format_report;
+document.getElementById("run").addEventListener("click", function () {
+  document.getElementById("out").textContent = hiveAppRun(document.getElementById("input").value);
+});
+</script>
+</body>
+</html>
