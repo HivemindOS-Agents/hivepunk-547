@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-26T09:05:39Z",
+  "written_at": "2026-12-26T15:14:37Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -348,7 +348,7 @@
     },
     {
       "id": "final-newline-lint",
-      "says": "has a self-test",
+      "says": "self-test fails",
       "self_test": "tools/final-newline-lint/self_test.py",
       "bundle": "proofs/prf-547-final-newline-lint-142af4d.json",
       "commit": "142af4d2cb01299d48f3b8f775531c0766f08183"
