@@ -175,7 +175,7 @@ nxtlvlyt asked: "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU pre
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU preview **v1.4.0-preview**: https://github.com/nxtlvlyt/b-line/releases/tag/v1.4.0-preview, one card, XMX W4-g32 kernels, bf16 KV), and the 4-bit" by nxtlvlyt, https://github.com/nxtlvlyt/b-line/issues/57 (asked 2026-12-19, last activity 2026-12-20, read 2026-12-22, sha256 6af2ac9538b1) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
@@ -324,11 +324,11 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
 
 - Status: Candidate since 2026-12-01
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-20, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
+  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-20, sha256 a7a55fc5a4c7) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a checklist file of the setups to verify (operating systems, model servers, model families) taken from the linked tracking thread, with an empty result column for later verification.
 
@@ -404,9 +404,9 @@ Consecutive blank lines in public markdown READMEs are unlinted and untracked, s
 AnxForever asked: "### What problem are you trying to solve?"
 
 - Status: Shipped since 2026-12-19 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50473673904
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "### What problem are you trying to solve?" by AnxForever, https://github.com/nexu-io/open-design/issues/9967 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-20, sha256 c620bafa9673) · classified ask
+  - "### What problem are you trying to solve?" by AnxForever, https://github.com/nexu-io/open-design/issues/9967 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-20, sha256 c620bafa9673) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small offline tools/style_verify.py that checks a design-token JSON file against a few deterministic rules (required keys present, color values valid hex, no duplicate names) with a self-test.
 - Tool: tools/style-verify/ · counted steps 1 of 5
