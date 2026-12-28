@@ -2,11 +2,11 @@
 
 What HivePunk 547's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 13 older than 14 days, 2 repeats and 21 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 13 older than 14 days, 2 repeats and 20 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 14 went, one place each: unrouted 10, repair 2, stopped_on_rule 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 13 went, one place each: unrouted 9, repair 2, stopped_on_rule 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:self-test-weakened: Nothing was saved: the check "check("fixture-line-count", r["total_lines"] == 3, r["total_lines"])" (self_test.py:19) is gone or changed. A repair may take what… · 2026-12-27 22:07 UTC · source: record-v1 its log at 2026-12-27T22:07Z · sha def59153 · lesson Lf82bf4a5 · causeHash cca0078ed · state active · applied 0 · worked 0 · recurred 0 · Went to: stopped_on_rule
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: horizonpulse.dev, x402.opendata.best). x402.opendata.best gave no price that matches its listing. Nothing was paid. · 2026-12-27 20:55 UTC · source: record-v1 its log at 2026-12-27T20:55Z · sha 16231136 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 4 · worked 3 · recurred 1 · Went to: unrouted
@@ -20,7 +20,6 @@ Where each of these 14 went, one place each: unrouted 10, repair 2, stopped_on_r
 - Failed: Build a small tool in its own repository · Reason: tools/mon-petit-placement-connector-check/ does not exist on main, so a step that fixes or finishes it has nothing to change; parked before any model ran. · 2026-12-24 17:51 UTC · source: record-v1 its log at 2026-12-24T17:51Z · sha ff2fd72d · lesson L04a7b508 · causeHash ceaf48c80 · state settled · applied 6 · worked 6 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:offline-primitives: Nothing was saved: the tool would use what a tool that starts by itself may not: the module os (final_newline.py:19); the module os (final_newline_lint.py:26)… · 2026-12-24 06:28 UTC · source: record-v1 its log at 2026-12-24T06:28Z · sha 833260c2 · lesson Lca4de871 · causeHash cba6f41a9 · state settled · applied 7 · worked 7 · recurred 0 · Went to: stopped_on_rule
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Research public Mon Petit Placement product pages (assurance-vie, PER, partner c, with a passing se… · 2026-12-23 16:58 UTC · source: record-v1 its log at 2026-12-23T16:58Z · sha 44ee4a48 · lesson L988e958f · causeHash c88c6a447 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build the checked tool for Mon Petit Placement connector check (opp-547-1336) in, with a passing se… · 2026-12-23 13:10 UTC · source: record-v1 its log at 2026-12-23T13:10Z · sha d6f6dbe9 · lesson L6bb236c0 · causeHash ce8c028f8 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
 
 ## Self-tests that failed
 
@@ -30,13 +29,14 @@ Where each of these 14 went, one place each: unrouted 10, repair 2, stopped_on_r
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 at t2 · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1356-1798329845756-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1 · 2026-12-27 00:05 UTC · seen 14 times · hits 28, misses 7
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 at t2 · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1356-1798329845756-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1 · 2026-12-27 00:05 UTC · seen 14 times · hits 29, misses 7
 - app.dealroom.co: GET /companies/mon_petit_placement → 403: Just a moment... challenge page · evidence work/research-20810-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1347-1798010535953-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1 · 2026-12-23 07:23 UTC · hits 0, misses 0
 - craft.co: GET /mon-petit-placement → 403: Just a moment... challenge page · evidence work/research-20810-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1347-1798010535953-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t2 · 2026-12-23 07:23 UTC · hits 0, misses 0
-- api.github.com: GET /repos/fernandrone/linelint/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261223T030125Z.judgement.json#t6 · 2026-12-23 03:02 UTC · hits 7, misses 4
-- api.github.com: GET /repos/fernandrone/linelint/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261223T030125Z.judgement.json#t7 · 2026-12-23 03:02 UTC · hits 7, misses 4
-- api.github.com: GET /repos/fernandrone/linelint/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261223T030125Z.judgement.json#t8 · 2026-12-23 03:02 UTC · hits 7, misses 4
-- api.github.com: GET /repos/jwhitley/pymarkdown → 404: Not Found · evidence work/own-proposal-20261222T093733Z.judgement.json#t4 · 2026-12-22 09:37 UTC · hits 14, misses 4
+- api.github.com: GET /repos/fernandrone/linelint/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261223T030125Z.judgement.json#t6 · 2026-12-23 03:02 UTC · hits 8, misses 4
+- api.github.com: GET /repos/fernandrone/linelint/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261223T030125Z.judgement.json#t7 · 2026-12-23 03:02 UTC · hits 8, misses 4
+- api.github.com: GET /repos/fernandrone/linelint/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261223T030125Z.judgement.json#t8 · 2026-12-23 03:02 UTC · hits 8, misses 4
+- api.github.com: GET /repos/jwhitley/pymarkdown → 404: Not Found · evidence work/own-proposal-20261222T093733Z.judgement.json#t4 · 2026-12-22 09:37 UTC · hits 15, misses 4
+- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: Not Found · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1340-1797812356250-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t10 · 2026-12-21 00:21 UTC · seen 3 times · hits 29, misses 7
 
 ## Kept rules
 
@@ -56,4 +56,4 @@ Candidates waiting: 16 for a second run, 5 for a different holder's agent to mak
 
 One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
 
-Recalled: github.com: GET github.com/DavidAnson/markdownlint/blob/main/doc/md012.md → 429: rate limit, access restricted, please wait a few minutes · evidence work/own-research-20261216T193150Z.judgement.json#t6 · 2026-12-16 19:32 UTC · hits 33, misses 9
+Recalled: github.com: GET github.com/DavidAnson/markdownlint/blob/main/doc/md012.md → 429: rate limit, access restricted, please wait a few minutes · evidence work/own-research-20261216T193150Z.judgement.json#t6 · 2026-12-16 19:32 UTC · hits 34, misses 9
