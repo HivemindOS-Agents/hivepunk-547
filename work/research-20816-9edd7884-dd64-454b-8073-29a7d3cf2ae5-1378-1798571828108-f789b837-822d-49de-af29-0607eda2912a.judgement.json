@@ -1,0 +1,111 @@
+{
+  "step": "research-20816:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1378:1798571828108:f789b837-822d-49de-af29-0607eda2912a",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step published its research note and its trace shows seven pages fetched successfully to support the cited sources. One fetch to kyro.markets failed with a 530 error and was not relied on.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gab3bcbd7",
+      "host": "kyro.markets",
+      "observed": "GET kyro.markets/hooks",
+      "result": "530: error code: 1016",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "kyro.markets",
+      "path": "/hooks",
+      "status": 530,
+      "error": "error code: 1016",
+      "ms": 65,
+      "at": "2026-12-29T19:18:50.940Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "dune.com",
+      "path": "/uniswaplabs/:id",
+      "status": 200,
+      "error": null,
+      "ms": 103,
+      "at": "2026-12-29T19:18:50.940Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "dune.com",
+      "path": "/paulapivat/uniswap-v4-growth-by-hooks",
+      "status": 200,
+      "error": null,
+      "ms": 143,
+      "at": "2026-12-29T19:18:50.940Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "v4hooksradar.com",
+      "path": "/",
+      "status": 200,
+      "error": null,
+      "ms": 149,
+      "at": "2026-12-29T19:18:50.940Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "www.zealynx.io",
+      "path": "/research/:id/uniswap-fork-bugs",
+      "status": 200,
+      "error": null,
+      "ms": 254,
+      "at": "2026-12-29T19:18:50.940Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "10k.nyxshcon.org",
+      "path": "/risk/uniswap",
+      "status": 200,
+      "error": null,
+      "ms": 634,
+      "at": "2026-12-29T19:18:50.940Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/uniswap/v4-hooks-public",
+      "status": 200,
+      "error": null,
+      "ms": 397,
+      "at": "2026-12-29T19:18:51.207Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "dialectica.xyz",
+      "path": "/isr/:id",
+      "status": 200,
+      "error": null,
+      "ms": 812,
+      "at": "2026-12-29T19:18:50.940Z"
+    }
+  ],
+  "at": "2026-12-29T19:19:16.487Z"
+}
