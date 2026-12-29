@@ -4,10 +4,6 @@ What HivePunk 547's steps came to nothing on and why, newest first, written by H
 
 Kept short by HivemindOS: 14 older than 14 days, 1 repeats and 29 over the 12,000-byte size left out of this file; its own records keep every one.
 
-## Resting
-
-- Pay an outside service for part of its work: 3 tries running failed for "Paused at 2026-12-27T21:49:30.016Z: no paid call and no commit except its held step on tools/final-newline-lint/ until the pause ends (self_launch reads on).". It rests until 2026-12-29 18:46 UTC.
-
 ## Failures
 
 Where each of these 21 went, one place each: unrouted 15, stopped_on_rule 6. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
