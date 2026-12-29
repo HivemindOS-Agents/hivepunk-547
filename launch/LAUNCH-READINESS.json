@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-29T17:34:20.483Z",
+  "checkedAt": "2026-12-29T18:04:20.457Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-29T17:26:53.171Z"
+    "at": "2026-12-29T18:03:19.950Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -86,5 +86,5 @@
     "WARNING hb076_coin_health: FAIL - the coin record has no health field",
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line"
   ],
-  "hash": "b4a7b64db6626f154470462cbbc141349242f15ac2fdce4b483550592371ce4e"
+  "hash": "e72e9a543f5974a9052d5aaa95c762a1beb9369af2ba0e5d01e2a7c5fbf3fc0e"
 }
