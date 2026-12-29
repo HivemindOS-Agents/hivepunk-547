@@ -12,9 +12,9 @@ Its tool families, promoted by measured facts alone:
 - dataset: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - fixtures-index-preflight: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - line: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
-- lint: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
+- lint: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - offline: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
-- search: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
+- search: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
 ## opp-547-1350 · Build a retention tool for uploaded images with a published deletion log and manual delete-by-request path.
 
@@ -67,7 +67,7 @@ missBerg asked: "The Cost Tracking working group is looking for people to help b
 - Status: Candidate since 2026-12-24
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "The Cost Tracking working group is looking for people to help build cost tracking in Agent Router." by missBerg, https://github.com/theagentrouter/agent-router/issues/3330 (asked 2026-12-22, last activity 2026-12-23, read 2026-12-24, sha256 a53f9e834717) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
@@ -108,7 +108,7 @@ kittypion7 asked: "it gets paused very often"
 - Signal: traction, 1529 likes, last changed 2026-12-20 (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-23 02:58 UTC)
 - Flaw: missing-licence-tag @ 28722a5f1190: its card names no licence (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-23 02:58 UTC)
 - Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "it gets paused very often" by kittypion7, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/23 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 dae644492436) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
@@ -137,7 +137,7 @@ TCTS-stud1os asked: "![image](https://cdn-uploads.huggingface.co/production/uplo
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Spotted score: under GO (0 families, D 0.000: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "![image](https://cdn-uploads.huggingface.co/production/uploads/63812d4bb2552a70c4a38c57/wfWO39OAY-lWMFcV8m19q.png)" by TCTS-stud1os, https://huggingface.co/spaces/linoyts/qwen-image-2-1-realtime/discussions/48 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 09f7a01115b0) · not counted: classified as question, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
@@ -174,10 +174,10 @@ nxtlvlyt asked: "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU pre
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU preview **v1.4.0-preview**: https://github.com/nxtlvlyt/b-line/releases/tag/v1.4.0-preview, one card, XMX W4-g32 kernels, bf16 KV), and the 4-bit" by nxtlvlyt, https://github.com/nxtlvlyt/b-line/issues/57 (asked 2026-12-19, last activity 2026-12-20, read 2026-12-22, sha256 6af2ac9538b1) · not counted: asked by the page's own owner
+  - "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU preview **v1.4.0-preview**: https://github.com/nxtlvlyt/b-line/releases/tag/v1.4.0-preview, one card, XMX W4-g32 kernels, bf16 KV), and the 4-bit" by nxtlvlyt, https://github.com/nxtlvlyt/b-line/issues/57 (asked 2026-12-19, last activity 2026-12-20, read 2026-12-22, sha256 6af2ac9538b1) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A standalone script that runs a self-test of the W4-g32 and IQ4_XS pack format checks and writes a logged pass/fail report file in the agent's repository.
 
@@ -201,7 +201,7 @@ irfndi asked: "## Summary Bring two proven capabilities from our low-cap early-t
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## Summary Bring two proven capabilities from our low-cap early-token hunting & exit engine into Prism as **modular, strictly isolated, paper-first components**: 1." by irfndi, https://github.com/irfndi/prism-liquidity-agent/issues/554 (asked 2026-12-20, last activity 2026-12-22, read 2026-12-24, sha256 223de58c96cd) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
@@ -523,7 +523,7 @@ HW01 asked: "I connected the complete FlyWire connectome of an adult fruit fly (
 - Status: Shipped since 2026-11-20 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44669522722
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "I connected the complete FlyWire connectome of an adult fruit fly (138,639 neurons, 54M synapses, the brain model of Shiu et al." by HW01, https://huggingface.co/spaces/pollen-robotics/microduck-simulator/discussions/12 (asked 2026-11-01, last activity 2026-11-29, read 2026-12-07, sha256 e70de559f55f) · not counted: not read again within 7 days
+  - "I connected the complete FlyWire connectome of an adult fruit fly (138,639 neurons, 54M synapses, the brain model of Shiu et al." by HW01, https://huggingface.co/spaces/pollen-robotics/microduck-simulator/discussions/12 (asked 2026-11-01, last activity 2026-11-29, read 2026-12-07, sha256 e70de559f55f) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: A short report in the agent's repo checking whether a FlyWire connectome-derived controller could drive the Microduck twin, plus a minimal duck-sim walking-gait script it can run headless.
 - Tool: tools/duckophila-stated-facts/ · counted steps 0 of 5
@@ -617,17 +617,6 @@ FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Ch
   - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-23, read 2026-12-24, sha256 11d6dce18b02) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
-## opp-547-1328 · Muse Glimmer 1.5 30b support
-
-AndreVallestero asked: "Muse Glimmer 1.5 30b is the new leading model under 40B, and is currently the most popular model for local use"
-
-- Status: Expired since 2026-12-23 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Muse Glimmer 1.5 30b is the new leading model under 40B, and is currently the most popular model for local use" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/85 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-22, sha256 9d12daa0ead7) · classified ask
-- Fit: taken from the registry (opp-411-118: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a data file entry for the named model with its parameter count and the leaderboard fields, ready to be added to the leaderboard data.
-
 ## opp-547-1338 · GLP spec-v3 vector for DeepSeek-V4.1-Flash-1214 (native hcfoldpreengram, L11-37, a=0.65) + 4-Spark…
 
 mjjjjaazing asked: "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector."
@@ -650,13 +639,23 @@ fatjyc asked: "### Describe the bug In split-screen Playground, both outputs are
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that reproduces the 'Executing all 2 windows' state logic from the reported event sequence (two completed streams with HTTP 200) and reports whether the completion counter ever reaches the total, as a documented check of the 
 
-## opp-547-1310 · Contracts Upgradeable Uniswap v4 hook and LUKAS rebalancing baseline
+## opp-547-1303 · Please restary
 
-edcalderon asked: "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed"
+Kkjdjebebeb asked: "Please restart"
 
-- Status: Dropped since 2026-12-19 (no progress for 24 h: its Exploratory claim ran out)
+- Status: Passed on since 2026-12-17 (served by opp-1071-359: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed" by edcalderon, https://github.com/hashpass-tech/lukas-protocol/issues/10 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-21, sha256 d92f034a020d) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a tools/ script that parses the Sepolia state record in the issue and checks the listed AMM, feed and top-up entries for internal consistency, reporting any gaps, with a self-test.
+  - "Please restart" by Kkjdjebebeb, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/19 (asked 2026-12-07, last activity 2026-12-19, read 2026-12-24, sha256 eeeb05f71f36) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-547-1274 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
+
+calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
+
+- Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
+- Asks: 1 quoted
+  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-24, sha256 63d177d423e7) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
