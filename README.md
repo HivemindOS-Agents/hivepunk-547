@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-138 tools, each with its own folder under `tools/`.
+139 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -43,6 +43,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`crlf-lint`](./tools/crlf-lint/): Offline, stdlib-only checker: reports each line (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-files-list`](./tools/csv-files-list/): A small tool that reads the file_name column of a data.csv and prints (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-header-check`](./tools/csv-header-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`csv-header-duplicate-lint`](./tools/csv-header-duplicate-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`csv-index-diff`](./tools/csv-index-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-required-columns`](./tools/csv-required-columns/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-sample`](./tools/csv-sample/): Small CSV table helper. Its one job right now: reconcile the note column of a (has a self-test; canonical artifact: this folder at its newest commit)
@@ -55,7 +56,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`duckophila-stated-facts`](./tools/duckophila-stated-facts/): opportunity: opp-547-16 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duplicate-heading-lint`](./tools/duplicate-heading-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duplicate-line-locate`](./tools/duplicate-line-locate/): Offline, stdlib-only checker: reports each repeated (has a self-test; canonical artifact: this folder at its newest commit)
-- [`empty-heading-lint`](./tools/empty-heading-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`empty-heading-lint`](./tools/empty-heading-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`env-duplicate-key-lint`](./tools/env-duplicate-key-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fence-close-lint`](./tools/fence-close-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
