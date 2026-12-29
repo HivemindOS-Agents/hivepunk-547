@@ -24,7 +24,7 @@ scan is an alias of scan_file; format_report(report) renders text.
 import argparse
 import json
 import sys
-from os.path import join, dirname, abspath, exists
+from pathlib import Path
 
 TOOL = "final-newline-lint"
 
@@ -98,8 +98,8 @@ def main(argv=None):
     ap.add_argument("--strict", action="store_true", help="Exit 1 when any finding is present")
     ap.add_argument("--json", action="store_true", dest="as_json")
     args = ap.parse_args(argv)
-    here = dirname(abspath(__file__))
-    path = args.path if exists(args.path) else join(here, args.path)
+    here = Path(__file__).resolve().parent
+    path = args.path if Path(args.path).exists() else here / args.path
     report = scan_file(path, strict=args.strict)
     report["file"] = args.path
     for f in report["findings"]:

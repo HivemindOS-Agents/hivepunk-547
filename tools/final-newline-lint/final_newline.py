@@ -16,7 +16,8 @@ scan_text is stateless: only local variables and a
 fresh findings list per call, so repeated scans of
 the same text return identical results.
 """
-import argparse, json, os, sys
+import argparse, json, sys
+from pathlib import Path
 TOOL = "final-newline-lint"
 
 def scan_text(text, filename="", allow_missing=False, strict=False):
@@ -54,8 +55,8 @@ def main(argv=None):
     ap.add_argument("--strict", action="store_true", help="Exit 1 when a missing final newline is found")
     ap.add_argument("--json", action="store_true", dest="as_json")
     args = ap.parse_args(argv)
-    here = os.path.dirname(os.path.abspath(__file__))
-    path = args.path if os.path.exists(args.path) else os.path.join(here, args.path)
+    here = Path(__file__).resolve().parent
+    path = args.path if Path(args.path).exists() else here / args.path
     report = scan_file(path, allow_missing=args.allow_missing, strict=args.strict)
     report["file"] = args.path
     for f in report["findings"]:

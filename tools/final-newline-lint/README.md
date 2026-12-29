@@ -22,7 +22,7 @@ printed but the exit code stays 0.
   errors (each: file, line, type, message).
 - `sample_data.txt`: clean passing example ending with
   a newline.
-- `self_test.py`: standalone self-test (socket blocked),
+- `self_test.py`: standalone offline self-test,
   covering clean text, empty text, CRLF, missing final
   newline, the allow-missing flag, stateless rescans,
   format output, JSON mode, CLI exits, the sample file,
