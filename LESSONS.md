@@ -39,7 +39,7 @@ Where each of these 19 went, one place each: unrouted 16, stopped_on_rule 3. `re
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 at t2 · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1356-1798329845756-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1 · 2026-12-27 00:05 UTC · seen 14 times · hits 29, misses 7
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 at t2 · evidence work/scout-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1356-1798329845756-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1 · 2026-12-27 00:05 UTC · seen 14 times · hits 30, misses 7
 
 ## Kept rules
 
