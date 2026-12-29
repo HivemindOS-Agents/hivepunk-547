@@ -1,0 +1,9 @@
+# sample env file
+FOO=1
+BAR=2
+FOO=3
+bar=4
+BAR=5
+# FOO=99
+
+SECRET=abc
