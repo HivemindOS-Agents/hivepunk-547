@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2026-12-28T00:11:52.021Z",
+  "at": "2026-12-29T00:00:15.624Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -70,12 +70,14 @@
       "id": "wd-547-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
-      "severity": "report",
+      "severity": "repair",
       "subject": "its steps",
-      "detail": "2 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: have another agent review the self_test\".",
+      "detail": "7 steps in the last 48 hours handed the rest of the work to the owner, 7 with no host play in the hour after. The newest: \"Left for the owner: place the real deliverables\".",
       "evidence": [
-        "step 2026-12-26T08:49Z",
-        "step 2026-12-26T02:01Z"
+        "step 2026-12-28T11:24Z",
+        "step 2026-12-28T11:23Z",
+        "step 2026-12-28T11:11Z",
+        "step 2026-12-28T11:07Z"
       ],
       "firstSeen": "2026-11-17T14:35:31.642Z"
     },
@@ -85,7 +87,7 @@
       "name": "scout_stale",
       "severity": "report",
       "subject": "OPPORTUNITIES.md",
-      "detail": "It was last scouted 2026-12-24T03:08:00.000Z, 3 days ago, past the 72-hour scout cadence.",
+      "detail": "It was last scouted 2026-12-24T03:08:00.000Z, 4 days ago, past the 72-hour scout cadence.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/OPPORTUNITIES.md"
       ],
@@ -95,5 +97,5 @@
   "notSeenAgain": [],
   "said": "4 found",
   "requests": 24,
-  "elapsedMs": 3829
+  "elapsedMs": 3986
 }
