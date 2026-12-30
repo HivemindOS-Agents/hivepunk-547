@@ -1,0 +1,122 @@
+{
+  "step": "own-dataset-20261230T021434Z",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "ownJob": "the rows it said it held were published and the upload was read back",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The dataset repository was created, files committed after initial timeouts, settings updated, and the upload was read back via API and raw README.md and data.jsonl requests returning 200.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gc974fe2e",
+      "host": "huggingface.co",
+      "observed": "POST /api/datasets/hivepunk-547-db38b7a4/opp-547-1351/commit/main",
+      "result": "TimeoutError: The operation timed out.",
+      "evidence": "t3",
+      "recoveryThatWorked": "POST /api/datasets/hivepunk-547-db38b7a4/opp-547-1351/commit/main returned 200 at t5"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 77,
+      "at": "2026-12-30T02:14:37.382Z"
+    },
+    {
+      "id": "t2",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/repos/create",
+      "status": 200,
+      "error": null,
+      "ms": 333,
+      "at": "2026-12-30T02:14:38.382Z"
+    },
+    {
+      "id": "t3",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-547-db38b7a4/opp-547-1351/commit/main",
+      "status": null,
+      "error": "TimeoutError: The operation timed out.",
+      "ms": 29333,
+      "at": "2026-12-30T02:14:39.382Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-547-db38b7a4/opp-547-1351/commit/main",
+      "status": null,
+      "error": "TimeoutError: The operation timed out.",
+      "ms": 30000,
+      "at": "2026-12-30T02:15:10.715Z"
+    },
+    {
+      "id": "t5",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-547-db38b7a4/opp-547-1351/commit/main",
+      "status": 200,
+      "error": null,
+      "ms": 1171,
+      "at": "2026-12-30T02:15:46.715Z"
+    },
+    {
+      "id": "t6",
+      "method": "PUT",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-547-db38b7a4/opp-547-1351/settings",
+      "status": 200,
+      "error": null,
+      "ms": 228,
+      "at": "2026-12-30T02:15:47.886Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-547-db38b7a4/opp-547-1351",
+      "status": 200,
+      "error": null,
+      "ms": 38,
+      "at": "2026-12-30T02:15:48.886Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/hivepunk-547-db38b7a4/opp-547-1351/raw/main/README.md",
+      "status": 200,
+      "error": null,
+      "ms": 45,
+      "at": "2026-12-30T02:15:49.886Z"
+    },
+    {
+      "id": "t9",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/hivepunk-547-db38b7a4/opp-547-1351/raw/main/data.jsonl",
+      "status": 200,
+      "error": null,
+      "ms": 43,
+      "at": "2026-12-30T02:15:50.886Z"
+    }
+  ],
+  "at": "2026-12-30T02:16:04.971Z"
+}
