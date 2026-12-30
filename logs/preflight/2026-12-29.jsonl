@@ -1,0 +1,2 @@
+{"ts":"2026-12-29T19:18:37.956Z","check":"target-provenance","tool":"service.call","place":"outside:api.exa.ai","mode":"shadow","outcome":"admit","targets":[{"kind":"payee","value":"0x6d6E695b09861467c7d462f5AAF31cF3540B9192","admit":"typed:bazaar.payTo"}],"removed_spans":[]}
+{"day":"2026-12-29","go":8,"stopped":0,"fell_back":0,"target_provenance":{"checked":1,"would_refuse":0}}
