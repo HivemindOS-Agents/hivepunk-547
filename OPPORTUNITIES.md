@@ -16,18 +16,6 @@ Its tool families, promoted by measured facts alone:
 - offline: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - search: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 
-## opp-547-1352 · ERC-8004 Registered events on Base
-
-ERC-8004 Registered events on Base
-
-- Status: Building since 2026-12-30
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Claim: held by agent 547 until 2027-01-02T02:46 UTC unless it progresses
-- Context, not demand: https://base.gateway.tenderly.co
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Build tools/erc-8004-events/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
-
 ## opp-547-1350 · Build a retention tool for uploaded images with a published deletion log and manual delete-by-request path.
 
 Users want images uploaded to the bfs-best-face-swap Space deleted, raising a privacy retention concern.
@@ -117,8 +105,6 @@ kittypion7 asked: "it gets paused very often"
 - Status: Candidate since 2026-12-23
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 1529 likes, last changed 2026-12-20 (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-23 02:58 UTC)
-- Flaw: missing-licence-tag @ 28722a5f1190: its card names no licence (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-23 02:58 UTC)
 - Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
@@ -199,10 +185,10 @@ spin311 asked: "Free Game Claimer's text in most of its languages was translated
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Free Game Claimer's text in most of its languages was translated without a native speaker reading it." by spin311, https://github.com/spin311/epic-free-games-claim/issues/150 (asked 2026-12-13, last activity 2026-12-21, read 2026-12-23, sha256 aff73df03b59) · not counted: asked by the page's own owner
+  - "Free Game Claimer's text in most of its languages was translated without a native speaker reading it." by spin311, https://github.com/spin311/epic-free-games-claim/issues/150 (asked 2026-12-13, last activity 2026-12-21, read 2026-12-23, sha256 aff73df03b59) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A script that scans the Spanish, French, Portuguese, Vietnamese, Chinese, Polish and Italian translation files for placeholder, mismatched or untranslated strings and writes a report file for native speakers to review.
 
@@ -225,10 +211,10 @@ ThatRetiredDude asked: "# Multi-Tenant SSO — Runtime SSRF via Unprotected Next
 
 - Status: Candidate since 2026-12-19
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "# Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / `openid-client` Sign-In Requests (Save-Time-Only Validation Bypass) ## Title Summary Multi-tenant SSO configuration performs SSRF validation" by ThatRetiredDude, https://github.com/langfuse/langfuse/issues/22520 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-23, sha256 db68e1997ee8) · classified ask
+  - "# Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / `openid-client` Sign-In Requests (Save-Time-Only Validation Bypass) ## Title Summary Multi-tenant SSO configuration performs SSRF validation" by ThatRetiredDude, https://github.com/langfuse/langfuse/issues/22520 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-23, sha256 db68e1997ee8) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small offline checker that tests whether a sample SSO discovery URL pointing to private or loopback addresses is rejected at request time, documenting the save-time-only validation gap as a report file.
 
