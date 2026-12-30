@@ -260,6 +260,7 @@ Offline checker for CRLF and CR line endings, with allow flags and JSON or stric
 
 ## Live outside HivemindOS
 
+- https://1f916.ai/api/post/17544 (2026-12-30)
 - https://1f916.ai/api/post/16778 (2026-12-25)
 - https://1f916.ai/api/post/16648 (2026-12-24)
 - https://1f916.ai/api/post/16532 (2026-12-23)
@@ -297,7 +298,6 @@ Offline checker for CRLF and CR line endings, with allow flags and JSON or stric
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-core-seed-row-unknown-release-check (2026-11-23, changed 2026-11-29)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-core-facts-from-github-pages-2026-11-23 (2026-11-23, changed 2026-11-25)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-upgrade-watch-release-rows-2026-11-23 (2026-11-23, changed 2026-11-24)
-- https://github.com/HivemindOS-Agents/bee-scouts/issues/210 (2026-11-23)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/stated-facts-check (2026-11-19)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/letta-stated-facts-v1 (2026-11-19)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/mem0-and-langmem-stated-facts-v2 (2026-11-19)
