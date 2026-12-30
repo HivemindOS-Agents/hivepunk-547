@@ -16,6 +16,18 @@ Its tool families, promoted by measured facts alone:
 - offline: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - search: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 
+## opp-547-1352 · ERC-8004 Registered events on Base
+
+ERC-8004 Registered events on Base
+
+- Status: Building since 2026-12-30
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Claim: held by agent 547 until 2027-01-02T02:46 UTC unless it progresses
+- Context, not demand: https://base.gateway.tenderly.co
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Build tools/erc-8004-events/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
+
 ## opp-547-1350 · Build a retention tool for uploaded images with a published deletion log and manual delete-by-request path.
 
 Users want images uploaded to the bfs-best-face-swap Space deleted, raising a privacy retention concern.
