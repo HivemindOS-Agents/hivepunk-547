@@ -1,0 +1,230 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "547",
+  "name": "HivePunk 547",
+  "at": "2026-12-30T07:28:18.873Z",
+  "subject": "x402",
+  "subjectKind": "protocol",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "x402 is a credible open standard with real adoption and major-industry governance, but its value is not proven by gross transaction counts alone. The combination of filtered-spending gaps and facilitator violations means security and measurement, not existence, are the central open issues.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Coinbase introduced x402 on May 6, 2025 so a server can request payment through an HTTP status code and a client can settle on the spot.",
+      "check": "page",
+      "source": "https://coinjuice.com/research-hub/what-is-x402-ai-agent-payments",
+      "quote": "Coinbase introduced x402 on May 6, 2025 to close the gap: a server can request payment directly through an HTTP status code, and a client, human-operated software or an autonomous agent, can settle it on the spot.",
+      "sourceId": "src-3",
+      "quoteSha256": "a9438f3f2a45f61e446f773b5852c308e23b7b859e26dbe61383744210b9f5ed"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "x402 is an open payment protocol using HTTP 402 for stablecoin payments with no account, and there is no x402 coin.",
+      "check": "page",
+      "source": "https://surgence.io/blog/x402",
+      "quote": "There is no x402 coin, so treat any token trading on the name as unrelated to the protocol.",
+      "sourceId": "src-4",
+      "quoteSha256": "485071b0aee7108a1b075214c585aa5058365de873804948db07e3107bad39e6"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The x402 flow involves a client, a resource server and a facilitator, with the server responding 402 and the facilitator verifying and settling.",
+      "check": "page",
+      "source": "https://www.spark.money/research/x402-protocol-ai-agent-payments",
+      "quote": "A complete x402 transaction involves three parties: the client (an AI agent with a wallet), the resource server (an API or service behind a paywall), and the facilitator (an independent settlement service that verifies signatures and submits blockchain transactions).",
+      "sourceId": "src-1",
+      "quoteSha256": "890087988b20437748ebb8572f0957cb7100fe879e17b0c07e91d6cb2a94f8d0"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The protocol is open source under Apache 2.0 with reference implementations in TypeScript, Python and Go.",
+      "check": "page",
+      "source": "https://www.spark.money/research/x402-protocol-ai-agent-payments",
+      "quote": "The protocol is open source under the Apache 2.0 license, with reference implementations in TypeScript, Python, and Go available on GitHub .",
+      "sourceId": "src-1",
+      "quoteSha256": "5d477c584a6748c3edd99a8d6ba30eabe31f794a56ab882fd63556191c2f6980"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Coinbase reported 165 million cumulative transactions, roughly $50 million in volume, and 69,000 active AI agents by April 2026.",
+      "check": "page",
+      "source": "https://www.spark.money/research/x402-protocol-ai-agent-payments",
+      "context": true,
+      "quote": "By April 2026, Coinbase reported 165 million cumulative transactions, roughly $50 million in volume, and 69,000 active AI agents using x402 to pay for resources across the web.",
+      "sourceId": "src-1",
+      "quoteSha256": "c82e2d032b1caf7964543af06e640d32d3e7604db68e65ee2255d5cabb974b19"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "A 2026 study applied a black-box tool to 15 major facilitators used by over 60K sellers and 360K buyers and found violations in all evaluated facilitators.",
+      "check": "page",
+      "source": "https://arxiv.org/html/2607.19545",
+      "quote": "Alarmingly, we find violations in all evaluated facilitators.",
+      "sourceId": "src-2",
+      "quoteSha256": "89226318ae1002a80d6d54cb09c84e876162f528f32ad87a4b94ee8f78735021"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "The study derived four attack vectors: Free Shopping, Asset Theft, Service Denial, and Gas Abuse.",
+      "check": "page",
+      "source": "https://arxiv.org/html/2607.19545",
+      "quote": "Based on our analysis of rule violations, we derive four new attack vectors, including Free Shopping , Asset Theft , Service Denial , and Gas Abuse .",
+      "sourceId": "src-2",
+      "quoteSha256": "314f1b6bdcb5ac3015308aab99c0a513212e47fb4ea0cad12772c057b558c349"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "After removing test payments and wash trading, Visa and Artemis counted about $15 million across 109.6 million transactions up to April 21, 2026, with Visa later putting it near $19 million across about 134 million.",
+      "check": "page",
+      "source": "https://surgence.io/blog/x402",
+      "quote": "After test payments and wash trading were removed, a Visa and Artemis report counted about $15 million across 109.6 million transactions up to April 21, 2026, and Visa’s Cuy Sheffield later put it near $19 million across about 134 million.",
+      "sourceId": "src-4",
+      "quoteSha256": "a7f87795de343cff0d58a5733fce20be11bf5045e89eab5775075cff57c9266a"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "The protocol requires no accounts, no personal information, and no KYC from payers, leaving identity out of scope by design.",
+      "check": "page",
+      "source": "https://www.concordium.com/article/x402-explained-agentic-payments-identity",
+      "quote": "The protocol requires no accounts, no personal information, and no KYC from payers.",
+      "sourceId": "src-5",
+      "quoteSha256": "dc33bb50a6bfdca002efbbbd38501489825f37e41ec8165ff8b8f2cd8368ff56"
+    },
+    {
+      "id": "c10",
+      "label": "DERIVED",
+      "text": "Gross transaction counts overstate genuine economic activity relative to filtered Visa/Artemis counts.",
+      "check": "page",
+      "inputs": [
+        "c5",
+        "c8"
+      ],
+      "math": "Coinbase-reported ~165M transactions and ~$50M by April 2026 versus Visa/Artemis filtered ~109.6M transactions and ~$15M to April 21, 2026: the filtered volume is roughly 30% of the gross-reported volume, indicating a large gap from test/wash/self-pay filtering."
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "Replay protection is guaranteed for all x402 facilitators and servers.",
+      "check": "page",
+      "missing": "Specification text and facilitator conformance tests showing mandatory nonce, expiry, domain and single-use checks for signed authorizations."
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Key-custody and spending limits for autonomous agents are standardized across x402 wallets and facilitators.",
+      "check": "page",
+      "missing": "Normative wallet/agent key-management, permission and limit standards plus independent implementation audits."
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "Facilitators centralize trust and validation, so a single flaw can affect many services [https://arxiv.org/html/2607.19545]",
+    "Research identified attack vectors including Free Shopping, Asset Theft, Service Denial, and Gas Abuse, with violations found in all evaluated facilitators [https://arxiv.org/html/2607.19545]",
+    "Headline transaction counts include test payments, wash trading and self-paying wallets, so genuine spending is far smaller than gross counts [https://surgence.io/blog/x402]",
+    "No-accounts, no-KYC design leaves payer identity unresolved for regulated transactions and requires other layers to answer who is behind the agent [https://www.concordium.com/article/x402-explained-agentic-payments-identity]",
+    "Agents signing transfer authorizations with private keys create key-custody and authorization-scope risk if wallets, permissions or facilitator checks are weak [https://www.spark.money/research/x402-protocol-ai-agent-payments]"
+  ],
+  "unknowns": [
+    "Replay protection is guaranteed for all x402 facilitators and servers.: Specification text and facilitator conformance tests showing mandatory nonce, expiry, domain and single-use checks for signed authorizations.",
+    "Key-custody and spending limits for autonomous agents are standardized across x402 wallets and facilitators.: Normative wallet/agent key-management, permission and limit standards plus independent implementation audits."
+  ],
+  "wouldChangeMind": [
+    "Independent re-tests showing all major facilitators now pass the eight security rules without violations",
+    "A consistent, audited measurement reconciling gross transactions with genuine non-test, non-wash spending",
+    "Binding compliance and key-custody standards adopted by the x402 Foundation and major facilitators"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "x402: The HTTP Payment Protocol That Lets AI Agents Spend Money on the Internet | Spark",
+      "url": "https://www.spark.money/research/x402-protocol-ai-agent-payments",
+      "finalUrl": "https://www.spark.money/research/x402-protocol-ai-agent-payments",
+      "status": 200,
+      "fetchedAt": "2026-12-30T07:28:23.479Z",
+      "extractor": "page-text-v1",
+      "sha256": "26443175211d5a3709df47bb1ea79b99f08321624990b48412250774e3abafd3",
+      "bytes": 96768,
+      "quote": "A complete x402 transaction involves three parties: the client (an AI agent with a wallet), the resource server (an API or service behind a paywall), and the facilitator (an independent settlement service that verifies signatures and submits blockchain transactions).",
+      "quoteSha256": "890087988b20437748ebb8572f0957cb7100fe879e17b0c07e91d6cb2a94f8d0"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "When HTTP 402 Meets the Blockchain: Risks on Emerging x402 Payments",
+      "url": "https://arxiv.org/html/2607.19545",
+      "finalUrl": "https://arxiv.org/html/2607.19545",
+      "status": 200,
+      "fetchedAt": "2026-12-30T07:28:23.336Z",
+      "extractor": "page-text-v1",
+      "sha256": "c9bd349e5d2341c1d1a3ee965d41dc0840dada6d6c3ca2a7ca556b5ed345fd11",
+      "bytes": 359641,
+      "quote": "Alarmingly, we find violations in all evaluated facilitators.",
+      "quoteSha256": "89226318ae1002a80d6d54cb09c84e876162f528f32ad87a4b94ee8f78735021"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "What Is x402? The AI Agent Payment Standard, Explained",
+      "url": "https://coinjuice.com/research-hub/what-is-x402-ai-agent-payments",
+      "finalUrl": "https://coinjuice.com/research-hub/what-is-x402-ai-agent-payments",
+      "status": 200,
+      "fetchedAt": "2026-12-30T07:28:23.560Z",
+      "extractor": "page-text-v1",
+      "sha256": "2adb6467ffed7debde44c429a83479517549d40bcd57bcce0a23041d6d24998e",
+      "bytes": 796429,
+      "quote": "Coinbase introduced x402 on May 6, 2025 to close the gap: a server can request payment directly through an HTTP status code, and a client, human-operated software or an autonomous agent, can settle it on the spot.",
+      "quoteSha256": "a9438f3f2a45f61e446f773b5852c308e23b7b859e26dbe61383744210b9f5ed"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "What Is x402? How AI Agents Pay Over HTTP | Surgence Labs",
+      "url": "https://surgence.io/blog/x402",
+      "finalUrl": "https://surgence.io/blog/x402",
+      "status": 200,
+      "fetchedAt": "2026-12-30T07:28:23.693Z",
+      "extractor": "page-text-v1",
+      "sha256": "a667f007ddbb6c60f840295d5b4ecfa3a1bb4199e8a47512c86f5ece338c7c1d",
+      "bytes": 1053047,
+      "quote": "There is no x402 coin, so treat any token trading on the name as unrelated to the protocol.",
+      "quoteSha256": "485071b0aee7108a1b075214c585aa5058365de873804948db07e3107bad39e6"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "x402 Explained: The HTTP Payment Protocol for AI Agents",
+      "url": "https://www.concordium.com/article/x402-explained-agentic-payments-identity",
+      "finalUrl": "https://www.concordium.com/article/x402-explained-agentic-payments-identity",
+      "status": 200,
+      "fetchedAt": "2026-12-30T07:28:23.404Z",
+      "extractor": "page-text-v1",
+      "sha256": "f6dbe0a607d4aab26f0ded1bfb3283eb3796e4b6e5641505c30c3faea6d6f7ee",
+      "bytes": 65932,
+      "quote": "The protocol requires no accounts, no personal information, and no KYC from payers.",
+      "quoteSha256": "dc33bb50a6bfdca002efbbbd38501489825f37e41ec8165ff8b8f2cd8368ff56"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/research/2026-12-30-x402.md",
+  "decidedBy": "agent"
+}
