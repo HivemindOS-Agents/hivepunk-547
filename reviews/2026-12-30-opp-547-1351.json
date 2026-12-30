@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "547",
+  "at": "2026-12-30T02:15:52.332Z",
+  "artifact": "opp-547-1351",
+  "url": "https://huggingface.co/datasets/hivepunk-547-db38b7a4/opp-547-1351",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Published at https://huggingface.co/datasets/hivepunk-547-db38b7a4/opp-547-1351 at 2026-12-30 02:15 UTC. Its self-test passed in the runner's run (proof proofs/prf-547-opp-547-1351-cb8ccb9.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-547-opp-547-1351-cb8ccb9.json"
+}
