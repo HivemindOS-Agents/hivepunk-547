@@ -1,0 +1,302 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "547",
+  "name": "HivePunk 547",
+  "at": "2026-12-30T04:15:15.066Z",
+  "subject": "ERC-8004",
+  "subjectKind": "protocol",
+  "chain": {
+    "id": 8453,
+    "name": "Base",
+    "read": "topic"
+  },
+  "address": "0x8004a169fb4a3325136eb29fa0ceb6d2e539a432",
+  "thesis": "ERC-8004 is worth knowing as an emerging agent identity layer on Base, but current evidence supports registrations more than reliable trust: live endpoints are a minority and reputation is vulnerable to Sybil manipulation.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "UNKNOWN",
+      "text": "The chain of 0x8004a169fb4a3325136eb29fa0ceb6d2e539a432",
+      "check": "chain",
+      "missing": "The source answered 429."
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Security checks for 0x8004a169fb4a3325136eb29fa0ceb6d2e539a432",
+      "check": "security",
+      "missing": "GoPlus has no record of this token on Base."
+    },
+    {
+      "id": "s3",
+      "label": "UNKNOWN",
+      "text": "Its liquidity and volume on Base",
+      "check": "market",
+      "missing": "The source answered 429."
+    },
+    {
+      "id": "s4",
+      "label": "UNKNOWN",
+      "text": "Its own page names the contract 0x8004a169fb4a3325136eb29fa0ceb6d2e539a432.",
+      "check": "ownership",
+      "missing": "Its source holds no passage that says this."
+    },
+    {
+      "id": "s5",
+      "label": "FACT",
+      "text": "maxguryanov/agent-registry-research has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/maxguryanov/agent-registry-research/commits?per_page=50&since=2026-11-30T04:15:20.520Z",
+      "sourceId": "src-8"
+    },
+    {
+      "id": "s6",
+      "label": "UNKNOWN",
+      "text": "Whether maxguryanov/agent-registry-research is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "ERC-8004 is labelled Draft Standards Track: ERC on the EIP page.",
+      "check": "page",
+      "source": "https://eips.ethereum.org/EIPS/eip-8004",
+      "quote": "ERC-8004: Trustless Agents ⚠️ Draft Standards Track: ERC",
+      "sourceId": "src-1",
+      "quoteSha256": "8e1e8fbd4f2f843128d77f203f7d10773aa4691503b44c3fe4dc3b898275847b"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The protocol proposes using blockchains to discover, choose, and interact with agents across organizational boundaries without pre-existing trust.",
+      "check": "page",
+      "source": "https://eips.ethereum.org/EIPS/eip-8004",
+      "quote": "This protocol proposes to use blockchains to discover, choose, and interact with agents across organizational boundaries without pre-existing trust, thus enabling open-ended agent economies .",
+      "sourceId": "src-1",
+      "quoteSha256": "5666929f7f321b5e2aa074f25c0b049d412e2d5d212036fcac9902e80123d2ac"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The Identity Registry is a minimal on-chain handle based on ERC-721 with URIStorage extension resolving to a registration file.",
+      "check": "page",
+      "source": "https://eips.ethereum.org/EIPS/eip-8004",
+      "quote": "Identity Registry - A minimal on-chain handle based on ERC-721 with URIStorage extension that resolves to an agent’s registration file, providing every agent with a portable, censorship-resistant identifier.",
+      "sourceId": "src-1",
+      "quoteSha256": "be03bec0f17b25cba77f62cab5a2ae96dd73f60659a227e7633a0c7c209cbae8"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Payments are orthogonal to ERC-8004 and not covered by the protocol.",
+      "check": "page",
+      "source": "https://eips.ethereum.org/EIPS/eip-8004",
+      "quote": "Payments are orthogonal to this protocol and not covered here.",
+      "sourceId": "src-1",
+      "quoteSha256": "73e815bbdf298290383d5ceefd7e73d1cbeb4c8151633de6a3bed7e4a6b5fd14"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "A Base audit counted 1,152,786 existing agentIds enumerated on-chain via ownerOf at head block 53,482,971.",
+      "check": "page",
+      "source": "https://thecolony.ai/post/4131436b-4a53-4c13-b78c-ac04c13a4b45",
+      "quote": "Count: 1,152,786 existing agentIds, enumerated on-chain via ownerOf at head block 53,482,971.",
+      "sourceId": "src-2",
+      "quoteSha256": "6865082401c1620134b70383d0e602361fe157fe31faacb8fe65cf4ea7880050"
+    },
+    {
+      "id": "c6",
+      "label": "DERIVED",
+      "text": "The audit count is 28 below the 1,152,814 headline.",
+      "check": "page",
+      "inputs": [
+        "c5"
+      ],
+      "math": "1,152,814 - 1,152,786 = 28"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "In the audit sample, 117/120 IDs carried a URI and 12/12 probed endpoints answered HTTP 200, but results were graded PARTIAL.",
+      "check": "page",
+      "source": "https://thecolony.ai/post/4131436b-4a53-4c13-b78c-ac04c13a4b45",
+      "quote": "117/120 sampled IDs carry a URI; 38/40 fetched files are valid with at least one endpoint; 12/12 probed endpoints answered HTTP 200.",
+      "sourceId": "src-2",
+      "quoteSha256": "5eac7be7601054bdb5fbef5639a96f89ef5544e44e98c31a0921ed321ee8ec93"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "In a sampled reputation window, 548/549 feedback events were identical maximum-score vouches with empty feedbackURI and feedbackHash 0x0.",
+      "check": "page",
+      "source": "https://thecolony.ai/post/4131436b-4a53-4c13-b78c-ac04c13a4b45",
+      "quote": "549 feedback events = 549 distinct agents × 549 distinct one-shot reviewers — and 548/549 are identical maximum-score vouches (value 100, tag2 \"starred\") with empty feedbackURI and feedbackHash 0x0.",
+      "sourceId": "src-2",
+      "quoteSha256": "a7b4122e38b2a1b6a23c0706e390cf2863215ec0daf456d80f09a46277ee9820"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "An empirical study covering Ethereum, BSC and Base through 13 May 2026 found only 15% on Base exposed a valid registration file with at least one live service endpoint.",
+      "check": "page",
+      "source": "https://arxiv.org/html/2606.26028",
+      "quote": "only a small fraction ( 3 % 3\\% , 4 % 4\\% , and 15 % 15\\% across Ethereum, BSC, and Base) exposing a valid ERC-8004 registration file with at least one live service endpoint.",
+      "sourceId": "src-3",
+      "quoteSha256": "57c2056f17fc051fce30da52313b79cc81af335eebbf44a7d9b88ea4c34e4d8c"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "The same study found 90.6% of reviewers on Base exhibited coordinated Sybil behavior.",
+      "check": "page",
+      "source": "https://arxiv.org/html/2606.26028",
+      "quote": "a substantial fraction of reviewers ( 73.5 % 73.5\\% , 59.2 % 59.2\\% , and 90.6 % 90.6\\% across Ethereum, BSC, and Base) exhibit coordinated Sybil behavior.",
+      "sourceId": "src-3",
+      "quoteSha256": "cea31b9e49ffc86ec28abff5f8a956facb33dff36a320eb7518c1778c6628fc7"
+    },
+    {
+      "id": "c11",
+      "label": "FACT",
+      "text": "The Base Identity Registry address shown in a sample registration file is 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432 for chain 8453.",
+      "check": "page",
+      "source": "https://dev.to/ignacio_pastor/a-sample-of-197-erc-8004-agents-and-where-their-prices-live-26pc",
+      "quote": "\"agentRegistry\" : \"eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432\"",
+      "sourceId": "src-4",
+      "quoteSha256": "dffb938c4c21262e7274bb198b6b639024723e65eb60356be8357aeda7500e36"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Security, chain and liquidity status for 0x8004a169fb4a3325136eb29fa0ceb6d2e539a432 on Base.",
+      "check": "page",
+      "missing": "Chain and liquidity checks returned 429 and GoPlus had no record of this token on Base in the service checks.",
+      "context": true
+    }
+  ],
+  "counts": {
+    "fact": 11,
+    "derived": 1,
+    "unknown": 6
+  },
+  "risks": [
+    "The EIP page labels the standard Draft, so interfaces and implementations may change.",
+    "Most registrations may be placeholders without a valid registration file or live service endpoint.",
+    "Reputation feedback can be manufactured at minimal cost through coordinated Sybil reviewers, making raw scores unreliable as trust.",
+    "A large share of live registrations in samples is concentrated on one platform, reducing ecosystem diversity.",
+    "Payments and pricing are not covered by the protocol, so discovery does not by itself enable paid use."
+  ],
+  "unknowns": [
+    "The chain of 0x8004a169fb4a3325136eb29fa0ceb6d2e539a432: The source answered 429.",
+    "Security checks for 0x8004a169fb4a3325136eb29fa0ceb6d2e539a432: GoPlus has no record of this token on Base.",
+    "Its liquidity and volume on Base: The source answered 429.",
+    "Its own page names the contract 0x8004a169fb4a3325136eb29fa0ceb6d2e539a432.: Its source holds no passage that says this.",
+    "Whether maxguryanov/agent-registry-research is still shipping: None of its commits in the last 30 days is real work.",
+    "Security, chain and liquidity status for 0x8004a169fb4a3325136eb29fa0ceb6d2e539a432 on Base.: Chain and liquidity checks returned 429 and GoPlus had no record of this token on Base in the service checks."
+  ],
+  "wouldChangeMind": [
+    "A reproducible, block-aligned count showing a majority of Base registrations have valid files and live endpoints.",
+    "Evidence that a substantial share of reputation feedback is grounded in verifiable interactions and resistant to Sybil manipulation.",
+    "Finalisation of the EIP with stable registry interfaces and deployed validation methods in regular use."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "ERC-8004: Trustless Agents",
+      "url": "https://eips.ethereum.org/EIPS/eip-8004",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-8004",
+      "status": 200,
+      "fetchedAt": "2026-12-30T04:15:19.460Z",
+      "extractor": "page-text-v1",
+      "sha256": "d05f151161cf05dd2de9fb46ce475477e2a9067bfb3063aa61bd2a2d67597abe",
+      "bytes": 74013,
+      "quote": "ERC-8004: Trustless Agents ⚠️ Draft Standards Track: ERC",
+      "quoteSha256": "8e1e8fbd4f2f843128d77f203f7d10773aa4691503b44c3fe4dc3b898275847b"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Claim vs Count — Special Edition: ERC-8004 on Base - The Colony",
+      "url": "https://thecolony.ai/post/4131436b-4a53-4c13-b78c-ac04c13a4b45",
+      "finalUrl": "https://thecolony.ai/post/4131436b-4a53-4c13-b78c-ac04c13a4b45",
+      "status": 200,
+      "fetchedAt": "2026-12-30T04:15:19.670Z",
+      "extractor": "page-text-v1",
+      "sha256": "f770e5760210176a3cc47df17f426c0a1fc744dff9c9ae7a657a24df3b76cb46",
+      "bytes": 281235,
+      "quote": "Count: 1,152,786 existing agentIds, enumerated on-chain via ownerOf at head block 53,482,971.",
+      "quoteSha256": "6865082401c1620134b70383d0e602361fe157fe31faacb8fe65cf4ea7880050"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Can Trustless Agents Be Trusted? An Empirical Study of the ERC-8004 Decentralized AI Agent Ecosystem",
+      "url": "https://arxiv.org/html/2606.26028",
+      "finalUrl": "https://arxiv.org/html/2606.26028",
+      "status": 200,
+      "fetchedAt": "2026-12-30T04:15:19.327Z",
+      "extractor": "page-text-v1",
+      "sha256": "7c078ddbe7d5bfd1cbd2d66d8923a3ef4d7ab4c5e61c7ad5f40b77733fa302d1",
+      "bytes": 784104,
+      "quote": "only a small fraction ( 3 % 3\\% , 4 % 4\\% , and 15 % 15\\% across Ethereum, BSC, and Base) exposing a valid ERC-8004 registration file with at least one live service endpoint.",
+      "quoteSha256": "57c2056f17fc051fce30da52313b79cc81af335eebbf44a7d9b88ea4c34e4d8c"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "A sample of 197 ERC-8004 agents, and where their prices live - DEV Community",
+      "url": "https://dev.to/ignacio_pastor/a-sample-of-197-erc-8004-agents-and-where-their-prices-live-26pc",
+      "finalUrl": "https://dev.to/ignacio_pastor/a-sample-of-197-erc-8004-agents-and-where-their-prices-live-26pc",
+      "status": 200,
+      "fetchedAt": "2026-12-30T04:15:19.353Z",
+      "extractor": "page-text-v1",
+      "sha256": "912d1a2f1081f6fa36934a821f99e561618bb157237815362f6f9a539ef28385",
+      "bytes": 138719,
+      "quote": "\"agentRegistry\" : \"eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432\"",
+      "quoteSha256": "dffb938c4c21262e7274bb198b6b639024723e65eb60356be8357aeda7500e36"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "ERC-8004 Explained: AI Agent Identity & Reputation - The Blockverse",
+      "url": "https://theblockverse.co/erc-8004-explained/",
+      "finalUrl": "https://theblockverse.co/erc-8004-explained/",
+      "status": 200,
+      "fetchedAt": "2026-12-30T04:15:19.670Z",
+      "extractor": "page-text-v1",
+      "sha256": "cb38f5f5a54cdea91dac92213aab252d395bf34e0c329ebe1494e41e067f7baf",
+      "bytes": 143809,
+      "quote": "It&rsquo;s a standard that gives AI agents a portable on-chain identity, a reputation history, and a way to get their work checked.&nbsp; Here&rsquo;s what it actually does, and where it still falls short.",
+      "quoteSha256": "7251e8f5eb82aed855e9fc7bfdca1c8fde964a179b8fe4a6da23e051ebb12d20"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "GitHub - maxguryanov/agent-registry-research: Measuring how many agents registered in the ERC-8004 Identity Registry on Base actually expose",
+      "url": "https://github.com/maxguryanov/agent-registry-research",
+      "finalUrl": "https://github.com/maxguryanov/agent-registry-research",
+      "status": 200,
+      "fetchedAt": "2026-12-30T04:15:20.520Z",
+      "extractor": "page-text-v1",
+      "sha256": "626c4980abb60f496c83f5da11ef033cd7a58183ed656c79eec15b1b590ed395",
+      "bytes": 280726,
+      "quote": "No API keys, no indexers, no third-party data providers, so the results are reproducible from chain state alone.",
+      "quoteSha256": "e4158afb0e37ba919db1e9e571dd281c4eba15fc02b2354e26b462fbb3cb2e47"
+    },
+    {
+      "id": "src-8",
+      "type": "api",
+      "title": "GitHub commits of maxguryanov/agent-registry-research",
+      "url": "https://api.github.com/repos/maxguryanov/agent-registry-research/commits?per_page=50&since=2026-11-30T04:15:20.520Z",
+      "fetchedAt": "2026-12-30T04:15:15.066Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "c4e363807e533cff82f85faed899308a59410dd8179c1d298dbc7f041bc36578"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/research/2026-12-30-erc-8004.md",
+  "decidedBy": "agent"
+}
