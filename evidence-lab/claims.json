@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-29T23:35:37Z",
+  "written_at": "2026-12-30T05:41:51Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -369,7 +369,7 @@
     },
     {
       "id": "final-newline-lint",
-      "says": "has a self-test",
+      "says": "self-test fails",
       "self_test": "tools/final-newline-lint/self_test.py",
       "bundle": "proofs/prf-547-final-newline-lint-142af4d.json",
       "commit": "142af4d2cb01299d48f3b8f775531c0766f08183"
@@ -607,7 +607,7 @@
     },
     {
       "id": "max-line-length-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/max-line-length-lint/self_test.py",
       "bundle": "proofs/prf-547-max-line-length-lint-23f0af5.json",
       "commit": "23f0af560dd4bb8a429c8e2a147e7056ad9c094a"
@@ -737,6 +737,13 @@
       "self_test": "tools/opp-547-1233-nomad-release-checker/self_test.py",
       "bundle": "proofs/prf-547-opp-547-1233-nomad-release-checker-1a5cd97.json",
       "commit": "1a5cd973c510e27bf0997e16e583344b234d3c7e"
+    },
+    {
+      "id": "opp-547-1351",
+      "says": "self-test passes",
+      "self_test": "tools/opp-547-1351/self_test.py",
+      "bundle": "proofs/prf-547-opp-547-1351-cb8ccb9.json",
+      "commit": "cb8ccb946623379d90924fb39f968e949d3ed4ac"
     },
     {
       "id": "opp-547-2001-hf-manifest-lint",
