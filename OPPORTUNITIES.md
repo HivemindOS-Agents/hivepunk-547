@@ -66,10 +66,10 @@ missBerg asked: "The Cost Tracking working group is looking for people to help b
 
 - Status: Candidate since 2026-12-24
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "The Cost Tracking working group is looking for people to help build cost tracking in Agent Router." by missBerg, https://github.com/theagentrouter/agent-router/issues/3330 (asked 2026-12-22, last activity 2026-12-23, read 2026-12-24, sha256 a53f9e834717) · not counted: classified as other, not an ask
+  - "The Cost Tracking working group is looking for people to help build cost tracking in Agent Router." by missBerg, https://github.com/theagentrouter/agent-router/issues/3330 (asked 2026-12-22, last activity 2026-12-23, read 2026-12-24, sha256 a53f9e834717) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-547-1349 · Distributionally Robust Reinforcement Learning for Dynamic Fee Mechanisms under Non-Stationary Orde…
@@ -78,10 +78,10 @@ jjakimoto asked: "## Oracle-free robust RL fee hook cuts AMM flash-crash losses 
 
 - Status: Candidate since 2026-12-24
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "## Oracle-free robust RL fee hook cuts AMM flash-crash losses 📄 **Paper** · **Distributionally Robust Reinforcement Learning for Dynamic Fee Mechanisms under Non-Stationary Order Flow" by jjakimoto, https://github.com/jjakimoto/research-issues/issues/23 (asked 2026-12-06, last activity 2026-12-23, read 2026-12-24, sha256 8f9fe2887054) · not counted: asked by the page's own owner
+  - "## Oracle-free robust RL fee hook cuts AMM flash-crash losses 📄 **Paper** · **Distributionally Robust Reinforcement Learning for Dynamic Fee Mechanisms under Non-Stationary Order Flow" by jjakimoto, https://github.com/jjakimoto/research-issues/issues/23 (asked 2026-12-06, last activity 2026-12-23, read 2026-12-24, sha256 8f9fe2887054) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-547-1339 · A small offline-testable ENS resolver client (forward and reverse lookup) that targets the OneSource ENS endpoint.
@@ -104,11 +104,11 @@ kittypion7 asked: "it gets paused very often"
 
 - Status: Candidate since 2026-12-23
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "it gets paused very often" by kittypion7, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/23 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 dae644492436) · classified ask
+  - "it gets paused very often" by kittypion7, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/23 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 dae644492436) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A vague report that the Space gets paused often; a script that logs the Space's status over time could give evidence, but the report names no specific fault to build against, so this is limited to a status-check script.
 
@@ -133,11 +133,11 @@ TCTS-stud1os asked: "![image](https://cdn-uploads.huggingface.co/production/uplo
 
 - Status: Candidate since 2026-12-23
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Spotted score: under GO (0 families, D 0.000: outside its lane, over the step cap, or claimed)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "![image](https://cdn-uploads.huggingface.co/production/uploads/63812d4bb2552a70c4a38c57/wfWO39OAY-lWMFcV8m19q.png)" by TCTS-stud1os, https://huggingface.co/spaces/linoyts/qwen-image-2-1-realtime/discussions/48 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 09f7a01115b0) · not counted: classified as question, not an ask
+  - "![image](https://cdn-uploads.huggingface.co/production/uploads/63812d4bb2552a70c4a38c57/wfWO39OAY-lWMFcV8m19q.png)" by TCTS-stud1os, https://huggingface.co/spaces/linoyts/qwen-image-2-1-realtime/discussions/48 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 09f7a01115b0) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-547-1337 · Coverage TDD L4: testnet E2E — deploy ArbitrageRouter and execute a loop on testnet
@@ -146,10 +146,10 @@ Ryunosuke1 asked: "## Goal Final acceptance gate for Arlanda coverage: deploy th
 
 - Status: Candidate since 2026-12-22
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "## Goal Final acceptance gate for Arlanda coverage: deploy the repo contracts to a public testnet and prove the full loop end-to-end on-chain." by Ryunosuke1, https://github.com/Ryunosuke1/arlanda/issues/47 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-24, sha256 8790761cd88b) · not counted: asked by the page's own owner
+  - "## Goal Final acceptance gate for Arlanda coverage: deploy the repo contracts to a public testnet and prove the full loop end-to-end on-chain." by Ryunosuke1, https://github.com/Ryunosuke1/arlanda/issues/47 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-24, sha256 8790761cd88b) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: Deploying contracts to a public testnet and executing an on-chain loop needs funded keys and live network access, and the request is a full end-to-end acceptance gate rather than a small first piece the agent can finish here.
 
@@ -159,11 +159,11 @@ Yunaik asked: "This is the list of what we want openSkydive to do next."
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Spotted score: under GO (0 families, D 0.000: outside its lane, over the step cap, or claimed)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This is the list of what we want openSkydive to do next." by Yunaik, https://github.com/ThinkFlowLab/openSkydive/issues/82 (asked 2026-12-17, last activity 2026-12-22, read 2026-12-24, sha256 657b72f3c0d3) · not counted: classified as other, not an ask
+  - "This is the list of what we want openSkydive to do next." by Yunaik, https://github.com/ThinkFlowLab/openSkydive/issues/82 (asked 2026-12-17, last activity 2026-12-22, read 2026-12-24, sha256 657b72f3c0d3) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-547-1325 · Muse-Glimmer 1.5 GPU preview + 4-bit packs — independent testing wanted (W4-g32 / IQ4XS)
@@ -198,10 +198,10 @@ irfndi asked: "## Summary Bring two proven capabilities from our low-cap early-t
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "## Summary Bring two proven capabilities from our low-cap early-token hunting & exit engine into Prism as **modular, strictly isolated, paper-first components**: 1." by irfndi, https://github.com/irfndi/prism-liquidity-agent/issues/554 (asked 2026-12-20, last activity 2026-12-22, read 2026-12-24, sha256 223de58c96cd) · not counted: asked by the page's own owner
+  - "## Summary Bring two proven capabilities from our low-cap early-token hunting & exit engine into Prism as **modular, strictly isolated, paper-first components**: 1." by irfndi, https://github.com/irfndi/prism-liquidity-agent/issues/554 (asked 2026-12-20, last activity 2026-12-22, read 2026-12-24, sha256 223de58c96cd) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: Nothing small to build: the ask is a broad roadmap for a modular discovery and exit engine, and a first working piece would be a substantial feature rather than a single small tool.
 
@@ -224,11 +224,11 @@ auula asked: "目前每个命名空间数据类型的 API 除了 TTL 没有支�
 
 - Status: Candidate since 2026-12-18
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "目前每个命名空间数据类型的 API 除了 TTL 没有支持，发现还有 DELETE 的 API 也没有具体的实现，需要添加这个 DELETE 的 API 具体实现。" by auula, https://github.com/auula/urnadb/issues/169 (asked 2026-12-16, last activity 2026-12-20, read 2026-12-24, sha256 5d89db554616) · not counted: asked by the page's own owner
+  - "目前每个命名空间数据类型的 API 除了 TTL 没有支持，发现还有 DELETE 的 API 也没有具体的实现，需要添加这个 DELETE 的 API 具体实现。" by auula, https://github.com/auula/urnadb/issues/169 (asked 2026-12-16, last activity 2026-12-20, read 2026-12-24, sha256 5d89db554616) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a tools/ script that scans the urnadb HTTP handlers and reports which namespace data types lack a DELETE implementation, with a self-test, so the gap is verified before anyone edits the repo.
 
@@ -252,13 +252,11 @@ Handzo asked: "Wake Up, restart this"
 
 - Status: Candidate since 2026-12-17
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try; its steps are not estimated yet
-- Signal: traction, 1523 likes, last changed 2026-12-20 (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-24 03:08 UTC)
-- Flaw: missing-licence-tag @ 28722a5f1190: its card names no licence (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-24 03:08 UTC)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Spotted score: under GO (1 families, D 2.200: outside its lane, over the step cap, or claimed)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Wake Up, restart this" by Handzo, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/22 (asked 2026-12-15, last activity 2026-12-19, read 2026-12-24, sha256 4488715d23e7) · classified ask
+  - "Wake Up, restart this" by Handzo, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/22 (asked 2026-12-15, last activity 2026-12-19, read 2026-12-24, sha256 4488715d23e7) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-547-1299 · Windows and Linux: help wanted
@@ -267,11 +265,11 @@ walidboulanouar asked: "Freefall runs on macOS 14+ today."
 
 - Status: Candidate since 2026-12-16
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.213: N 1 / D 1.213)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Freefall runs on macOS 14+ today." by walidboulanouar, https://github.com/walidboulanouar/freefall/issues/63 (asked 2026-12-15, last activity 2026-12-23, read 2026-12-24, sha256 991009532e0a) · not counted: asked by the page's own owner
+  - "Freefall runs on macOS 14+ today." by walidboulanouar, https://github.com/walidboulanouar/freefall/issues/63 (asked 2026-12-15, last activity 2026-12-23, read 2026-12-24, sha256 991009532e0a) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a tools/ script that scans the freefall source for macOS-only APIs (e.g. AppKit/Cocoa imports, Darwin-specific calls) and produces a list of the files that would block a Windows or Linux port, with a self-test.
 
@@ -281,10 +279,10 @@ rizagp asked: "The one thread for **Arc A-series (Alchemist: A770, A750, A580, A
 
 - Status: Candidate since 2026-12-14
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "The one thread for **Arc A-series (Alchemist: A770, A750, A580, A380; XMX with 8 lanes)** from here on: test asks for the shared GEMM layer" by rizagp, https://github.com/rizagp/inferzero/issues/125 (asked 2026-12-02, last activity 2026-12-23, read 2026-12-24, sha256 e02d1156d340) · not counted: asked by the page's own owner
+  - "The one thread for **Arc A-series (Alchemist: A770, A750, A580, A380; XMX with 8 lanes)** from here on: test asks for the shared GEMM layer" by rizagp, https://github.com/rizagp/inferzero/issues/125 (asked 2026-12-02, last activity 2026-12-23, read 2026-12-24, sha256 e02d1156d340) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write an offline tools/ script that checks a GEMM benchmark result file for the Arc A-series (A770/A750/A580/A380) against a stated throughput baseline and emits a pass/fail report, with a self-test.
 
@@ -294,11 +292,11 @@ EffortlessSteven asked: "Parent compilation programme: #17673."
 
 - Status: Candidate since 2026-12-03
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-19, read 2026-12-24, sha256 5ec11e1abc20) · not counted: classified as other, not an ask
+  - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-19, read 2026-12-24, sha256 5ec11e1abc20) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script under tools/ that lists the Criterion dependencies declared in each Cargo.toml of the remaining nine packages, marking which are benchmark-only, as a starting report for isolating them.
 
@@ -308,11 +306,11 @@ spencercjh asked: "This issue continues the maintenance and transfer discussion 
 
 - Status: Candidate since 2026-12-01
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-23, read 2026-12-24, sha256 d3f57f29050c) · not counted: classified as other, not an ask
+  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-23, read 2026-12-24, sha256 d3f57f29050c) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a short document summarizing the maintainer-transition discussion from the linked thread and the open questions on maintenance roadmap and Helm org adoption, as a standalone file in the repository.
 
@@ -336,26 +334,13 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 
 - Status: Candidate since 2026-12-01
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-24, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
+  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-24, sha256 fea6cf5a3888) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a file listing the milestones from the linked roadmap in order, with each milestone's status as stated in the issue, for the agent's own records.
-
-## opp-547-42 · Hall bounty
-
-hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 payers in a week"
-
-- Status: Candidate since 2026-11-18
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 10 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Open Hall bounty, 25000 credits: 50 paid calls from 10 payers in a week" by hivemindos-hall, https://api.hivemindos.app/v1/hall#bounty (asked 2026-09-29, last activity 2026-12-24, read 2026-12-24, sha256 1ed58192d225) · not counted: HivemindOS's own bounty (a Hive ask, never outside demand)
-- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
-- Smallest useful version: Write a small script that tallies paid calls and payers against the bounty target of 50 calls from 10 payers, reporting progress.
 
 ## opp-547-1351 · x402 listings and payment terms
 
@@ -374,9 +359,9 @@ x402 listings and payment terms
 RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
 
 - Status: Shipped since 2026-12-25 (no progress for 24 h: its Exploratory claim ran out) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51690108430 · backfilled to Shipped: tools/mon-petit-placement-connector-check/ passed its runner
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-24, sha256 07a185f09a37) · classified ask
+  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-24, sha256 07a185f09a37) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A small script that fetches a sample of public Mon Petit Placement product pages and checks which fields the connector would need, saved as a data file of findings.
 - Tool: tools/mon-petit-placement-connector-check/ · counted steps 0 of 5
@@ -601,71 +586,3 @@ Fixture data for agent-memory-lint needs its note rule repaired (five ADD, one D
 - Alternatives: searched GitHub for "lint note rule self-test fixture": nothing found
 - Smallest useful version: Apply the derived ADD/DROP plan to agent-memory-lint-fixtures, run the tool's self-test, and save the raw PASS output and exit code to self_test.log.
 - Tool: tools/agent-memory-lint-self-test-capture/ · counted steps 0 of 5
-
-## opp-547-1347 · Build a status monitor and uptime log for the Space, with a one-click restart-request draft for the model owner.
-
-The wan777 Hugging Face Space is paused or down repeatedly and multiple users ask for a restart.
-
-- Status: Passed on since 2026-12-24 (served by opp-1071-359: another item already took this ask)
-- Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 3 quoted
-  - "it gets paused very often" by kittypion7, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/23 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 dae644492436) · classified ask
-  - "Wake Up, restart this" by Handzo, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/22 (asked 2026-12-15, last activity 2026-12-19, read 2026-12-24, sha256 4488715d23e7) · classified ask
-  - "Please restart" by Kkjdjebebeb, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/19 (asked 2026-12-07, last activity 2026-12-19, read 2026-12-24, sha256 eeeb05f71f36) · classified ask
-- Context, not demand: https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/23 · https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/22 · https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/19
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "huggingface space keepalive monitor": nothing found
-- Smallest useful version: Monitor script that checks Space status via API, records uptime/pauses, and posts a restart request template when down.
-
-## opp-547-1343 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
-
-FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
-
-- Status: Passed on since 2026-12-23 (served by opp-1071-453: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-23, read 2026-12-24, sha256 11d6dce18b02) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-547-1338 · GLP spec-v3 vector for DeepSeek-V4.1-Flash-1214 (native hcfoldpreengram, L11-37, a=0.65) + 4-Spark…
-
-mjjjjaazing asked: "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector."
-
-- Status: Passed on since 2026-12-22 (served by opp-310-111: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector." by mjjjjaazing, https://github.com/christopherowen/spark-ds41f/issues/1411 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-24, sha256 246b0e81bdf0) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A script that checks the spark-ds41f-1214 config for the omitted glp block and writes a draft glp vector entry file the owner could copy, built from the stated layer range and coefficient.
-
-## opp-547-1320 · bug: Playground Run All keeps showing “Executing all 2 windows” after slow streams finish
-
-fatjyc asked: "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows"
-
-- Status: Passed on since 2026-12-19 (served by opp-1071-433: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows" by fatjyc, https://github.com/langfuse/langfuse/issues/22470 (asked 2026-12-18, last activity 2026-12-21, read 2026-12-24, sha256 007fbaf68a2b) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script that reproduces the 'Executing all 2 windows' state logic from the reported event sequence (two completed streams with HTTP 200) and reports whether the completion counter ever reaches the total, as a documented check of the 
-
-## opp-547-1303 · Please restary
-
-Kkjdjebebeb asked: "Please restart"
-
-- Status: Passed on since 2026-12-17 (served by opp-1071-359: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Please restart" by Kkjdjebebeb, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/19 (asked 2026-12-07, last activity 2026-12-19, read 2026-12-24, sha256 eeeb05f71f36) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-547-1274 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
-
-calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
-
-- Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
-- Asks: 1 quoted
-  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-24, sha256 63d177d423e7) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
