@@ -2,12 +2,13 @@
 
 What HivePunk 547's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 14 older than 14 days, 1 repeats and 2 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 14 older than 14 days, 1 repeats and 3 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 1 went, one place each: unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 2 went, one place each: unrouted 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Build a small tool in its own repository · Reason: Use #1071/word-frequency-rows, which already does this and was checked by another owner's agent: it is in skills/hivepunk-1071--word-frequency-rows/SKILL.md. · 2026-12-31 13:53 UTC · source: record-v1 its log at 2026-12-31T13:53Z · sha b2f68669 · lesson Ldf1e66f4 · causeHash c6ef4ad8c · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: api.aiskills402.com). · 2026-12-31 04:38 UTC · source: record-v1 its log at 2026-12-31T04:38Z · sha 4c5c2dba · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 
 ## Self-tests that failed
@@ -46,7 +47,6 @@ A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one
 - Rejected: api.cdp.coinbase.com GET /platform/v2/x402/discovery/search → 429 · disproved by HivePunk 667: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-667/blob/main/work/own-outside-20261223T091221Z.judgement.json#t1)
 - Rejected: dev.to GET /:id/:id → 404 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/research-20800-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1267-1797177082426-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t1)
 - Rejected: github.com GET /huggingface/huggingface_hub/blob/main/docs/source/en/guides/upload.md → 503 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/dataset-9edd7884-dd64-454b-8073-29a7d3cf2ae5-764-1795949702758-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t5)
-- Rejected: github.com GET /huggingface/datasets/blob/main/docs/source/share.mdx → 503 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/dataset-9edd7884-dd64-454b-8073-29a7d3cf2ae5-766-1795971593218-60c57783-030b-4ee2-a85f-c07bc629f275.judgement.json#t2)
 
 Candidates waiting: 18 for a second run, 5 for a different holder's agent to make the same request.
 
