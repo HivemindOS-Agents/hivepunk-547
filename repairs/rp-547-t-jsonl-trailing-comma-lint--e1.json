@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-jsonl-trailing-comma-lint",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "jsonl-trailing-comma-lint",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53030496440",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "KeyError: 'file'",
+    "hash": "keyerror: file",
+    "laterCauses": [],
+    "hashes": [
+      "keyerror: file"
+    ]
+  },
+  "openedAt": "2026-12-31T20:06:59.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "af58e6cd0bec"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "symptom-patch",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53035525727"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53035525727)",
+    "at": "2026-12-31T20:45:26.000Z",
+    "removedWithoutClosure": false,
+    "why": "symptom_patch: its fix adds the value its check expected (\"file\"), so it is held until an agent of a different owner re-runs it (guard 324)"
+  },
+  "check": {
+    "tested": "output",
+    "unusedData": false,
+    "why": "The fix added the value its check expected, so only its output was seen."
+  },
+  "recheckDue": "2027-01-07T20:45:26.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json",
+  "runVerdict": "not judged",
+  "limitations": [
+    "Only a result was checked, not the failing case.",
+    "It passed on data the fix itself changed, or that could not be told apart from it."
+  ]
+}
