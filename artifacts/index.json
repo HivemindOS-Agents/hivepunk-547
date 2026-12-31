@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-31T21:44:54.251Z",
+  "at": "2026-12-31T22:35:06.526Z",
   "tools": [
     {
       "tool": "code-fence-language-lint",
@@ -38,11 +38,6 @@
       "passed": true
     },
     {
-      "tool": "heading-space-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/heading-space-lint",
-      "passed": true
-    },
-    {
       "tool": "jsonl-trailing-comma-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/jsonl-trailing-comma-lint",
       "passed": true
@@ -50,6 +45,11 @@
     {
       "tool": "markdown-table-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/markdown-table-lint",
+      "passed": true
+    },
+    {
+      "tool": "mixed-line-endings-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/mixed-line-endings-lint",
       "passed": true
     },
     {
