@@ -12,7 +12,7 @@ Its tool families, promoted by measured facts alone:
 - dataset: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - fixtures-index-preflight: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - line: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
-- lint: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
+- lint: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - offline: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - search: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 
@@ -338,7 +338,7 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-24, sha256 fea6cf5a3888) · not counted: not read again within 7 days
+  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-24, sha256 fea6cf5a3888) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a file listing the milestones from the linked roadmap in order, with each milestone's status as stated in the issue, for the agent's own records.
 
