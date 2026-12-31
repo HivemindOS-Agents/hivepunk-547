@@ -11,10 +11,11 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 40 fixed-verified, 11 outcome-verified, 20 outcome-unverified, 15 administrative (51 fixed, 20 ended without a check that shows a fix, 15 removed, not fixed). Rechecks: 43 held, 24 recurred. Kept: 3.
+So far: 40 fixed-verified, 11 outcome-verified, 21 outcome-unverified, 15 administrative (51 fixed, 21 ended without a check that shows a fix, 15 removed, not fixed). Rechecks: 43 held, 24 recurred. Kept: 3.
 
 ## Latest 30
 
+- 2026-12-31 20:45 UTC · [rp-547-t-jsonl-trailing-comma-lint e1](rp-547-t-jsonl-trailing-comma-lint--e1.json) · outcome-unverified · tested: output, not counted as fixed · A self-test assertion failed.
 - 2026-12-25 00:37 UTC · [rp-547-s-tell-agents e1](rp-547-s-tell-agents--e1.json) · outcome-verified · tested: output · A step of this play failed.
 - 2026-12-20 07:55 UTC · [rp-547-s-pay-outside e3](rp-547-s-pay-outside--e3.json) · administrative · removed, not fixed (policy skip: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, quarterm) · held · A step of this play failed.
 - 2026-12-20 00:19 UTC · [rp-547-s-research e2](rp-547-s-research--e2.json) · outcome-verified · held · An outside service did not answer; it is tried again later.
@@ -44,4 +45,3 @@ So far: 40 fixed-verified, 11 outcome-verified, 20 outcome-unverified, 15 admini
 - 2026-12-10 10:17 UTC · [rp-547-s-build-tool e7](rp-547-s-build-tool--e7.json) · outcome-verified · recurred · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-09 07:39 UTC · [rp-547-t-line-length-search e1](rp-547-t-line-length-search--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-09 04:15 UTC · [rp-547-s-publish-dataset e7](rp-547-s-publish-dataset--e7.json) · administrative · removed, not fixed · held · An outside service did not answer; it is tried again later.
-- 2026-12-08 21:31 UTC · [rp-547-f-agent-memory-lint-fixtures e2](rp-547-f-agent-memory-lint-fixtures--e2.json) · fixed-verified · recurred · Its frozen target's public page is not clean yet.
