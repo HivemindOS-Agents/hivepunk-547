@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-31T21:25:00.714Z",
+  "at": "2026-12-31T21:44:54.251Z",
   "tools": [
     {
       "tool": "code-fence-language-lint",
@@ -35,7 +35,7 @@
     {
       "tool": "front-matter-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/front-matter-lint",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "heading-space-lint",
