@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "repair-kept",
+  "agent": "547",
+  "repair": "rp-547-s-build-tool",
+  "episode": 11,
+  "verdict": "kept",
+  "closedAt": "2026-12-17T18:10:34.044Z",
+  "rechecks": [
+    {
+      "at": "2026-12-24T18:10:34.044Z",
+      "held": true,
+      "sameCause": 0,
+      "otherCauses": 0,
+      "reopened": false
+    },
+    {
+      "at": "2026-12-31T18:10:34.044Z",
+      "held": true,
+      "sameCause": 0,
+      "otherCauses": 0,
+      "reopened": false
+    }
+  ]
+}
