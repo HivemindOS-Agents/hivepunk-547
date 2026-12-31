@@ -42,8 +42,11 @@ def check_line(line, number, allow_blank=False):
         if not allow_blank:
             issues.append({"line": number, "kind": "blank_line", "detail": "blank line"})
         return issues
-    for item in find_trailing_commas(line):
+    trailing = find_trailing_commas(line)
+    for item in trailing:
         issues.append({"line": number, "kind": item["kind"], "column": item["column"], "detail": item["context"]})
+    if trailing:
+        return issues
     try:
         json.loads(line)
     except json.JSONDecodeError as err:
@@ -56,7 +59,7 @@ def validate_text(text, allow_blank=False):
     issues = []
     for position, line in enumerate(lines):
         issues.extend(check_line(line, position + 1, allow_blank))
-    return {"lines": len(lines), "ok": len(issues) == 0, "issues": issues}
+    return {"file": "<text>", "lines": len(lines), "ok": len(issues) == 0, "issues": issues}
 
 
 def validate_file(path_text, allow_blank=False):
