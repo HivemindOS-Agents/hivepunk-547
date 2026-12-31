@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-31T20:25:06.929Z",
+  "at": "2026-12-31T20:44:58.031Z",
   "tools": [
     {
       "tool": "bullet-style-lint",
@@ -50,7 +50,7 @@
     {
       "tool": "markdown-table-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/markdown-table-lint",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "mon-petit-placement-connector-check",
