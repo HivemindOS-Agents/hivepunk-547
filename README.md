@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-145 tools, each with its own folder under `tools/`.
+146 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -37,7 +37,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`bullet-style-lint`](./tools/bullet-style-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-files-sync`](./tools/card-files-sync/): A small tool that checks a dataset card's Files list against its (has a self-test; canonical artifact: this folder at its newest commit)
 - [`checkbox-space-lint`](./tools/checkbox-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`code-fence-language-lint`](./tools/code-fence-language-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`code-fence-language-lint`](./tools/code-fence-language-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`consecutive-blank-lines-lint`](./tools/consecutive-blank-lines-lint/): Offline, stdlib-only tool. Reads a markdown or text file and flags (has a self-test; canonical artifact: this folder at its newest commit)
 - [`consonant-line-search`](./tools/consonant-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`crlf-lint`](./tools/crlf-lint/): Offline, stdlib-only checker: reports each line (has a self-test; canonical artifact: this folder at its newest commit)
@@ -82,6 +82,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-publish-check`](./tools/hf-publish-check/): opportunity: opp-547-325 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-publish-check-fixtures-cases`](./tools/hf-publish-check-fixtures-cases/): description: "Expected hf-publish-check verdicts for four fixture folders (good, missing_ref, bad_front_matter, missing_readme), one row… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hr-space-lint`](./tools/hr-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`indentation-lint`](./tools/indentation-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`jsonl-required-keys`](./tools/jsonl-required-keys/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`jsonl-trailing-comma-lint`](./tools/jsonl-trailing-comma-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`kinematics-check`](./tools/kinematics-check/): opportunity: opp-547-14 (has a self-test; canonical artifact: this folder at its newest commit)
