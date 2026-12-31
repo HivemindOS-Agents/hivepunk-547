@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-31T20:44:58.031Z",
+  "at": "2026-12-31T21:05:00.669Z",
   "tools": [
     {
       "tool": "bullet-style-lint",
@@ -45,7 +45,7 @@
     {
       "tool": "jsonl-trailing-comma-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/jsonl-trailing-comma-lint",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "markdown-table-lint",
