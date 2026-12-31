@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-143 tools, each with its own folder under `tools/`.
+144 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -34,7 +34,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`blank-run-lint`](./tools/blank-run-lint/): opportunity: opp-547-1323 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`blockquote-space-lint`](./tools/blockquote-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bom-lint`](./tools/bom-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`bullet-style-lint`](./tools/bullet-style-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`bullet-style-lint`](./tools/bullet-style-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-files-sync`](./tools/card-files-sync/): A small tool that checks a dataset card's Files list against its (has a self-test; canonical artifact: this folder at its newest commit)
 - [`checkbox-space-lint`](./tools/checkbox-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`code-fence-language-lint`](./tools/code-fence-language-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -71,6 +71,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`fixtures-index-v4-dataset-package`](./tools/fixtures-index-v4-dataset-package/): license: mit (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixtures-index-v4-files-inventory`](./tools/fixtures-index-v4-files-inventory/): A small dataset inventory: one data.csv row per actual file in the (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixtures-index-v4-publish-check`](./tools/fixtures-index-v4-publish-check/): A pre-publish check for the fixtures-index-v4 dataset package: it validates (has a self-test; canonical artifact: this folder at its newest commit)
+- [`front-matter-lint`](./tools/front-matter-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`gfx950-mi355x-publish-note`](./tools/gfx950-mi355x-publish-note/): opportunity: none (support tool for opp-547-38-gfx950-mi355x-summary) (has a self-test; canonical artifact: this folder at its newest commit)
 - [`gfx950-step-headings-check`](./tools/gfx950-step-headings-check/): Offline checker validating SUMMARY.md Step 1-3 headings against data/summary.json: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`heading-level-skip-lint`](./tools/heading-level-skip-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
