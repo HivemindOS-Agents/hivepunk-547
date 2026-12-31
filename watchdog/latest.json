@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2026-12-30T00:10:04.724Z",
+  "at": "2026-12-31T00:00:41.407Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,9 +50,31 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 19 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 20 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-14T00:12:17.388Z"
+    },
+    {
+      "id": "wd-547-D2-repair:blank-run-lint",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "blank-run-lint",
+      "detail": "Its health reads ok while its repair of blank-run-lint is ESCALATED and nothing closed it.",
+      "evidence": [],
+      "firstSeen": "2026-12-31T00:00:41.407Z"
+    },
+    {
+      "id": "wd-547-D2-failed:final-newline-lint",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "tools/final-newline-lint",
+      "detail": "Its health reads ok while final-newline-lint's latest run failed (2026-12-29T16:10:48.000Z).",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52560445004"
+      ],
+      "firstSeen": "2026-12-31T00:00:41.407Z"
     },
     {
       "id": "wd-547-D18-artifacts",
@@ -79,35 +101,27 @@
       "firstSeen": "2026-12-30T00:10:04.724Z"
     },
     {
-      "id": "wd-547-D23-owner",
-      "check": "D23",
-      "name": "owner_handoff",
-      "severity": "repair",
-      "subject": "its steps",
-      "detail": "7 steps in the last 48 hours handed the rest of the work to the owner, 7 with no host play in the hour after. The newest: \"Left for the owner: place the real deliverables\".",
-      "evidence": [
-        "step 2026-12-28T11:24Z",
-        "step 2026-12-28T11:23Z",
-        "step 2026-12-28T11:11Z",
-        "step 2026-12-28T11:07Z"
-      ],
-      "firstSeen": "2026-11-17T14:35:31.642Z"
-    },
-    {
       "id": "wd-547-D19-stale",
       "check": "D19",
       "name": "scout_stale",
       "severity": "report",
       "subject": "OPPORTUNITIES.md",
-      "detail": "It was last scouted 2026-12-24T03:08:00.000Z, 5 days ago, past the 72-hour scout cadence.",
+      "detail": "It was last scouted 2026-12-24T03:08:00.000Z, 6 days ago, past the 72-hour scout cadence.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/OPPORTUNITIES.md"
       ],
       "firstSeen": "2026-12-28T00:11:52.021Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "5 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-547-D23-owner",
+      "check": "D23",
+      "subject": "its steps",
+      "firstSeen": "2026-11-17T14:35:31.642Z"
+    }
+  ],
+  "said": "6 found",
   "requests": 24,
-  "elapsedMs": 3650
+  "elapsedMs": 4726
 }
