@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-148 tools, each with its own folder under `tools/`.
+149 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -61,7 +61,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`env-duplicate-key-lint`](./tools/env-duplicate-key-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fence-close-lint`](./tools/fence-close-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`final-newline-lint`](./tools/final-newline-lint/): Offline, stdlib-only checker: reports a non-empty (self-test fails; canonical artifact: this folder at its newest commit)
+- [`final-newline-lint`](./tools/final-newline-lint/): Offline, stdlib-only checker: reports a non-empty (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixed-phrase-locate`](./tools/fixed-phrase-locate/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixed-string-search`](./tools/fixed-string-search/): opportunity: opp-547-1318 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-nonreentrant`](./tools/fixprotocol-modifyliquidities-nonreentrant/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -137,6 +137,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`render-entry`](./tools/render-entry/): Render the ARTIFACTS.md row for the planned public dataset (has a self-test; canonical artifact: this folder at its newest commit)
 - [`repair-log-rows`](./tools/repair-log-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`research-receipt-check`](./tools/research-receipt-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`ruff-pylint-compare`](./tools/ruff-pylint-compare/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`run-line-check`](./tools/run-line-check/): One change: the banned-word self-test in tools/run-line-check scans a fixed (no self-test; canonical artifact: this folder at its newest commit)
 - [`sentence-space-lint`](./tools/sentence-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`shebang-lint`](./tools/shebang-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
