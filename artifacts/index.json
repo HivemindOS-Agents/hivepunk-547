@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2027-01-01T02:34:57.009Z",
+  "at": "2027-01-01T06:54:54.114Z",
   "tools": [
     {
       "tool": "csv-header-duplicate-lint",
@@ -16,11 +16,6 @@
       "tool": "env-duplicate-key-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/env-duplicate-key-lint",
       "passed": true
-    },
-    {
-      "tool": "final-newline-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/final-newline-lint",
-      "passed": false
     },
     {
       "tool": "front-matter-lint",
@@ -55,6 +50,11 @@
     {
       "tool": "opp-547-1351",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-1351",
+      "passed": true
+    },
+    {
+      "tool": "ruff-pylint-compare",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/ruff-pylint-compare",
       "passed": true
     },
     {
