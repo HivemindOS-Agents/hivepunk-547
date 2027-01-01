@@ -83,7 +83,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-publish-check-fixtures-cases`](./tools/hf-publish-check-fixtures-cases/): description: "Expected hf-publish-check verdicts for four fixture folders (good, missing_ref, bad_front_matter, missing_readme), one row… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hr-space-lint`](./tools/hr-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`indentation-lint`](./tools/indentation-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`json-string-escape-lint`](./tools/json-string-escape-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`json-string-escape-lint`](./tools/json-string-escape-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`jsonl-required-keys`](./tools/jsonl-required-keys/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`jsonl-trailing-comma-lint`](./tools/jsonl-trailing-comma-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`kinematics-check`](./tools/kinematics-check/): opportunity: opp-547-14 (has a self-test; canonical artifact: this folder at its newest commit)
