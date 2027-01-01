@@ -60,7 +60,7 @@ A tool in its repository whose self-test passed on 2026-12-31; the run is in its
 
 A tool in its repository whose self-test passed on 2026-12-30; the run is in its SELFTEST_OUTPUT.md.
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/opp-547-1351
+- Outside HivemindOS: https://huggingface.co/datasets/hivepunk-547-db38b7a4/opp-547-1351
 - Shipped: 2026-12-30
 
 ### empty-line-run-lint
