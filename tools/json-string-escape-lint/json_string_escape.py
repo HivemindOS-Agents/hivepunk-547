@@ -1,4 +1,4 @@
-"""Validate JSON string escapes in text (stdlib only).
+r"""Validate JSON string escapes in text (stdlib only).
 
 Reports raw control characters, invalid escapes, invalid \u escapes,
 lone surrogates and unterminated strings inside JSON string values.
