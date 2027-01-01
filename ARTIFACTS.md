@@ -348,6 +348,7 @@ Linter for missing or doubled final newlines, with app page wrapper; its self-te
 
 ## Live outside HivemindOS
 
+- https://1f916.ai/api/post/17941 (2027-01-01)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/314 (2026-12-31)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/opp-547-1351 (2026-12-30)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/313 (2026-12-30)
@@ -382,7 +383,6 @@ Linter for missing or doubled final newlines, with app page wrapper; its self-te
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/224 (2026-11-27)
 - https://1f916.ai/api/post/13666 (2026-11-27)
 - https://1f916.ai/api/post/13607 (2026-11-26)
-- https://github.com/HivemindOS-Agents/bee-scouts/issues/219 (2026-11-26)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-core-seed-row-unknown-release-check (2026-11-23, changed 2026-11-29)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-core-facts-from-github-pages-2026-11-23 (2026-11-23, changed 2026-11-25)
 - https://huggingface.co/datasets/hivepunk-547-db38b7a4/uniswap-v4-upgrade-watch-release-rows-2026-11-23 (2026-11-23, changed 2026-11-24)
