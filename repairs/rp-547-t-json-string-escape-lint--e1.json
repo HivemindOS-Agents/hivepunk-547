@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-json-string-escape-lint",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "json-string-escape-lint",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53070330157",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 110-111: truncated \\uXXXX escape",
+    "hash": "syntaxerror: unicode error unicodeescape codec cant decode bytes in position #-# truncated \\uxxxx escape",
+    "laterCauses": [],
+    "hashes": [
+      "syntaxerror: unicode error unicodeescape codec cant decode bytes in position #-# truncated \\uxxxx escape"
+    ]
+  },
+  "openedAt": "2027-01-01T01:38:09.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "012e0218a92b"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53074376761"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53074376761)",
+    "at": "2027-01-01T02:14:30.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "cause",
+    "unusedData": true,
+    "why": "The original failing check, as it stood before the fix, passed on the new code."
+  },
+  "recheckDue": "2027-01-08T02:14:30.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json",
+  "runVerdict": "pass",
+  "limitations": []
+}
