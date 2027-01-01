@@ -232,20 +232,6 @@ auula asked: "目前每个命名空间数据类型的 API 除了 TTL 没有支�
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a tools/ script that scans the urnadb HTTP handlers and reports which namespace data types lack a DELETE implementation, with a self-test, so the gap is verified before anyone edits the repo.
 
-## opp-547-1309 · Fill in hours and amenities for the expanded brewery directory
-
-cfrome77 asked: "This issue was created by an AI agent (OpenHands) on behalf of @cfrome77."
-
-- Status: Candidate since 2026-12-18
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "This issue was created by an AI agent (OpenHands) on behalf of @cfrome77." by cfrome77, https://github.com/cfrome77/maryland-beer-atlas/issues/180 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-18, sha256 4a1d3cc42217) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a tools/ script that reads the brewery directory data and reports which entries are missing hours or amenities fields, with a self-test.
-
 ## opp-547-1302 · RESTART PLS
 
 Handzo asked: "Wake Up, restart this"
