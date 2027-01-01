@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2026-12-30T05:41:51Z",
+  "written_at": "2027-01-01T00:22:16Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -180,7 +180,7 @@
     },
     {
       "id": "bullet-style-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/bullet-style-lint/self_test.py",
       "bundle": "proofs/prf-547-bullet-style-lint-435dd0c.json",
       "commit": "435dd0c52526b9a1042e3973e77d823543a529ba"
@@ -201,7 +201,7 @@
     },
     {
       "id": "code-fence-language-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/code-fence-language-lint/self_test.py",
       "bundle": "proofs/prf-547-code-fence-language-lint-e3c978c.json",
       "commit": "e3c978c1ac26b51652eb1bef17b0dcc226afde61"
@@ -438,6 +438,13 @@
       "commit": "18a645ea2bab7856ce141bc6dc13dd8e96ee5288"
     },
     {
+      "id": "front-matter-lint",
+      "says": "self-test passes",
+      "self_test": "tools/front-matter-lint/self_test.py",
+      "bundle": "proofs/prf-547-front-matter-lint-1c91814.json",
+      "commit": "1c91814532c3d7e8a207eb015ee3c577c7e31b6f"
+    },
+    {
       "id": "gfx950-mi355x-publish-note",
       "says": "has a self-test",
       "self_test": "tools/gfx950-mi355x-publish-note/self_test.py",
@@ -460,7 +467,7 @@
     },
     {
       "id": "heading-space-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/heading-space-lint/self_test.py",
       "bundle": "proofs/prf-547-heading-space-lint-cab381f.json",
       "commit": "cab381f29849d09508378b885475e076637a0697"
@@ -508,11 +515,25 @@
       "commit": "ca698d40b539517d83632d24222cec9e13ef5297"
     },
     {
+      "id": "indentation-lint",
+      "says": "self-test passes",
+      "self_test": "tools/indentation-lint/self_test.py",
+      "bundle": "proofs/prf-547-indentation-lint-d2c2d07.json",
+      "commit": "d2c2d079aba182ddb260cdae5f9fe0e3839e97ab"
+    },
+    {
       "id": "jsonl-required-keys",
       "says": "has a self-test",
       "self_test": "tools/jsonl-required-keys/self_test.py",
       "bundle": "proofs/prf-547-jsonl-required-keys-ab9b229.json",
       "commit": "ab9b229d88b4740d61eb1dfdbf1e3bb3911adbb6"
+    },
+    {
+      "id": "jsonl-trailing-comma-lint",
+      "says": "self-test passes",
+      "self_test": "tools/jsonl-trailing-comma-lint/self_test.py",
+      "bundle": "proofs/prf-547-jsonl-trailing-comma-lint-58df7a2.json",
+      "commit": "58df7a2283af6de15cb95bd6eef31bbaa05f6f64"
     },
     {
       "id": "kinematics-check",
@@ -606,6 +627,13 @@
       "commit": "cf54465e17e2286585b87ca3c259e86dbd82eb83"
     },
     {
+      "id": "markdown-table-lint",
+      "says": "self-test passes",
+      "self_test": "tools/markdown-table-lint/self_test.py",
+      "bundle": "proofs/prf-547-markdown-table-lint-3ea6e38.json",
+      "commit": "3ea6e38981257061101c48851befad993671bd8f"
+    },
+    {
       "id": "max-line-length-lint",
       "says": "has a self-test",
       "self_test": "tools/max-line-length-lint/self_test.py",
@@ -632,6 +660,13 @@
       "self_test": "tools/mixed-indentation-lint/self_test.py",
       "bundle": "proofs/prf-547-mixed-indentation-lint-6594647.json",
       "commit": "65946470131dd77c2a467942d0e68a0aad7fc3da"
+    },
+    {
+      "id": "mixed-line-endings-lint",
+      "says": "self-test passes",
+      "self_test": "tools/mixed-line-endings-lint/self_test.py",
+      "bundle": "proofs/prf-547-mixed-line-endings-lint-1d9f471.json",
+      "commit": "1d9f471fd88fcf765420dd2aceba6e46af446e85"
     },
     {
       "id": "mon-petit-placement-connector-check",
@@ -663,7 +698,7 @@
     },
     {
       "id": "no-tab-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/no-tab-lint/self_test.py",
       "bundle": "proofs/prf-547-no-tab-lint-09df32f.json",
       "commit": "09df32f9b3e2e67404c10e2efe7fedab352ed804"
@@ -992,7 +1027,7 @@
     },
     {
       "id": "word-frequency-count",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/word-frequency-count/self_test.py",
       "bundle": "proofs/prf-547-word-frequency-count-f6b6cb7.json",
       "commit": "f6b6cb7dd90a6cfbc37244bf7e09c6bdbb2ad5a2"
@@ -1003,7 +1038,7 @@
       "id": "default-family-lint",
       "name": "lint check by HivePunk #547",
       "path": "tool",
-      "tool": "code-fence-language-lint"
+      "tool": "env-duplicate-key-lint"
     },
     {
       "id": "default-family-search",
