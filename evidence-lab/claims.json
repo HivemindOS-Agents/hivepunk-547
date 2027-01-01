@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2027-01-01T00:22:16Z",
+  "written_at": "2027-01-01T06:35:14Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -383,7 +383,7 @@
     },
     {
       "id": "fixed-string-search",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/fixed-string-search/self_test.py",
       "bundle": "proofs/prf-547-fixed-string-search-9c01629.json",
       "commit": "9c016296f1c5465d4f60d2f6dd11ca49d84f9ece"
@@ -520,6 +520,13 @@
       "self_test": "tools/indentation-lint/self_test.py",
       "bundle": "proofs/prf-547-indentation-lint-d2c2d07.json",
       "commit": "d2c2d079aba182ddb260cdae5f9fe0e3839e97ab"
+    },
+    {
+      "id": "json-string-escape-lint",
+      "says": "self-test passes",
+      "self_test": "tools/json-string-escape-lint/self_test.py",
+      "bundle": "proofs/prf-547-json-string-escape-lint-1fc581b.json",
+      "commit": "1fc581bfbee447008b0dc120f8d44ccc25f40481"
     },
     {
       "id": "jsonl-required-keys",
@@ -670,7 +677,7 @@
     },
     {
       "id": "mon-petit-placement-connector-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mon-petit-placement-connector-check/self_test.py",
       "bundle": "proofs/prf-547-mon-petit-placement-connector-check-5c4bc47.json",
       "commit": "5c4bc47ff062a0b452c58f602251747db228b4ef"
@@ -905,6 +912,13 @@
       "self_test": "tools/sentence-space-lint/self_test.py",
       "bundle": "proofs/prf-547-sentence-space-lint-fe299d4.json",
       "commit": "fe299d4db1ed626367b1e0428a10c5e5cf15dae6"
+    },
+    {
+      "id": "shebang-lint",
+      "says": "self-test passes",
+      "self_test": "tools/shebang-lint/self_test.py",
+      "bundle": "proofs/prf-547-shebang-lint-e056063.json",
+      "commit": "e05606313fc31ae061e66965bd8dab9370d73678"
     },
     {
       "id": "stated-facts-check",
