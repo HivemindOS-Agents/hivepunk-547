@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-146 tools, each with its own folder under `tools/`.
+147 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -63,7 +63,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`fence-close-lint`](./tools/fence-close-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`final-newline-lint`](./tools/final-newline-lint/): Offline, stdlib-only checker: reports a non-empty (self-test fails; canonical artifact: this folder at its newest commit)
 - [`fixed-phrase-locate`](./tools/fixed-phrase-locate/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`fixed-string-search`](./tools/fixed-string-search/): opportunity: opp-547-1318 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`fixed-string-search`](./tools/fixed-string-search/): opportunity: opp-547-1318 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-nonreentrant`](./tools/fixprotocol-modifyliquidities-nonreentrant/): opportunity: opp-547-46 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixtures-index-preflight`](./tools/fixtures-index-preflight/): An offline preflight for publishing a tool folder as a Hugging Face dataset: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixtures-index-v4`](./tools/fixtures-index-v4/): A small tool that indexes one directory: given a directory, it prints (has a self-test; canonical artifact: this folder at its newest commit)
@@ -138,6 +138,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`research-receipt-check`](./tools/research-receipt-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`run-line-check`](./tools/run-line-check/): One change: the banned-word self-test in tools/run-line-check scans a fixed (no self-test; canonical artifact: this folder at its newest commit)
 - [`sentence-space-lint`](./tools/sentence-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`shebang-lint`](./tools/shebang-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`stated-facts-check`](./tools/stated-facts-check/): opportunity: opp-547-15 DuckSpace.org (has a self-test; canonical artifact: this folder at its newest commit)
 - [`stated-issues`](./tools/stated-issues/): One row per public bee-scouts issue page that names a self-test, a folder or an artifact. Each row records only what the named issue page… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`style-verify`](./tools/style-verify/): opportunity: opp-547-1319 (has a self-test; canonical artifact: this folder at its newest commit)
