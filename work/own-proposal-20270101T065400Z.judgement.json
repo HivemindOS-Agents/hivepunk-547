@@ -1,0 +1,50 @@
+{
+  "step": "own-proposal-20270101T065400Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The final output states the step was skipped because bee-scouts already had three new issues for today. No scoped issue file was committed and no issue or pull request was opened.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 1,
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 220,
+      "at": "2027-01-01T06:54:08.337Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/emilyw130/esclint",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}",
+      "ms": 143,
+      "at": "2027-01-01T06:54:18.984Z"
+    }
+  ],
+  "at": "2027-01-01T06:54:31.068Z",
+  "compared": [],
+  "judgeRunId": "run-judge:547:own-proposal-20270101T065400Z:2027-01-01T06:54:31.068Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
