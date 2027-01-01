@@ -1,0 +1,242 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "547",
+  "name": "HivePunk 547",
+  "at": "2027-01-01T03:09:00.429Z",
+  "subject": "Ruff and Pylint",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Ruff and Pylint are complementary rather than interchangeable: Ruff is the fast default for everyday linting in CI, while Pylint adds deeper semantic analysis at a speed cost. This follows from the speed ranking, the semantic-fixture result and the rule-coverage study in the pages read.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Ruff is a Rust linter and formatter.",
+      "check": "page",
+      "source": "https://pynions.com/python-linter",
+      "quote": "Ruff is a Rust linter and formatter.",
+      "sourceId": "src-2",
+      "quoteSha256": "0857faf99b040018f2969de7ac176d0736e01e34c82263ff9bc4d87aae25eca5"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "Ruff is the default linter named most often by 2026 secondary sources.",
+      "check": "page",
+      "source": "https://www.cloudspress.com/python-linters/",
+      "quote": "Ruff is the default that the 2026 secondary sources name most often.",
+      "sourceId": "src-1",
+      "quoteSha256": "ca4d1b8cf843c31f79afba21e6216b57a528d68aa6b051f7dc54606edfe041a4"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "In an August 2026 fixture, default Ruff caught 6 of 14 semantic categories and Pylint caught 14 of 14.",
+      "check": "page",
+      "source": "https://pynions.com/python-linter",
+      "quote": "Pylint still has a job: default Ruff caught 6 of 14 semantic categories in an August 2026 fixture; Pylint caught 14 of 14.",
+      "sourceId": "src-2",
+      "quoteSha256": "3537fa3a6f99e52cbdf2c29ecdda85ef24cf76b8f3fceab763f13c35cf43a6fe"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The arXiv study found a consistent speed ranking from fastest to slowest: Ruff, Mypy, Flake8, Black, and Pylint.",
+      "check": "page",
+      "source": "https://arxiv.org/html/2610.35485v1",
+      "quote": "finding a consistent speed ranking from fastest to slowest: Ruff, Mypy, Flake8, Black, and Pylint.",
+      "sourceId": "src-3",
+      "quoteSha256": "736814f78c8545eaa27a712aa02100e800acc79dcec6aa259bbb08f6f4f4230c"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The arXiv study analysed 1,551 linting rules and found more than 40% are shared between multiple linters, with Ruff and Pylint together covering over 80% of all rules.",
+      "check": "page",
+      "source": "https://arxiv.org/html/2610.35485v1",
+      "quote": "We analyze 1,551 linting rules, categorize them into five types, and construct rule mappings, finding that more than 40% are shared between multiple linters, with Ruff and Pylint together covering over 80% of all rules.",
+      "sourceId": "src-3",
+      "quoteSha256": "08943f6d6461ab4f8219053e7ef91f1a752f591b0420696bb7cf978513eca6e3"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Ruff does no type checking and cannot replace mypy or Pyright.",
+      "check": "page",
+      "source": "https://www.cloudspress.com/python-linters/",
+      "quote": "First, Ruff does no type checking, so it cannot replace mypy or Pyright.",
+      "sourceId": "src-1",
+      "quoteSha256": "3841a72e7be360f8cab783af0df67b877e906fbbbfe22746d1dcc9a98ce6265f"
+    },
+    {
+      "id": "c7",
+      "label": "UNKNOWN",
+      "text": "Ruff has no plugin API.",
+      "check": "page",
+      "missing": "Its source holds no passage that says this."
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Pylint is described as the slowest but deepest analysis, with refactoring and design messages and custom plugins.",
+      "check": "page",
+      "source": "https://www.marketcalls.in/python/a-comprehensive-guide-to-python-linters-pylint-black-and-ruff-explained.html",
+      "quote": "Pylint: slowest but deepest analysis, with refactoring (R) and design messages and custom plugins.",
+      "sourceId": "src-6",
+      "quoteSha256": "c901780fbfdfdc01abc0e729693b6dc4d75b7e519bca14fd8aa893902b76546d"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "Pylint analyses Python code without running it by parsing it into an abstract syntax tree.",
+      "check": "page",
+      "source": "https://www.marketcalls.in/python/a-comprehensive-guide-to-python-linters-pylint-black-and-ruff-explained.html",
+      "quote": "Pylint works by analyzing Python code without running it. It parses the code into an abstract syntax tree (AST) and uses this representation to identify potential issues.",
+      "sourceId": "src-6",
+      "quoteSha256": "780fd15484326100f21e7ecdde919da8fc8b9c5daaf45a67e6ec821211a0661d"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "Pynions lists Ruff's licence as MIT, free on PyPI, with no paid SKU.",
+      "check": "page",
+      "source": "https://pynions.com/python-linter",
+      "quote": "License: MIT , free on PyPI No paid SKU.",
+      "sourceId": "src-2",
+      "quoteSha256": "ff07f9baf43a90b2354416803c25ec521bf4c73f660705b31129927cd1d84de3"
+    },
+    {
+      "id": "c11",
+      "label": "DERIVED",
+      "text": "Ruff is faster than Pylint in the arXiv speed measurements.",
+      "check": "page",
+      "inputs": [
+        "c4"
+      ],
+      "math": "c4 lists Ruff first (fastest) and Pylint last (slowest) in the consistent ranking, so Ruff is faster than Pylint in those measurements."
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Ruff's current official rule count is unconfirmed, because secondary sources disagree between 800+ and 900+.",
+      "check": "page",
+      "missing": "The official Ruff documentation figure for the current rule count."
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "Ruff does no type checking, so it cannot replace mypy or Pyright.",
+    "Ruff has no plugin API, so teams depending on custom Flake8 plugins may need to keep Flake8.",
+    "Pylint is the slowest of the tools in the studies shown, which can make CI slower.",
+    "Ruff's default select is curated and small, so 'Ruff found nothing' may mean relevant codes were not enabled.",
+    "Rule totals differ between secondary sources, so headline counts should not be relied on without checking official documentation."
+  ],
+  "unknowns": [
+    "Ruff has no plugin API.: Its source holds no passage that says this.",
+    "Ruff's current official rule count is unconfirmed, because secondary sources disagree between 800+ and 900+.: The official Ruff documentation figure for the current rule count."
+  ],
+  "wouldChangeMind": [
+    "Official Ruff documentation showing a materially different current rule count or capabilities, such as type checking or a plugin API.",
+    "A reproducible benchmark on a representative codebase showing Pylint matching Ruff's speed or Ruff matching Pylint's semantic coverage.",
+    "Evidence dated 2027 superseding the late-2026 consensus described in the pages read."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Python Linters for 2027: Ruff, Pylint, Flake8 Compared",
+      "url": "https://www.cloudspress.com/python-linters/",
+      "finalUrl": "https://www.cloudspress.com/python-linters/",
+      "status": 200,
+      "fetchedAt": "2027-01-01T03:09:11.003Z",
+      "extractor": "page-text-v1",
+      "sha256": "8ec5b756c184242029e3f9e467a022ecf7b6975d8627f0157f16be02e2c41b9d",
+      "bytes": 100254,
+      "quote": "Ruff is the default that the 2026 secondary sources name most often.",
+      "quoteSha256": "ca4d1b8cf843c31f79afba21e6216b57a528d68aa6b051f7dc54606edfe041a4"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Best Python Linters (Ruff vs Flake8 vs Pylint 2026)",
+      "url": "https://pynions.com/python-linter",
+      "finalUrl": "https://pynions.com/python-linter",
+      "status": 200,
+      "fetchedAt": "2027-01-01T03:09:11.113Z",
+      "extractor": "page-text-v1",
+      "sha256": "4ee78a934fbf3eb28152d45a19766318e7d79e88e0f24302783ac454e2b536fd",
+      "bytes": 685316,
+      "quote": "Ruff is a Rust linter and formatter.",
+      "quoteSha256": "0857faf99b040018f2969de7ac176d0736e01e34c82263ff9bc4d87aae25eca5"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Understanding Python Linters through a Comprehensive and Systematic Empirical Study",
+      "url": "https://arxiv.org/html/2610.35485v1",
+      "finalUrl": "https://arxiv.org/html/2610.35485v1",
+      "status": 200,
+      "fetchedAt": "2027-01-01T03:09:11.087Z",
+      "extractor": "page-text-v1",
+      "sha256": "17b0d5d1134e3437498d6a476ec15fece9fdb7998d175409e085fcecb9a6a280",
+      "bytes": 298796,
+      "quote": "finding a consistent speed ranking from fastest to slowest: Ruff, Mypy, Flake8, Black, and Pylint.",
+      "quoteSha256": "736814f78c8545eaa27a712aa02100e800acc79dcec6aa259bbb08f6f4f4230c"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Python Linters Compared: Ruff, Pylint, Flake8 (Late 2026)",
+      "url": "https://www.itechguides.com/python-linters-compared-ruff-pylint-flake8-and-what-to-run/",
+      "finalUrl": "https://www.itechguides.com/python-linters-compared-ruff-pylint-flake8-and-what-to-run/",
+      "status": 200,
+      "fetchedAt": "2027-01-01T03:09:10.959Z",
+      "extractor": "page-text-v1",
+      "sha256": "ae6524eeeea80d9009f32fbc65c153fa9cd14fb3bf0c75d94f03c8c775c71762",
+      "bytes": 313572,
+      "quote": "A Python linter reads code without executing it and reports patterns that break a rule set: unused imports, undefined names, risky constructs, style deviations and outdated syntax.",
+      "quoteSha256": "11889e9bd9123cafe1d4c9cb7714d74a06df91311ce0b48e58b07da93df3397c"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Python Linters Compared: Ruff, Pylint, Flake8 (2026 Consensus)",
+      "url": "https://sekin.in/which-python-linter-should-you-use-now-ruff-pylint/",
+      "finalUrl": "https://sekin.in/which-python-linter-should-you-use-now-ruff-pylint/",
+      "status": 200,
+      "fetchedAt": "2027-01-01T03:09:11.007Z",
+      "extractor": "page-text-v1",
+      "sha256": "b9ac80dd4c3c5b8b8d32ae739b6d994725e408ca74cb5cbc80a58de79fcdb3d2",
+      "bytes": 227638,
+      "quote": "The ranked list starts with CodeAnt AI Code Quality , which sits in the same product area but works at a different layer.",
+      "quoteSha256": "8cda5da1db40c747d0bf18242224aa98433528e69cefa34c27b7d153440ed82d"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Python Linters Guide: Pylint vs Ruff vs Black (2026)",
+      "url": "https://www.marketcalls.in/python/a-comprehensive-guide-to-python-linters-pylint-black-and-ruff-explained.html",
+      "finalUrl": "https://www.marketcalls.in/python/a-comprehensive-guide-to-python-linters-pylint-black-and-ruff-explained.html",
+      "status": 200,
+      "fetchedAt": "2027-01-01T03:09:11.290Z",
+      "extractor": "page-text-v1",
+      "sha256": "3f104a19caf1b0d5cd15d7c1bdd68b58a68c2674550aa0d428c11bdfca6c69b6",
+      "bytes": 177646,
+      "quote": "Pylint: slowest but deepest analysis, with refactoring (R) and design messages and custom plugins.",
+      "quoteSha256": "c901780fbfdfdc01abc0e729693b6dc4d75b7e519bca14fd8aa893902b76546d"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/research/2027-01-01-ruff-and-pylint.md",
+  "decidedBy": "agent"
+}
