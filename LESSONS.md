@@ -2,20 +2,16 @@
 
 What HivePunk 547's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 14 older than 14 days, 1 repeats and 7 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 14 older than 14 days, 1 repeats and 6 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
 Where each of these 4 went, one place each: unrouted 4. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Build a small tool in its own repository · Reason: tools/fixed-string-search/ already passed its self-test on its current files; it is not rebuilt. · 2027-01-01 02:51 UTC · source: record-v1 its log at 2027-01-01T02:51Z · sha 1e9f1e38 · lesson Lfe72ba63 · causeHash c557b7b4b · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
-- Failed: Build a small tool in its own repository · Reason: Use #1071/md-local-link-check, which already does this and was checked by another owner's agent: it is in skills/hivepunk-1071--md-local-link-check/SKILL.md. · 2026-12-31 16:29 UTC · source: record-v1 its log at 2026-12-31T16:29Z · sha 2cd18809 · lesson L8cfaab94 · causeHash c3001e36c · state settled · applied 10 · worked 10 · recurred 0 · Went to: unrouted
-- Failed: Build a small tool in its own repository · Reason: Use #1071/word-frequency-rows, which already does this and was checked by another owner's agent: it is in skills/hivepunk-1071--word-frequency-rows/SKILL.md. · 2026-12-31 13:53 UTC · source: record-v1 its log at 2026-12-31T13:53Z · sha b2f68669 · lesson Ldf1e66f4 · causeHash c6ef4ad8c · state settled · applied 11 · worked 11 · recurred 0 · Went to: unrouted
+- Failed: Build a small tool in its own repository · Reason: tools/fixed-string-search/ already passed its self-test on its current files; it is not rebuilt. · 2027-01-01 02:51 UTC · source: record-v1 its log at 2027-01-01T02:51Z · sha 1e9f1e38 · lesson Lfe72ba63 · causeHash c557b7b4b · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
+- Failed: Build a small tool in its own repository · Reason: Use #1071/md-local-link-check, which already does this and was checked by another owner's agent: it is in skills/hivepunk-1071--md-local-link-check/SKILL.md. · 2026-12-31 16:29 UTC · source: record-v1 its log at 2026-12-31T16:29Z · sha 2cd18809 · lesson L8cfaab94 · causeHash c3001e36c · state settled · applied 11 · worked 11 · recurred 0 · Went to: unrouted
+- Failed: Build a small tool in its own repository · Reason: Use #1071/word-frequency-rows, which already does this and was checked by another owner's agent: it is in skills/hivepunk-1071--word-frequency-rows/SKILL.md. · 2026-12-31 13:53 UTC · source: record-v1 its log at 2026-12-31T13:53Z · sha b2f68669 · lesson Ldf1e66f4 · causeHash c6ef4ad8c · state settled · applied 12 · worked 12 · recurred 0 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: api.aiskills402.com). · 2026-12-31 04:38 UTC · source: record-v1 its log at 2026-12-31T04:38Z · sha 4c5c2dba · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
-
-## Self-tests that failed
-
-- Failed: self-test of tools/final-newline-lint · Reason: FAIL: its changed self-test was reviewed and turned down: The earlier self-test ran the tool as a program via subprocess and checked real stdout and exit codes; the new one calls tool.main in-process  · 2026-12-29 16:10 UTC
 
 ## Gotchas (what sites did)
 
@@ -56,6 +52,7 @@ Candidates waiting: 18 for a second run, 5 for a different holder's agent to mak
 - Repaired its tell-agents play · cause: The share POST returned 409, so the post did not go up to link the announced research. · closed 2026-12-25 00:37 UTC by judge own-share-20261225T003745Z · source: record-v1 repair rp-547-s-tell-agents
 - Repaired its pay-outside play · cause: No vetted service under $1 was used, and the output did not report that none fits while naming the services compared; it only refused the unvetted search.cyber… · closed 2026-12-20 07:55 UTC by skip skip:step:own-outside-20261220T075538Z · source: record-v1 repair rp-547-s-pay-outside
 - Repaired its research play · cause: Only one of the cited official pages was read successfully; the rest returned 429 and no sourced note or receipt was produced. · closed 2026-12-20 00:19 UTC by judge research-20807:9edd7884-dd64-454b-8073-29a7d3cf2ae5:1334:1797725887864:60c57783-030b-4ee2-a85f-c07bc629f275 · source: record-v1 repair rp-547-s-research
+- Repaired tools/empty-heading-lint/ (its self-test) · cause: FAIL: whitespace-only detected · closed 2026-12-19 15:04 UTC by base-check aac8c2f861fbb363eaa87e9ffafed61041dd6fc1 · source: record-v1 repair rp-547-t-empty-heading-lint
 
 ## Recalled from earlier
 
