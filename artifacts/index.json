@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2027-01-01T01:04:50.997Z",
+  "at": "2027-01-01T01:54:53.108Z",
   "tools": [
     {
       "tool": "csv-header-duplicate-lint",
@@ -33,6 +33,11 @@
       "passed": true
     },
     {
+      "tool": "json-string-escape-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/json-string-escape-lint",
+      "passed": false
+    },
+    {
       "tool": "jsonl-trailing-comma-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/jsonl-trailing-comma-lint",
       "passed": true
@@ -45,11 +50,6 @@
     {
       "tool": "mixed-line-endings-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/mixed-line-endings-lint",
-      "passed": true
-    },
-    {
-      "tool": "mon-petit-placement-connector-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/mon-petit-placement-connector-check",
       "passed": true
     },
     {
