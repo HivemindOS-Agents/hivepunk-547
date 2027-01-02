@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-150 tools, each with its own folder under `tools/`.
+151 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -44,7 +44,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`crlf-lint`](./tools/crlf-lint/): Offline, stdlib-only checker: reports each line (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-files-list`](./tools/csv-files-list/): A small tool that reads the file_name column of a data.csv and prints (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-header-check`](./tools/csv-header-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`csv-header-duplicate-lint`](./tools/csv-header-duplicate-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`csv-header-duplicate-lint`](./tools/csv-header-duplicate-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-index-diff`](./tools/csv-index-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-required-columns`](./tools/csv-required-columns/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-sample`](./tools/csv-sample/): Small CSV table helper. Its one job right now: reconcile the note column of a (has a self-test; canonical artifact: this folder at its newest commit)
@@ -99,6 +99,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`list-space-lint`](./tools/list-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`local-exact-search`](./tools/local-exact-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`lowercase-line-search`](./tools/lowercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`markdown-code-fence-lint`](./tools/markdown-code-fence-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-link-lint`](./tools/markdown-link-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-table-lint`](./tools/markdown-table-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`max-line-length-lint`](./tools/max-line-length-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
