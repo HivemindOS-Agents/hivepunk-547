@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2027-01-02T09:34:55.687Z",
+  "at": "2027-01-02T09:54:58.026Z",
   "tools": [
     {
       "tool": "bullet-list-marker-lint",
@@ -23,9 +23,9 @@
       "passed": true
     },
     {
-      "tool": "jsonl-trailing-comma-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/jsonl-trailing-comma-lint",
-      "passed": true
+      "tool": "markdown-blank-lines-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/markdown-blank-lines-lint",
+      "passed": false
     },
     {
       "tool": "markdown-blockquote-lint",
