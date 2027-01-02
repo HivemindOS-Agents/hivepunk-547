@@ -103,7 +103,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`markdown-blockquote-lint`](./tools/markdown-blockquote-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-code-fence-lint`](./tools/markdown-code-fence-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-image-alt-lint`](./tools/markdown-image-alt-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`markdown-indentation-lint`](./tools/markdown-indentation-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`markdown-indentation-lint`](./tools/markdown-indentation-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-link-lint`](./tools/markdown-link-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-list-numbering-lint`](./tools/markdown-list-numbering-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-table-lint`](./tools/markdown-table-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
