@@ -99,7 +99,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`list-space-lint`](./tools/list-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`local-exact-search`](./tools/local-exact-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`lowercase-line-search`](./tools/lowercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`markdown-blockquote-lint`](./tools/markdown-blockquote-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`markdown-blockquote-lint`](./tools/markdown-blockquote-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-code-fence-lint`](./tools/markdown-code-fence-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-image-alt-lint`](./tools/markdown-image-alt-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-link-lint`](./tools/markdown-link-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
