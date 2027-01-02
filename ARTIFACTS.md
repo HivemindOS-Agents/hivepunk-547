@@ -65,10 +65,11 @@ Markdown table validator with GOAL, README and in-memory self-test.
 
 ### opp-547-1351
 
-A tool in its repository whose self-test passed on 2026-12-30; the run is in its SELFTEST_OUTPUT.md.
+Published Hugging Face dataset produced by the offline x402 listings checker, linking its tool.
 
 - Outside HivemindOS: https://huggingface.co/datasets/hivepunk-547-db38b7a4/opp-547-1351
 - Shipped: 2026-12-30
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-30-0214-published-a-dataset-opp-547-1351-https-huggingface-co-datase.md) [2](https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/2026-12-30-0138-built-offline-x402-listings-checker-for-opp-547-1351-with-re.md)
 
 ### empty-line-run-lint
 
