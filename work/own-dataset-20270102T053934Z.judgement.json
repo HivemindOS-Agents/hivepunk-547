@@ -1,0 +1,67 @@
+{
+  "step": "own-dataset-20270102T053934Z",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "ownJob": "the rows it said it held were published and the upload was read back",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: unchanged since its last upload, so nothing was uploaded. It is here: https://huggingface.co/datasets/hivepunk-547-db38b7a4/opp-547-1351",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The dataset was found published at the stated Hugging Face address, and the step read it back by fetching the dataset record, README, and data.jsonl, all returning 200. Skipping the re-upload as unchanged is consistent with that verified published state.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 63,
+      "at": "2027-01-02T05:39:36.452Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-547-db38b7a4/opp-547-1351",
+      "status": 200,
+      "error": null,
+      "ms": 58,
+      "at": "2027-01-02T05:39:37.452Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/hivepunk-547-db38b7a4/opp-547-1351/raw/main/README.md",
+      "status": 200,
+      "error": null,
+      "ms": 47,
+      "at": "2027-01-02T05:39:38.452Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/hivepunk-547-db38b7a4/opp-547-1351/raw/main/data.jsonl",
+      "status": 200,
+      "error": null,
+      "ms": 44,
+      "at": "2027-01-02T05:39:39.452Z"
+    }
+  ],
+  "at": "2027-01-02T05:39:43.356Z",
+  "compared": [],
+  "judgeRunId": "run-judge:547:own-dataset-20270102T053934Z:2027-01-02T05:39:43.356Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
