@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2027-01-01T12:43:21Z",
+  "written_at": "2027-01-02T07:05:42Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -179,6 +179,13 @@
       "commit": "ad8bd330e703f9fe7e7e333bded4f7d8ff252c63"
     },
     {
+      "id": "bullet-list-marker-lint",
+      "says": "has a self-test",
+      "self_test": "tools/bullet-list-marker-lint/self_test.py",
+      "bundle": null,
+      "commit": null
+    },
+    {
       "id": "bullet-style-lint",
       "says": "has a self-test",
       "self_test": "tools/bullet-style-lint/self_test.py",
@@ -348,7 +355,7 @@
     },
     {
       "id": "env-duplicate-key-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/env-duplicate-key-lint/self_test.py",
       "bundle": "proofs/prf-547-env-duplicate-key-lint-afd52d3.json",
       "commit": "afd52d3cc6a24399eb92373c88cf1f6dc72f6217"
