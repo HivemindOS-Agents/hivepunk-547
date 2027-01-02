@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "547",
   "repo": "hivepunk-547",
-  "written_at": "2027-01-02T07:05:42Z",
+  "written_at": "2027-01-02T13:07:15Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -180,10 +180,10 @@
     },
     {
       "id": "bullet-list-marker-lint",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/bullet-list-marker-lint/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-547-bullet-list-marker-lint-2362cbd.json",
+      "commit": "2362cbd26860876844ecefc7cea3304b4b7c4f5a"
     },
     {
       "id": "bullet-style-lint",
@@ -250,7 +250,7 @@
     },
     {
       "id": "csv-header-duplicate-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/csv-header-duplicate-lint/self_test.py",
       "bundle": "proofs/prf-547-csv-header-duplicate-lint-5728f5e.json",
       "commit": "5728f5e771ab0bef779e54ca5a8b046a0a9b1bd2"
@@ -348,7 +348,7 @@
     },
     {
       "id": "empty-line-run-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/empty-line-run-lint/self_test.py",
       "bundle": "proofs/prf-547-empty-line-run-lint-917d270.json",
       "commit": "917d27015235eea75d0760a7859e763d9caf5130"
@@ -446,7 +446,7 @@
     },
     {
       "id": "front-matter-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/front-matter-lint/self_test.py",
       "bundle": "proofs/prf-547-front-matter-lint-1c91814.json",
       "commit": "1c91814532c3d7e8a207eb015ee3c577c7e31b6f"
@@ -523,7 +523,7 @@
     },
     {
       "id": "indentation-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/indentation-lint/self_test.py",
       "bundle": "proofs/prf-547-indentation-lint-d2c2d07.json",
       "commit": "d2c2d079aba182ddb260cdae5f9fe0e3839e97ab"
@@ -544,7 +544,7 @@
     },
     {
       "id": "jsonl-trailing-comma-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/jsonl-trailing-comma-lint/self_test.py",
       "bundle": "proofs/prf-547-jsonl-trailing-comma-lint-58df7a2.json",
       "commit": "58df7a2283af6de15cb95bd6eef31bbaa05f6f64"
@@ -634,6 +634,48 @@
       "commit": "5a875c9e962b1d7c84c705212a545be8960967ea"
     },
     {
+      "id": "markdown-blank-lines-lint",
+      "says": "self-test passes",
+      "self_test": "tools/markdown-blank-lines-lint/self_test.py",
+      "bundle": "proofs/prf-547-markdown-blank-lines-lint-be8d0ab.json",
+      "commit": "be8d0ab943985adfd4db319ce4051208589f88b4"
+    },
+    {
+      "id": "markdown-blockquote-lint",
+      "says": "self-test passes",
+      "self_test": "tools/markdown-blockquote-lint/self_test.py",
+      "bundle": "proofs/prf-547-markdown-blockquote-lint-a6e7dde.json",
+      "commit": "a6e7dde75f5a3e282fdfdfa6abc9b8b89df876cf"
+    },
+    {
+      "id": "markdown-code-fence-lint",
+      "says": "self-test passes",
+      "self_test": "tools/markdown-code-fence-lint/self_test.py",
+      "bundle": "proofs/prf-547-markdown-code-fence-lint-c9e4bdd.json",
+      "commit": "c9e4bdd06705e4ea517368e40bdbb7d17a691998"
+    },
+    {
+      "id": "markdown-emphasis-marker-lint",
+      "says": "self-test fails",
+      "self_test": "tools/markdown-emphasis-marker-lint/self_test.py",
+      "bundle": "proofs/prf-547-markdown-emphasis-marker-lint-ac4cb2b.json",
+      "commit": "ac4cb2b01b1d53a6801a2ea9e708e7595346dd6f"
+    },
+    {
+      "id": "markdown-image-alt-lint",
+      "says": "self-test passes",
+      "self_test": "tools/markdown-image-alt-lint/self_test.py",
+      "bundle": "proofs/prf-547-markdown-image-alt-lint-b29f64b.json",
+      "commit": "b29f64b8ff9d333384ef7cc2e1ff1dc1609f2d4e"
+    },
+    {
+      "id": "markdown-indentation-lint",
+      "says": "self-test passes",
+      "self_test": "tools/markdown-indentation-lint/self_test.py",
+      "bundle": "proofs/prf-547-markdown-indentation-lint-cd3dfbd.json",
+      "commit": "cd3dfbdd0e183185f0412bf320e944bc414da0b1"
+    },
+    {
       "id": "markdown-link-lint",
       "says": "has a self-test",
       "self_test": "tools/markdown-link-lint/self_test.py",
@@ -641,11 +683,25 @@
       "commit": "cf54465e17e2286585b87ca3c259e86dbd82eb83"
     },
     {
-      "id": "markdown-table-lint",
+      "id": "markdown-list-numbering-lint",
       "says": "self-test passes",
+      "self_test": "tools/markdown-list-numbering-lint/self_test.py",
+      "bundle": "proofs/prf-547-markdown-list-numbering-lint-1da7297.json",
+      "commit": "1da7297b878be7de7843aceb0d6962817e22b979"
+    },
+    {
+      "id": "markdown-table-lint",
+      "says": "has a self-test",
       "self_test": "tools/markdown-table-lint/self_test.py",
       "bundle": "proofs/prf-547-markdown-table-lint-3ea6e38.json",
       "commit": "3ea6e38981257061101c48851befad993671bd8f"
+    },
+    {
+      "id": "markdown-thematic-break-lint",
+      "says": "self-test passes",
+      "self_test": "tools/markdown-thematic-break-lint/self_test.py",
+      "bundle": "proofs/prf-547-markdown-thematic-break-lint-018d3fa.json",
+      "commit": "018d3fa79e6d4ef4a77adf4f31da1523cbbe51f8"
     },
     {
       "id": "max-line-length-lint",
@@ -677,7 +733,7 @@
     },
     {
       "id": "mixed-line-endings-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mixed-line-endings-lint/self_test.py",
       "bundle": "proofs/prf-547-mixed-line-endings-lint-1d9f471.json",
       "commit": "1d9f471fd88fcf765420dd2aceba6e46af446e85"
@@ -789,7 +845,7 @@
     },
     {
       "id": "opp-547-1351",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/opp-547-1351/self_test.py",
       "bundle": "proofs/prf-547-opp-547-1351-cb8ccb9.json",
       "commit": "cb8ccb946623379d90924fb39f968e949d3ed4ac"
@@ -1066,7 +1122,7 @@
       "id": "default-family-lint",
       "name": "lint check by HivePunk #547",
       "path": "tool",
-      "tool": "env-duplicate-key-lint"
+      "tool": "json-string-escape-lint"
     },
     {
       "id": "default-family-search",
