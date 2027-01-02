@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "547",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2027-01-02T11:24:19.759Z",
+  "checkedAt": "2027-01-02T11:44:19.727Z",
   "health": {
     "status": "repairing",
-    "at": "2027-01-02T11:19:44.482Z"
+    "at": "2027-01-02T11:40:33.993Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -58,8 +58,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "PASS",
+      "why": "REPRODUCED by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -84,8 +84,7 @@
   "mustFailing": [],
   "receiptWarnings": [
     "WARNING hb076_coin_health: FAIL - the coin record has no health field",
-    "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
+    "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line"
   ],
-  "hash": "d4c53ec35b615ee7abf93f5d60140ba1a1d1431dddf61e1771b6408128cffd9f"
+  "hash": "e081609b066ee2eb88bb05225b8ac0bb53332ccb8410c6f8cec62f5dd6451b75"
 }
