@@ -45,10 +45,17 @@ def lint_text(text):
             continue
         if in_fence:
             continue
-        # tab-character: first tab anywhere on the line
+        # tab-character: first tab anywhere on the line. A tab inside the
+        # leading whitespace is reported at column 1 (start of the
+        # indentation); a tab after content keeps its character column.
         tab_at = line.find("\t")
         if tab_at != -1:
-            issues.append(Issue(lineno, tab_at + 1, "tab-character", "tab character found; use spaces for indentation"))
+            before = line[:tab_at]
+            if before.strip(" \t") == "":
+                column = 1
+            else:
+                column = tab_at + 1
+            issues.append(Issue(lineno, column, "tab-character", "tab character found; use spaces for indentation"))
         # leading whitespace
         stripped = line.lstrip(" \t")
         leading = line[: len(line) - len(stripped)]
