@@ -29,6 +29,8 @@ def _parse_blockquote(line):
             pos += 1
         elif pos >= len(line):
             spacing.append(True)
+        elif line[pos] == ">":
+            spacing.append(True)
         else:
             spacing.append(False)
     if depth == 0:
