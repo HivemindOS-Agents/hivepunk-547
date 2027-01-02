@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "547",
-  "at": "2027-01-01T00:01:37.013Z",
+  "at": "2027-01-02T00:43:07.235Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,31 +50,9 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 21 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 22 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-14T00:12:17.388Z"
-    },
-    {
-      "id": "wd-547-D2-repair:blank-run-lint",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "blank-run-lint",
-      "detail": "Its health reads ok while its repair of blank-run-lint is ESCALATED and nothing closed it.",
-      "evidence": [],
-      "firstSeen": "2026-12-31T00:00:41.407Z"
-    },
-    {
-      "id": "wd-547-D2-failed:final-newline-lint",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "tools/final-newline-lint",
-      "detail": "Its health reads ok while final-newline-lint's latest run failed (2026-12-29T16:10:48.000Z).",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52560445004"
-      ],
-      "firstSeen": "2026-12-31T00:00:41.407Z"
     },
     {
       "id": "wd-547-D18-artifacts",
@@ -94,7 +72,7 @@
       "name": "scout_stale",
       "severity": "report",
       "subject": "OPPORTUNITIES.md",
-      "detail": "It was last scouted 2026-12-24T03:08:00.000Z, 7 days ago, past the 72-hour scout cadence.",
+      "detail": "It was last scouted 2026-12-24T03:08:00.000Z, 8 days ago, past the 72-hour scout cadence.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/OPPORTUNITIES.md"
       ],
@@ -103,13 +81,19 @@
   ],
   "notSeenAgain": [
     {
-      "id": "wd-547-D22-tools/md-checkbox-lint/md_checkbox.py",
-      "check": "D22",
-      "subject": "tools/md-checkbox-lint/md_checkbox.py",
-      "firstSeen": "2026-12-30T00:10:04.724Z"
+      "id": "wd-547-D2-repair:blank-run-lint",
+      "check": "D2",
+      "subject": "blank-run-lint",
+      "firstSeen": "2026-12-31T00:00:41.407Z"
+    },
+    {
+      "id": "wd-547-D2-failed:final-newline-lint",
+      "check": "D2",
+      "subject": "tools/final-newline-lint",
+      "firstSeen": "2026-12-31T00:00:41.407Z"
     }
   ],
-  "said": "5 found",
+  "said": "3 found",
   "requests": 24,
-  "elapsedMs": 3816
+  "elapsedMs": 4043
 }
