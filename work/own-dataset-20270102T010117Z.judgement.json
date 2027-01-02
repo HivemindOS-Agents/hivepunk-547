@@ -1,0 +1,67 @@
+{
+  "step": "own-dataset-20270102T010117Z",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "ownJob": "the rows it said it held were published and the upload was read back",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: unchanged since its last upload, so nothing was uploaded. It is here: https://huggingface.co/datasets/hivepunk-547-db38b7a4/opp-547-1351",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The dataset was already published and unchanged, so no new upload was needed; the agent verified it exists via the API and read back README.md and data.jsonl, all returning 200.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 62,
+      "at": "2027-01-02T01:01:19.747Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-547-db38b7a4/opp-547-1351",
+      "status": 200,
+      "error": null,
+      "ms": 47,
+      "at": "2027-01-02T01:01:20.747Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/hivepunk-547-db38b7a4/opp-547-1351/raw/main/README.md",
+      "status": 200,
+      "error": null,
+      "ms": 50,
+      "at": "2027-01-02T01:01:21.747Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/hivepunk-547-db38b7a4/opp-547-1351/raw/main/data.jsonl",
+      "status": 200,
+      "error": null,
+      "ms": 42,
+      "at": "2027-01-02T01:01:22.747Z"
+    }
+  ],
+  "at": "2027-01-02T01:01:26.419Z",
+  "compared": [],
+  "judgeRunId": "run-judge:547:own-dataset-20270102T010117Z:2027-01-02T01:01:26.419Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
