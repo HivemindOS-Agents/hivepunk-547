@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-149 tools, each with its own folder under `tools/`.
+150 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -34,6 +34,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`blank-run-lint`](./tools/blank-run-lint/): opportunity: opp-547-1323 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`blockquote-space-lint`](./tools/blockquote-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bom-lint`](./tools/bom-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`bullet-list-marker-lint`](./tools/bullet-list-marker-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`bullet-style-lint`](./tools/bullet-style-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-files-sync`](./tools/card-files-sync/): A small tool that checks a dataset card's Files list against its (has a self-test; canonical artifact: this folder at its newest commit)
 - [`checkbox-space-lint`](./tools/checkbox-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -58,7 +59,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`duplicate-line-locate`](./tools/duplicate-line-locate/): Offline, stdlib-only checker: reports each repeated (has a self-test; canonical artifact: this folder at its newest commit)
 - [`empty-heading-lint`](./tools/empty-heading-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`empty-line-run-lint`](./tools/empty-line-run-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`env-duplicate-key-lint`](./tools/env-duplicate-key-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`env-duplicate-key-lint`](./tools/env-duplicate-key-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fence-close-lint`](./tools/fence-close-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`final-newline-lint`](./tools/final-newline-lint/): Offline, stdlib-only checker: reports a non-empty (has a self-test; canonical artifact: this folder at its newest commit)
