@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-154 tools, each with its own folder under `tools/`.
+155 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -86,7 +86,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`indentation-lint`](./tools/indentation-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`json-string-escape-lint`](./tools/json-string-escape-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`jsonl-required-keys`](./tools/jsonl-required-keys/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`jsonl-trailing-comma-lint`](./tools/jsonl-trailing-comma-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`jsonl-trailing-comma-lint`](./tools/jsonl-trailing-comma-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`kinematics-check`](./tools/kinematics-check/): opportunity: opp-547-14 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`length-line-search`](./tools/length-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-all-terms-search`](./tools/line-all-terms-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -99,6 +99,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`list-space-lint`](./tools/list-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`local-exact-search`](./tools/local-exact-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`lowercase-line-search`](./tools/lowercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`markdown-blank-lines-lint`](./tools/markdown-blank-lines-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-blockquote-lint`](./tools/markdown-blockquote-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-code-fence-lint`](./tools/markdown-code-fence-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-image-alt-lint`](./tools/markdown-image-alt-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
