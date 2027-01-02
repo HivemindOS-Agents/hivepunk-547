@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2027-01-02T08:44:52.223Z",
+  "at": "2027-01-02T09:34:55.687Z",
   "tools": [
     {
       "tool": "bullet-list-marker-lint",
@@ -30,7 +30,7 @@
     {
       "tool": "markdown-blockquote-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/markdown-blockquote-lint",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "markdown-code-fence-lint",
