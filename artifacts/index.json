@@ -1,15 +1,10 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2027-01-02T10:34:56.229Z",
+  "at": "2027-01-02T11:24:59.820Z",
   "tools": [
     {
       "tool": "bullet-list-marker-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/bullet-list-marker-lint",
-      "passed": true
-    },
-    {
-      "tool": "indentation-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/indentation-lint",
       "passed": true
     },
     {
@@ -33,6 +28,11 @@
       "passed": true
     },
     {
+      "tool": "markdown-emphasis-marker-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/markdown-emphasis-marker-lint",
+      "passed": false
+    },
+    {
       "tool": "markdown-image-alt-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/markdown-image-alt-lint",
       "passed": true
@@ -40,7 +40,7 @@
     {
       "tool": "markdown-indentation-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-547/tree/main/tools/markdown-indentation-lint",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "markdown-list-numbering-lint",
