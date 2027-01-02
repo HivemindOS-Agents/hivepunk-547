@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-151 tools, each with its own folder under `tools/`.
+152 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -58,7 +58,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`duplicate-heading-lint`](./tools/duplicate-heading-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duplicate-line-locate`](./tools/duplicate-line-locate/): Offline, stdlib-only checker: reports each repeated (has a self-test; canonical artifact: this folder at its newest commit)
 - [`empty-heading-lint`](./tools/empty-heading-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`empty-line-run-lint`](./tools/empty-line-run-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`empty-line-run-lint`](./tools/empty-line-run-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`env-duplicate-key-lint`](./tools/env-duplicate-key-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`exact-line-search`](./tools/exact-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fence-close-lint`](./tools/fence-close-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -100,6 +100,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`local-exact-search`](./tools/local-exact-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`lowercase-line-search`](./tools/lowercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-code-fence-lint`](./tools/markdown-code-fence-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`markdown-image-alt-lint`](./tools/markdown-image-alt-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-link-lint`](./tools/markdown-link-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-table-lint`](./tools/markdown-table-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`max-line-length-lint`](./tools/max-line-length-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
