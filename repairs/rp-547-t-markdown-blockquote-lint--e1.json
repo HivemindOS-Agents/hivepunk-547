@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-markdown-blockquote-lint",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "markdown-blockquote-lint",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53273594698",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "AssertionError",
+    "hash": "assertionerror",
+    "laterCauses": [],
+    "hashes": [
+      "assertionerror"
+    ]
+  },
+  "openedAt": "2027-01-02T08:41:27.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "327331cd6a36"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53277199484"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53277199484)",
+    "at": "2027-01-02T09:16:52.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "cause",
+    "unusedData": true,
+    "why": "The original failing check, as it stood before the fix, passed on the new code."
+  },
+  "recheckDue": "2027-01-09T09:16:52.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json",
+  "runVerdict": "pass",
+  "limitations": []
+}
