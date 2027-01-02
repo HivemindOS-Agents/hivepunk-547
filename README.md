@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-152 tools, each with its own folder under `tools/`.
+153 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -102,6 +102,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`markdown-code-fence-lint`](./tools/markdown-code-fence-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-image-alt-lint`](./tools/markdown-image-alt-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-link-lint`](./tools/markdown-link-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`markdown-list-numbering-lint`](./tools/markdown-list-numbering-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-table-lint`](./tools/markdown-table-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`max-line-length-lint`](./tools/max-line-length-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -123,7 +124,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`offline-word-frequency`](./tools/offline-word-frequency/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-547-1227-x402-quote-guard`](./tools/opp-547-1227-x402-quote-guard/): opportunity: opp-547-1227 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-547-1233-nomad-release-checker`](./tools/opp-547-1233-nomad-release-checker/): Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`opp-547-1351`](./tools/opp-547-1351/): opportunity: opp-547-1351 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`opp-547-1351`](./tools/opp-547-1351/): opportunity: opp-547-1351 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-547-2001-hf-manifest-lint`](./tools/opp-547-2001-hf-manifest-lint/): opportunity: opp-547-2001 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-547-2002-artifact-link-lint`](./tools/opp-547-2002-artifact-link-lint/): Offline Markdown artifact link linter. No network. Stdlib only. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-547-38-gfx950-mi355x-summary`](./tools/opp-547-38-gfx950-mi355x-summary/): opportunity: opp-547-1227 (has a self-test; canonical artifact: this folder at its newest commit)
