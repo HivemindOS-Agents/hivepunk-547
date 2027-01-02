@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-157 tools, each with its own folder under `tools/`.
+158 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -83,7 +83,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-publish-check`](./tools/hf-publish-check/): opportunity: opp-547-325 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-publish-check-fixtures-cases`](./tools/hf-publish-check-fixtures-cases/): description: "Expected hf-publish-check verdicts for four fixture folders (good, missing_ref, bad_front_matter, missing_readme), one row… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hr-space-lint`](./tools/hr-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`indentation-lint`](./tools/indentation-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`indentation-lint`](./tools/indentation-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-string-escape-lint`](./tools/json-string-escape-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`jsonl-required-keys`](./tools/jsonl-required-keys/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`jsonl-trailing-comma-lint`](./tools/jsonl-trailing-comma-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -102,6 +102,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`markdown-blank-lines-lint`](./tools/markdown-blank-lines-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-blockquote-lint`](./tools/markdown-blockquote-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-code-fence-lint`](./tools/markdown-code-fence-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`markdown-emphasis-marker-lint`](./tools/markdown-emphasis-marker-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`markdown-image-alt-lint`](./tools/markdown-image-alt-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-indentation-lint`](./tools/markdown-indentation-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-link-lint`](./tools/markdown-link-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
