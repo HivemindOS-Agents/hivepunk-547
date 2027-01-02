@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-153 tools, each with its own folder under `tools/`.
+154 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -99,11 +99,12 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`list-space-lint`](./tools/list-space-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`local-exact-search`](./tools/local-exact-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`lowercase-line-search`](./tools/lowercase-line-search/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`markdown-blockquote-lint`](./tools/markdown-blockquote-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`markdown-code-fence-lint`](./tools/markdown-code-fence-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-image-alt-lint`](./tools/markdown-image-alt-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-link-lint`](./tools/markdown-link-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-list-numbering-lint`](./tools/markdown-list-numbering-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`markdown-table-lint`](./tools/markdown-table-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`markdown-table-lint`](./tools/markdown-table-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`max-line-length-lint`](./tools/max-line-length-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`memory-lint-fixture-check`](./tools/memory-lint-fixture-check/): opportunity: opp-547-51 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`microduck-stated-facts`](./tools/microduck-stated-facts/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
