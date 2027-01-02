@@ -2,7 +2,8 @@
 
 Stdlib only. Fenced code blocks and inline code spans are ignored.
 The first marker seen for each level (single or strong) sets the expected
-style; later markers of the other character are reported.
+style; later markers of the other character are reported. Each emphasised
+pair is reported once, at its closing marker.
 """
 import argparse
 import sys
@@ -41,17 +42,14 @@ def _strip_code_spans(line):
         while j < n and line[j] == "`":
             j += 1
         run = j - i
-        # search for a closing run of exactly the same length
         k = j
         closing_end = -1
-        closing_start = -1
         while k < n:
             if line[k] == "`":
                 m = k
                 while m < n and line[m] == "`":
                     m += 1
                 if m - k == run:
-                    closing_start = k
                     closing_end = m
                     break
                 k = m
@@ -75,9 +73,8 @@ def _is_escaped(line, pos):
     return count % 2 == 1
 
 
-def _occurrences(line, line_no):
+def _runs(line, line_no):
     found = []
-    stripped = line.strip()
     leading = len(line) - len(line.lstrip(" "))
     i = 0
     n = len(line)
@@ -107,9 +104,25 @@ def _occurrences(line, line_no):
     return found
 
 
+def _pairs(runs):
+    pairs = []
+    pending = {}
+    for run in runs:
+        line_no, col, ch, kind = run
+        key = (kind, ch)
+        if key in pending:
+            opening = pending[key]
+            pairs.append((opening, run))
+            del pending[key]
+        else:
+            pending[key] = run
+    pairs.sort(key=lambda pair: (pair[0][0], pair[0][1]))
+    return pairs
+
+
 def check_text(text, source="<text>"):
     findings = []
-    occurrences = []
+    runs = []
     in_fence = False
     fence_char = ""
     fence_len = 0
@@ -127,9 +140,11 @@ def check_text(text, source="<text>"):
             fence_len = marker[1]
             continue
         clean = _strip_code_spans(raw)
-        occurrences.extend(_occurrences(clean, line_no))
+        runs.extend(_runs(clean, line_no))
     first = {}
-    for line_no, col, ch, kind in occurrences:
+    for opening, closing in _pairs(runs):
+        line_no, col, ch, kind = opening
+        close_line, close_col = closing[0], closing[1]
         if kind not in first:
             first[kind] = ch
             continue
@@ -140,7 +155,7 @@ def check_text(text, source="<text>"):
             else:
                 code = "mixed-strong-marker"
                 msg = "strong emphasis uses '" + ch + "' but first style was '" + first[kind] + "'"
-            findings.append(Finding(line_no, col, code, msg, source))
+            findings.append(Finding(close_line, close_col, code, msg, source))
     findings.sort(key=lambda f: (f.line, f.column, f.code))
     return findings
 
