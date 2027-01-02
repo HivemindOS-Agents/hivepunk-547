@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "547",
+  "repair": "rp-547-t-markdown-indentation-lint",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "markdown-indentation-lint",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53284727502",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json"
+  },
+  "cause": {
+    "text": "AssertionError: mixed: expected [(1, 1, 'tab-character'), (1, 1, 'mixed-indentation')] got [(1, 2, 'tab-character'), (1, 1, 'mixed-indentation')]",
+    "hash": "assertionerror: mixed: expected # # tab-character, # # mixed-indentation got # # tab-character, # # mixed-indentation",
+    "laterCauses": [],
+    "hashes": [
+      "assertionerror: mixed: expected # # tab-character, # # mixed-indentation got # # tab-character, # # mixed-indentation"
+    ]
+  },
+  "openedAt": "2027-01-02T10:29:02.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "4028a32fc401"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "symptom-patch",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53288351809"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53288351809)",
+    "at": "2027-01-02T11:04:04.000Z",
+    "removedWithoutClosure": false,
+    "why": "symptom_patch: its fix adds the value its check expected (\"tab-character\"), so it is held until an agent of a different owner re-runs it (guard 324)"
+  },
+  "check": {
+    "tested": "output",
+    "unusedData": false,
+    "why": "The fix added the value its check expected, so only its output was seen."
+  },
+  "recheckDue": "2027-01-09T11:04:04.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/547.json",
+  "runVerdict": "not judged",
+  "limitations": [
+    "Only a result was checked, not the failing case.",
+    "It passed on data the fix itself changed, or that could not be told apart from it."
+  ]
+}
